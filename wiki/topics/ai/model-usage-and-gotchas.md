@@ -4,13 +4,14 @@ description: 记录模型使用中的具体问题、处理技巧和适用范围�
 type: topic
 category: ai
 created: 2026-09-15
-updated: 2026-12-10
-timestamp: 2026-12-10
+updated: 2026-12-23
+timestamp: 2026-12-23
 tags:
   - llm
   - agent
   - gemini
   - claude-code
+  - openai
   - cache
   - performance
 source_refs:
@@ -23,6 +24,15 @@ source_refs:
   - https://code.claude.com/docs/en/prompt-caching
   - https://claude.dev/blog/unhobbling-agent-harnesses/
   - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5
+  - https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra
+  - https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra
+  - https://developers.openai.com/api/docs/guides/reasoning
+  - https://platform.claude.com/docs/en/api/migration-2026-10-21
+  - https://ai.google.dev/gemini-api/docs/troubleshooting
+  - https://api-docs.deepseek.com/guides/thinking_mode/
+  - https://docs.vllm.ai/en/latest/api/vllm/sampling_params/
+  - https://openai.com/index/introducing-images-2-6/
+  - https://learn.chatgpt.com/docs/image-generation
 ---
 
 # 模型使用与常见问题
@@ -225,9 +235,69 @@ Promptfoo 的 [自定义脚本接口](https://www.promptfoo.dev/docs/providers/c
 - **控制复审轮次**：只在阻止合入的问题修复后复审，复审只核对这些修复，每轮新开 reviewer。这次任务里有个 reviewer 被同一会话叫回 7 轮，写缓存占它输入花费的一半以上。
 - **不急着把 TTL 改成 1 小时**：社区实测把所有 subagent 改成 1 小时后总花费上升 8.6%。按这次的数据估算，全部改成 1 小时净省约 7%，只改 reviewer 约 2%，都不如改用法；确实需要隔一段时间再叫回的 agent，可在它的定义里单独设置 `experimental.cacheTtl`。
 
+## OpenAI（GPT-6.2 / GPT-6.3 与 Codex）
+
+### GPT-6.2 与 GPT-6.3 的提示词写法：定清交付范围，6.3 进一步精简约束
+
+**适用范围：OpenAI GPT-6.2（`gpt-6.2-astra`、`gpt-6.2-sol`）与 GPT-6.3 Astra（`gpt-6.3-astra`）的提示词写法。状态：依据 OpenAI 官方指南整理（[Using GPT-6.2](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra)、[Using GPT-6.3](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra)，截至 2026-12-23），本仓库尚未自行复现。**
+
+OpenAI 将 `gpt-6.2-astra` 定位在最难的任务，将 `gpt-6.2-sol` 定位在注重性价比的日常与 agent 任务；`gpt-6.3-astra` 是当前旗舰，在同等文本单价（短上下文输入 $8 / 输出 $40 每百万 token）下新增了原生音频理解、按需读帧的视频工具 `video_read`，以及最长 24 小时的 Persistent Reasoning 公开测试版。两代模型在提示词上的官方建议如下：
+
+- **GPT-6.2（Astra / Sol）重点写清交付与边界**：
+  - **写作风格与独立可读**：Astra 默认输出偏简洁直接，迁移时先检查旧系统提示词里是否残留「保持简洁」等重复要求。对外起草文档或消息时交代受众与必要背景；长任务里要求最终回复可独立阅读，不把中间推理或子 agent 简写带进正文。
+  - **推进与确认条件**：用户意图不清时，模型可能先给计划再停下等确认。无人值守或长任务要明确可验证的交付结果、哪些可逆决定允许模型先假设并继续推进、哪些高风险或超出范围的事项才需停下确认。
+  - **编码与前端**：编码任务写清仓库约定与需要保留的调用行为；前端有明确视觉要求时，直接说明图片风格、字体或附设计参考图，再结合渲染结果迭代。
+- **GPT-6.3 Astra 补充：逐条删掉宽泛套话，留出独立判断空间**：
+  - **精简旧约束**：从现有提示词起步，逐条删除关于格式、代码风格和前端设计的笼统规则（例如应用只需要一行状态更新，就删掉「每次都要附总结和下一步」），只保留应用真正依赖的约定和输出格式，并在相同任务和线上同款推理配置下对照验证。
+  - **鼓励基于证据的独立判断**：用户质疑结果时，要求模型按证据评估——推理站得住就坚持，不确定就继续查，错了再指出具体错误并修正，而不是机械顺从。
+  - **无人值守任务的验收与局部阻塞处理**：写清自检方式；若方案受阻但并非需求、策略或真实技术依赖所致，允许它在任务范围内换方案继续，仅部分受阻时先完成其余部分并说明未完成项及原因。
+
+### GPT-6.2 / GPT-6.3 接口迁移与参数差异
+
+**适用范围：从早期 OpenAI 模型迁往 GPT-6.2（Astra / Sol），或从 GPT-6.2 Astra 迁往 GPT-6.3 Astra。状态：依据 OpenAI 官方迁移指南与模型文档整理（截至 2026-12-23），本仓库未逐项发请求实测。**
+
+- **工具调用统一用 Responses API**：GPT-6.2 Astra / Sol 虽支持 Chat Completions，但官方文档明确工具调用必须使用 [[responses-api]]。GPT-6.3 指南同样以 Responses API 为主（官方模型页与推理指南未说明 Chat Completions 是否已放开函数调用，按官方建议继续使用 Responses API）。[Using GPT-6.2](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra#migration-quickstart) · [Reasoning](https://developers.openai.com/api/docs/guides/reasoning#reasoning-effort)
+- **推理强度与端点限制**：
+  - 新接入默认从 `medium` 起步；`gpt-6.2-astra`、`gpt-6.2-sol` 拒绝 `reasoning.effort: "none"`（旧请求用 `none` 或 `minimal` 时迁到 `low`）。
+  - `gpt-6.3-astra` 在 Responses API 支持 `low`、`medium`、`high`、`xhigh`、`max`（省略时默认 `medium`）；在 Chat Completions 仅支持前四档，传 `max` 会返回 HTTP 400（`unsupported_value`）。启用 Persistent Reasoning 公开测试版时需省略 `reasoning.effort`。[GPT-6.3 Astra 模型页](https://developers.openai.com/api/docs/models/gpt-6.3-astra) · [Reasoning](https://developers.openai.com/api/docs/guides/reasoning#reasoning-effort)
+- **从 GPT-6.2 Astra 升到 GPT-6.3 Astra 的破坏性变更**：
+  - **不支持 Pro 模式**：若请求里设了 `reasoning.mode: "pro"`，必须删除 `mode`（Responses 默认走 `standard` 模式）。
+  - **不支持 Ultrafast 服务档位**：Responses API 需把 `service_tier: "ultrafast"` 改为 `"fast"` 或省略；Agents API 更新已保存 agent 或现有会话时，**必须在同一次请求里一起改掉服务档位**（已保存 agent 在更新 `model` 时一并将 `service_tier` 改为 `"fast"` 或 `"auto"`，现有会话在更新 `agent.model` 时一并将 `agent.service_tier` 改为 `"fast"` 或 `null`），否则沿用 `"ultrafast"` 会直接失败。[Using GPT-6.3](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra#gpt-6.3-astra-migration-quickstart)
+  - GPT-6.2 Astra / Sol 与 GPT-6.3 Astra 均不支持 Flex 处理（`service_tier: "flex"`）；可接受异步等待的折扣任务改用 Batch API 或 Responses API 后台完成窗口（`2h` / `8h`，公开测试版）。[API Pricing](https://developers.openai.com/api/docs/pricing)
+- **不支持的采样与对数概率参数**：GPT-6.2 迁移清单要求 Chat Completions 省略 `temperature`、`top_p`、`logprobs`、`top_logprobs`，Responses 省略 `temperature`、`top_p`、`top_logprobs` 并从 `include` 移除 `message.output_text.logprobs`。GPT-6.3 迁移指南说明沿用 6.2 的大部分 API 设置，未见官方说明恢复这些参数（是否有个别例外尚未在本仓库实测）。
+- **固定规则与前缀缓存**：GPT-6.2 及之后（含 GPT-6.3 Astra）会把 Responses API 顶层 `instructions` 拼在 `input` 之后且按未缓存原价计费；需要缓存的固定规则应放到 `input` 开头的 `developer` 消息里。断点规则、计费倍数与 `prefix_mismatch` 排查见 [[kv-cache-vs-request-cache#OpenAI GPT-5.6、6.2 与 6.3 的前缀缓存边界]]。
+
+### Codex 内置生图文档与 Image API 型号需分开核对
+
+**适用范围：在 Codex 中使用内置生图，或通过 Image API 指定图片模型。状态：对照 OpenAI 官方公告与文档整理（截至 2026-12-23），未实测当前 Codex 后端实际路由的快照。**
+
+OpenAI 的 [Images 2.6 发布公告](https://openai.com/index/introducing-images-2-6/) 宣布 Images 2.6 已在 ChatGPT、Codex 和 API 上线，API 提供偏快的 `gpt-image-2.6-flare` 与偏高细节和精细编辑的 `gpt-image-2.6-sunburst`。但截至 2026-12-23，[Codex 生图指南](https://learn.chatgpt.com/docs/image-generation) 在 CLI / IDE 扩展部分仍标注内置生图使用 `gpt-image-2`。
+
+产品公告与客户端文档可能存在同步时间差。如果任务要求明确的型号版本和编辑一致性，不要假定 Codex 内置生图等同于特定快照，应改走 Image API 显式指定 `gpt-image-2.6-sunburst`（按 API token 计费，见 [Sunburst 模型文档](https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst)）。
+
+## 跨模型通用注意事项
+
+### 采样温度（temperature）不能按统一习惯传参
+
+**适用范围：跨厂商调用推理模型或新版本 API 时的采样参数配置。状态：依据各厂商官方文档整理（截至 2026-12-23），本仓库未逐一发请求验证。**
+
+`temperature` 控制下一个 token 的采样分布，但新一代推理模型普遍不再开放温度调节，各厂商对传入该字段的处理完全不同：
+
+| 厂商 / 模型或版本 | 传入 `temperature` 的官方行为 | 建议做法 |
+| --- | --- | --- |
+| OpenAI GPT-6.2（及迁往 GPT-6.3 的默认设置） | 6.2 迁移清单要求省略 `temperature`、`top_p`；6.3 沿用 6.2 设置，未见官方说明恢复。[Using GPT-6.2](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra#migration-quickstart) | 省略采样字段，用 `reasoning.effort` 调推理投入，需要多候选时在提示词里写清差异 |
+| Anthropic API `2026-10-21` | 发送 `temperature`、`top_p` 或 `top_k` 一律返回 HTTP 400（即使传默认值 `1.0`）。[Claude API 迁移](https://platform.claude.com/docs/en/api/migration-2026-10-21) | 升级到 `2026-10-21` 时删除这三个字段；旧模型若必须使用非默认值，只能停留在 `2023-06-01` |
+| Google Gemini 3.5 Flash / 3.5 Flash-Lite / 3.6–3.8 Flash / Gemini 4 | 范围内取值（`0.0–2.0`）**静默忽略**（HTTP 200，无任何警告）；更早的 Gemini 3 低于默认 `1.0` 可能引发循环或推理退化。[Gemini 故障排查](https://ai.google.dev/gemini-api/docs/troubleshooting) · [Gemini 3 指南](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/get-started-with-gemini-3?hl=en) | 不依赖温度调节；更早的 Gemini 3 保持默认 `1.0` |
+| DeepSeek 思考模式 | 不支持 `temperature`、`presence_penalty`、`frequency_penalty`，传入不报错但无效（`top_p` 行为因具体模型而异）。[DeepSeek 思考模式](https://api-docs.deepseek.com/guides/thinking_mode/) | 思考模式下不把温度当作生效参数 |
+| vLLM 自托管推理 | `SamplingParams` 仍提供 `temperature` 等采样参数。[vLLM 采样参数](https://docs.vllm.ai/en/latest/api/vllm/sampling_params/) | 按自托管模型本身的要求配置 |
+
+跨厂商网关或封装层不能只看 SDK 类型里有没有 `temperature` 字段就默认透传，应按模型和 API 版本白名单决定是否携带采样参数。
+
 ## 相关页面
 
 - [[agent-harness]]
 - [[code-agent]]
 - [[token-usage-and-billing]]
+- [[responses-api]]
+- [[kv-cache-vs-request-cache]]
 - [[wiki/syntheses/ai/claude-5-context-engineering|Claude 5 时代的上下文工程]]

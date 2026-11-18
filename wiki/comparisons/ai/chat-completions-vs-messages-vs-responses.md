@@ -4,8 +4,8 @@ description: Chat Completions、Anthropic Messages、Responses 三种主流插�
 type: comparison
 category: ai
 created: 2026-08-03
-updated: 2026-08-03
-timestamp: 2026-08-03
+updated: 2026-12-23
+timestamp: 2026-12-23
 tags:
   - llm
   - api
@@ -14,6 +14,9 @@ tags:
   - agent
 source_refs:
   - raw/sources/2026-08-03-llm-101-conversation.md
+  - https://developers.openai.com/api/reference/resources/responses/methods/create
+  - https://developers.openai.com/api/docs/guides/prompt-caching
+  - https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages
 ---
 # LLM API 协议选型
 
@@ -37,9 +40,12 @@ source_refs:
 | 多类型怎么放 | message 上挂 `content`/`tool_calls`/私有 reasoning | `content[]` 类型块 | `output[]` 异构 item |
 | 工具结果角色 | `role: tool` | user + `tool_result` | function_call_output 等 item |
 | 续聊 | 客户端重传全历史 | 客户端重传全历史 | 可 `previous_response_id` |
+| 临时开发者指令 | 由客户端自行拼进 `messages[]` | 支持的模型可中途插 `role: "system"`；加 `clear_at: "next_user_message"`（Beta）后遇下一条 `user` 消息失效 | 顶层 `instructions` 仅用于当前请求（不随 `previous_response_id` 延续）；GPT-6.2 起拼在 `input` 之后且不缓存 |
 | 状态机 | 弱 | 弱（靠 stop_reason） | response `status` 一等 |
 | 托管工具 | 弱/旁路 | 有限 | 主协议内更完整 |
 | 本地 coding 工具 | 客户端执行 | 客户端执行 | 客户端执行（同） |
+
+如果一条临时要求需要覆盖包含客户端工具调用的整轮用户交互，回传工具结果时要重新附上（Responses 重新传顶层 `instructions`，Messages 在 `tool_result` 后再追加），或把它改为持久规则。具体边界和同一订单查询示例见 [[responses-api#请求级指令与会话历史]] 和 [[anthropic-messages-api#中途系统消息与仅当轮生效的提醒]]。
 
 ## 客户端默认插头
 

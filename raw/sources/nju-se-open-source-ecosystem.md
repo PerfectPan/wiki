@@ -9,10 +9,43 @@ fetched: 2026-12-03
 <!--
 本文件由 tools/video.py 本地转录生成（mlx-whisper，模型：mlx-community/whisper-large-v3-turbo）。
 讲者 / 发布账号：绿导师原谅你了
+发布日期：2026-12-01（来源：B 站公开视频元数据）
 时长：95 分 42 秒
-核正说明：抓取当日官方讲义站（https://jyywiki.cn/GSE/2026/）尚未发布 lect15.md；写作前已通过视频抽帧（缩略图总览及关键幻灯片整帧）核正所有页面标题、人名、日期、版本号、依赖链与对比表数据（如 Marilyn Strathern 1997、Jia Tan / Lasse Collin / Andres Freund、0.299s vs 0.807s、XZ Utils 5.6.0/5.6.1 与回退版本 5.4.5、The Bitter Lesson 表格等）。
+核正说明：抓取当日（2026-12-03）官方讲义站（https://jyywiki.cn/GSE/2026/）尚未发布 lect15.md 与 slides15.html（均 HTTP 404）；写作前已通过视频抽帧（60 秒间隔缩略图总览 + 关键页整帧）核正页面标题、人名、日期、版本号、依赖链与表格原文，并在下方列出逐帧时间点与公开原始参考资料。
 机器转录没有人工逐句校对；人名、术语和数字以课堂幻灯片及公开原始资料为准，转录作课堂口播旁证。
 -->
+
+## 幻灯片抽帧核正记录
+
+以下关键内容均从视频对应时间点抽取整帧核对（`python3 tools/video.py slides --frames ...`）：
+
+- **61:00（`3660s`，Goodhart's Law）**：引用 Marilyn Strathern（1997）原文 “When a measure becomes a target, it ceases to be a good measure.”；列出 eBPF 内核验证器补丁案例与开源贡献被 reward hacking 的现象。
+- **64:00（`3840s`，简历上的 Maintainer）** 与 **65:00（`3900s`，当“合入一个 PR”成了辅导项目）**：展示简历宣称与付费辅导给热门项目（如 vLLM）混入 PR 的聊天记录截图，提出面试追问“挑一个你维护过的版本，发布前大家争论过哪项改动？你当时怎么决定？”。
+- **68:00（`4080s`，另一种真正的“hack”）**：记录 XZ Utils 时间线——2021 年 10 月 Jia Tan 提交编辑器缩进配置补丁；2022 年 6 月 Lasse Collin 回信说明 Jia 实际上已是共同维护者；2024 年 Jia 签发 XZ Utils `5.6.0` 与 `5.6.1` 源码发布包；指出 2023 年 OSS-Fuzz 仅测 Git 仓库代码、2024 年 CMake 探测 Landlock 的小程序编译失败导致误判沙箱不可用。
+- **70:00（`4200s`，一次 SSH 登录为什么慢了半秒？）**：2024 年 3 月 29 日 Andres Freund 公布 Debian `sid` 排查结果；本机 SSH 登录耗时安装前 `0.299 s`、安装后 `0.807 s`；依赖链为 `sshd`（远程登录服务）→ `libsystemd`（系统服务通知）→ `liblzma`（XZ 压缩库）；污染包进入 Debian `testing` 和 `unstable`，在进入 `stable` 前回退至 `5.4.5`。
+- **73:00（`4380s`，From Prototype to Product）**：列出三类商业模式案例——Red Hat 订阅与硬件厂商适配 openEuler、手机厂商基于 AOSP 做系统由 Google Play 收服务费 / DeepSeek Harness 接入 API 按 token 计费、企业将 Kubernetes 控制面托管给 Amazon EKS 按集群运行小时收费。
+- **75:00（`4500s`，泡面盖子复活了）**：展示已替换系统的 Kindle 设备照片，文字说明“要求他 decompile everything，然后从产品设计的角度生成文档，十几分钟跑完”，口播补充文档共 29 页（对应转录 `[75:40]`–`[76:14]`）。
+- **79:00（`4740s`，产品的未来）**：标题 “Anyone can build anything”，要点为“而且，‘产品级’绝对不是幻想”“`Intent -> Spec -> Impl`，每一步都还有落差”“‘知道 TA 会产出什么’的能力”“对齐 intent 的速度，成了个人能力的体现”。
+- **86:00（`5160s`，Literally Anything — Vibe Fab）**：引用 2002 年 MIT 课程 *How to Make (Almost) Anything* 及 3D 打印手机支架图例。
+- **91:00（`5460s`，The Bitter Lesson）**：副标题“任何被飞轮‘摸到一点边’的东西，最后都能被创飞”，幻灯片完整六行表格如下（后两行口播未逐字念全，正文以该帧画面为准）：
+  1. 过去怎么做：`用户先提需求` ｜ Agent 时代：`需求从使用中自动提取` ｜ 问题变了：`谁掌握这些线索？用户信谁？`
+  2. 过去怎么做：`开模、建产线、备货` ｜ Agent 时代：`量好尺寸，按需出设计` ｜ 问题变了：`用什么造？怎么过认证？`
+  3. 过去怎么做：`人学工具` ｜ Agent 时代：`工具学人` ｜ 问题变了：`数据归谁？隐私和偏好谁说了算？`
+  4. 过去怎么做：`靠用户多来摊成本` ｜ Agent 时代：`给一个人做也划算` ｜ 问题变了：`什么值得做？`
+  5. 过去怎么做：`看品牌和工艺判质量` ｜ Agent 时代：`每件成品都要验` ｜ 问题变了：`怎么验？出了问题谁负责？`
+  6. 过去怎么做：`软件先发布，再打补丁` ｜ Agent 时代：`需求变了，马上重做` ｜ 问题变了：`常用功能还能靠得住吗？`
+
+## 公开原始资料核对索引
+
+- GNU GPL 历史（GNU 1983、GPL v1 1989）：https://lists.gnu.org/archive/html/info-gnu/2007-06/msg00021.html
+- Linux 内核许可证规则（含 `Linux-syscall-note`）：https://docs.kernel.org/process/license-rules.html
+- AOSP HAL 架构文档：https://source.android.com/docs/core/architecture/hal
+- Debian `testing` 迁移与发行流程：https://www.debian.org/devel/testing
+- Marilyn Strathern（1997）Goodhart's Law 论文：https://doi.org/10.1017/S1062798700002660
+- XZ Utils 官方后门通报与 Debian 安全公告：https://tukaani.org/xz-backdoor/ 、https://lists.debian.org/debian-security-announce/2024/msg00057.html
+- Rich Sutton（2019）*The Bitter Lesson*：https://www.incompleteideas.net/IncIdeas/BitterLesson.html
+
+## 课堂音频转录稿
 
 **[00:00]** 今天我们来讲一种非常特殊的软件叫开源软件也就是大家其实日常中接触的尤其是Compure Science的同学们接触的最多的东西因为你们学习各种各样的技术都是从开源软件当中来最近这个眩音摊座的事情太多了我觉得就Anthrook的现在今天的新消息已经不那么劲爆了对吧我们还以为是一个什么BQP等于P这样就什么我可以在多项市实践里面Factor这种的
 

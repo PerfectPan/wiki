@@ -47,7 +47,7 @@ flowchart BT
 - **系统与发行版奠基**：GNU 提供了 GCC、GDB、Bash、Make 等工具链；1991 年 Linus Torvalds 发布 Linux 内核；1993 年 Debian 将内核与工具链打包为可安装的系统并引入集中软件仓库，解决了源码分散、安装困难的问题。
 - **服务端与浏览器扩展**：1995 年 Apache 接手 NCSA HTTPd 补丁并逐步发展为覆盖 Web 服务器、Java 生态与大数据的基金会；1998 年 Mozilla 公开浏览器源码、同年 OSI（Open Source Initiative，开源促进会）成立，浏览器逐渐成为新的跨平台运行环境。
 - **前端拉低参与门槛**：与 Linux 内核、GCC 等需要深入编译工具链且审查严格的精英社区不同，前端只需要文本编辑器和浏览器即可运行。2006 年 jQuery 用 `$` 选择器与 Ajax 统一了跨浏览器操作，2011 年 Bootstrap 降低了界面样式门槛，2012—2014 年 AngularJS、React 与 Vue 系统化了状态到界面的更新。极低的上手门槛叠加上 2008 年上线的 GitHub，把海量新手转化为开源贡献者。
-- **Agent 时代的空白**：课堂观察指出，当前 Agent 领域虽已有 LangChain、LangGraph 等编排工具，但尚未出现类似 Linux 内核、Apache 或浏览器那样能够长出完整应用生态的奠基性开源基础设施。
+- **Agent 时代的空白**：当前 Agent 领域虽已有 LangChain、LangGraph 等编排工具，但尚未出现类似 Linux 内核、Apache 或浏览器那样能够长出完整应用生态的奠基性开源基础设施。
 
 ## 开源社区的“行有行规”
 
@@ -93,16 +93,16 @@ flowchart BT
 
 在开源基础设施高度完备、Agent 可以自动完成反编译分析与代码生成的背景下，软件（乃至借助 3D 打印与定制 PCB 的硬件）正在从“规模化摊薄成本”走向“个人也可构建产品级应用”。
 
-### 从 `Intent → Spec → Impl` 看讲者对个人竞争力的判断
+### `Intent → Spec → Impl` 与参考驱动开发
 
-课堂以使用 Agent 十几分钟内反编译 Kindle（Lab126 Zelda）固件并输出 29 页逆向产品设计文档为例，提出了关于 Agent 辅助开发的观察与设想（视频 `75:00`–`79:00`；课堂仅演示了逆向文档生成，并未实测构建并验收同等成熟的商业阅读器）：
+从意图（Intent）到规约（Spec）再到实现（Impl），每一步都存在信息损耗。仅靠一句模糊提示词让 Agent 生成应用极易偏离预期；一种代表性的工作流设想是先用 Agent 逆向梳理既有成熟产品的设计规约（例如对 Kindle Lab126 Zelda 固件执行反编译，在十几分钟内生成 29 页逆向产品设计文档），再以该文档为参照，配合子 Agent 逐条核对新实现：
 
-- **用清晰参考约束模型漂移**：从意图（Intent）到规约（Spec）再到实现（Impl），每一步都存在落差。仅靠一句模糊提示词生成应用极易偏离预期；讲者认为，若以详尽的产品设计文档或既有成熟产品为参照，并配合子 Agent 逐条核对，可以大幅缩小这一落差。这一判断仍属工作流设想，实际产品落地仍需承担工程实现、验收与长期维护成本。
-- **核心能力向“对齐意图的速度”倾斜**：在代码生成门槛显著下降的前提下，讲者判断个人效率的分化将更集中在谁能更快地把需求与架构意图拆解清晰并与 Agent 对齐。
+- **约束模型漂移，但不等于零成本交付**：详尽的参考规约有助于缩小生成结果与预期的偏差，但该思路目前仍停留在工作流设想层面；从逆向文档走向同等成熟的商业产品，仍需承担工程实现、真实环境验收与长期维护成本。
+- **核心能力向“对齐意图的速度”倾斜**：在代码编写门槛显著下降之后，个体工程效率的分化更集中在能否快速把需求与架构意图拆解清晰，并与 Agent 高效对齐。
 
-### 借用 The Bitter Lesson 的课堂延伸推演
+### 研发与制造假设的迁移（延伸推演）
 
-Rich Sutton（2019）在《The Bitter Lesson》中的原意，是强调“可随算力扩展的通用 AI 方法长期优于人工编码的领域知识”。课堂最后借用这一标题，提出“任何被数据与智能飞轮摸到一点边的环节，最终都会被重塑”的延伸推演，并列出六个维度上的未来设想与新问题（非 Sutton 原文结论，亦非已全面验证的既成事实；表格逐字核对自视频 `91:00` / `5460s` 幻灯片整帧，见 `raw/sources/nju-se-open-source-ecosystem.md` 的幻灯片核正记录）：
+Rich Sutton（2019）在《The Bitter Lesson》中指出，可随算力扩展的通用 AI 方法长期优于人工编码的领域知识。将这一规律延伸到 Agent 时代的软件研发与按需制造（如 3D 打印与定制 PCB），可以归纳出六个维度上的范式迁移设想与新问题（属于对未来演进方向的推演，并非 Sutton 原文结论，也非所有行业均已落地的既成事实）：
 
 | 过去怎么做 | Agent 时代 | 新出现的问题 |
 | --- | --- | --- |
@@ -126,3 +126,7 @@ Rich Sutton（2019）在《The Bitter Lesson》中的原意，是强调“可随
 - [[wiki/syntheses/tooling/mini-shai-hulud-npm-supply-chain|Mini Shai-Hulud npm 供应链攻击]]
 - [[wiki/syntheses/career/structured-interview-and-behavioral-probing|结构化面试与行为追问]]
 - [[wiki/topics/tooling/dependency-resolution|Dependency Resolution]]
+
+## 来源指针
+
+- 时间线、案例数据、六维对比表原文及公开原始参考链接的逐项核对记录，见 [[raw/sources/nju-se-open-source-ecosystem#幻灯片抽帧核正记录|nju-se-open-source-ecosystem]]。

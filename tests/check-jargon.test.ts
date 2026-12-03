@@ -198,3 +198,13 @@ test("pass-through terminology remains allowed", (t) => {
   f.write("wiki/page.md", "---\ntitle: 请求透传\ndescription: 网关透传请求头\n---\n请求透传不修改参数。\n");
   assert.equal(f.run().status, 0);
 });
+
+test("drift jargon is flagged while formal technical terms remain allowed", (t) => {
+  const f = fixture(t);
+  f.write("wiki/page.md", "监控数据漂移、概念漂移、时钟漂移与套准漂移。\n");
+  assert.equal(f.run().status, 0);
+  f.write("wiki/page.md", "约束模型漂移。\n");
+  const result = f.run();
+  assert.equal(result.status, 1);
+  assert.match(result.output, /page.md:1:5:.*漂移/);
+});

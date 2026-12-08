@@ -276,6 +276,7 @@
   - [[wiki/syntheses/ai/okf-agent-readable-knowledge-base|Open Knowledge Format 与 Agent 可读知识库]]
   - [[wiki/syntheses/ai/plan-mode-and-human-understanding|Plan Mode：如何规划，以及哪些决定需要人参与]]
   - [[wiki/syntheses/ai/lody-acp-extension|Lody 在 ACP 之上的协议扩展]]
+  - [[wiki/syntheses/ai/ai-labor-distribution|AI 替代劳动后的分配问题]]
 - `architecture`
   - [[wiki/syntheses/architecture/machine-identity-and-agent-provisioning|机器身份与 Agent 节点自举授权范式]]
   - [[wiki/syntheses/architecture/authentication-api-design|登录态的服务端接口设计]]

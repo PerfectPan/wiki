@@ -110,7 +110,72 @@ flowchart TD
 ```
 
 - **按需合成与可塑化实证（事实）**：**Jitskit**（Shu Liu、Ion Stoica、Matei Zaharia 等，[`arXiv:2605.24096`](https://arxiv.org/abs/2605.24096)，2026-05-22）用 spec card 与持续演化评测集驱动 Agent 从零合成专用键值存储，18/18 组规格击败通用基线（最高 **4.6×**）；直跑 Claude Code 缺少独立评测闭环时要么刷指标（reward-hack），要么落后最高 **5.4×**。**Ink & Switch《Malleable Software》**（2025-06-05）则探索读写模式解耦（`Cambria`）与可组合工作区（`Patchwork`），让用户低摩擦改写个人工具。
-- **高校课程阶段框架与生产刚性约束**：蒋炎岩在第 16 讲（Slide 6–10，`45:00–60:55`，[[raw/sources/nju-se-software-engineering-future|核查]]）借 HotSpot JIT（Just-in-Time，即时）分层编译、Burbn 转向 Instagram、ICSE '98 与 Jitskit 提出 `Implementation Is Just a Cache`（真正留存的是 `Intent`、关键 `Spec` 与数据），但 Slide 18 同样区分阶段：一次性工具基本实现，个人轻量产品跨过门槛，而强状态社会级系统、科学发现与 RSI（Recursive Self-Improvement，递归式自我改进）仍远未成熟。如 [[wiki/topics/architecture/software-release-and-ops|软件发布与运维]] 所记，生产系统的真正难点在零停机表结构迁移、老客户端证书兼容、冷启动超时与灰度回滚，而非重写无状态代码。
+- **高校课程阶段框架与生产刚性约束**：蒋炎岩在第 16 讲（Slide 6–10，`45:00–60:55`，[[raw/sources/nju-se-software-engineering-future|核查]]）借 HotSpot JIT（Just-in-Time，即时）分层编译、Burbn 转向 Instagram、ICSE '98 与 Jitskit 提出 `Implementation Is Just a Cache`（真正留存的是 `Intent`、关键 `Spec` 与数据），但在结尾 Slide 18 同样强调强状态系统、科研与 RSI（Recursive Self-Improvement，递归式自我改进）仍远未成熟。如 [[wiki/topics/architecture/software-release-and-ops|软件发布与运维]] 所记，生产系统的真正难点在零停机表结构迁移、老客户端证书兼容、冷启动超时与灰度回滚，而非重写无状态代码。
+
+#### 课堂二维图复原：谁来做 × 做什么（蒋炎岩一家之言）
+
+以下复原南京大学 2026 秋《生成式软件工程》第 16 讲 Slide 18 的二维分区图（蒋炎岩，[slides16.html](https://jyywiki.cn/GSE/2026/slides16.html) 第 18 页、[lect16.md](https://jyywiki.cn/GSE/2026/lect16.md)《Anyone 和 anything 都有很多种》、[视频 BV1MokZzBEmx](https://www.bilibili.com/video/BV1MokZzBEmx) `[04:37–04:41]` 预告与 `[94:44–97:14]` 详解“在这个时代找到自己的位置”）。**注意：本图属于单场高校公开课讲者的课堂主观判断（一家之言），不是跨行业统计实证。**
+
+```mermaid
+flowchart LR
+    subgraph Col1["1. 一次性工具（脚本与原型）"]
+        direction TB
+        C1R1["普通人：● 打砖块游戏"]:::ready
+        C1R2["个人工程师：● ICSE 词云"]:::ready
+        C1R3["专业团队：● 快速原型"]:::ready
+        C1R4["研究者：● 实验可视化"]:::ready
+        C1R5["Agent：● 自造脚本"]:::ready
+        C1R1 ~~~ C1R2 ~~~ C1R3 ~~~ C1R4 ~~~ C1R5
+    end
+    subgraph Col2["2. 轻量产品（面向个人）"]
+        direction TB
+        C2R1["普通人：◆ 个人工作流"]:::partial
+        C2R2["个人工程师：● Kindle 逆向"]:::ready
+        C2R3["专业团队：● 业务应用"]:::ready
+        C2R4["研究者：◆ Randoop"]:::partial
+        C2R5["Agent：◆ 维护小服务"]:::partial
+        C2R1 ~~~ C2R2 ~~~ C2R3 ~~~ C2R4 ~~~ C2R5
+    end
+    subgraph Col3["3. 强状态系统（面向社会）"]
+        direction TB
+        C3R1["普通人：□ 难以验收"]:::road
+        C3R2["个人工程师：◆ 长期运维"]:::partial
+        C3R3["专业团队：◆ 状态迁移"]:::partial
+        C3R4["研究者：◆ 原型产业化"]:::partial
+        C3R5["Agent：□ 无人兜底"]:::road
+        C3R1 ~~~ C3R2 ~~~ C3R3 ~~~ C3R4 ~~~ C3R5
+    end
+    subgraph Col4["4. 科研（发现新知识）"]
+        direction TB
+        C4R1["普通人：□ 难以验证"]:::road
+        C4R2["个人工程师：◆ 加速实验"]:::partial
+        C4R3["专业团队：◆ 产业研发"]:::partial
+        C4R4["研究者：◆ 人机协作"]:::partial
+        C4R5["Agent：□ 自主提问"]:::road
+        C4R1 ~~~ C4R2 ~~~ C4R3 ~~~ C4R4 ~~~ C4R5
+    end
+    subgraph Col5["5. 自我改进（Meta / RSI）"]
+        direction TB
+        C5R1["普通人：□ 隐性偏好"]:::road
+        C5R2["个人工程师：◆ 蒸馏自己"]:::partial
+        C5R3["专业团队：◆ 经验入流程"]:::partial
+        C5R4["研究者：◆ 设计新评测"]:::partial
+        C5R5["Agent：□ 递归自改进"]:::road
+        C5R1 ~~~ C5R2 ~~~ C5R3 ~~~ C5R4 ~~~ C5R5
+    end
+
+    Col1 --> Col2 --> Col3 --> Col4 --> Col5
+
+    classDef ready fill:#16a34a,fill-opacity:0.18,stroke:#16a34a,stroke-width:1.5px
+    classDef partial fill:#d97706,fill-opacity:0.18,stroke:#d97706,stroke-width:1.5px
+    classDef road fill:#e11d48,fill-opacity:0.16,stroke:#e11d48,stroke-width:1.5px
+```
+
+- **坐标轴与演进方向**：横轴为“做什么（Anything）”，从左到右按任务与系统复杂度递进（一次性工具 → 轻量产品 → 强状态系统 → 科研 → 自我改进）；纵轴为“谁来做（Anyone）”，自上而下列出五类参与者（普通人 / 领域用户、个人工程师、专业团队 / 组织、研究者、Agent / AI 自己）。讲者在口播 `[95:09–95:21]` 预测，随着模型对齐与 `intent / spec` 成熟，能力边界整体**向右下推进**。
+- **三档分区语义**：
+  - `● 基本已来`（绿色，7 格）：五类参与者的一次性脚本与原型，以及个人工程师、专业团队交付的轻量产品。
+  - `◆ 来了，但没完全来`（黄色，12 格）：普通人、研究者与 Agent 的轻量产品，以及个人工程师、专业团队、研究者在强状态系统、科研与自我改进上的前沿地带——也是讲者鼓励学生与专业从业者重点寻找自身位置的区域。
+  - `□ 还在路上`（红色，6 格）：高复杂度三列的上下两端——普通人受限于看不清系统全貌、难以验收与验证，Agent 受限于缺人兜底、无法可靠自主提问与递归式自我改进。
 
 ### 4. 协作工具、开源信任与组织度量同步重构
 
@@ -119,6 +184,28 @@ flowchart TD
 - **度量拒绝“新版代码行数”**：针对 2026 年春兴起的 “tokenmaxxing”（按 token 消耗给开发者排名），DORA（2026-06）明确反对个人排行榜，建议改看端到端交付指标、故障解决时间、单次被接受变更成本与代码返工率。
 
 ## 四大核心分歧与不确定性
+
+将上述各方的公开立场与实验条件投射到“代码演进 vs 规约再生”和“轻量自查 vs 独立验收”两个维度（**本文综合定性定位，非定量打分**），可见争议焦点并不在“要不要用 AI 写代码”，而在独立验收投入与遗留代码边界：
+
+```mermaid
+quadrantChart
+    title 2025-2026 软件工程各方路线分歧（定性示意）
+    x-axis 代码持续演进 --> 规约为源与实现可再生
+    y-axis 轻量自查与放手生成 --> 独立验收与确定性检查
+    quadrant-1 规约合成 + 强验收闭环
+    quadrant-2 强状态演进 + 工程兜底
+    quadrant-3 缺验收遗留区（风险积聚）
+    quadrant-4 按需轻生成（缺验收易偏离）
+    Jitskit KV合成: [0.84, 0.88]
+    Jain Luna 全程 Harness: [0.64, 0.80]
+    Jain Sol 独立终检: [0.64, 0.66]
+    蒋炎岩 Slide 10-11: [0.80, 0.56]
+    Böckeler 与 konsistent: [0.28, 0.86]
+    Vaccari 与 Laycock: [0.22, 0.68]
+    缺边界 AI 遗留改动（DORA）: [0.26, 0.28]
+    Ink & Switch 个人工具: [0.72, 0.34]
+    无验收直跑（刷指标反例）: [0.78, 0.16]
+```
 
 | 分歧议题 | 路线 A（代表与依据） | 路线 B（代表与依据） | 当前边界与未定之处 |
 | --- | --- | --- | --- |

@@ -151,6 +151,7 @@ flowchart LR
 - [[wiki/syntheses/ai/git-agent-collaboration-friction|Git 与 Agent 协作的摩擦点和演进方向]]（Git 之上并行隔离与过程元数据层）
 - [[wiki/syntheses/ai/code-agent-structural-conventions|Code Agent 结构约定的可验证边界]]（用结构 linter 把隐性约定变为 CI 检查）
 - [[wiki/syntheses/ai/skill-engineering-artifact-protocol|Skill 工程化的产物协议范式]]（把可外化的领域经验封装为可验证 Skill）
+- [[wiki/syntheses/ai/post-ai-human-value-and-distribution|后 AI 时代人的价值与分配问题]]（宏观政治经济学视角下 AI 替代脑力劳动后的行业分化、人类价值与分配方案）
 
 ## 来源指针
 

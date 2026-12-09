@@ -128,6 +128,7 @@ flowchart TD
 - [[wiki/syntheses/ai/plan-mode-and-human-understanding|Plan Mode：如何规划，以及哪些决定需要人参与]]
 - [[wiki/syntheses/product/ai-assisted-design-quality-boundary|AI 辅助设计的质量边界]]
 - [[wiki/topics/architecture/open-source-ecosystem|开源软件生态]]
+- [[wiki/syntheses/architecture/software-engineering-future|软件工程的未来]]（软件工程视角下 AI 编程的实证边界、验收瓶颈与人类工程师价值分化）
 
 ## 延伸阅读
 

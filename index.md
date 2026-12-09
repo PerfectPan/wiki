@@ -275,7 +275,7 @@
   - [[wiki/syntheses/ai/kv-cache-vs-request-cache|KV Cache 与请求缓存的边界]]
   - [[wiki/syntheses/ai/okf-agent-readable-knowledge-base|Open Knowledge Format 与 Agent 可读知识库]]
   - [[wiki/syntheses/ai/plan-mode-and-human-understanding|Plan Mode：如何规划，以及哪些决定需要人参与]]
-  - [[wiki/syntheses/ai/software-engineering-future|软件工程的未来与 Know-How]]
+  - [[wiki/syntheses/ai/software-engineering-future|软件工程的未来]]
   - [[wiki/syntheses/ai/lody-acp-extension|Lody 在 ACP 之上的协议扩展]]
 - `architecture`
   - [[wiki/syntheses/architecture/machine-identity-and-agent-provisioning|机器身份与 Agent 节点自举授权范式]]

@@ -2,7 +2,7 @@
 title: 软件工程的未来
 description: 梳理南京大学《生成式软件工程》第 16 讲《软件工程的未来》的核心框架，涵盖复杂度与抽象边界、运行期演化与“实现即缓存”、学术慢科研及能力进度对照表，并延伸分析 AI 时代的工程能力替代边界。
 type: synthesis
-category: ai
+category: architecture
 created: 2026-12-08
 updated: 2026-12-09
 timestamp: 2026-12-09

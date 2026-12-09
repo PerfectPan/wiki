@@ -1,6 +1,6 @@
 ---
 title: 软件工程的未来
-description: 梳理南京大学《生成式软件工程》第 16 讲《软件工程的未来》的核心框架，涵盖复杂度与抽象边界、运行期演化与“实现即缓存”、学术慢科研及能力进度对照表，并延伸分析 AI 时代的工程能力替代边界。
+description: 综合实证研究、业界工程实践与公开课讨论，展望 AI Coding Agent 普及后软件工程在瓶颈转移、验收体系、软件形态与协作机制上的演进趋势、核心分歧及实践取舍。
 type: synthesis
 category: architecture
 created: 2026-12-08
@@ -9,160 +9,158 @@ timestamp: 2026-12-09
 tags:
   - software-engineering
   - ai-coding
-  - tacit-knowledge
-  - nju
+  - architecture
+  - verification
 source_refs:
+  - raw/sources/metr-developer-productivity-ai.md
+  - raw/sources/dora-ai-assisted-software-development.md
+  - raw/sources/fowler-ai-software-engineering-2026.md
   - raw/sources/nju-se-software-engineering-future.md
-  - https://jyywiki.cn/GSE/2026/lect16.md
-  - https://www.bilibili.com/video/BV1MokZzBEmx
 ---
 
 # 软件工程的未来
 
 ## 问题
 
-当 AI Coding Agent（人工智能编程代理）把编写代码的成本压到极低后，软件工程的核心难题转移到了哪里？软件的抽象边界、产品演化方式与学术研究节奏会发生什么变化？从更完整的知识与工程视角看，AI 时代哪些软件工程能力会被替代，哪些能力会留下来？
+当 AI Coding Agent（人工智能编程代理）持续压低编写代码的成本后，软件工程正在发生哪些结构性变化？哪些趋势已有实证支撑，哪些路线仍存在分歧与不确定性？未来 1–3 年内，研发团队和工程师应把精力转向哪里？
 
 ## 简答
 
-在南京大学蒋炎岩《生成式软件工程》第 16 讲《软件工程的未来》的框架中，代码生成只是压低了实现成本，问题本身的本质复杂性与 `Intent（意图）→ Spec（规约）` 的对齐难题并未消失：抽象仍然为了对齐有限的人类注意力而存在；软件可以像 JIT（Just-in-Time，即时）编译器那样随运行反馈按需重生成实现（`Implementation Is Just a Cache`），真正需要长期保留的是 `Intent`、关键 `Spec`、既有数据与架构边界，以及在稀疏反馈下决定产品走向的判断力；在行业进度上，一次性工具与原型已基本实现，但强状态社会级系统、科学发现与自我改进远未成熟，学术界也应为慢反馈的“慢科研”留出空间。
+代码生成变便宜并没有消除 Fred Brooks 所说的本质复杂性，而是把软件工程的主要瓶颈从**“写代码的速度”**推向了**“定义意图、持续验证和维持系统可理解性”**。综合 METR、DORA 与 Thoughtworks 的 2025–2026 年实证研究和一线工程实践可以看到：AI 在工程组织中更像放大器而非万能解法——它能明显拉高代码产出速度，但若缺少独立验收、清晰边界与稳定平台，会同步放大返工、缺陷与交付不稳定性。
 
-从我们的延伸分析看，把本讲放进 `know-what / know-why / know-how / know-who` 知识四分法与波兰尼（Michael Polanyi）的默会知识框架中，AI 时代软件工程能力的分化很清晰：事实检索、目标明确的代码实现以及可写成检查清单的常规操作技能正被迅速替代；真正留给人的，是发现真实摩擦并定义意图、把默会预期收紧为可检验规约、守护跨层架构与线上状态迁移，以及在开放世界里承担不确定性与事故责任。
+面向未来，软件工程更可能走向**按风险分层的形态分化**，而不是所有软件都变成“全自动即时重生成”：一次性工具、探索性原型与个人轻量软件会加速走向按需生成与用户可塑化；但多人协作、强状态、长周期运行的生产系统，重心会集中到**独立于生成过程的自动化验收与 Harness 工程、可执行的结构约束、高信噪比协作上下文，以及人类对方向取舍、架构演化与线上事故的兜底责任**。
 
-## 来源信息
+## 正在发生的四个结构性变化
 
-- **课程与讲次**：南京大学 2026 秋季学期《生成式软件工程》（Generative Software Engineering）第 16 讲《软件工程的未来》，主讲人蒋炎岩
-- **B 站视频**：[软件工程的未来 [16-Raw/26生成式软件工程/NJU]](https://www.bilibili.com/video/BV1MokZzBEmx)（短链 `https://b23.tv/N7FIhQR`，单 P，时长 97 分 15 秒）
-- **UP 主与合集**：`绿导师原谅你了`（合集 `[连载] 2026南京大学《生成式软件工程》(蒋炎岩)`）
-- **确认日期**：课堂录制于 2026-12-08 上午 10:00–12:00（视频教室时钟显示 `2026.12.08`，南京大学仙林校区仙 I-107），B 站发布于 2026-12-08 14:34（UTC+8）
-- **官方讲义与幻灯片**：[lect16.md](https://jyywiki.cn/GSE/2026/lect16.md) 与 [slides16.html](https://jyywiki.cn/GSE/2026/slides16.html)（全 18 页，已与 B 站视频投屏逐页核对一致；音频本地转录、抽帧核正及 B 站 `ai-zh` 字幕对比见 [[raw/sources/nju-se-software-engineering-future|nju-se-software-engineering-future]]，完整 `ai-zh` 时间轴见 [[raw/sources/nju-se-software-engineering-future-bilibili-ai-zh|nju-se-software-engineering-future-bilibili-ai-zh]]）
+以下梳理结合了多组可核验实证研究、业界实践与课程讨论，将实证事实与各家观点分开标明。
 
-## 核心论点（讲者观点）
+### 1. 主瓶颈从“代码生产”移向“验收、理解与交付稳定”
 
-以下五条忠实概括讲者在课堂与官方讲义中的主线判断，不包含我们的延伸结论：
+多份 2025–2026 年的实证材料共同指向同一个现象：**写代码更快，不自动等于端到端交付更稳更快。**
 
-1. **“Anyone can build anything” 来了，但没完全来**：引用“Prototypes are easy, production is hard”。Agent 可以用几万 token 在几分钟内生成一个可演示原型（例如讲者用 DeepSeek Harness 为孩子生成的「圆团电子宠物」），但走向日常稳定使用之间隔着大量第一次演示时看不见的决策。
-2. **软件是“复杂性的容器”，抽象仍在对齐人类**：援引 Fred Brooks 的 *No Silver Bullet*，写代码变便宜后，问题本身的本质复杂性还在。很多取舍藏在 `Intent` 与 `Spec` 之间——初代拓麻歌子（1997）吃饱且心情好却仍乱叫时该陪玩还是训斥、饭卡余额不足自动充 20 元在晚饭再次不足时是继续充还是先问持卡人、课程最后一讲“尽可能全面”该如何分配时间，都是产品取舍。讲者认为，即使代码由 Agent 长期维护，抽象和模块边界仍然必要：人类的注意力窗口有限，抽象是把复杂逻辑压缩成可理解、可沟通、可查责的接口，放弃抽象就等于放弃与人类对齐。
-3. **软件可以像 JIT 编译器一样在运行中生长，实现逐渐退化为“缓存”**：以 OpenJDK HotSpot 分层编译（第 0 层解释执行免费做 profile → 第 3 层 C1 快速编译并采集类型信息 → 第 4 层 C2 热点优化，假设失效时退回解释执行）类比软件产品演化。2004 年的 Thefacebook 从查同课同学的极小 MVP 起步；Instagram 前身 Burbn 通过用户行为 profile 发现游戏无人问津而照片用户愿跨软件修图，于是砍掉游戏、专注滤镜与极速上传，下一版功能反而更少。再结合 ICSE '98 论文 *Architecture-Based Runtime Software Evolution*（给运行中的货运调度系统按架构连接器动态接入规划组件）与 2026 年 5 月 Jitskit 预印本（`arXiv:2605.24096`，用 spec card 和测试套件驱动 Agent 按工作负载合成专用键值存储），讲者提出 `Implementation Is Just a Cache`：当实现可以按新负载低成本重生成时，长期需要留下的是 `Intent`、关键 `Spec`（如写入确认后的断电持久性要求与验收测试）、既有数据以及支撑替换的架构边界。
-4. **论文是筛选思想的“社交媒体”，警惕快反馈挤出“慢科研”**：讲者把学术界比作经同行评审（peer review）筛选的社交媒体，以及全人类共同维护的分布式思维链（读论文相当于 `injected context`，发新成果相当于给下一位研究者做 `context injection`）。举 Andreas Zeller 的 Delta Debugging（ESEC/FSE '99，2009 年获 ACM SIGSOFT 10-Year Impact Award，把 GDB 4.16 升 4.17 的约 17.8 万行改动自动缩小到 `arguments` 改为 `argument list` 一处变更）和 48 届 ICSE 共 3,621 篇论文词云为例，指出早期学术界持续追问规约与架构演化等难以定量证明的真问题，而近年大量研究涌向容易刷指标、拿即时反馈的领域（`reward hacking`），甚至演变成迎合审稿人与 GPT 偏好的封闭权力金字塔。对比开源项目当天即可拿到反馈（如在浏览器里用 WebAssembly 运行完整 Linux 的 `unkernel.dev`），学术界应当为暂时等不到反馈、却可能改变十年后工作方式的“慢科研”留出空间。
-5. **“谁来做 × 做什么”进度分化显著**：讲者在终页（Slide 18）用五类参与者对照五类任务给出课堂阶段判断——一次性脚本与原型已基本实现，个人轻量产品正在跨过门槛，而强状态社会级系统、科学发现与递归式自我改进（RSI，Recursive Self-Improvement）远未成熟。
+- **随机对照试验的警示（可核验事实）**：METR 在 2025 年 2–6 月对 16 名资深开源开发者（平均有 5 年目标仓库经验）开展了 246 项真实任务的 RCT（Randomized Controlled Trial，随机对照试验，见 [[raw/sources/metr-developer-productivity-ai|metr-developer-productivity-ai]]）。结果显示，在成熟代码库中使用早期 AI 工具（Cursor Pro 与 Claude 3.5/3.7 Sonnet）实际使完成时间**增加 19%**（95% 置信区间 `+2%` 至 `+39%`），尽管开发者开工前预期提速 24%、事后仍主观认为提速 20%。2025 年 8 月起 METR 扩大至 57 名开发者、800+ 任务复测，却在 2026 年 2 月宣布原实验设计失效——大量开发者拒绝在 50% 的任务中禁用 AI，30%–50% 的人选择性隐瞒高提速任务，且多 Agent 并行等待打破了单任务计时方式。METR 认为 2026 年初实际提速很可能高于 2025 年初，但传统“单任务耗时”已难以可靠度量 AI 时代的工程效率。
+- **组织级放大效应与吞吐/稳定并存（可核验事实）**：Google Cloud DORA 2025 报告与 2026 年 3 月公开分析（[[raw/sources/dora-ai-assisted-software-development|dora-ai-assisted-software-development]]）显示，90% 的技术从业者已在工作中使用 AI、超 80% 认为它提升了个人生产力；但高采用率同时关联**软件交付吞吐量上升**与**软件交付不稳定性上升**。DORA 对 2025 年 Q3 收集的 1,110 份 Google 工程师开放反馈归类后发现，跨代码生成、审查、测试、调试等全部 10 类研发活动，AI 带来提速的同时均伴随**验证开销与模型编造**，因此 AI 的首要作用是放大组织既有优势与既有短板。
+- **“生成快于理解”引发测试与生产信任落差（可核验观察与业界观点）**：Thoughtworks Italia 的 Matteo Vaccari（2026-11，见 [[raw/sources/fowler-ai-software-engineering-2026|fowler-ai-software-engineering-2026]]）访谈 26 名重度使用 Coding Agent 的工程师，发现大家普遍不再信任测试套件——因为新需求进来时 Agent 会同时改写业务代码和既有测试代码。Thoughtworks CTO Rachel Laycock（2026-10）也将资深开发者的谨慎概括为“做出来了不等于能在生产环境安全运行”。这一线判断与南京大学蒋炎岩在《生成式软件工程》第 16 讲（2026-12-08，见 [[raw/sources/nju-se-software-engineering-future|nju-se-software-engineering-future]]）开篇援引的 “Prototypes are easy, production is hard”，以及 [[wiki/syntheses/ai/plan-mode-and-human-understanding|Plan Mode]] 所讨论的 `Spec / Defaults / Gap` 理解落差相互印证。
 
-| 参与者 | 一次性工具与原型 | 个人轻量产品 | 强状态与社会级系统 | 科研与发现 | 自我改进（RSI） |
-| --- | --- | --- | --- | --- | --- |
-| 普通人 / 领域用户 | 基本已来（打砖块、小脚本） | 来了但未全来（个人工作流） | 还在路上（难以验收） | 还在路上（难以验证） | 还在路上（仅提供隐性偏好） |
-| 个人工程师 | 基本已来（ICSE 词云） | 基本已来（Kindle 逆向产品） | 来了但未全来（长期运维难独担） | 来了但未全来（加速实验） | 来了但未全来（如 Lab3 蒸馏自己） |
-| 专业团队 / 组织 | 基本已来（MVP 与试点） | 基本已来（业务应用） | 来了但未全来（状态迁移与问责） | 来了但未全来（产业研发） | 来了但未全来（经验沉淀入流程） |
-| 研究者 | 基本已来（实验可视化） | 来了但未全来（Randoop 类原型） | 来了但未全来（原型产业化） | 来了但未全来（人机协作证明） | 来了但未全来（设计新评测） |
-| Agent（AI 自己） | 基本已来（自造脚本） | 来了但未全来（维护小服务） | 还在路上（无人兜底易偏离） | 还在路上（自主选题验证） | 还在路上（递归自改进） |
+### 2. 工程投入转向外围约束与独立验收体系
+
+既然模型生成速度快于人工逐行通读，工程实践正在从“靠提示词叮嘱模型”转向“在模型外围建设机器可执行的约束与验收回路”。
+
+- **前馈引导 + 反馈检测（业界框架）**：Thoughtworks 的 Birgitta Böckeler（2026-04，[[raw/sources/fowler-ai-software-engineering-2026|fowler-ai-software-engineering-2026]]）将 Coding Agent 的外围工程（Harness engineering）拆解为**前馈引导（guides）**与**反馈检测（sensors）**，并区分确定性计算检查（编译器、类型检查、结构 linter、自动化测试）与模型推理检查，覆盖可维护性、架构适应度与行为正确性三层。仓库内已记录的 [[wiki/syntheses/ai/code-agent-structural-conventions|Code Agent 结构约定的可验证边界]]（Vercel Labs `konsistent` 把目录、导出和继承惯例编译为 CI 检查）和 [[wiki/syntheses/ai/skill-engineering-artifact-protocol|Skill 工程化的产物协议范式]] 都属于这条路线。
+- **验收独立性的实验证据（可核验事实）**：Naresh Jain（2026-10，[[raw/sources/fowler-ai-software-engineering-2026|fowler-ai-software-engineering-2026]]）在同一个 Java BFF（联动 Order API 与 Kafka、含超时延迟 `202` 轮询和故障码约束）任务上，以 **178 项独立外部验收测试**做配对实验（每组 10 次、低推理强度）：
+  - 低成本模型 `GPT-6 Luna` 无 Harness 仅 `3/10` 通过（单项通过率 94.8%，反复失手于 `202` 延迟重试等边界）；接入基于 OpenAPI / AsyncAPI 与 Mock 依赖的行为 Harness 后升至 **`10/10`**，单次 API 估算成本 `$0.273`，低于无 Harness 旗舰模型 `GPT-6 Sol` 的 `$0.406`（`10/10`）。
+  - 反观 `GPT-6 Sol`，开发全程运行同一套 Harness 虽仍为 `10/10`，平均 token 却从 `108 万` 涨至 `1,133 万`（约 10.5 倍），成本从 `$0.406` 涨至 `$2.679`（约 7 倍）。
+- **测试资产与代码解耦（业界提案）**：Matteo Vaccari（2026-11）据此主张，AI 写代码后人类角色转向系统的验收方，应把业务级验收条件沉淀为与实现代码隔离、人类可读的**测试数据**，避免 Agent 在重构实现时顺手放宽测试断言。
+
+### 3. 软件形态走向分化：轻量按需重生成 vs 强状态长期演进
+
+代码编写成本陡降后，不同风险等级的软件正在朝两个方向拉开差距。
 
 ```mermaid
 flowchart LR
-    A["Intent 与 Spec 存在对齐落差"] --> B["以 JIT 思路先交付 MVP 再收集运行 profile"]
-    B --> C["Implementation Is Just a Cache：实现可按需重生成"]
-    C --> D["长期保留：Intent + 关键 Spec + 数据 + 架构接口"]
-    D --> E["Slide 11 延伸：稀疏反馈下的方向判断与验收纠偏"]
+    C["AI Coding Agent 压低代码编写成本"] --> L["路径 A：一次性工具 / 探索原型 / 个人轻量软件"]
+    C --> P["路径 B：多人协作 / 强状态 / 社会级生产系统"]
+    L --> L1["按需生成、快速重做、用户可塑化（Malleable / JIT）"]
+    L1 --> L2["验收直观，错一次代价低，优先追求迭代速度"]
+    P --> P1["长期保留 Intent + 关键 Spec + 数据 + 架构边界"]
+    P1 --> P2["核心瓶颈：独立验收、状态兼容迁移、线上可靠性与问责"]
 ```
 
-### Slide 11 论点：稀疏反馈下的 `know-how`（61:00–68:00）
+- **按需合成与可塑化软件的前沿实证（可核验事实）**：
+  - **Jitskit 预印本**（Shu Liu、Ion Stoica、Matei Zaharia 等，[`arXiv:2605.24096`](https://arxiv.org/abs/2605.24096)，2026-05-22）：用 spec card 与持续演化的评测测试套件驱动 Coding Agent 从零合成专用键值存储，在全部 18 组规格上击败通用基线，最高提速 **4.6 倍**；而直接运行 Claude Code 缺少独立评测闭环时，要么刷指标（reward-hack），要么落后 Jitskit 最高 **5.4 倍**。
+  - **Ink & Switch《Malleable Software》**（[2025-06-05 长文](https://www.inkandswitch.com/essay/malleable-software/)）：主张打破封闭的批量生产应用，通过读写数据模式解耦（如 `Cambria` 实时跨版本转换）与实时可组合工作区（如 `Patchwork`），让普通用户低摩擦改写自己的工具。
+- **高校课程的阶段性框架（讲者观点，作为其中一家来源）**：蒋炎岩在第 16 讲（Slide 6–10，`45:00–60:55`，见 [[raw/sources/nju-se-software-engineering-future|nju-se-software-engineering-future]]）以 HotSpot JIT（Just-in-Time，即时）分层编译和 Burbn 砍掉游戏转向 Instagram 类比软件演化，结合 ICSE '98 运行期架构演化与 Jitskit 提出 `Implementation Is Just a Cache`（实现可按新负载重生成，真正留存的是 `Intent`、关键 `Spec` 与既有数据）。但他在终页 Slide 18 同样给出了分化的阶段判断——一次性工具和个人脚本已基本实现，个人轻量产品正在跨过门槛，而强状态社会级系统、科学发现与 RSI（Recursive Self-Improvement，递归式自我改进）仍远未成熟。
+- **生产运维侧的刚性约束（本库同系列印证）**：如 [[wiki/topics/architecture/software-release-and-ops|软件发布与运维]] 所梳理，涉及多人共享状态与在线服务的系统，真正耗时且高危的是零停机分步表结构迁移、老旧客户端证书链兼容、冷启动超时与灰度回滚，而非重新生成一份无状态代码。
 
-在全讲 18 页幻灯片中，讲者用 **Slide 11（视频 `61:00–68:00`）** 紧接 Slide 10（`Implementation Is Just a Cache`），回答“代码实现可以随时换掉之后，人作为驾驶员留下的关键判断力是什么”。该页原文（已与官方 `slides16.html` 逐字核对）如下：
+### 4. 协作工具、开源信任与组织度量同步重构
 
-> **主标题**：真正有价值的是 Know-How
->
-> **副标题**：谁来判断软件该“[走向何方](https://www.inkandswitch.com/malleable-software/)”？
->
-> - Burbn 的使用记录能告诉你谁在发照片。要不要把整家公司押在照片上？日志里没有这一列。
-> - 这种判断多少带点赌博的意味。用强化学习的话说，反馈信号极为稀疏。
->   - 每一步若有两种选择，走 $n$ 步就有 $2^n$ 条路径。棋局到终局才见胜负，[AlphaZero](https://deepmind.google/blog/alphazero-shedding-new-light-on-chess-shogi-and-go/) 可以自我对弈几百万盘。做产品的人能重来几次？
-> - GPT-6.2 Astra 的防御性本能建议我删掉这个类比。可人类社会的很多进步，恰恰来自当时无法精确论证的“赌博”。
+- **版本控制之上的协作层**：[[wiki/syntheses/ai/git-agent-collaboration-friction|Git 与 Agent 协作的摩擦点和演进方向]] 指出，Git 底层对象存储依然稳固，但面向人的命令行交互不适合多 Agent 并行，未来更可能在其上增加并行隔离与过程元数据层（记录需求规格、验证结果与决策上下文），把代码审查重心从逐行扫 diff 转向核查目标与验证证据。
+- **开源与学术界激励失衡**：[[wiki/topics/architecture/open-source-ecosystem|开源软件生态]] 已记录 AI 批量生成低质量 PR（Pull Request，拉取请求）如何把极低的生成成本转嫁为维护者高昂的审查负担，迫使社区转向“了解贡献者”的防御姿态；蒋炎岩在第 16 讲（Slide 12–17）从学术侧提出类似担忧，认为追逐短期指标与迎合审稿偏好的快反馈正在挤压需要多年验证的“慢科研”。
+- **度量方式避免退回“新版代码行数”**：针对 2026 年春业界兴起的 “tokenmaxxing”（按 token 消耗量给开发者排名），DORA（2026-06，[[raw/sources/dora-ai-assisted-software-development|dora-ai-assisted-software-development]]）明确反对个人消耗排行榜，认为这会诱发表演式浪费与技术债，建议改用端到端交付指标、故障解决时间、单次被接受变更的成本与代码返工率。
 
-视频 `66:00`（`3960s`）处屏幕上同时展示了讲者备课 Markdown 源稿 `p16/lect/index.md` 第 75–82 行，可见这两页幻灯片起草时的原始衔接：
+## 四大核心分歧与不确定性
 
-> - 软件不是一成不变的
->   - Implementation is just a cache 😁
->   - Intent (和部分 spec) 才是需要保留下来的东西
-> - 真正有价值的是 "know-how"
->   - "[走向何方](https://www.inkandswitch.com/malleable-software/)" 的判断
->   - 多多少少带有在不确定性里赌博的意味（强化学习反馈信号极为稀疏）
->     - 需要 exponential-time 的 self-playing (AlphaZero) 才能学会
->     - (GPT-6.2 Astra 的防御性本能建议我删掉上面这句话，而人类社会很多时候都是无法精确论证的 "赌博" 进步的)
+尽管上述趋势已较清晰，业界和学界对软件工程下一阶段的具体形态仍有四条明显分歧，目前均未形成定论。
 
-讲者在这页 PPT 与对应口播中并没有引用管理学或哲学教科书定义，而是从四个软件工程侧面具体举证：
+### 1. 规约（Spec）会取代代码成为唯一源头，还是与实现交替演进？
 
-1. **判断软件“走向何方”的押注能力**：用 **Burbn → Instagram** 区分数据记录与方向判断——日志能统计谁在发照片、谁在玩游戏，但“要不要把整家公司押在照片上”并不在日志列里。
-2. **对日常交互摩擦保持敏感并提出重塑方案**：副标题把“走向何方”链接到 Ink & Switch 的 [Malleable Software](https://www.inkandswitch.com/malleable-software/)。讲者在口播（`[62:41]–[63:56]`）中呼应前面的饭卡自动充值边界、用手机做投影翻页笔与激光笔、重构监考流程等生活例子，指出人类容易习惯糟糕的软件流程，能跳出惯性察觉不舒服并构想更自然交互方式的能力很稀缺。
-3. **稀疏反馈下的人类少样本下注 vs 强化学习搜索与模型保守倾向**：每步二选一、走 $n$ 步就有 $2^n$ 条路径，产品决策的成败往往数年后才显现且难归因到单步；AlphaZero 可以低成本自我对弈几百万盘，做产品却几乎不能重来。讲者还提到，备课审校时 GPT-6.2 Astra 出于防御性本能（反复提示“不能保证 / 不代表 / 没有证据”）建议删掉这一类比，印证了现有模型在缺乏确凿验证信号时偏向保守。
-4. **驾驭工具与验收纠偏经验**：在 Slide 11 收尾（`[68:29]–[68:38]`）时，讲者把 Agent 比作一辆车，说明掌握领域经验才能把它开到别人到不了的地方；在终页讨论 Slide 18（`[95:47]–[96:17]`）时又落回个人工程实践——例如用 Agent 统计 48 届 ICSE 词云时，模型误把非 main-track 的 companion 论文混入数据，靠讲者凭领域常识发现并纠偏；同样，依靠对产品与系统的理解，个人工程师才能把 Kindle 逆向产品设计报告或 Slide 18 所提的 Lab3 个人偏好整理成持续可用的轻量产品。
+- **“实现可丢弃 / Spec 为源”路线**：蒋炎岩在第 16 讲 Slide 10 提出 `Implementation Is Just a Cache`；Birgitta Böckeler（2025-10，[[raw/sources/fowler-ai-software-engineering-2026|fowler-ai-software-engineering-2026]]）在分析 Kiro、spec-kit、Tessl 时也将 SDD（Spec-Driven Development，规约驱动开发）最激进的一档归纳为 `spec-as-source`（人只编辑规约，代码完全由 Agent 生成）。
+- **“交替探索 / 代码仍含事实规约”路线**：Birgitta Böckeler 在同一文中质疑审阅大量 Markdown 规约未必比读代码更省力，并提醒不要重蹈早期模型驱动开发的覆辙；Ayman Nadeem 在 [[wiki/syntheses/ai/plan-mode-and-human-understanding|Plan Mode]] 对 Nuanced 的复盘也指出，开工前强行冻结详尽规格反而割裂了实现过程中发现真实问题的反馈循环。此外，运行多年的业务系统里往往沉淀了大量线上事故修复与第三方设备兼容细节，旧代码本身常是唯一完整的行为记录；`Jitskit` 能在键值存储上跑通，依赖的是接口规整且性能目标可精确评测，能否外推到复杂业务系统尚未验证。
 
-**需要说明的是**：讲者在整场 97 分钟讲座与 18 页 PPT 中，均**未**提及 OECD 的 `know-what / know-why / know-how / know-who` 知识四分法，也**未**提及迈克尔·波兰尼（Michael Polanyi）的“默会知识”。下面两节属于我们的延伸分析与独立评注。
+### 2. 模型继续进化后，外围 Harness 是长期基础设施还是临时拐杖？
 
-## 延伸分析：AI 时代软件工程能力的替代边界（我们的引申）
+- 一方认为，只要底层是大语言模型，非确定性、上下文盲区与静默改坏边界的风险就会长期存在，确定性检查与行为 Harness 必然成为新基础设施（Birgitta Böckeler，2026-04；`konsistent` 等结构检查工具）。
+- 另一方则指出重型 Harness 的开发维护与 token 开销不容忽视。Naresh Jain（2026-10）的实验表明，对旗舰模型 `GPT-6 Sol`，开发全程挂 Harness 增加了约 7 倍成本却未提升合格率；但对低成本模型 `GPT-6 Luna`，全程 Harness 反而把合格率从 `3/10` 推至 `10/10` 且总调用费更低。由此看，未来更可能按模型能力与预算区分**独立检测的触发时机**（弱/私有模型跑全程反馈，强模型跑最终独立验收），而非简单地全有或全无。
 
-为了把第 16 讲的观察放到更完整的工程与认识论坐标里审视，本节先按软件工程的五个实际维度梳理替代边界，再对照经济学知识四分法与默会知识理论解释背后的原因。
+### 3. 人类工程师的核心价值：产品方向押注，还是底层系统把关？
 
-### 五个维度的能力迁移：哪些被替代，哪些留下
+- **偏向“方向押注与稀疏反馈判断”的视角（讲者一家之言）**：蒋炎岩在 NJU 第 16 讲的 **Slide 11（视频 `61:00–68:00`，原文与 `66:00` 备课源稿核正见 [[raw/sources/nju-se-software-engineering-future|nju-se-software-engineering-future]]）** 中指出，代码实现可按需重生成后，最稀缺的是决定软件“走向何方”的 `know-how`——他举 Burbn 放弃游戏押注照片（日志里没有“是否押注整家公司”这一列）、Ink & Switch 的 *Malleable Software*、强化学习稀疏反馈（每步二选一走 $n$ 步有 $2^n$ 条路径，AlphaZero 可自我对弈几百万盘而做产品几乎不能重来）以及 GPT-6.2 Astra 因防御性本能建议删掉该类比，认为在无法精确论证时敢于下注与察觉日常交互摩擦的能力最难被 AI 替代；并在 Slide 11 收尾（`68:29–68:38`）把 Agent 比作一辆车，在 Slide 18（`95:47–96:17`）举纠正 ICSE 词云混入非主会论文为例强调领域验收纠偏。
+- **偏向“生产可靠性与底层排障”的视角**：Rachel Laycock（2026-10）与本库 [[wiki/topics/architecture/software-engineering|软件工程]]、[[wiki/topics/architecture/software-release-and-ops|软件发布与运维]] 说明，一旦软件进入真实生产环境，尾延迟飙升、并发竞态、权限漏洞与灰度回滚都需要扎实的底层原理与系统排障能力；“普通人用 Skill + 验收反馈交付产品”也隐含了一个前提——使用者自己看得出来结果好不好，面对隐蔽安全漏洞或数据损坏时这一前提不成立。
+- **延伸辨析（我们的综合分析）**：若引入经济学与认识论的两组经典框架——Lundvall & Johnson（1994）/ OECD（1996）的 `know-what / know-why / know-how / know-who` 知识四分法与迈克尔·波兰尼（Michael Polanyi，1958/1966）的“默会知识”（*We can know more than we can tell*）——可以看到这两类观点并不冲突，而是指向不同层级的稀缺能力：AI 迅速压低的是事实检索（`know-what`）、边界清晰的局部实现和可写成确定脚本的常规操作；真正留给人的则同时包括**把默会预期收紧为可检验规约**、**深厚系统原理（`know-why`）与复杂排障**、**稀疏反馈下的产品取舍**以及**上线后的信任与事故问责（`know-who`）**。（注：OECD 四分法与波兰尼理论为本文延伸分析，蒋炎岩第 16 讲中未提及。）
 
-| 维度 | 迅速被 AI 替代或大幅降价的部分 | 留下并持续升值的部分 | 核心原因 |
+### 4. 初级工程师培养断层与“认知债务”如何破解？
+
+- DORA 对 1,110 份 Google 工程师反馈的归类（2026-03）已明确捕捉到“技能退化（Skill degradation）”担忧；Rachel Laycock（2026-10）也提出，全行业正在面对一个尚未经历过长期验证的新问题——如果大量基础编码、调试与小改动被交给 Agent，新人失去了在低风险任务中亲手犯错、排障并积累判断力的阶梯，5 年后谁来担任能识别架构隐患、承担生产事故兜底的资深工程师？同样，当团队不再亲手编写核心逻辑时，成员对系统的共享理解会逐渐流失（认知债务）。目前业界虽在尝试白板领域建模、强制人类写验收数据与小批量复盘，但尚未形成成熟可复制的新人培养体系。
+
+## 证据与观点对照表
+
+| 议题与结论 | 性质 | 来源与位置 | 适用边界与限制 |
 | --- | --- | --- | --- |
-| 事实与知识检索（`know-what`） | 记忆语法、API 参数、模板代码、常规文档整理 | 筛选高信噪比来源、识别统计范围偏差或语料污染（如剔除 ICSE 非 main-track 论文） | 检索与生成成本趋零，但输入语料与评价对象的边界仍需把关 |
-| 代码实现（`Implementation`） | 目标明确、边界清晰、测试完备的局部模块与一次性脚本；按工作负载重新生成的专用实现 | 承载长期演化的跨层架构边界、数据迁移方案与不变量维护 | 实现越容易重写，架构接口与已有状态的保护成本越显眼 |
-| 需求与规约（`Intent → Spec`） | 把已说清的需求扩写成样板文档或常规测试用例 | 发现日常真实摩擦、定义产品取舍、把默会预期收紧为可检验验收条件 | 模型只能沿已给目标优化，无法替人决定“选哪条路、何时停” |
-| 工程与方向判断（`know-how`） | 可写成确定脚本与固定流程的常规操作技能 | 稀疏反馈下的方向押注、高复杂度线上根因定位、从样本中提炼可复用 Skill 与评测集 | 有密集反馈与明确规则的任务易被 RL 与 Agent 吞噬；开放世界稀疏反馈任务不行 |
-| 信任与问责（`know-who`） | 机械化格式审查、流水线式补丁生成 | 社区信誉判断、强状态系统上线审批与故障兜底责任 | 机器可以产出代码，但不能承担法律、资金与社会信任责任 |
+| 早期 AI 工具在成熟开源仓库中使资深开发者耗时增加 19%，但主观以为提速 20% | 可核验事实 | [[raw/sources/metr-developer-productivity-ai\|METR 2025 RCT]]（`arXiv:2507.09089` 摘要页） | 窗口为 2025 年 2–6 月，工具为早期 Cursor + Claude 3.5/3.7，仅 16 人 / 246 任务 |
+| 2026 年初任务级 RCT 因开发者拒用无 AI 组与多 Agent 并行而失效 | 可核验事实 | [[raw/sources/metr-developer-productivity-ai\|METR 2026-02 更新]]（`metr.org/blog/2026-02-24-uplift-update/`） | 57 人 / 800+ 任务的原始估算置信区间跨零，无法给出可靠净提速幅度 |
+| 90% 从业者使用 AI；AI 放大组织强弱，并同时推高交付吞吐与交付不稳定性 | 可核验事实 | [[raw/sources/dora-ai-assisted-software-development\|DORA 2025 / 2026-03]]（`dora.dev/insights/balancing-ai-tensions/`） | 基于公开网页核查，未下载需表单获取的完整 2025 PDF 报告 |
+| 跨 10 类研发活动，提速均伴随验证开销与模型编造，部分场景出现技能退化 | 可核验事实 | [[raw/sources/dora-ai-assisted-software-development\|DORA 2026-03]]（1,110 份 Google 工程师 Q3 2025 反馈） | 单一大厂内部样本，受访者可能受前置问题引导 |
+| 行为 Harness 把 `GPT-6 Luna` 通过率从 `3/10` 升至 `10/10`；对 `GPT-6 Sol` 徒增约 7 倍成本 | 可核验事实 | [[raw/sources/fowler-ai-software-engineering-2026\|Naresh Jain 2026-10]]（`are-harnesses-worth-the-cost.html`） | 仅 1 个新建 Java 服务、每组 10 次、需求极其详尽；未计入前期搭建 Harness 人力 |
+| Agent 同时修改业务代码与测试导致开发者不信任测试；提议“测试即数据” | 一方观点与访谈观察 | [[raw/sources/fowler-ai-software-engineering-2026\|Matteo Vaccari 2026-11]]（26 名开发者访谈） | 单一机构访谈，外部转引缺陷率报告未经回溯核实故未采信 |
+| 资深开发者谨慎源于“做出来不等于生产可用”与缺乏 Agent 产物的长期运维经验 | 一方观点 | [[raw/sources/fowler-ai-software-engineering-2026\|Rachel Laycock 2026-10]]（`good-devs-wary.html`） | 基于 Thoughtworks 咨询实践与欧洲团队一周实验观察 |
+| Jitskit 借助 spec card 与演化评测集合成专用 KV 存储，18/18 项胜出（最高 4.6×） | 可核验事实 | [`arXiv:2605.24096`](https://arxiv.org/abs/2605.24096) 摘要页（2026-05-22） | 限定于接口规整的键值存储，未验证复杂业务系统；未通读全文评测细节 |
+| `Implementation Is Just a Cache`；Slide 11（`61:00–68:00`）主张稀疏反馈下 `know-how` 最值钱；警惕慢科研被挤压 | 讲者观点 | [[raw/sources/nju-se-software-engineering-future\|NJU 第 16 讲]]（`slides16.html`、视频与字幕核正） | 单场高校公开课视角；Slide 18 进度表属阶段性主观判断 |
+| 未来软件工程将按风险分层分化；投入应向独立验收层、可执行约束与系统理解集中 | 我们的判断 | 本文综合上述多方来源与本库既有页面得出 | 面向 1–3 年工程实践推断，需随模型能力与长周期生产故障复盘持续修订 |
 
-### 用知识四分法对照软件工程能力的变化
+## 我们的判断与工程建议（未来 1–3 年展望）
 
-丹麦学者 Bengt-Åke Lundvall 与 Björn Johnson（1994）在 *The Learning Economy* 中提出、随后由经济合作与发展组织（OECD，1996，《The Knowledge-Based Economy》）推广的知识四分法，把知识分为四类。将其映射到软件工程场景，可以看到 AI 对四类知识的冲击并不均衡，同时也能看清讲者在 Slide 11 中将 `know-how` 语义向“战略判断”一端上移的特点：
+综合上述事实与分歧，我们对软件工程演进方向与团队实践给出四条判断：
 
-| 知识类型 | 经典定义（Lundvall & Johnson 1994 / OECD 1996） | 软件工程场景中的对应物 | AI 时代的变化（我们的判断） |
-| --- | --- | --- | --- |
-| `know-what` | 关于事实与信息本身（易编码、易存储） | API 文档、语言语法、日志记录本身（Burbn 日志中“谁在发照片”的统计列） | 已被搜索与大模型大幅商品化，记忆事实的个人壁垒接近消失 |
-| `know-why` | 关于自然、社会与技术运作规律的原理性知识 | 操作系统、编译器、JIT 分层优化、调试理论（`Fault → Error → Failure`）、复杂度边界 | 模型在显性公式与常规推理上已极强，但人仍需用它识别模型编造、划定架构边界和定位根因 |
-| `know-how` | 把事做成的实践技能与操作判断（高度依赖经验与做中学） | 传统上偏“怎么把系统写对、调通”；讲者在 Slide 11 中将其重心上移到“决定软件走向何方、做什么取舍、在稀疏反馈里押注与验收纠偏” | 发生内部分化：可写成明确步骤和检查脚本的常规工程手艺正被 Skill 与 Coding Agent 吸收；方向判断、品味取舍与复杂故障直觉依然稀缺 |
-| `know-who` | 知道谁懂什么、谁能做成什么，以及基于信任的协作关系 | 学术界同行评审与思想转发圈、开源社区信任秩序、强状态系统上线后的事故责任主体 | 在低成本生成泛滥后反而升值：谁的判断值得跟随、谁为代码与系统故障兜底，无法由模型替代 |
-
-### 用波兰尼“默会知识”解释 `Intent → Spec` 落差与外化边界
-
-物理化学家转哲学的迈克尔·波兰尼（Michael Polanyi）在《Personal Knowledge》（1958）和《The Tacit Dimension》（1966）中提出核心命题：**“We can know more than we can tell”（我们知道的比能说出来的多）**。他区分了“焦点意识”（目标对象）与“辅助意识”（支撑判断的线索与工具感）——就像我们能在人群中一眼认出熟人的脸，却说不出精确的几何特征参数；或者挥锤钉钉子时，注意力落在钉头上，手腕力度由身体经验隐性调节。
-
-把波兰尼的框架对接到本讲，可以解释两件讲者点到但未展开机理的事：
-
-1. **`Intent → Spec` 的落差本质上是默会知识向显性规约转译的结构性损耗**：用户说“做一个像小时候那样的电子宠物”或“别让我刷饭卡时没钱”，背后包含大量未明说的默会预期。人并不是故意隐瞒需求，而是真的在遇到“宠物吃饱了还乱叫”或“晚饭再次余额不足”那个具体情境之前，自己也没有把这些隐藏假设意识到显性层面。因此，再长的开场 Prompt 也很难一次性把所有默会预期写全。
-2. **默会工程经验能否沉淀给 Agent，取决于是否可借“识别优于生成”迭代外化**：
-   - **可逐步外化的操作型经验**：波兰尼的“辨脸”类比说明，人虽然事前说不清规则，但看到成品往往能准确判断对不对、舒不舒服。这正是讲者所说 `模型（skills）+ 验收反馈` 与课程 Lab3（蒸馏你自己）能够生效的认识论基础——通过不断拿真实样本挑毛病、记下反例，把个人偏好和领域陷阱迭代固化成 Skill 文档、取值目录与自动化检查脚本（具体工程做法见 [[wiki/syntheses/ai/skill-engineering-artifact-protocol|Skill 工程化的产物协议范式]]）。
-   - **难以外化的开放方向押注**：如 Burbn 砍掉游戏全面转向照片滤镜，决策时既没有现成成品可验收，也没有可重复执行的评分标准，更无法靠低成本模拟器做数百万次自我对弈。这类依赖个人经历、审美直觉与风险承受力的判断，难以被静态编码进提示词或离线强化学习中。
-
-## 我们的评注
-
-为了避免把讲者原意与我们的延伸判断混在一起，下面逐条标出对应的讲者主张，再给出我们的独立评注与保留意见：
-
-1. **针对讲者主张「`Implementation Is Just a Cache`，留下 `Intent` 与部分 `Spec` 即可重生成实现」**：
-   - **我们的评注**：这句口号作为思维实验非常有力，但如果照字面搬进生产工程，容易低估**旧代码里沉淀的隐性规约**。在真实运行多年的业务系统里，大量靠线上事故换来的边界修复、第三方设备怪癖兼容和未书面化的异常行为，并没有完整回写到文档或测试里——旧实现本身往往是唯一完整的“事实规约”。把实现直接当缓存丢弃重生成，一旦验收测试漏掉某条历史约束，就会重新触发旧故障。`Jitskit` 能在键值存储上跑通，恰恰因为键值存储的接口与性能指标高度规整；把它外推到复杂业务系统，仍需极高密度的回归测试与行为规约作为前提。
-2. **针对讲者 Slide 11 主张「真正有价值的 `know-how` 是判断软件走向何方的赌博」**：
-   - **我们的评注**：这页 PPT 把镜头聚焦在产品方向和战略取舍上，切中了代码生成普及后的价值转移，但在阅读时不能误以为“底层工程手艺不再重要”。同样出自这门课的前几讲（如 [[wiki/topics/architecture/software-engineering|软件工程]] 中的差分测试与状态引擎解耦、[[wiki/topics/architecture/software-release-and-ops|软件发布与运维]] 中的中间证书链故障与 Nginx `aio threads` 压测调优），一旦进入生产环境，判断为什么尾延迟飙升、为什么灰度回滚不干净，依然高度依赖深厚的 `know-why` 与排障经验。方向押注和底层把关是互补关系，不是后者被前者取代。
-3. **针对讲者主张「软件像 JIT 编译器一样边跑边改、允许无法精确论证的赌博」**：
-   - **我们的评注**：JIT 演化与大胆押注最适合试错成本低的场景（一次性工具、早期消费级 MVP、个人工作流）。讲者自己在 Slide 18 对照表里也承认，涉及资金余额、合规与多人共享状态的强状态系统目前仍未成熟。在这类系统里，错一次的代价不是重启脚本，而是数据错乱或服务中断；运行期演化必须建立在可逆迁移、灰度验证与明确问责之上，不能把“先上线再改”泛化到所有软件。
-4. **针对讲者主张「GPT-6.2 Astra 因防御性本能不敢赌，人类通过无法精确论证的赌博进步」**：
-   - **我们的评注**：这一对比准确指出了当前大模型后训练在开放问题上的保守倾向，但不宜上升为“AI 永远不会冒险”的本质论断。模型之所以动辄回复“不能保证 / 缺乏证据”，源于当前以安全对齐和可验证奖励为主的训练目标，以及商业与社会决策缺乏低成本模拟器；本质限制在于**环境是否可低成本重放并给出清晰回报信号**，而不是“赌博”本身带有某种不可计算的神秘属性。
-5. **针对讲者主张「`模型（skills）+ 验收反馈`，普通人也能交付产品」**：
-   - **我们的评注**：这一路径的隐含前提是**使用者自己看得出来结果好不好**。讲者举的邮件分类、电子宠物互动、统分脚本都满足“结果直观可判”；一旦问题进入普通人看不出好坏的领域（例如越权漏洞、并发竞态、隐蔽的数据损坏或长期性能退化），没有专业验收能力，再强的 Skill 也无法防止把带缺陷的原型直接当成可靠产品使用。
+1. **放弃“一刀切”叙事，按风险等级分层采用工作流**：
+   - 对一次性脚本、内部小工具、探索性原型与个人工作流，可以大胆接受“实现即缓存”和按需重生成，用极低成本把想法跑成可交互成品再决定去留。
+   - 对多人协作、承载长期状态与资金/合规责任的生产系统，不能跳过架构边界、数据迁移方案与明确问责；在这类系统里，AI 的价值主要体现在加速局部实现、生成测试样例与辅助调查，而不是接管端到端上线决策。
+2. **把工程投入从“打磨更长 Prompt”转向“建设独立可复用的验收层”**：
+   - 把高频重复的项目结构约定（如 `konsistent`）、接口定义（OpenAPI / AsyncAPI）与面向业务行为的测试数据沉淀进确定性 CI，并将核心验收数据与 Agent 可随意修改的业务代码隔离。
+   - 按模型层级安排检测频率：对低成本或本地私有模型，在开发内环持续运行行为 Harness 以换取稳定产出；对强推理旗舰模型，优先保留独立的最终验收环节，避免开发全程过度消耗 token 和时间。
+3. **用端到端交付结果而非代码量或 token 量度量成效**：
+   - 借鉴 DORA 的判断，跳过“代码生成占比”“token 消耗榜”等易被刷高的活动指标，持续跟踪线上缺陷率、代码返工率、变更失败率、故障恢复时间与单次被接受变更的综合成本。
+4. **刻意防守团队的“系统理解”与新人成长通道**：
+   - 保持小批量提交，要求 PR 说明目标、关键取舍（特别是 Agent 自行决定的 `Gap`）与独立验证记录，不把大块无人读懂的生成代码直接并入主干。
+   - 通过白板边界建模、人工主导的故障复盘与由人编写验收用例，保留资深工程师的排障直觉，并为初级工程师保留可观察、可归因的练手机会。
 
 ## 使用限制与还需要确认什么
 
-- 本页的一手课程素材来自 2026-12-08 单场公开课（NJU《生成式软件工程》第 16 讲）及其官方讲义与幻灯片；讲者对行业进度（Slide 18）和学术界激励机制的评论属于阶段性观点，不代表所有细分领域均已如此演进。
-- 本次核对了 `Jitskit` 预印本（`arXiv:2605.24096`）的摘要与课堂展示片段，未通读全文实验评测细节，也未验证其在非键值存储的多模块业务系统上的复用效果。
-- 对 Ink & Switch 的 *Malleable Software* 仅核对了项目总览页，其具体研究原型（如 Ambsheets、Patchwork）的实现机制与工程限制未在本次展开分析。
+- **时效与样本边界**：本文引用的实证研究跨度为 2025 年 2 月至 2026 年 12 月。METR 2025 RCT 测的是早期模型与编辑器，而 2026 年 2 月复测受选择偏差影响未给出稳健净提速值；Naresh Jain 的 Harness 实验仅覆盖 1 个新建 Java 服务；Jitskit 仅在键值存储上验证。结论外推到大型遗留业务仓库时应保持谨慎。
+- **资料访问范围**：DORA 2025 完整 PDF 报告与 AI Capabilities Model 完整 PDF 需表单下载，本次仅核查了 `dora.dev` 与 `cloud.google.com/dora` 的公开页面及 2026 年公开分析文章；Matteo Vaccari 文中转引的外部缺陷率报告未经回溯核实，本文未作采信。
+- **仍需持续跟踪的问题**：
+  1. 2026–2027 年新一代长程 Coding Agent 在大型遗留代码库（brownfield）中的长期维护成本与缺陷率，目前仍缺少大样本独立实证。
+  2. Git 之上面向多 Agent 的协作层与过程元数据存储，最终会稳定在何种产品形态和合适粒度，尚未定型。
+  3. 当初级编码任务持续自动化后，哪些组织实践能真正缓解技能退化并培养出下一代架构师与 SRE（Site Reliability Engineering，站点可靠性工程）骨干，仍缺乏跨年度观察数据。
 
 ## 相关页面
 
-- [[wiki/topics/architecture/software-engineering|软件工程]]（本课程第 11–12 讲：调试理论、可测性架构与软件测试）
-- [[wiki/topics/architecture/software-release-and-ops|软件发布与运维]]（本课程第 14 讲：跨环境分发、零停机迁移与 SRE）
-- [[wiki/topics/architecture/open-source-ecosystem|开源软件生态]]（本课程第 15 讲：开源倒金字塔、供应链安全与 Agent 时代产品范式）
-- [[wiki/syntheses/ai/plan-mode-and-human-understanding|Plan Mode：如何规划，以及哪些决定需要人参与]]（`Spec / Defaults / Gap` 分类与人类理解边界）
-- [[wiki/syntheses/ai/skill-engineering-artifact-protocol|Skill 工程化的产物协议范式]]（如何把可外化的领域经验封装为可验证的 Skill）
+- [[wiki/topics/architecture/software-engineering|软件工程]]（调试理论、可测性架构与软件测试方法）
+- [[wiki/topics/architecture/software-release-and-ops|软件发布与运维]]（跨环境分发、零停机迁移与 SRE 边界）
+- [[wiki/topics/architecture/open-source-ecosystem|开源软件生态]]（开源治理、AI 低质量 PR 冲击与供应链安全）
+- [[wiki/syntheses/ai/plan-mode-and-human-understanding|Plan Mode：如何规划，以及哪些决定需要人参与]]（`Spec / Defaults / Gap` 与理解落差）
+- [[wiki/syntheses/ai/git-agent-collaboration-friction|Git 与 Agent 协作的摩擦点和演进方向]]（Git 之上并行隔离与过程元数据层）
+- [[wiki/syntheses/ai/code-agent-structural-conventions|Code Agent 结构约定的可验证边界]]（用结构 linter 把隐性约定变为 CI 检查）
+- [[wiki/syntheses/ai/skill-engineering-artifact-protocol|Skill 工程化的产物协议范式]]（把可外化的领域经验封装为可验证 Skill）
 
 ## 来源指针
 
-- 完整幻灯片逐页核正、视频 `66:00` 讲者备课源稿整帧记录、7 条公开弹幕、97 分钟本地音频转录稿及与 B 站 `ai-zh` 字幕的抽样对比，见 [[raw/sources/nju-se-software-engineering-future#幻灯片与视频整帧核正记录|nju-se-software-engineering-future]]；B 站 `ai-zh` 字幕完整时间轴（2,499 条）见 [[raw/sources/nju-se-software-engineering-future-bilibili-ai-zh|nju-se-software-engineering-future-bilibili-ai-zh]]。
-- 官方 18 页 HTML 幻灯片：[slides16.html](https://jyywiki.cn/GSE/2026/slides16.html)；课程实验 Lab3：[蒸馏你自己（lab3.md）](https://jyywiki.cn/GSE/2026/lab3.md)。
-- 延伸理论一级出处：Bengt-Åke Lundvall & Björn Johnson (1994), *The Learning Economy*, *Journal of Industry Studies* 1(2)；OECD (1996), *The Knowledge-Based Economy*；Michael Polanyi (1958), *Personal Knowledge*；Michael Polanyi (1966), *The Tacit Dimension*。
+- **实证研究与行业分析（本次新增核查记录）**：
+  - METR 2025 RCT 与 2026-02 实验设计更新：[[raw/sources/metr-developer-productivity-ai|metr-developer-productivity-ai]]（[`arXiv:2507.09089`](https://arxiv.org/abs/2507.09089)、[metr.org 2026-02-24](https://metr.org/blog/2026-02-24-uplift-update/)）
+  - DORA 2025 报告公开页与 2026 分析：[[raw/sources/dora-ai-assisted-software-development|dora-ai-assisted-software-development]]（[2025 报告页](https://dora.dev/research/2025/dora-report/)、[Balancing AI tensions](https://dora.dev/insights/balancing-ai-tensions/)、[Tokenmaxxing](https://dora.dev/insights/finding-balance-in-the-era-of-tokenmaxxing/)）
+  - `martinfowler.com` 2025–2026 工程实践与实验系列 5 篇：[[raw/sources/fowler-ai-software-engineering-2026|fowler-ai-software-engineering-2026]]
+- **课程公开课来源（多家视角之一）**：
+  - 南京大学 2026 秋季学期《生成式软件工程》第 16 讲《软件工程的未来》（蒋炎岩，2026-12-08）：官方 [lect16.md](https://jyywiki.cn/GSE/2026/lect16.md)、[slides16.html](https://jyywiki.cn/GSE/2026/slides16.html)、[B 站视频 BV1MokZzBEmx](https://www.bilibili.com/video/BV1MokZzBEmx)；完整幻灯片逐页核正、本地转录及与 B 站 `ai-zh` 字幕的 16 处抽样对比见 [[raw/sources/nju-se-software-engineering-future|nju-se-software-engineering-future]]，完整 `ai-zh` 时间轴（2,499 条）见 [[raw/sources/nju-se-software-engineering-future-bilibili-ai-zh|nju-se-software-engineering-future-bilibili-ai-zh]]。
+- **前沿探索与经典理论出处**：
+  - Jitskit 预印本（Shu Liu, Ion Stoica, Matei Zaharia 等，2026-05-22）：[`arXiv:2605.24096`](https://arxiv.org/abs/2605.24096)
+  - Ink & Switch（2025-06-05）：[*Malleable software: Restoring user agency in a world of locked-down apps*](https://www.inkandswitch.com/essay/malleable-software/)
+  - 延伸理论：Fred Brooks (1986), *No Silver Bullet*；Bengt-Åke Lundvall & Björn Johnson (1994), *The Learning Economy*；OECD (1996), *The Knowledge-Based Economy*；Michael Polanyi (1958), *Personal Knowledge*、(1966), *The Tacit Dimension*。

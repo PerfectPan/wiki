@@ -4,8 +4,8 @@ description: 软件跨环境分发、在线服务部署、零停机变更迁移�
 type: topic
 category: architecture
 created: 2026-11-25
-updated: 2026-11-25
-timestamp: 2026-11-25
+updated: 2026-12-09
+timestamp: 2026-12-09
 tags:
   - software-engineering
   - release
@@ -84,6 +84,7 @@ flowchart LR
 ## 相关页面
 
 - [[wiki/topics/architecture/software-engineering|软件工程]]
+- [[wiki/topics/systems/https-and-tls|HTTPS、TLS 1.3 与 SSL 证书]]
 - [[wiki/topics/languages/formal-verification|形式化验证]]
 - [[wiki/syntheses/systems/serverless-app-layering-isolation|Serverless 应用分层与隔离]]
 - [[wiki/syntheses/tooling/npm-package-publishing-practices|npm 包发布与发布链路实践]]

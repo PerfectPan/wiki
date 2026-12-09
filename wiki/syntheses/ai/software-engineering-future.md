@@ -4,8 +4,8 @@ description: 梳理南京大学《生成式软件工程》第 16 讲的核心框
 type: synthesis
 category: ai
 created: 2026-12-08
-updated: 2026-12-08
-timestamp: 2026-12-08
+updated: 2026-12-09
+timestamp: 2026-12-09
 tags:
   - software-engineering
   - ai-coding
@@ -36,7 +36,7 @@ source_refs:
 - **B 站视频**：[软件工程的未来 [16-Raw/26生成式软件工程/NJU]](https://www.bilibili.com/video/BV1MokZzBEmx)（短链 `https://b23.tv/N7FIhQR`，单 P，时长 97 分 15 秒）
 - **UP 主与合集**：`绿导师原谅你了`（合集 `[连载] 2026南京大学《生成式软件工程》(蒋炎岩)`）
 - **确认日期**：课堂录制于 2026-12-08 上午 10:00–12:00（视频教室时钟显示 `2026.12.08`，南京大学仙林校区仙 I-107），B 站发布于 2026-12-08 14:34（UTC+8）
-- **官方讲义与幻灯片**：[lect16.md](https://jyywiki.cn/GSE/2026/lect16.md) 与 [slides16.html](https://jyywiki.cn/GSE/2026/slides16.html)（全 18 页，已与 B 站视频投屏逐页核对一致；音频本地转录与抽帧核正见 [[raw/sources/nju-se-software-engineering-future|nju-se-software-engineering-future]]）
+- **官方讲义与幻灯片**：[lect16.md](https://jyywiki.cn/GSE/2026/lect16.md) 与 [slides16.html](https://jyywiki.cn/GSE/2026/slides16.html)（全 18 页，已与 B 站视频投屏逐页核对一致；音频本地转录、抽帧核正及 B 站 `ai-zh` 字幕对比见 [[raw/sources/nju-se-software-engineering-future|nju-se-software-engineering-future]]，完整 `ai-zh` 时间轴见 [[raw/sources/nju-se-software-engineering-future-bilibili-ai-zh|nju-se-software-engineering-future-bilibili-ai-zh]]）
 
 ## 核心论点概述（讲者观点）
 
@@ -103,9 +103,9 @@ Slide 11（视频 `61:00–68:00`，已与官方 `slides16.html` 逐字核对）
 讲者没有在课堂上给出传统管理学或哲学教科书式的 `know-how` 定义，而是通过四个紧扣软件工程场景的侧面，给出了非常具体的操作化用法：
 
 1. **判断软件“走向何方”的押注能力（核心定义与主例子）**：讲者用 **Burbn → Instagram** 划分了数据与 `know-how` 的边界——使用日志（profile）能精确记录谁在发照片、谁在玩游戏，但“要不要把整家公司押在照片上”并不在日志列里。这种押注基于对软件演化史、架构取舍与用户动机的积累，目标是“比别人知道得多、能预判、且敢于下注”。
-2. **对习以为常的交互摩擦保持敏感，并提出重塑方案**：Slide 11 副标题把“走向何方”链接到了 Ink & Switch 的 [Malleable Software](https://www.inkandswitch.com/malleable-software/)（主张软件应像物理环境一样可由用户按需重塑）。讲者在口播（`[62:41]–[63:24]`）中呼应前面举的生活例子——饭卡自动充值边界、把手机直接变成投影翻页笔和激光笔、重构监考流程——指出人类自适应能力极强，往往会默默忍受糟糕的软件流程；能跳出惯性、察觉不舒服并提出更自然交互方式的能力，本身就是一种 `know-how`。
+2. **对习以为常的交互摩擦保持敏感，并提出重塑方案**：Slide 11 副标题把“走向何方”链接到了 Ink & Switch 的 [Malleable Software](https://www.inkandswitch.com/malleable-software/)（主张软件应像物理环境一样可由用户按需重塑）。讲者在口播（`[62:41]–[63:56]`）中呼应前面举的生活例子——饭卡自动充值边界、把手机直接变成投影翻页笔和激光笔、重构监考流程——指出人类自适应能力极强，往往会默默忍受糟糕的软件流程；能跳出惯性、察觉不舒服并提出更自然交互方式的能力，本身就是一种 `know-how`。
 3. **稀疏反馈下的人类少样本下注 vs 强化学习搜索与模型保守倾向**：讲者借强化学习（RL，Reinforcement Learning）解释为什么这类 `know-how` 难以靠现有 AI 直接学出来。每步二选一、走 $n$ 步就有 $2^n$ 条路径，产品和战略决策的反馈往往要几年后才显现，而且成败很难归因到单一步骤；AlphaZero 之所以能下出人类看不懂的妙手，依赖的是数百万盘低成本自我对弈（self-play），但现实里创业或做产品没有机会重来几百万次。讲者还在课堂上吐槽：备课审校时，GPT-6.2 Astra 出于防御性本能（反复提示“不能保证 / 不代表 / 没有证据”）建议删掉这个类比，甚至在生成文稿时试图改掉原句；这反过来印证了经过防御性后训练的模型在缺乏确凿验证信号时天生偏向保守，而人类社会的很多推进恰恰依赖当时无法精确论证的“赌博”。
-4. **验收把关与纠偏经验（口播收尾补充）**：在结尾讨论 Slide 18（`[95:09]–[96:17]`）时，讲者再次把 `know-how` 落回个人工程实践：把 Agent 当成一辆车，懂 `know-how` 的驾驶员才能开到别人去不了的地方。例如用 Agent 制作 48 届 ICSE 词云时，模型曾把非 main-track 的 companion 论文混进统计，正是讲者凭领域常识发现并纠正；同样，凭借对产品和系统的理解，个人工程师才能把 Kindle 逆向报告或 Lab3 的个人偏好蒸馏成持续可用的轻量产品。
+4. **验收把关与纠偏经验（Slide 11 收尾与 Slide 18 补充）**：在 Slide 11 收尾（`[68:29]–[68:38]`）时，讲者把 Agent 比作一辆车，指出掌握更多 `know-how` 才能更好驾驭它、开到别人到不了的地方；在结尾讨论 Slide 18（`[95:47]–[96:17]`）时，又将这一判断落回个人工程实践——例如用 Agent 制作 48 届 ICSE 词云时，模型曾把非 main-track 的 companion 论文混进统计，正是讲者凭领域常识发现并纠正；同样，凭借对产品和系统的理解，个人工程师才能把 Kindle 逆向产品设计报告或 Slide 18 所提的 Lab3 个人偏好蒸馏成持续可用的轻量产品。
 
 **需要说明的是**：讲者在 PPT 与整场 97 分钟口播中，均**未**提及 OECD 的 `know-what / know-why / know-how / know-who` 四分法，也**未**提及迈克尔·波兰尼（Michael Polanyi）的“默会知识”。下面两节属于我们的延伸整合与独立评注。
 
@@ -178,6 +178,6 @@ Slide 11（视频 `61:00–68:00`，已与官方 `slides16.html` 逐字核对）
 
 ## 来源指针
 
-- 完整幻灯片逐页核正、视频 `66:00` 讲者备课源稿整帧记录、7 条公开弹幕及 97 分钟本地音频转录稿，见 [[raw/sources/nju-se-software-engineering-future#幻灯片与视频整帧核正记录|nju-se-software-engineering-future]]。
+- 完整幻灯片逐页核正、视频 `66:00` 讲者备课源稿整帧记录、7 条公开弹幕、97 分钟本地音频转录稿及与 B 站 `ai-zh` 字幕的抽样对比，见 [[raw/sources/nju-se-software-engineering-future#幻灯片与视频整帧核正记录|nju-se-software-engineering-future]]；B 站 `ai-zh` 字幕完整时间轴（2,499 条）见 [[raw/sources/nju-se-software-engineering-future-bilibili-ai-zh|nju-se-software-engineering-future-bilibili-ai-zh]]。
 - 官方 18 页 HTML 幻灯片：[slides16.html](https://jyywiki.cn/GSE/2026/slides16.html)；课程实验 Lab3：[蒸馏你自己（lab3.md）](https://jyywiki.cn/GSE/2026/lab3.md)。
 - 延伸理论一级出处：Bengt-Åke Lundvall & Björn Johnson (1994), *The Learning Economy*, *Journal of Industry Studies* 1(2)；OECD (1996), *The Knowledge-Based Economy*；Michael Polanyi (1958), *Personal Knowledge*；Michael Polanyi (1966), *The Tacit Dimension*。

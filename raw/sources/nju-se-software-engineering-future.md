@@ -14,11 +14,12 @@ fetched: 2026-12-08
 分 P 与时长：单 P（1P），5,835 秒（97 分 15 秒）；简介为空；原始分辨率 3360x1080（左半黑板与讲者，右半投屏）
 官方配套讲义与幻灯片：https://jyywiki.cn/GSE/2026/lect16.md 、https://jyywiki.cn/GSE/2026/slides16.html（2026-12-08 均 HTTP 200）
 抓取与核正说明：
-- B 站公开元数据接口（api.bilibili.com/x/web-interface/view）返回 subtitle.list 为空，未登录 yt-dlp 未探测到公开字幕（未读取浏览器 cookie）；
+- 2026-12-08 初次抓取：B 站公开元数据接口（api.bilibili.com/x/web-interface/view）返回 subtitle.list 为空，未登录 yt-dlp 未探测到公开字幕（未读取浏览器 cookie）；
 - 使用 yt-dlp 下载原始音频（83 MiB audio.m4a），经本机 mlx-whisper 完成全文转录（3,220 段，自动局部重跑补回 [52:52]–[54:02] 一处解码循环）；
 - 使用 yt-dlp 下载 480P 视频流（格式 30032，未登录无法获取 720P/1080P）生成全片 60 秒间隔缩略图总览，并抽取 61:00–68:00 关键整帧核对；
 - 已抓取公开弹幕 XML（https://comment.bilibili.com/44273699916.xml，共 7 条）；
-- 机器转录没有人工逐句校对：mlx-whisper 在口播中多次将英文 "know-how" 误转写为「能耗」（[62:41]、[68:00]）或「动耗」（[63:24]），正文中人名、术语、数据与幻灯片原文一律以官方 slides16.html、lect16.md 及视频画面为准，转录仅作课堂口播旁证。
+- 2026-12-09 补充抓取：在 Chrome 已登录 B 站会话中调用 api.bilibili.com/x/player/wbi/v2（WBI 签名，未导出或落盘任何 cookie/token），获取 lan=ai-zh 字幕（2,499 条，覆盖 00:00–97:14，全长 5,835 秒的约 99.98%），已转为纯文本时间轴存至 raw/sources/nju-se-software-engineering-future-bilibili-ai-zh.md；
+- 抽样对比结论（详表见下文）：两者均为未经人工校对的机器转写，核心术语、人名、数据与幻灯片原文仍以官方 slides16.html、lect16.md 及视频整帧为准。口播旁证层面，B 站 ai-zh 在中文常用词与中文工程同音词上更准（如「测试用例」「监考」「码农」「夕阳产业」「编译器」「演进」「反馈信号」），且有 2–3 秒细粒度时间轴、未漏 [09:51]–[10:03] 短片旁白；但中英混读时英文 CS 术语失真远重于 mlx-whisper（Agent→A证、Agentic AI→AGGTIAI/OGTICAI/IJTICAI、cache→cash、GitLab→gay lab/GITHLAB、JVM→JAJAVAVTUMACHINE、know-how 6 处全误），并在 [67:22]–[67:41] 存在两处平台静默删词。因此本讲（中英混杂 CS 专业课）仍以 mlx-whisper 为主口播参考底稿，以 B 站 ai-zh 作为细粒度时间戳与中文同音词的交叉复核源（并据此校正了 wiki 正文中两处口播时间戳归属）。
 -->
 
 ## 幻灯片与视频整帧核正记录
@@ -58,6 +59,46 @@ fetched: 2026-12-08
 - `[35:44]` 如果有人不相信数学是简单的，那是因为他们没有意识到人生有多复杂。
 - `[67:29]` !
 - `[67:37]` 话密了
+
+## B 站 ai-zh 字幕获取与 mlx-whisper 抽样对比记录
+
+- **获取方式（2026-12-09）**：在 Chrome 已登录 B 站会话中调用 `api.bilibili.com/x/player/wbi/v2`（`aid=117749279886022`、`cid=44273699916`，带 WBI 签名），拉取 `lan=ai-zh`（中文自动字幕，`version: v1.7.0.4`）JSON 并转为纯文本时间轴，落盘于 `raw/sources/nju-se-software-engineering-future-bilibili-ai-zh.md`（未打印、导出或保存任何 cookie/token）。
+- **覆盖统计**：B 站 `ai-zh` 共 **2,499 条**，时间范围 `00:00`（`0.14s`）至 `97:14`（`5834.86s`），覆盖全长 `5,835s`（97 分 15 秒）约 **99.98%**，共 32,124 字（含大量「呃」「啊」等口语停顿词，仅 6 条含标点）；同页另提供 `ai-en/ja/es/ar/pt/th/id` 机翻字幕。本地 `mlx-whisper` 共 171 段、30,210 字。
+
+### 全片抽样对照（覆盖开头 / 中段 / Slide 11 / 结尾，16 处）
+
+| 段落与时间点 | 真实原词 / 幻灯片核正 | B 站 `ai-zh` 转写 | `mlx-whisper` 转写 | 较准一方 |
+| --- | --- | --- | --- | --- |
+| 开头 `[00:53]` | 说的很**对** | 这句话我觉得说的很**对** | 这个话我觉得说的很**多** | B 站 `ai-zh` |
+| 开头 `[03:54]–[04:03]` | `YOLO mode` / `GitLab` | `yo mode` / `gay lab` / `GITHLAB` / `GLAB` | `yolo mode` / `gitlab`（3 处全对） | `mlx-whisper` |
+| 开头 `[04:50]` | `intent` | `intent` | `inquent` | B 站 `ai-zh` |
+| 前中段 `[09:51]–[10:03]` | 拓麻歌子嵌入式介绍视频旁白 | 完整转出 12 秒旁白（但「拓麻歌子」→「破麻歌子」） | 整段漏转约 12 秒旁白 | B 站 `ai-zh` |
+| 中段 `[38:25]–[39:26]` | `监考` / `录播教室` / `违纪` / `Agentic AI`（`[40:07]`） | `监考`/`录播教室`/`违纪` 全对；`Agentic AI` → `AGGTIAI` | `检考`/`路波教室`/`违级`/`健康老师`；`agentic AI` 正确 | 各胜一项（中文 B 站 / 英文 whisper） |
+| 中段 `[45:51]–[46:35]` | `OpenJDK HotSpot` / `编译器` / `阈值` / `解释执行` | `open jdk`、`hot spot`、`阈值`、`解释执行` 对（1 处 `变音器`） | `OpenGTK`、`预值`、`解释之心`、4 处 `变异器` | B 站 `ai-zh` |
+| 中段 `[49:57]` | `Burbn`（Instagram 前身） | `BURBANBEN` / `BB` | `Bourbon` | 均误（冷门产品名） |
+| 中段 `[58:00]–[59:22]` | `Implementation Is Just a Cache` / `Ion Stoica` | `implementation is just a cash`（多处 `cash`）；`一英斯对英达英斯STOICA` | `implementation is just a cache`（4 处全对）；`eonstoica` | `mlx-whisper` |
+| Slide 11 `[62:48]` / `[63:53]` / `[66:24]` / `[68:29]` / `[95:59]` | `know-how`（全文 6 处） | 0/6 对（`能耗`×4、`农行`×1、`NO how`×1） | 2/6 对（`knowhow`、`know how`；其余 `能耗`×2、`动耗`×2） | `mlx-whisper`（仍需人工/PPT 核正） |
+| Slide 11 `[63:04]` | `Malleable Software` | `Mulaco software` | `Malibor software` | 均误（冷门英文词） |
+| Slide 11 `[64:04]–[66:16]` | `强化学习` / `反馈信号` / `信号很稀疏` | 「强化学习」「**反馈信号**」「信号很稀疏」全对 | 「强化学习」「信号很稀疏」对，但 `[64:09]` 错成「**返回信号**」 | B 站 `ai-zh` |
+| Slide 11 `[65:39]` | `AlphaZero` / `备课` | `阿尔法zero` / `备课` | `alpha zero` / `贝克` | 平手（英文 whisper / 中文 B 站） |
+| Slide 11 `[67:03]` | `GPT-6.2 Astra` | `GPT6.2extra` | `gpt6.2 extra` | 均误（新模型代号均听成 `extra`） |
+| Slide 11 `[67:22]–[67:41]` | 课堂原话完整性 | 两处敏感词短语被平台**静默删除**（出现 `2.44s` 与 `1.20s` 空白） | 完整保留原话 | `mlx-whisper` |
+| 中后段 `[73:18]–[75:20]` / `[78:57]–[80:24]` | `测试用例` / `Andreas Zeller` / `Inscape` / `Randoop` | `测试用例` 9/9 全对；`安UNDERSELLER`、`escape environment`、`RNDP`、`wrong time` | `测试用力` 10/10 全错；`Anderseller`、`Inscape Environment`、`randoop`、`runtime` 均对 | 中文 B 站 / 英文 `mlx-whisper` |
+| 结尾 `[89:13]–[96:44]` | `reward hacking` / `码农` / `开源` / `专业` / `Agent` / `Java Virtual Machine` | `reward Hacking`、`码农`、`开源`、`专业` 对；`Agent`→`A证`、`Agentic AI`→`IJTICAI`、`JVM`→`JAJAVAVTUMACHINE` | `revolved hacking`、`马农`、`开完`、`端页` 错；`agent`、`Agentic AI`、`Java Virtual Machine` 全对 | 英文 `mlx-whisper` / 中文 B 站 |
+
+### 错词类型分布与引用依据结论
+
+- **B 站 `ai-zh` 主要错词类型**：
+  1. **中英混读 CS 高频术语严重失真**：`Agent` 多次转成「A证」「AA证」，`Agentic AI` 转成 `AGGTIAI/OGTICAI/IJTICAI`，`cache` 转成 `cash`，`GitLab` 转成 `gay lab/GITHLAB`，`Java Virtual Machine` 转成 `JAJAVAVTUMACHINE`，`GPT` 偶发 `GBT/chi gp/JPG/GP1`，`know-how` 6 处全错。
+  2. **平台敏感词静默过滤**：`[67:22]–[67:41]` 静默删去两处短语，不留任何省略标记。
+  3. **口语噪声高且无标点**：保留大量「呃」「啊」和重复词，2,499 条中仅 6 条有标点。
+- **`mlx-whisper`（`whisper-large-v3-turbo`）主要错词类型**：
+  1. **中文同音词系统性失误**：如「测试用例→测试用力」（10/10）、「监考→检考/健康老师」、「码农→马农」、「夕阳产业→西洋产业」、「编译器→变异器」、「演进→眼镜」、「构造函数→勾导函数」、「二进制→二精致」、「阈值→预值」、「反馈信号→返回信号」。
+  2. **偶发局部解码循环与低音量嵌片漏转**：如 `[52:52]–[54:02]` 需重跑补回、`[09:51]–[10:03]` 嵌入式短片漏转约 12 秒。
+- **两者共同盲区**：冷门外文专名与新造词（`Burbn`、`Malleable Software`、`GPT-6.2 Astra`、`Andreas Zeller`、`Ion Stoica`、`QEMU`）均无法稳定拼对，必须以官方讲义、PPT 或视频整帧为准。
+- **Wiki 引用依据结论**：
+  1. **第一事实层**：公式、人名、术语、数据与幻灯片原文一律以官方 `slides16.html`、`lect16.md` 与视频整帧为准，两份机器转写均不单独作为硬事实来源。
+  2. **课堂口播旁证主源**：针对本讲这类**中英混杂计算机专业课**，`mlx-whisper` 更适合作为主参考底稿（核心 CS 英文词准确率明显领先、无平台静默删词、口语噪声更少）；B 站 `ai-zh` 适合作为**辅助交叉复核源**，用于核对中文同音词、补全短片旁白与定位 2–3 秒级精确时间戳。若是纯中文、少英文术语的讲座视频，B 站 `ai-zh` 则在中文准确度与抓取速度上更有优势（但仍需留意静默删词与专名核对）。
 
 ## 公开原始资料核对索引
 

@@ -4,8 +4,8 @@ description: 系统拆解 X.509 证书结构、三级证书链本地零联网校
 type: topic
 category: systems
 created: 2026-12-09
-updated: 2026-12-09
-timestamp: 2026-12-09
+updated: 2026-12-10
+timestamp: 2026-12-10
 tags:
   - https
   - tls
@@ -266,16 +266,14 @@ openssl s_client -connect app.example.com:443 -servername app.example.com -showc
 2. **证书有效期内仍可能大面积握手失败**：除了服务端漏配中间证书链（缺少 fullchain），老旧客户端缺失新根证书、系统时钟偏差、以及代理环境未注入根证书都会导致客户端拒连。
 3. **首次 TLS 建连耗时不可忽视**：虽然 TLS 1.3 已将握手从 TLS 1.2 的 2-RTT 压缩到 1-RTT（配合会话复用 0-RTT 更短，但 0-RTT 数据存在重放风险，RFC 8446 §8），新实例冷启动或新建长连接时仍要叠加 TCP 三次握手与 TLS 握手耗时，短超时 RPC 需区分建连超时与请求超时（另见 [[wiki/topics/architecture/software-release-and-ops|软件发布与运维]]）。
 
-## 来源与相关页面
+## 相关页面
 
-- RFC 8446（The Transport Layer Security (TLS) Protocol Version 1.3）：https://www.rfc-editor.org/rfc/rfc8446
-- RFC 5280（Internet X.509 Public Key Infrastructure Certificate and CRL Profile）：https://www.rfc-editor.org/rfc/rfc5280
-- RFC 9162（Certificate Transparency Version 2.0）：https://www.rfc-editor.org/rfc/rfc9162
-- W3C Service Workers Specification：https://www.w3.org/TR/service-workers/
-- Chromium Root CA Policy（Chrome Root Store）：https://www.chromium.org/Home/chromium-security/root-ca-policy/
-- Let's Encrypt DST Root CA X3 Expiration (September 2021)：https://letsencrypt.org/docs/dst-root-ca-x3-expiration-september-2021/
-- `raw/assets/https-certificate-chain.jpg`、`raw/assets/tls13-handshake-and-keys.jpg`、`raw/assets/tls-key-exchange-rsa-vs-ecdhe.jpg`、`raw/assets/https-proxy-and-sw-boundary.jpg`：按本页内容绘制的手绘风格示意图
 - [[wiki/topics/systems/asymmetric-cryptography|非对称加密与数字签名]]
 - [[wiki/topics/systems/computer-network|Computer Network]]
 - [[wiki/topics/architecture/software-release-and-ops|软件发布与运维]]
 - [[wiki/topics/architecture/dpop|DPoP]]
+
+## 来源指针
+
+- [Let's Encrypt DST Root CA X3 Expiration (September 2021)](https://letsencrypt.org/docs/dst-root-ca-x3-expiration-september-2021/)：2021 年老根证书过期导致旧设备校验失败案例
+- `raw/assets/https-certificate-chain.jpg`、`raw/assets/tls13-handshake-and-keys.jpg`、`raw/assets/tls-key-exchange-rsa-vs-ecdhe.jpg`、`raw/assets/https-proxy-and-sw-boundary.jpg`：按本页内容绘制的手绘风格示意图

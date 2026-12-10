@@ -4,8 +4,8 @@ description: 梳理 CA 证书签名、系统代理与正反向代理的区别，
 type: topic
 category: systems
 created: 2026-04-12
-updated: 2026-12-09
-timestamp: 2026-12-09
+updated: 2026-12-10
+timestamp: 2026-12-10
 tags:
   - network
   - tls
@@ -30,7 +30,3 @@ source_refs:
 
 - [[wiki/topics/systems/https-and-tls|HTTPS、TLS 1.3 与 SSL 证书]]
 - [[wiki/topics/systems/asymmetric-cryptography|非对称加密与数字签名]]
-
-## Source Pointers
-
-- `raw/sources/computer-network.md`

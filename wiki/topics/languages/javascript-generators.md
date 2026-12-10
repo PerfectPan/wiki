@@ -158,7 +158,3 @@ function* chat() {
 - [[wiki/topics/languages/algebraic-effects|Algebraic Effects]]
 - [[wiki/topics/languages/javascript|JavaScript]]
 - [[wiki/topics/languages/typescript|TypeScript]]
-
-## 来源指针
-
-- `raw/sources/javascript-generators.md`：MDN 原文摘录、TypeScript 推导结果与 Node.js 运行记录

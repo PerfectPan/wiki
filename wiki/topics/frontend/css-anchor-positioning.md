@@ -158,7 +158,3 @@ Level 2 引入 anchored container queries：
 - [[wiki/topics/frontend/css|CSS]]
 - [[wiki/topics/frontend/polyfill|Polyfill]]
 - [[wiki/syntheses/frontend/interactive-ui-accessibility-baseline|交互式 UI 的可访问性基线]]
-
-## 来源指针
-
-- Josh W. Comeau, “Getting Started with Anchor Positioning”, 2026-07-06: https://www.joshwcomeau.com/css/anchor-positioning/

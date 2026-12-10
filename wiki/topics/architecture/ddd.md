@@ -116,9 +116,3 @@ export const Transcript = {
 - [[ddd-implementation-approaches|DDD 的实现方式与取舍]]：评估 Seedwork、框架、架构测试与 decider 等落地路径，厘清分布式仓储设计、前后端模型共用、Effect 定位以及基础库中的 DDD 取舍。
 
 ---
-
-## 来源指针
-
-- Eric Evans, *Domain-Driven Design Reference: Definitions and Pattern Summaries* (2015)
-- Vaughn Vernon, *Effective Aggregate Design* (2011)
-- Martin Fowler, *Anemic Domain Model* (2003)

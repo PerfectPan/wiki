@@ -146,7 +146,3 @@ libghostty-vt：**仅当宿主设置了 program-status 回调**才回答 `?`，�
 
 - [[wiki/topics/systems/terminal|Terminal：终端模拟器、PTY 与程序]]（含 DECRQPSR CSI 例子）
 - [[wiki/topics/systems/shell|Shell]]
-
-## 来源指针
-
-- [DECRQPSR](https://control-codes.page/csi/decrqpsr/)（相关 CSI/DCS 呈现状态查询，对照用）

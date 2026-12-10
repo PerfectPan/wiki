@@ -26,6 +26,9 @@ source_refs:
   - wiki/comparisons/frontend/overlayscrollbars-vs-simplebar-vs-perfect-scrollbar.md
   - https://www.rareui.com/
   - https://transitions.dev/
+  - https://github.com/JaceThings/Lisse/wiki
+  - https://github.com/JaceThings/Lisse/wiki/Limitations
+  - https://modern-css.com/centering-elements-without-the-transform-hack/
 ---
 
 # Awesome Component Libraries
@@ -72,11 +75,3 @@ source_refs:
 - [[wiki/topics/frontend/transitions-dev|Transitions.dev]]
 - [[wiki/topics/design/interface-polish-details|界面质感细节]] —— 动效组的「可抄成品」入口
 - [[wiki/comparisons/frontend/overlayscrollbars-vs-simplebar-vs-perfect-scrollbar|自定义滚动条库选型]]
-
-## 来源指针
-
-- [[raw/sources/its-hover]] 记录 Its Hover 的组件与许可核查。
-- [Lisse](https://corne.rs/)：[文档](https://github.com/JaceThings/Lisse/wiki)、[使用限制](https://github.com/JaceThings/Lisse/wiki/Limitations)。
-- [Modern CSS](https://modern-css.com/)：[居中示例](https://modern-css.com/centering-elements-without-the-transform-hack/)。
-
-- `raw/sources/2026-09-09-rare-ui.md`（Rare UI 合并素材：官网首页 / 组件列表 / GitHub 元信息 / 两个组件页抽查）

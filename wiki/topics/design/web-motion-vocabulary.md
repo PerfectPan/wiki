@@ -333,11 +333,6 @@ Escape 和关闭按钮均可关闭，焦点返回原卡片；若卡片已被筛�
 - [[wiki/syntheses/frontend/flip-layout-animation-mental-model|FLIP 布局动画的心智模型]]：理解布局变化的实现。
 - [[wiki/syntheses/frontend/interactive-ui-accessibility-baseline|交互式 UI 的可访问性基线]]：检查完整操作流程。
 
-## 来源指针
-
-- Adrian Punk《Vibe Coding 网页动效词典》：[上篇][part1]、[中篇][part2]、[下篇][part3]。
-- 实现与可访问性依据见各节所附的官方文档。
-
 [part1]: https://x.com/AdrianPunk115/status/2099485951701721585
 [part2]: https://x.com/AdrianPunk115/status/2099772129478869309
 [part3]: https://x.com/AdrianPunk115/status/2100209733567430964

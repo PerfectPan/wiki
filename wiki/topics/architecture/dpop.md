@@ -253,7 +253,3 @@ const accessToken = await new SignJWT({ sub: userId, cnf: { jkt } })
 - [[wiki/topics/systems/asymmetric-cryptography|非对称加密与数字签名]]
 - [[wiki/topics/systems/https-and-tls|HTTPS、TLS 1.3 与 SSL 证书]]
 - [[wiki/comparisons/architecture/session-vs-jwt-vs-dual-token|Session vs JWT vs 双 Token]]
-
-## 来源指针
-
-- `raw/assets/dpop-bearer-vs-dpop.png`、`raw/assets/dpop-dual-verification.png`：根据 RFC 9449 绘制的概念与校验流程示意图

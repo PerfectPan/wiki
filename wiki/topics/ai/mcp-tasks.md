@@ -17,6 +17,8 @@ source_refs:
   - https://modelcontextprotocol.io/extensions/tasks/overview
   - https://modelcontextprotocol.io/seps/2663-tasks-extension
   - https://claude.com/resources/articles/skills-over-mcp-tasks-and-more
+  - https://github.com/modelcontextprotocol/ext-tasks/blob/main/schema/2026-07-28/schema.ts
+  - https://code.claude.com/docs/en/mcp#mcp-tasks-for-server-authors
 ---
 # MCP Tasks
 
@@ -144,10 +146,3 @@ sequenceDiagram
 - [[wiki/topics/ai/skills-over-mcp|Skills over MCP]]
 - [[wiki/topics/ai/mcp-file-uploads|MCP 文件传输（File Uploads）]]
 - [[wiki/syntheses/ai/agent-harness-runtime-architecture|Agent Harness 运行时架构与演进]]
-
-## 来源指针
-
-- [SEP-2663: Tasks Extension（Final）](https://modelcontextprotocol.io/seps/2663-tasks-extension)：含设计动机、读写分离、强一致创建与协作取消、安全考量及与 `2025-11-25` 的不兼容对照
-- [ext-tasks `2026-07-28` 稳定 Schema（`schema/2026-07-28/schema.ts`）](https://github.com/modelcontextprotocol/ext-tasks/blob/main/schema/2026-07-28/schema.ts)
-- [Claude Code MCP 文档：MCP tasks that run on the server / MCP tasks for server authors](https://code.claude.com/docs/en/mcp#mcp-tasks-for-server-authors)：含版本号、轮询策略、7 天云端上限、退出恢复与各会话提问限制
-- `raw/sources/claude-skills-over-mcp-tasks-and-more.md`：本次公告存档与规范核查记录

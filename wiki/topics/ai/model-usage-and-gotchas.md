@@ -195,7 +195,3 @@ Promptfoo 的 [自定义脚本接口](https://www.promptfoo.dev/docs/providers/c
 - [[agent-harness]]
 - [[code-agent]]
 - [[token-usage-and-billing]]
-
-## 来源指针
-
-- `raw/sources/claude-code-multi-agent-token-audit.md`（多 agent 任务的账单拆分）；[How Claude Code uses prompt caching](https://code.claude.com/docs/en/prompt-caching)

@@ -34,6 +34,7 @@ source_refs:
   - https://delta.dev/docs/whats-in-the-latest
   - https://delta.dev/pricing
   - https://delta.dev/deltadb
+  - https://zed.dev/blog/crdts
 ---
 
 # Delta 产品与架构调研
@@ -313,8 +314,3 @@ flowchart LR
 - [[agent-harness]]
 - [[code-agent]]
 - [[wiki/syntheses/ai/agent-harness-runtime-architecture|Agent Harness 运行时架构与演进]]
-
-## 来源指针
-
-- `raw/sources/2026-09-17-delta-dev.md`（本次抓取的逐页事实，含原文引用）
-- Zed 博客（背景）：https://zed.dev/blog/crdts

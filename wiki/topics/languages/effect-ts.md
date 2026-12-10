@@ -107,8 +107,3 @@ Effect-TS 由 Michael Arnaldi 于 2020 年前后开始写，早期仓库自称 "
 - [[wiki/topics/languages/algebraic-effects|Algebraic Effects]]
 - [[wiki/topics/architecture/dependency-injection|Dependency Injection]]
 - [[wiki/topics/architecture/ddd|DDD]]
-
-## 来源指针
-
-- `raw/sources/effect-ts.md`：源码位置（effect 4.0.5 `dist/`）、类型定义、agent-kit 链接，以及对比实验、包体与开销的测量记录
-- `raw/assets/effect-fiber-runtime.png`：按本页内容生成的手绘风格示意图（codex 图像生成，1672×941），不是 Effect 官方素材；执行细节以本页正文和 `raw/sources/effect-ts.md` 的源码位置为准。

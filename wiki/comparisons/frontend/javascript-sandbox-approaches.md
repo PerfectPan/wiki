@@ -33,6 +33,7 @@ source_refs:
   - https://www.figma.com/blog/how-we-built-the-figma-plugin-system/
   - https://developer.salesforce.com/docs/platform/lightning-components-security/guide/get-started-compare-lws-locker.html
   - https://developer.salesforce.com/docs/platform/lightning-components-security/guide/lws-architecture.html
+  - https://github.com/tvcutsem/harmony-reflect/blob/master/examples/membrane.js
 ---
 # JavaScript 沙箱方案对比
 
@@ -94,9 +95,3 @@ source_refs:
 ## 相关页面
 
 - [[wiki/topics/frontend/near-membrane|near-membrane]]：实现细节、ShadowRealm 和归档
-
-## 来源指针
-
-- `raw/assets/js-sandbox-isolation-layers.png`：脚本（matplotlib）按本页三档画的米色底手绘风格示意，不是任何项目的官方素材
-- `raw/sources/near-membrane.md`：各方案的核对记录、日期和待确认项
-- [harmony-reflect membrane 示例](https://github.com/tvcutsem/harmony-reflect/blob/master/examples/membrane.js)

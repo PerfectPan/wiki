@@ -73,9 +73,3 @@ source_refs:
 ## 相关页面
 
 - [[wiki/topics/ai/cloudflare-computer|Cloudflare Computer]]、[[wiki/topics/ai/layerfs|LayerFS]]、[[wiki/topics/ai/perplexity-space|Perplexity SPACE]]：各自的实现细节和源码位置
-
-## 来源指针
-
-- `raw/sources/cloudflare-computer.md`、`raw/sources/layerfs.md`、`raw/sources/perplexity-space.md`：阅读范围、核查位置与验证记录
-- `raw/assets/agent-workspace-layers.png`：脚本（matplotlib）画的米色底手绘风格分层示意，不是各项目的官方素材
-- `raw/assets/agent-workspace-layer-comparison.png`：按三页内容画的手绘风格对比表。图中 SPACE 的「fork/快照粒度」一栏只写了挂起，没写整机 fork，以本页表格为准

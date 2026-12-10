@@ -22,6 +22,9 @@ source_refs:
   - https://docs.relace.ai/docs/instant-apply/agent
   - https://docs.cline.bot/tools-reference/all-cline-tools
   - https://docs.roocode.com/advanced-usage/available-tools/apply-diff
+  - https://github.com/openai/codex/blob/70eb36203dbb8c75d006b39cdfae74bd04e18a65/codex-rs/core/src/tools/handlers/apply_patch_spec.rs
+  - https://github.com/google-gemini/gemini-cli/blob/main/docs/tools/file-system.md
+  - https://github.com/SWE-agent/SWE-agent/blob/main/docs/background/aci.md
 ---
 
 # Coding Agent 编辑工具
@@ -144,11 +147,3 @@ Morph 和 Relace 把这条路线做成了独立服务，工具形态也很像：
 - [[llm-structured-output-reliability]]
 - [[agent-native-generative-cli-artifact-protocol]]
 - [[openai-programmatic-tool-calling]]
-
-## 来源指针
-
-- `raw/sources/2026-09-13-codex-apply-patch.md`（Codex apply_patch 全文拆解）
-- `raw/sources/2026-09-15-coding-agent-edit-tools.md`（本次调研的逐条取证）
-- https://github.com/openai/codex/blob/70eb36203dbb8c75d006b39cdfae74bd04e18a65/codex-rs/core/src/tools/handlers/apply_patch_spec.rs
-- https://github.com/google-gemini/gemini-cli/blob/main/docs/tools/file-system.md
-- https://github.com/SWE-agent/SWE-agent/blob/main/docs/background/aci.md

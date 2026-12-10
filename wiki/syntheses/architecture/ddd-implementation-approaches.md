@@ -227,8 +227,3 @@ Eric Evans 在 DDD 战略设计中将系统的子域划分为三类：
 - [[wiki/topics/architecture/uber-dig|uber/dig]]：Go 语言中基于反射的依赖注入容器工作原理，类型匹配、`dig.As` 接口绑定及与 TypeScript / Effect 的机制对比。
 - [[wiki/topics/architecture/ddd|DDD]]：领域驱动设计的核心概念、统一语言与战略战术建模总览。
 - [[wiki/topics/architecture/dependency-injection|Dependency Injection]]：依赖注入的核心概念、实现方式与在应用组装根中的核心落地准则。
-
-## 来源指针
-
-- Evolu 移除 Effect 的说明: https://github.com/evoluhq/evolu
-- Eric Evans, Domain-Driven Design (2003)；Vaughn Vernon, Implementing Domain-Driven Design (2013)

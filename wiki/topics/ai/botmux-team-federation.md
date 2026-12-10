@@ -268,11 +268,6 @@ sequenceDiagram
 - [[wiki/topics/architecture/oauth|OAuth]]
 - [[wiki/topics/architecture/jwt|JWT]]
 
-## 来源指针
-
-- [[raw/sources/botmux]]：来源版本、历史问题与核查记录。
-- 下列源码链接均固定到本文提交。
-
 [multi-bot]: https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/docs-site/docs/zh/multi-bot.mdx#L13-L50
 [dashboard-token]: https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/docs-site/docs/zh/dashboard.md#L13-L29
 [host-team]: https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/src/dashboard/federation-spoke-api.ts#L522-L603

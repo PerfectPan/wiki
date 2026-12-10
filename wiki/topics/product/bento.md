@@ -113,8 +113,3 @@ Skill 评审与收录见 [[awesome-agent-skills]] 与 `raw/sources/2026-08-06-be
 - [[awesome-agent-skills]]
 - [[skill-engineering-artifact-protocol]]
 - [[code-agent]]
-
-## 来源指针
-
-- [architecture.md](https://github.com/nyblnet/bento/blob/main/docs/architecture.md)
-- [slides/src/main.ts](https://github.com/nyblnet/bento/blob/main/slides/src/main.ts)（`window.bento` 挂载）

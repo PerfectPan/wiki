@@ -116,9 +116,3 @@ pnpm 正在从包管理器扩展成覆盖整个 workspace 的工具链（以 pnp
 - [[wiki/topics/tooling/monorepo|Monorepo]]
 - [[wiki/topics/tooling/dependency-resolution|Dependency Resolution]]
 - [[wiki/topics/tooling/npm-trusted-publishers|npm Trusted Publishers]]
-
-## 来源指针
-
-- 版本快照、逐项证据、迁移案例、下载量和本地实测记录：[[raw/sources/rush-vs-pnpm-workspace]]
-- [pnpm workspaces](https://pnpm.io/workspaces)、[pnpm versioning](https://pnpm.io/versioning)、pnpm v11.13.0 / v11.25.0 / v12.4.0 / v12.12.0 release notes
-- 安装布局图由生图工具绘制，内容依据 rushjs.io 的 `useWorkspaces` 说明和上述 raw 记录，不是官方图。

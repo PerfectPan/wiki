@@ -22,6 +22,7 @@ source_refs:
   - https://docs.mirage.strukto.ai/home/introduction
   - https://docs.mirage.strukto.ai/home/architecture
   - https://docs.mirage.strukto.ai/home/snapshot
+  - https://github.com/strukto-ai/mirage/tree/95a3a1f447b9f48bc8249069241e0a0fc9a6b723
 ---
 
 # Mirage：用文件路径访问不同服务
@@ -176,7 +177,3 @@ flowchart LR
 - [[wiki/topics/ai/agent|Agent]]
 - [[wiki/topics/ai/mcp|MCP]]
 - [[wiki/syntheses/ai/agent-native-system-interface-design|Agent Native 系统接口设计]]
-
-## 来源指针
-
-- [源码提交 95a3a1f](https://github.com/strukto-ai/mirage/tree/95a3a1f447b9f48bc8249069241e0a0fc9a6b723)：本页实现分析的固定版本。

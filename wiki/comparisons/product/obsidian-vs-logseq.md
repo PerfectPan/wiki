@@ -49,8 +49,3 @@ source_refs:
 ## 相关页面
 
 - `wiki/topics/product/logseq.md`
-
-## 来源指针
-
-- `AGENTS.md`：仓库目标明确为“文件优先、兼容 Obsidian”，并强调长期可读与 PR 审阅。
-- `deep-research-report.md`：工具对比表将 Obsidian 标为“主库强烈推荐”，将 Logseq 标为“主库可选（偏折衷）”；同时给出 “Obsidian（主库）” 的 MVP 和最终推荐路线。

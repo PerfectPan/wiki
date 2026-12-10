@@ -17,6 +17,7 @@ source_refs:
   - https://github.com/apache/thrift/blob/master/doc/specs/thrift-binary-protocol.md
   - https://github.com/cloudwego/kitex
   - https://github.com/cloudwego/thriftgo
+  - https://istio.io/latest/docs/ops/deployment/architecture/
 ---
 # RPC 框架中代码生成与运行时的边界
 
@@ -156,8 +157,3 @@ protobuf 只定义消息和线格式，gRPC 是基于它的 RPC 运行时；thri
 ## 相关页面
 
 - [[computer-network]]
-
-## 来源指针
-
-- 实验记录（抓包字节、零依赖复现、源码节录）：`raw/sources/2026-09-22-thrift-binary-wire-lab.md`
-- Istio 概念（数据平面/控制平面、sidecar 注入）：<https://istio.io/latest/docs/ops/deployment/architecture/>

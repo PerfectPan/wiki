@@ -54,10 +54,6 @@ agent 把代价放大了：人还能靠截图和上下文补全歧义，agent �
 - 易混淆词成对记：popover vs dropdown menu vs tooltip、switch vs checkbox vs radio
 - 命名冲突时以平台官方名为锚，列别名而不是发明新名
 
-## 来源指针
-
-- [NameThatUI](https://namethatui.com/)：76 个词条的元素词典（Web 44 + macOS 32），每个词条带 anatomy（部件名 + 代码符号）、可直接粘贴的 agent prompt 和 debug prompt；其方法论即上面的三层权威
-
 ## 相关页面
 
 - [[ui-design-styles]] —— 本页是元素层面的"叫什么"，风格是界面层面的"是什么风"

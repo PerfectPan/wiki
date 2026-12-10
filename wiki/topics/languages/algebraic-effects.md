@@ -120,9 +120,3 @@ Plotkin 与 Pretnar 在 2009 年把异常处理推广到所有能用"一组操�
 			  // `files`数组里现在有所有的文件了
 			  ```
 	- 代数效应同样允许我们不用写太多脚手架代码就能把业务逻辑和实现它的效应的具体代码分离开。比如说，我们可以在测试中用一个伪造的文件系统和日志系统来代替上面的生产环境
-
-## 来源指针
-
-- `raw/sources/javascript-generators.md`：用生成器模拟 perform / resume 的实验与限制
-- `raw/sources/effect-ts.md`：Effect 的 Service、中断与 Scope 实现位置
-- `raw/assets/algebraic-effects-throw-vs-perform.png`：按本页内容生成的手绘风格示意图（codex 图像生成），对比 throw 与 perform / resume 的控制流。

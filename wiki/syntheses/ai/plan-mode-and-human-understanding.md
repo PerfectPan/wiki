@@ -94,8 +94,3 @@ wangleineo 用 Spec、Defaults、Gap 区分三类信息。这套分类来自知�
 - [[claude-5-context-engineering]]
 - [[ai-slop]]
 - [[prompt]]
-
-## 来源指针
-
-- [Plan mode is dead](https://www.aymannadeem.com/artificial/intelligence,/developer/tools/2026/09/24/plan-mode-is-dead.html)，Ayman Nadeem，2026-09-24
-- [Plan Mode 已经死了吗？](https://zhuanlan.zhihu.com/p/2087525914590573749)，wangleineo，2026-09-27

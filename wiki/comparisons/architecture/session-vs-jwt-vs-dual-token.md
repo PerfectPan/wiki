@@ -137,9 +137,3 @@ OAuth 规定怎么拿到 token，不规定 token 格式；它发出的 access_to
 - [[wiki/topics/architecture/jwt|JWT]]
 - [[oauth]]
 - [[sso]]
-
-## 来源指针
-
-- RFC 6749 OAuth 2.0（refresh_token 定义见 §1.5）：https://www.rfc-editor.org/rfc/rfc6749
-- RFC 9700 OAuth 2.0 Security BCP（refresh_token 保护见 §4.14）：https://www.rfc-editor.org/rfc/rfc9700
-- MDN HTTP Cookies（HttpOnly / Secure / SameSite）：https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies

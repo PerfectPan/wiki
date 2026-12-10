@@ -22,6 +22,7 @@ source_refs:
   - https://github.com/nodejs/node/pull/65650
   - https://github.com/tc39/proposal-shadowrealm
   - https://github.com/whatwg/html/pull/9893
+  - https://github.com/salesforce/LAVIS
 ---
 # near-membrane
 
@@ -268,10 +269,3 @@ explainer 还直接点名了 Salesforce：
 - [[wiki/syntheses/frontend/same-origin-iframe-sandbox-design|同源 iframe 沙箱设计]]
 - [[wiki/topics/systems/sandbox|Sandbox]]
 - [[wiki/syntheses/systems/electron-extension-isolation-boundaries|Electron 扩展隔离边界]]
-
-## 来源指针
-
-- `raw/assets/near-membrane-blue-red-realms.png`：脚本（matplotlib）画的米色底手绘风格示意，不是项目官方素材
-- [salesforce/near-membrane](https://github.com/salesforce/near-membrane)：README、`DESIGN_DOCUMENT.md`；源码 `packages/near-membrane-base/src/membrane.ts`、`connector.ts`、`environment.ts`、`intrinsics.ts`、`types.ts`，`packages/near-membrane-dom/src/browser-realm.ts`、`types.ts`，`packages/near-membrane-node/src/node-realm.ts`，`examples/getter-distortion/`
-- [归档提交 `19685c3`](https://github.com/salesforce/near-membrane/commit/19685c36d267071cc70c2876925f8a020361fe3d)、[salesforce/LAVIS](https://github.com/salesforce/LAVIS)（同批归档）
-- `raw/sources/near-membrane.md`：阅读范围、2026 年各次修复的逐条记录、归档调查记录

@@ -65,7 +65,3 @@ Agent 引入模型后，同一任务可能得到不同方案，因此需要对�
 - [[agent-native-system-interface-design]]
 - [[wiki/topics/ai/agent-harness|Agent Harness]]
 - [[wiki/syntheses/ai/llm-structured-output-reliability|LLM 结构化输出的可靠性边界]]
-
-## 来源指针
-
-- [kimmking：开发Agent和传统软件工程有哪些区别？](https://www.zhihu.com/question/2024177621341075284/answer/2095217865989399922)，发布于 2026-10-18。

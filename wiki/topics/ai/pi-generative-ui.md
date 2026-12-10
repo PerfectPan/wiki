@@ -178,7 +178,4 @@ Pi 扩展负责工具调用和窗口管理，WebView 负责显示内容和执行
 
 ## 来源指针
 
-- [[raw/sources/michael-liv-claude-generative-ui|文章与 Pi 源码证据、核查范围]]
-- [Michael Liv 原文](https://michaellivs.com/blog/reverse-engineering-claude-generative-ui)
-- [pi-generative-ui v0.3.0](https://github.com/Michaelliv/pi-generative-ui/releases/tag/v0.3.0)
 - [固定源码快照](https://github.com/Michaelliv/pi-generative-ui/tree/d1abf2cb38fbf54c4b91d06677c700193d495887)

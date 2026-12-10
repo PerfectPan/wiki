@@ -20,6 +20,12 @@ source_refs:
   - https://modelcontextprotocol.io/extensions/overview
   - https://blog.modelcontextprotocol.io/posts/mcp-turns-two
   - https://claude.com/resources/articles/skills-over-mcp-tasks-and-more
+  - https://modelcontextprotocol.io/specification/2025-03-26/basic/transports
+  - https://blog.modelcontextprotocol.io/posts/2025-09-26-mcp-next-version-update/
+  - https://blog.modelcontextprotocol.io/posts/2025-09-08-mcp-registry-preview/
+  - https://blog.modelcontextprotocol.io/posts/2025-11-25-first-mcp-anniversary/
+  - https://blog.modelcontextprotocol.io/posts/2025-12-19-mcp-transport-future/
+  - https://blog.modelcontextprotocol.io/posts/2026-07-28/
 ---
 # MCP
 
@@ -231,15 +237,4 @@ MCP 扩大了 Agent 的行动面，也扩大了风险面。至少要区分四层
 
 ## 来源指针
 
-- [Anthropic：Introducing the Model Context Protocol](https://www.anthropic.com/news/model-context-protocol)
-- [MCP 2025-03-26：Transports](https://modelcontextprotocol.io/specification/2025-03-26/basic/transports)
-- [MCP：2025-06-18 版本重点回顾](https://blog.modelcontextprotocol.io/posts/2025-09-26-mcp-next-version-update/)
-- [MCP Registry 预览](https://blog.modelcontextprotocol.io/posts/2025-09-08-mcp-registry-preview/)
-- [MCP 一周年与 2025-11-25 版本](https://blog.modelcontextprotocol.io/posts/2025-11-25-first-mcp-anniversary/)
-- [MCP Transport 演进路线](https://blog.modelcontextprotocol.io/posts/2025-12-19-mcp-transport-future/)
-- [MCP 2026-07-28 规范](https://modelcontextprotocol.io/specification/2026-07-28)
-- [MCP 2026-07-28 发布说明](https://blog.modelcontextprotocol.io/posts/2026-07-28/)
-- [MCP Extensions Overview（SEP-3392 生命周期与扩展列表）](https://modelcontextprotocol.io/extensions/overview)
-- [MCP 两周年博客：Two Years of MCP Builders](https://blog.modelcontextprotocol.io/posts/mcp-turns-two)
-- [Anthropic：MCP servers can now ship skills, run tasks, and more with Claude](https://claude.com/resources/articles/skills-over-mcp-tasks-and-more)
-- `raw/sources/mcp.md`、`raw/sources/claude-skills-over-mcp-tasks-and-more.md`
+- [MCP Extensions Overview](https://modelcontextprotocol.io/extensions/overview) 说明 SEP-3392 生命周期与扩展列表。

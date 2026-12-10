@@ -180,8 +180,3 @@ flowchart LR
 ## 来源指针
 
 - [源码提交 95a3a1f](https://github.com/strukto-ai/mirage/tree/95a3a1f447b9f48bc8249069241e0a0fc9a6b723)：本页实现分析的固定版本。
-
-- [[raw/sources/2026-10-07-mirage|Mirage 介绍与补充文档摘录]]
-- [Introduction](https://docs.mirage.strukto.ai/home/introduction)
-- [Architecture](https://docs.mirage.strukto.ai/home/architecture)
-- [Snapshot & Replay](https://docs.mirage.strukto.ai/home/snapshot)

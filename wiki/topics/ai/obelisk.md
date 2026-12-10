@@ -15,6 +15,14 @@ tags:
 source_refs:
   - raw/sources/2026-08-02-obelisk-project-research.md
   - https://github.com/tommy0103/obelisk
+  - https://github.com/tommy0103/obelisk/issues/9
+  - https://github.com/tommy0103/obelisk/issues/16
+  - https://github.com/tommy0103/obelisk/issues/22
+  - https://code.claude.com/docs/en/sessions
+  - https://github.com/raine/claude-history
+  - https://github.com/jazzyalex/agent-sessions
+  - https://github.com/letta-ai/letta-code
+  - https://mem0.ai/openmemory
 ---
 
 # Obelisk
@@ -201,16 +209,3 @@ flowchart LR
 - [[agent-proactive-context-management]]
 - [[agent-harness-evolution-paradigm]]
 - [[code-agent]]
-
-## 来源指针
-
-- [[raw/sources/2026-08-02-obelisk-project-research|Obelisk 项目调研快照（2026-08-02）]]
-- <https://github.com/tommy0103/obelisk>
-- <https://github.com/tommy0103/obelisk/issues/9>
-- <https://github.com/tommy0103/obelisk/issues/16>
-- <https://github.com/tommy0103/obelisk/issues/22>
-- <https://code.claude.com/docs/en/sessions>
-- <https://github.com/raine/claude-history>
-- <https://github.com/jazzyalex/agent-sessions>
-- <https://github.com/letta-ai/letta-code>
-- <https://mem0.ai/openmemory>

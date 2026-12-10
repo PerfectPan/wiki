@@ -55,7 +55,3 @@ source_refs:
 	  };
 	  ```
 -
-
-## Source Pointers
-
-- `raw/sources/adhoc.md`

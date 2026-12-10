@@ -195,8 +195,6 @@ flowchart LR
 
 ## 来源指针
 
-- [[raw/sources/building-always-on-agents|Anthropic《Building always-on agents》核查记录]]
-- [[raw/sources/deepseek-superagent|DeepSeek《Exploring Super-agent Design》与 dsh-superagent-prototype 核查记录]]
 - [Anthropic: Building always-on agents][always-on]（William Hu，2026-11-13）
 - [DeepSeek Harness: Exploring Super-agent Design: Towards a More Autonomous Agent System][dsh-article]（Yujia Qiao 等，2026-11-01）
 - [deepseek-ai/dsh-superagent-prototype][dsh-readme]（固定提交 `8c32a9dc5d72c033816c6a8110b37f40cf94fba4`）：[000 Philosophy][dsh-phil]、[001 Domain model][dsh-domain]、[002 Authorization][dsh-auth]、[003 Execution][dsh-exec]、[007 Architecture][dsh-arch]

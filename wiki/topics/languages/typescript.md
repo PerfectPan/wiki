@@ -124,8 +124,3 @@ flowchart LR
 
 - [[wiki/syntheses/languages/reylo-sql-import-typescript|Reylo：SQL import 进 TypeScript 的实现原理]]
 - [[wiki/syntheses/languages/typescript-phantom-type-carriers|TypeScript Phantom Type Carriers]]
-
-## Source Pointers
-
-- `raw/sources/typescript.md`
-- `raw/sources/reylo-typescript-content-mapper.md`

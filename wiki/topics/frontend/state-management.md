@@ -48,7 +48,3 @@ source_refs:
 	    },
 	  }));
 	  ```
-
-## Source Pointers
-
-- `raw/sources/state-management-optics-zustand.md`

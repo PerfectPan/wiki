@@ -162,7 +162,3 @@ Level 2 引入 anchored container queries：
 ## 来源指针
 
 - Josh W. Comeau, “Getting Started with Anchor Positioning”, 2026-07-06: https://www.joshwcomeau.com/css/anchor-positioning/
-- MDN, “CSS anchor positioning”: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Anchor_positioning
-- MDN, “Using anchored container queries”: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Anchor_positioning/Anchored_container_queries
-- W3C, “CSS Anchor Positioning Module Level 2”: https://www.w3.org/TR/css-anchor-position-2/
-- Can I Use, “CSS Anchor Positioning”: https://caniuse.com/css-anchor-positioning

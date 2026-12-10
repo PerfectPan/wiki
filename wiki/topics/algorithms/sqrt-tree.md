@@ -127,7 +127,3 @@ source_refs:
   };
   ```
 -
-
-## Source Pointers
-
-- `raw/sources/sqrt-tree.md`

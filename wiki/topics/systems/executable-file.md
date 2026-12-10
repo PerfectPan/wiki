@@ -469,7 +469,3 @@ source_refs:
 
 	  ```
 -
-
-## Source Pointers
-
-- `raw/sources/executable-file.md`

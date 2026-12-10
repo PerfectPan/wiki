@@ -100,5 +100,3 @@ UI 设计风格不是审美偏好，而是界面在四个基本问题上的一�
 ## 来源指针
 
 - `raw/sources/2026-08-14-name-that-vibe.md`（Name That Vibe 站点事实与词条解剖）
-- https://namethatui.com/styles
-- https://namethatui.com/styles/glassmorphism

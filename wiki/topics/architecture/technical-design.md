@@ -17,7 +17,3 @@ source_refs:
 
 - 实体建模 -> 存储设计 -> 接口设计
 - 前端应该也要根据后端存储的实体建设对应的前端实体，再创建数据实体到 UI 实体的 binding
-
-## Source Pointers
-
-- `raw/sources/technical-design.md`

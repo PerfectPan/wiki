@@ -198,7 +198,6 @@ printf '\033[31mred\033[0m\n'
 ## 来源指针
 
 - [[raw/sources/terminal-emulator-pty-guide|终端模拟器 / PTY 入门讲解核对记录]]：本页重写的阅读范围、保留与改写点、未测试项。
-- [How Terminals Work](https://how-terminals-work.vercel.app/)；[[raw/sources/how-terminals-work|阅读与补充核对记录]]。
 - [POSIX General Terminal Interface](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap11.html)：进程组、输入处理和特殊字符。
 - [pty(7)](https://man7.org/linux/man-pages/man7/pty.7.html)、[termios(3)](https://man7.org/linux/man-pages/man3/termios.3.html)：伪终端与终端模式。
 - [xterm 控制序列](https://invisible-island.net/xterm/ctlseqs/ctlseqs.html)：颜色、光标、备用屏幕与输入编码。

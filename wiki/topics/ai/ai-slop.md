@@ -101,9 +101,13 @@ AI slop 不是“用了 AI 就一定很差”，而是生成式默认选择在�
 
 判断顺序应是：它服务什么具体对象？有没有更简单、仍保留该对象的做法？若不能明确证明，就把它记录为待讨论项，而不是删除。
 
+## 相关页面
+
+- [[wiki/topics/ai/awesome-agent-skills|Awesome Agent Skills]] 收录了 hallmark。
+
 ## 来源指针
 
-- [视觉、文案与组件模式](https://github.com/yetone/kill-ai-slop/blob/6bfd693c075d405e2061620ce31b3d8c4eb4b920/skill/references/taxonomy.md)
-- [检测信号与常见误报](https://github.com/yetone/kill-ai-slop/blob/6bfd693c075d405e2061620ce31b3d8c4eb4b920/skill/references/detection.md)
-- [代码异味与保留条件](https://github.com/code-yeongyu/oh-my-openagent/blob/17104e1f6c86a47ab50ab2e1f5b5e0a6603443b8/packages/shared-skills/skills/remove-ai-slops/SKILL.md)
-- [hallmark](https://github.com/nutlope/hallmark) — 把本页的识别思路升级到生成侧：先选页面结构再做视觉，交付前过 58 项检查；评审见 `raw/sources/2026-09-01-hallmark-skill-review.md`，收录见 [[awesome-agent-skills]]
+- [taxonomy.md](https://github.com/yetone/kill-ai-slop/blob/6bfd693c075d405e2061620ce31b3d8c4eb4b920/skill/references/taxonomy.md) 说明视觉、文案与组件模式。
+- [detection.md](https://github.com/yetone/kill-ai-slop/blob/6bfd693c075d405e2061620ce31b3d8c4eb4b920/skill/references/detection.md) 说明检测信号与常见误报。
+- [SKILL.md](https://github.com/code-yeongyu/oh-my-openagent/blob/17104e1f6c86a47ab50ab2e1f5b5e0a6603443b8/packages/shared-skills/skills/remove-ai-slops/SKILL.md) 说明代码异味与保留条件。
+- [hallmark](https://github.com/nutlope/hallmark) — 把本页的识别思路升级到生成侧：先选页面结构再做视觉，交付前过 58 项检查；评审见 `raw/sources/2026-09-01-hallmark-skill-review.md`。

@@ -133,9 +133,6 @@ Lody 将所有扩展集中在 `acp-extension-core` 纯类型库中，保持标�
 
 ## 来源指针
 
-- 仓库内素材：[[raw/sources/2026-09-30-lody-acp-extension-research.md]]
-- [LodyAI 组织主页](https://github.com/LodyAI)
-- [Lody 主产品仓库](https://github.com/LodyAI/Lody)
 - [acp-extension-core 扩展类型定义仓库](https://github.com/LodyAI/acp-extension-core)
   - `README.md:28-43`（三层扩展策略）
   - `README.md:115-141`（提问增强与 noteFor）

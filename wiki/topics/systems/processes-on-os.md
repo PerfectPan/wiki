@@ -47,7 +47,3 @@ source_refs:
 - 制作 Linux 系统：https://www.linuxfromscratch.org/
 - https://buildroot.org/downloads/manual/manual.html#getting-buildroot - If you want an automated yet customizable system builder which produces a Busybox and uClibc based system, try [buildroot](https://buildroot.org/), which is another project by the maintainer of the uClibc (Erik Andersen). Download the tarball, extract it, unset CC, make. For more instructions, see the website.
 -
-
-## Source Pointers
-
-- `raw/sources/processes-on-os.md`

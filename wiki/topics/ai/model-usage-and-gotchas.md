@@ -198,5 +198,4 @@ Promptfoo 的 [自定义脚本接口](https://www.promptfoo.dev/docs/providers/c
 
 ## 来源指针
 
-- [Google Cloud Tech：Gemini Flash 与 Claude 协作](https://x.com/GoogleCloudTech/article/2099507349828350285)；[阅读摘要](../../../raw/sources/2026-09-15-googlecloudtech-gemini-flash.md)
 - `raw/sources/claude-code-multi-agent-token-audit.md`（多 agent 任务的账单拆分）；[How Claude Code uses prompt caching](https://code.claude.com/docs/en/prompt-caching)

@@ -63,7 +63,3 @@ source_refs:
 - [[shortest-path]]
 - 一棵树的最小高度树的根节点为树的直径上的中点，树的直径的中点，可以在 DFS 的时候记录每个节点的父节点，然后不断的跳父节点，找到中点即可
 -
-
-## Source Pointers
-
-- `raw/sources/graph-theory.md`

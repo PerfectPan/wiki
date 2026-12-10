@@ -246,17 +246,14 @@ const accessToken = await new SignJWT({ sub: userId, cnf: { jkt } })
 5. **反向代理下的 `htu` 对齐问题**：经过多层负载均衡、CDN 或反代后，后端收到的协议（`http`/`https`）、Host 或路径前缀可能与客户端看到的原始 URL 不一致，需要统一规范化 `htu` 比对规则。
 6. **原生 DOM 资源加载无法自定义 Header**：`<video src>`、`<img src>`、直接文件下载等浏览器原生请求无法附带 `Authorization` 和 `DPoP` 头，需要通过 `fetch` + Blob、短时签名 URL 或其他机制单独处理。
 
-## 来源与相关页面
+## 相关页面
 
-- RFC 9449（OAuth 2.0 Demonstrating Proof of Possession）：https://www.rfc-editor.org/rfc/rfc9449
-- RFC 7638（JSON Web Key Thumbprint）：https://www.rfc-editor.org/rfc/rfc7638
-- RFC 7800（Proof-of-Possession Key Semantics for JWTs）：https://www.rfc-editor.org/rfc/rfc7800
-- RFC 8705（OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens）：https://www.rfc-editor.org/rfc/rfc8705
-- RFC 8725（JSON Web Token Best Current Practices）：https://www.rfc-editor.org/rfc/rfc8725
-- RFC 9700（Best Current Practice for OAuth 2.0 Security）：https://www.rfc-editor.org/rfc/rfc9700
-- `raw/assets/dpop-bearer-vs-dpop.png`、`raw/assets/dpop-dual-verification.png`：根据 RFC 9449 绘制的概念与校验流程示意图
 - [[wiki/topics/architecture/oauth|OAuth]]
 - [[wiki/topics/architecture/jwt|JWT]]
 - [[wiki/topics/systems/asymmetric-cryptography|非对称加密与数字签名]]
 - [[wiki/topics/systems/https-and-tls|HTTPS、TLS 1.3 与 SSL 证书]]
 - [[wiki/comparisons/architecture/session-vs-jwt-vs-dual-token|Session vs JWT vs 双 Token]]
+
+## 来源指针
+
+- `raw/assets/dpop-bearer-vs-dpop.png`、`raw/assets/dpop-dual-verification.png`：根据 RFC 9449 绘制的概念与校验流程示意图

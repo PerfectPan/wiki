@@ -19,6 +19,7 @@ source_refs:
   - https://personalagentprotocol.org/docs/1.0/spec.md
   - https://personalagentprotocol.org/docs/1.0/extensions.md
   - https://personalagentprotocol.org/docs/1.0/extensions/operations.md
+  - https://personalagentprotocol.org/llms.txt
 ---
 
 # Personal Agent Protocol（Poppy）
@@ -188,14 +189,6 @@ Poppy 没有要求个人 Agent 事先去每家企业后台手动注册 OAuth 客
 - [[wiki/topics/ai/agent-client-protocol|Agent Client Protocol]]
 - [[wiki/topics/architecture/oauth|OAuth]]
 - [[wiki/topics/architecture/jwt|JWT]]
-
-## 来源指针
-
-- [[raw/sources/personal-agent-protocol|Personal Agent Protocol（Poppy）v1.0 来源核查记录]]
-- [Personal Agent Protocol 官网](https://personalagentprotocol.org) 与 [文档索引 (`llms.txt`)](https://personalagentprotocol.org/llms.txt)
-- [Introduction][intro]
-- [Specification v1.0][spec]
-- [Extensions 总览][ext] 与 [Operations Extension v3][ops]
 
 [intro]: https://personalagentprotocol.org/docs/introduction.md
 [spec]: https://personalagentprotocol.org/docs/1.0/spec.md

@@ -14,7 +14,3 @@ source_refs:
 # zustand
 
 - useShallow 来做性能优化
-
-## Source Pointers
-
-- `raw/sources/zustand.md`

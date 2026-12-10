@@ -16,6 +16,8 @@ source_refs:
   - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators
   - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols
   - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/yield*
+  - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol/iterator
+  - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Method_definitions
 ---
 
 # JavaScript 生成器与 yield 的类型
@@ -160,8 +162,3 @@ function* chat() {
 ## 来源指针
 
 - `raw/sources/javascript-generators.md`：MDN 原文摘录、TypeScript 推导结果与 Node.js 运行记录
-- [MDN · Iterators and generators](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators)
-- [MDN · Iteration protocols](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols)
-- [MDN · yield*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/yield*)
-- [MDN · Symbol.iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol/iterator)
-- [MDN · Method definitions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Method_definitions)

@@ -23,6 +23,17 @@ source_refs:
   - https://zed.dev/blog/agentic-xanadu
   - https://zed.dev/blog/introducing-deltadb
   - https://delta.dev/roadmap
+  - https://delta.dev/docs/concepts/worktrees
+  - https://delta.dev/docs/agents/subagents
+  - https://delta.dev/docs/agents/skills
+  - https://delta.dev/docs/agents/review-and-sync
+  - https://delta.dev/docs/collaboration/collaborate-thread
+  - https://delta.dev/docs/collaboration/delta-on-the-web
+  - https://delta.dev/docs/privacy-and-security/data-storage
+  - https://delta.dev/docs/privacy-and-security/security
+  - https://delta.dev/docs/whats-in-the-latest
+  - https://delta.dev/pricing
+  - https://delta.dev/deltadb
 ---
 
 # Delta 产品与架构调研
@@ -306,9 +317,4 @@ flowchart LR
 ## 来源指针
 
 - `raw/sources/2026-09-17-delta-dev.md`（本次抓取的逐页事实，含原文引用）
-- https://delta.dev/ ｜ https://delta.dev/docs/concepts/core-concepts ｜ https://delta.dev/docs/concepts/delta-and-git ｜ https://delta.dev/docs/concepts/worktrees
-- https://delta.dev/docs/agents/subagents ｜ https://delta.dev/docs/agents/skills ｜ https://delta.dev/docs/agents/review-and-sync
-- https://delta.dev/docs/collaboration/collaborate-thread ｜ https://delta.dev/docs/collaboration/delta-on-the-web
-- https://delta.dev/docs/privacy-and-security/agentic-safety ｜ https://delta.dev/docs/privacy-and-security/data-storage ｜ https://delta.dev/docs/privacy-and-security/security
-- https://delta.dev/docs/whats-in-the-latest ｜ https://delta.dev/roadmap ｜ https://delta.dev/pricing ｜ https://delta.dev/deltadb
-- Zed 博客：https://zed.dev/blog/delta-public-beta ｜ https://zed.dev/blog/introducing-delta ｜ https://zed.dev/blog/agentic-xanadu ｜ https://zed.dev/blog/introducing-deltadb ｜（背景）https://zed.dev/blog/crdts
+- Zed 博客（背景）：https://zed.dev/blog/crdts

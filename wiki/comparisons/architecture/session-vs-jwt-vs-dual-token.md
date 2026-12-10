@@ -140,9 +140,6 @@ OAuth 规定怎么拿到 token，不规定 token 格式；它发出的 access_to
 
 ## 来源指针
 
-- RFC 7519 JSON Web Token：https://www.rfc-editor.org/rfc/rfc7519
-- RFC 8725 JWT Best Current Practices：https://www.rfc-editor.org/rfc/rfc8725
 - RFC 6749 OAuth 2.0（refresh_token 定义见 §1.5）：https://www.rfc-editor.org/rfc/rfc6749
-- RFC 7662 Token Introspection：https://www.rfc-editor.org/rfc/rfc7662
 - RFC 9700 OAuth 2.0 Security BCP（refresh_token 保护见 §4.14）：https://www.rfc-editor.org/rfc/rfc9700
 - MDN HTTP Cookies（HttpOnly / Secure / SameSite）：https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies

@@ -20,6 +20,7 @@ source_refs:
   - https://raw.githubusercontent.com/nyblnet/bento/main/docs/agents.md
   - https://raw.githubusercontent.com/nyblnet/bento/main/slides/src/main.ts
   - raw/sources/2026-08-06-bento-slides-skill-review.md
+  - https://bento.page/agents.md
 ---
 # Bento
 
@@ -115,9 +116,5 @@ Skill 评审与收录见 [[awesome-agent-skills]] 与 `raw/sources/2026-08-06-be
 
 ## 来源指针
 
-- https://github.com/nyblnet/bento
-- https://bento.page
 - [architecture.md](https://github.com/nyblnet/bento/blob/main/docs/architecture.md)
-- [agents.md](https://bento.page/agents.md)
 - [slides/src/main.ts](https://github.com/nyblnet/bento/blob/main/slides/src/main.ts)（`window.bento` 挂载）
-- `raw/sources/2026-08-06-bento-slides-skill-review.md`

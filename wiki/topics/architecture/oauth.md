@@ -548,26 +548,6 @@ flowchart TB
 ## 来源指针
 
 - `raw/assets/oauth-callback-registration.png`：按本页「回调地址登记在谁那里，决定谁去换 token」一节生成的手绘风格示意图（codex 图像生成，1659×948），不是 Auth0、Google 或 Supabase 的官方素材；图中的流程以本页正文和 `raw/sources/oauth.md` 的核查记录为准。
-- `raw/assets/oauth-mcp-discovery-sequence.png`：脚本（matplotlib）按本页「对接陌生服务时，RFC 6749 缺的几块」各节和 [[wiki/topics/ai/mcp-authorization|MCP 授权流程]] 画的米色底手绘风格时序图，不是任何规范的官方配图
-- `raw/sources/oauth.md`
-- 阮一峰《OAuth 2.0 的一个简单解释》：https://www.ruanyifeng.com/blog/2019/04/oauth_design.html
-- RFC 6749 OAuth 2.0：https://www.rfc-editor.org/rfc/rfc6749
-- RFC 6750 Bearer Token Usage：https://www.rfc-editor.org/rfc/rfc6750
-- RFC 7636 PKCE：https://www.rfc-editor.org/rfc/rfc7636
-- RFC 8628 Device Authorization Grant：https://www.rfc-editor.org/rfc/rfc8628
-- RFC 7662 Token Introspection：https://www.rfc-editor.org/rfc/rfc7662
-- RFC 7009 Token Revocation：https://www.rfc-editor.org/rfc/rfc7009
-- RFC 9068 JWT Profile for Access Tokens：https://www.rfc-editor.org/rfc/rfc9068
-- RFC 9700 OAuth 2.0 Security Best Current Practice：https://www.rfc-editor.org/rfc/rfc9700
-- RFC 9207 Authorization Server Issuer Identification：https://www.rfc-editor.org/rfc/rfc9207
-- RFC 7591 Dynamic Client Registration：https://www.rfc-editor.org/rfc/rfc7591
-- RFC 8252 OAuth 2.0 for Native Apps：https://www.rfc-editor.org/rfc/rfc8252
-- RFC 8414 Authorization Server Metadata：https://www.rfc-editor.org/rfc/rfc8414
-- RFC 8707 Resource Indicators：https://www.rfc-editor.org/rfc/rfc8707
-- RFC 9126 Pushed Authorization Requests：https://www.rfc-editor.org/rfc/rfc9126
-- RFC 9449 DPoP：https://www.rfc-editor.org/rfc/rfc9449
-- RFC 9728 Protected Resource Metadata：https://www.rfc-editor.org/rfc/rfc9728
+- `raw/assets/oauth-mcp-discovery-sequence.png`：脚本（matplotlib）按本页「对接陌生服务时，RFC 6749 缺的几块」各节和「MCP 授权流程」画的米色底手绘风格时序图，不是任何规范的官方配图
 - OAuth Client ID Metadata Document（草案 -02）：https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/
 - OAuth 2.1（草案 -16）：https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/
-- OpenID Connect Dynamic Client Registration 1.0：https://openid.net/specs/openid-connect-registration-1_0.html
-- OpenID Connect Core 1.0：https://openid.net/specs/openid-connect-core-1_0.html

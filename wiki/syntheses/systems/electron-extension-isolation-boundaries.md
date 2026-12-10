@@ -149,7 +149,3 @@ flowchart TB
 - [[same-origin-iframe-sandbox-design]]
 - [[thread-isolation-vs-process-isolation]]
 - [[secure-ecmascript]]
-
-## 来源指针
-
-- [[raw/sources/2026-08-02-electron-extension-system|Electron 扩展系统调研快照（2026-08-02）]]

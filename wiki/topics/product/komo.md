@@ -176,7 +176,6 @@ CLI 用的是同一套凭据，区别只在怎么拿到：`komo login` 在本机
 ## 来源指针
 
 - `raw/sources/komo.md`：文档事实、源码阅读记录与验证范围。
-- <https://komo.offbr.co/>、[安装](https://komo.offbr.co/install/)、[配置](https://komo.offbr.co/configuration/)、[托管与限额](https://komo.offbr.co/hosting/)、[给 agent](https://komo.offbr.co/agent-prompts/)、[FAQ](https://komo.offbr.co/faq/)
 - <https://github.com/tjcages/komo>（快照 `6fb75d7b`）：`src/anchors.ts`、`src/agent-prompt.ts`、`src/polling.ts`、`src/api.ts`、`server/index.ts`、`server/validation.ts`、`server/project-management.ts`、`server/migrations/0001_comments.sql`、`server/migrations/0004_workspaces.sql`、`server/migrations/0007_revisions.sql`、`cli/agent.mjs`、`cli/workflow.mjs`、`docs/performance.md`
 - <https://www.npmjs.com/package/@tjcages/komo>：0.7.0（2026-09-29）
 - `raw/assets/komo-architecture-sketch.png`：按本页内容生成的手绘风格示意图（codex 图像生成，1664×936），不是 komo 官方素材；图中的调用次序以本页正文和 `raw/sources/komo.md` 的源码记录为准。

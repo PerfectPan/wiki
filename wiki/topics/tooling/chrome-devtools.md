@@ -53,10 +53,3 @@ source_refs:
 - `webSocketDebuggerUrl` 指向的 `ws://127.0.0.1:<port>/devtools/...` 是否能被当前工具进程直连。
 
 这个检查应放在排障前段。CDP 链路本身通常很直接；真正麻烦的是本机代理把环回流量送到了不该去的地方，导致上层工具表现得像“浏览器不可达”或“页面读不到”。
-
-## Source Pointers
-
-- `raw/sources/chrome-devtools.md`
-- https://chromedevtools.github.io/devtools-protocol/
-- https://developer.chrome.com/docs/extensions/mv3/devtools/#overview
-- `raw/sources/2026-04-23-browser-use-localhost-proxy-debugging.md`

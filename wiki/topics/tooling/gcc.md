@@ -16,7 +16,3 @@ source_refs:
 	- 可以给 bootloader 类代码指定加载地址的位置
 - 查编译选项的 https://gcc.gnu.org/onlinedocs/gcc/Option-Index.html#Option-Index
 -
-
-## Source Pointers
-
-- `raw/sources/gcc.md`

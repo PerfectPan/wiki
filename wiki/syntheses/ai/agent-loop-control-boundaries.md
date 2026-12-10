@@ -114,7 +114,6 @@ Agent loop 可以理解为一组逐步上升的自动化交接层：
 ## 来源指针
 
 - ClaudeDevs, “Getting started with loops”, 2026-07-06: https://threadnavigator.com/thread/2074208949205881033/
-- Original X thread: https://x.com/claudedevs/status/2074208949205881033
 - [[raw/sources/loopx|LoopX 双目标的公开来源核查]]：固定提交、证据位置与适用限制。
 - [LoopX：从一次性 Agent 到长程控制面][loopx-objective]：双目标与四因素；[交互面与并行条件][loopx-attention]。
 

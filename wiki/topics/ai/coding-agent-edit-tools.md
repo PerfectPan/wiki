@@ -14,6 +14,14 @@ tags:
 source_refs:
   - raw/sources/2026-09-13-codex-apply-patch.md
   - raw/sources/2026-09-15-coding-agent-edit-tools.md
+  - https://code.claude.com/docs/en/tools-reference
+  - https://aider.chat/docs/more/edit-formats.html
+  - https://aider.chat/docs/unified-diffs.html
+  - https://web.archive.org/web/20240823050616/https://www.cursor.com/blog/instant-apply
+  - https://docs.morphllm.com/models/apply
+  - https://docs.relace.ai/docs/instant-apply/agent
+  - https://docs.cline.bot/tools-reference/all-cline-tools
+  - https://docs.roocode.com/advanced-usage/available-tools/apply-diff
 ---
 
 # Coding Agent 编辑工具
@@ -142,13 +150,5 @@ Morph 和 Relace 把这条路线做成了独立服务，工具形态也很像：
 - `raw/sources/2026-09-13-codex-apply-patch.md`（Codex apply_patch 全文拆解）
 - `raw/sources/2026-09-15-coding-agent-edit-tools.md`（本次调研的逐条取证）
 - https://github.com/openai/codex/blob/70eb36203dbb8c75d006b39cdfae74bd04e18a65/codex-rs/core/src/tools/handlers/apply_patch_spec.rs
-- https://code.claude.com/docs/en/tools-reference
-- https://aider.chat/docs/more/edit-formats.html
-- https://aider.chat/docs/unified-diffs.html
-- https://web.archive.org/web/20240823050616/https://www.cursor.com/blog/instant-apply
-- https://docs.morphllm.com/models/apply
-- https://docs.relace.ai/docs/instant-apply/agent
-- https://docs.cline.bot/tools-reference/all-cline-tools
-- https://docs.roocode.com/advanced-usage/available-tools/apply-diff
 - https://github.com/google-gemini/gemini-cli/blob/main/docs/tools/file-system.md
 - https://github.com/SWE-agent/SWE-agent/blob/main/docs/background/aci.md

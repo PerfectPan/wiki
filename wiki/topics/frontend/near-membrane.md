@@ -20,6 +20,8 @@ source_refs:
   - https://developer.salesforce.com/docs/platform/lightning-components-security/guide/lws-architecture.html
   - https://github.com/tc39/proposal-shadowrealm/blob/main/explainer.md
   - https://github.com/nodejs/node/pull/65650
+  - https://github.com/tc39/proposal-shadowrealm
+  - https://github.com/whatwg/html/pull/9893
 ---
 # near-membrane
 
@@ -272,7 +274,4 @@ explainer 还直接点名了 Salesforce：
 - `raw/assets/near-membrane-blue-red-realms.png`：脚本（matplotlib）画的米色底手绘风格示意，不是项目官方素材
 - [salesforce/near-membrane](https://github.com/salesforce/near-membrane)：README、`DESIGN_DOCUMENT.md`；源码 `packages/near-membrane-base/src/membrane.ts`、`connector.ts`、`environment.ts`、`intrinsics.ts`、`types.ts`，`packages/near-membrane-dom/src/browser-realm.ts`、`types.ts`，`packages/near-membrane-node/src/node-realm.ts`，`examples/getter-distortion/`
 - [归档提交 `19685c3`](https://github.com/salesforce/near-membrane/commit/19685c36d267071cc70c2876925f8a020361fe3d)、[salesforce/LAVIS](https://github.com/salesforce/LAVIS)（同批归档）
-- [Aikido 通告 AIKIDO-2026-167438](https://intel.aikido.dev/cve/AIKIDO-2026-167438)
-- [LWS 架构](https://developer.salesforce.com/docs/platform/lightning-components-security/guide/lws-architecture.html)
-- [ShadowRealm 提案](https://github.com/tc39/proposal-shadowrealm)、[explainer](https://github.com/tc39/proposal-shadowrealm/blob/main/explainer.md)、[whatwg/html#9893](https://github.com/whatwg/html/pull/9893)、[nodejs/node#65650](https://github.com/nodejs/node/pull/65650)
 - `raw/sources/near-membrane.md`：阅读范围、2026 年各次修复的逐条记录、归档调查记录

@@ -65,7 +65,3 @@ source_refs:
 - 指令集放到虚拟机上跑，汇编语言编译到机器码，包含一个 opcode（操作码） 和若干操作数
 - 栈平衡原则即一段表达式执行完后只剩下一个结果的数
 - semantics analysis（语义分析）
-
-## Source Pointers
-
-- `raw/sources/pl-theory-implementation-course.md`

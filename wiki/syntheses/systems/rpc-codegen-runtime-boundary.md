@@ -160,7 +160,4 @@ protobuf 只定义消息和线格式，gRPC 是基于它的 RPC 运行时；thri
 ## 来源指针
 
 - 实验记录（抓包字节、零依赖复现、源码节录）：`raw/sources/2026-09-22-thrift-binary-wire-lab.md`
-- Thrift Binary protocol 规范：<https://github.com/apache/thrift/blob/master/doc/specs/thrift-binary-protocol.md>
-- CloudWeGo Kitex（开源 RPC 框架）：<https://github.com/cloudwego/kitex>
-- thriftgo（Thrift 生成器）：<https://github.com/cloudwego/thriftgo>
 - Istio 概念（数据平面/控制平面、sidecar 注入）：<https://istio.io/latest/docs/ops/deployment/architecture/>

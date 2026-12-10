@@ -16,6 +16,7 @@ source_refs:
   - https://effect.website/docs/v4/getting-started/the-effect-type
   - https://github.com/mikearnaldi/effect-ts
   - https://github.com/PerfectPan/agent-kit/blob/e7396c50a7cb50cd8011651d8886b2fe440e8f1c/docs/architecture/authoring.md
+  - https://effect.website/docs/v3/requirements-management/services/
 ---
 
 # Effect（Effect-TS）
@@ -111,7 +112,3 @@ Effect-TS 由 Michael Arnaldi 于 2020 年前后开始写，早期仓库自称 "
 
 - `raw/sources/effect-ts.md`：源码位置（effect 4.0.5 `dist/`）、类型定义、agent-kit 链接，以及对比实验、包体与开销的测量记录
 - `raw/assets/effect-fiber-runtime.png`：按本页内容生成的手绘风格示意图（codex 图像生成，1672×941），不是 Effect 官方素材；执行细节以本页正文和 `raw/sources/effect-ts.md` 的源码位置为准。
-- [Effect 官网 · The Effect Type](https://effect.website/docs/v4/getting-started/the-effect-type)
-- [Effect 官网 · Managing Services（v3）](https://effect.website/docs/v3/requirements-management/services/)
-- [mikearnaldi/effect-ts](https://github.com/mikearnaldi/effect-ts)
-- [agent-kit · docs/architecture/authoring.md](https://github.com/PerfectPan/agent-kit/blob/e7396c50a7cb50cd8011651d8886b2fe440e8f1c/docs/architecture/authoring.md)

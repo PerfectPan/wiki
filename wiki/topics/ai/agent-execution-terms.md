@@ -105,11 +105,9 @@ OpenTelemetry 的 [#332][otel-turn] 最初按完整用户交互描述 turn，作
 
 - [pi：事件序列、生命周期与输入队列][pi-readme]，源码快照 `e12dbfc9299049dc2e7a974612fec32001a7ba8a`。
 - [DSH：目标与循环层级术语][dsh-glossary]，源码快照 `39163dd30f703a79079e2d2446545cff3c453738`。
-- [OpenAI Agents SDK Runner][openai-runner]、[会话管理][openai-conversations]、[会话记忆示例][openai-memory]。
-- [Claude Agent SDK：Turns and messages][claude-loop]、[服务端工具][claude-server-tools]、[工具结果格式][claude-tool-results]。
-- [Vercel AI SDK：Tool Calling][ai-sdk]。
-- [ACP v1：Prompt Turn][acp-turn]。
-- [OpenTelemetry #332：turn 的计数与定义讨论][otel-turn]、[#418：非规范性术语表提案][otel-glossary]。
+- [OpenAI Agents SDK 会话管理][openai-conversations]
+- [Claude Agent SDK：Turns and messages][claude-loop]
+- [OpenTelemetry #332][otel-turn] 讨论 turn 的计数与定义，[#418][otel-glossary] 提出非规范性术语表。
 - [Weave Router：术语层级与旧命名][weave]，源码快照 `424e57b678c05fe61ac8b73c063c1cad20557635`。
 
 [pi-readme]: https://github.com/earendil-works/pi/blob/e12dbfc9299049dc2e7a974612fec32001a7ba8a/packages/agent/README.md#event-flow

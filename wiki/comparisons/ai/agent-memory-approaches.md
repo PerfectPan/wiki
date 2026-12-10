@@ -200,13 +200,9 @@ Context Repositories 的设计让 agent 用终端和文件工具维护记忆，�
 
 安装成功或某次 CLI 查询命中，都不能替代这些验证。
 
-## 来源记录与相关页面
+## 相关页面
 
 - [[wiki/syntheses/ai/agent-memory-implementation|如何实现 Agent Memory]]：综合这些方案的写入、检索、纠错与验收方法。
-- [[raw/sources/gbrain]]
-- [[raw/sources/memu]]
-- [[raw/sources/agentmemory]]
-- [[raw/sources/letta-context-repositories]]
 - [[wiki/syntheses/ai/auditable-local-agent-memory-architecture|可审计的本地 Agent 记忆架构]]
 - [[wiki/syntheses/ai/agent-proactive-context-management|Agent 主动上下文管理]]
 - [[wiki/topics/ai/obelisk|Obelisk]]

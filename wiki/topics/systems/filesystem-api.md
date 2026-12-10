@@ -41,7 +41,3 @@ source_refs:
 - 进程的当前目录：pwd，如果你在 shell 里执行了一堆命令改路径啥的，但是最后回来 pwd 还是没有变
 	- chdir 系统调用修改
 -
-
-## Source Pointers
-
-- `raw/sources/filesystem-api.md`

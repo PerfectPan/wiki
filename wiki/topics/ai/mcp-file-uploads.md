@@ -15,6 +15,7 @@ source_refs:
   - raw/sources/claude-skills-over-mcp-tasks-and-more.md
   - https://github.com/modelcontextprotocol/experimental-ext-file-uploads/blob/main/specification/draft/file-uploads.md
   - https://claude.com/docs/connectors/building/files
+  - https://claude.com/resources/articles/skills-over-mcp-tasks-and-more
 ---
 # MCP 文件传输（File Uploads）
 
@@ -144,5 +145,4 @@ sequenceDiagram
 
 - [File Uploads and Downloads 扩展草案（`specification/draft/file-uploads.md`）](https://github.com/modelcontextprotocol/experimental-ext-file-uploads/blob/main/specification/draft/file-uploads.md)：含能力协商、五步重试校验、目标校验、网关中继、安全分析与 Open Questions
 - [Claude 连接器文档：Support file uploads and downloads](https://claude.com/docs/connectors/building/files)：含目录与域名审批要求、低阶 SDK 示例、数量/超时上限与排障清单
-- [Anthropic 公告：MCP servers can now ship skills, run tasks, and more with Claude](https://claude.com/resources/articles/skills-over-mcp-tasks-and-more)
 - `raw/sources/claude-skills-over-mcp-tasks-and-more.md`：本次公告存档与规范核查记录

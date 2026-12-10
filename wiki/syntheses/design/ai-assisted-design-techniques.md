@@ -69,10 +69,12 @@ source_refs:
 
 素材在 Technique 7 标题处截断，本页不补写未取得的内容。保留的 prompt 是原文副本，实际使用时仍需调整任务条件；本页不宣称做过跨模型效果评测。
 
-## 相关页面与来源
+## 相关页面
 
-- [[prompt]]
+- [[wiki/topics/ai/prompt|prompt]]
 - [[wiki/syntheses/product/ai-assisted-design-quality-boundary|AI 辅助设计的质量边界]]
 - [[wiki/topics/design/interface-polish-details|界面质感细节]]
-- [文章存档：Technique 1–6](../../../raw/sources/2026-09-22-lenny-world-class-designer.md)
-- [How to turn your AI into a world-class designer](https://www.lennysnewsletter.com/p/how-to-turn-your-ai-into-a-world)
+
+## 来源指针
+
+- [文章存档](../../../raw/sources/2026-09-22-lenny-world-class-designer.md) 记录 Technique 1–6。

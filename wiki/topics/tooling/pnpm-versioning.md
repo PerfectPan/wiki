@@ -97,9 +97,7 @@ versioning:
 
 ## 来源指针
 
-- [pnpm 文档：Release management](https://pnpm.io/versioning)、[Versioning Settings](https://pnpm.io/settings/versioning)
 - [pnpm v11.13.0 release notes](https://github.com/pnpm/pnpm/releases/tag/v11.13.0)，以及 v12.4.0、v12.6.0、v12.7.0 的 release notes
-- [pnpm/rfcs `text/0006-monorepo-versioning.md`](https://github.com/pnpm/rfcs/blob/main/text/0006-monorepo-versioning.md)
 - changesets/action `src/readChangesetState.ts`、`src/run.ts`
 - 实测记录与版本快照：[[raw/sources/rush-vs-pnpm-workspace]]
 - 流程图由生图工具绘制，内容依据上述文档与实测记录，不是官方图。

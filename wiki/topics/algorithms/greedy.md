@@ -18,7 +18,3 @@ source_refs:
 		- 排序要证明全序（传递性证明，需要搜索资料学习）才能排序，即集合里的元素都满足这个条件
 	- 局部搜索（向“排序”的方向调整）
 -
-
-## Source Pointers
-
-- `raw/sources/greedy.md`

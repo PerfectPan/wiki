@@ -39,7 +39,3 @@ source_refs:
 - https://leetcode.cn/problems/single-element-in-a-sorted-array/
 	- ![CleanShot 2024-11-10 at 22.27.04@2x.png](raw/assets/cleanshot-2024-11-10-at-22-27-04-2x-1731248843140-0.png)
 -
-
-## Source Pointers
-
-- `raw/sources/binary-search.md`

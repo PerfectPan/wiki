@@ -30,7 +30,3 @@ source_refs:
 - 如何在系统调用之上构建程序能够普遍受惠的标准库？
 - libc
 	- 性能优化中的 fast / slow path
-
-## Source Pointers
-
-- `raw/sources/c-stdlib-implementation.md`

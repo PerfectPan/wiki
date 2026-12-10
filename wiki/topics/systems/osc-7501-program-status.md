@@ -149,9 +149,4 @@ libghostty-vt：**仅当宿主设置了 program-status 回调**才回答 `?`，�
 
 ## 来源指针
 
-- [[raw/sources/osc-7501-program-status|来源笔记与验证记录]]
-- [control-codes: Program Status Protocol (OSC 7501)](https://control-codes.page/proposals/osc-7501/)
-- [ghostty-org/ghostty#14560](https://github.com/ghostty-org/ghostty/pull/14560)
-- [phux: OSC 7501](https://docs.phux.sh/program-protocol)
-- [Ghostty 1.4.0 release notes](https://ghostty.org/docs/install/release-notes/1-4-0)
 - [DECRQPSR](https://control-codes.page/csi/decrqpsr/)（相关 CSI/DCS 呈现状态查询，对照用）

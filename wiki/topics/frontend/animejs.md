@@ -23,6 +23,8 @@ source_refs:
   - https://motion.dev/docs/react-motion-component
   - https://motion.dev/docs/react-layout-animations
   - https://github.com/juliangarnier/anime/blob/master/LICENSE.md
+  - https://animejs.com/documentation/animation/
+  - https://animejs.com/documentation/timeline/
 ---
 
 # Anime.js
@@ -164,6 +166,4 @@ flowchart TD
 
 ## 来源指针
 
-- [[raw/sources/animejs|固定源码版本、证据对照表与验证结果]]。
-- [Anime.js 文档](https://animejs.com/documentation/animation/)、[Timeline](https://animejs.com/documentation/timeline/)、[Layout](https://animejs.com/documentation/layout/)。
-- [Motion JavaScript](https://motion.dev/docs/animate)、[Motion for React](https://motion.dev/docs/react-motion-component)。
+- [[raw/sources/animejs]] 记录固定源码版本、证据对照表与验证结果。

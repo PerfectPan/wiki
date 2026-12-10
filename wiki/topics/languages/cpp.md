@@ -26,7 +26,3 @@ source_refs:
   ios::sync_with_stdio(false);
   cin.tie(0); cout.tie(0);
   ```
-
-## Source Pointers
-
-- `raw/sources/cpp.md`

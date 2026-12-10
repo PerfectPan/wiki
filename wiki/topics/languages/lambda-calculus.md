@@ -52,7 +52,3 @@ source_refs:
 - $YF$ 也被称作 $F$ 的不动点
 - 接上文乘法就被定义为 $(\times)=YF$
 - https://www.cs.cornell.edu/courses/cs3110/2008fa/recitations/rec26.html
-
-## Source Pointers
-
-- `raw/sources/lambda-calculus.md`

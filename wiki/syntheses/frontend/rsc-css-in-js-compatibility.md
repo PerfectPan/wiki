@@ -41,7 +41,7 @@ source_refs:
 - 这页目前总结的是方向性约束，还没有逐个梳理具体库在 RSC 下的支持差异。
 - 如果后续仓库里积累了更多案例，可以继续补成一页 comparison，例如“运行时 CSS-in-JS vs 编译时样式方案”。
 
-## 来源指针
+## 相关页面
 
 - [[wiki/topics/frontend/rsc|RSC]]
 - [[wiki/topics/frontend/css|CSS]]

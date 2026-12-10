@@ -143,8 +143,6 @@ Botmux 让聊天消息获得了操作执行机的入口。部署时应把飞书�
 ## 来源指针
 
 - [[raw/sources/botmux|Botmux 证据底稿]]：来源快照、代码位置、历史反馈和验证记录。
-- [固定源码快照](https://github.com/deepcoldy/botmux/tree/a5bff44b7d8676e316d5969d928eb21ee1b48024)
-- [v3.36.0 发布说明](https://github.com/deepcoldy/botmux/releases/tag/v3.36.0)
 
 [position]: https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/README.md#L29-L35
 [scenarios]: https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/README.md#L70-L81

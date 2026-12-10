@@ -178,7 +178,6 @@ Extension 可以组合工具、提示章节、hooks、wrappers 与任务定义�
 
 ## 来源指针
 
-- [[raw/sources/2026-10-02-pi-durable.md|固定源码快照与原始材料]]。
 - 下列源码链接全部固定到 `9b3c19da5cffc4c5e8b6bd74c45abc1ab6bfcd16`，不是随 main 漂移的引用。
 
 [readme]: https://github.com/earendil-works/pi/blob/9b3c19da5cffc4c5e8b6bd74c45abc1ab6bfcd16/packages/durable/README.md

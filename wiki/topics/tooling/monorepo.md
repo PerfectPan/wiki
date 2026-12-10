@@ -23,7 +23,3 @@ source_refs:
 
 - [[wiki/comparisons/tooling/rush-vs-pnpm-workspace|Rush vs pnpm workspace]]：Rush 在 pnpm 外加了哪些层，小型仓库怎么选
 - [[wiki/topics/tooling/pnpm-versioning|pnpm 原生发版]]：不装 changesets 的 workspace 发版流程
-
-## Source Pointers
-
-- `raw/sources/monorepo.md`

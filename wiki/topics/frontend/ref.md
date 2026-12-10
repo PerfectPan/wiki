@@ -49,7 +49,3 @@ source_refs:
 	  <div ref={ref} />
 	  <div ref={(node) => {ref.current = node}} />
 	  ```
-
-## Source Pointers
-
-- `raw/sources/ref.md`

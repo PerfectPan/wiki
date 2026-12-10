@@ -117,11 +117,8 @@ export const Transcript = {
 
 ---
 
-## Source Pointers
+## 来源指针
 
-- `raw/sources/ddd.md`
-- https://zhuanlan.zhihu.com/p/585899317
-- https://en.wikipedia.org/wiki/Curry%E2%80%93Howard_correspondence
 - Eric Evans, *Domain-Driven Design Reference: Definitions and Pattern Summaries* (2015)
 - Vaughn Vernon, *Effective Aggregate Design* (2011)
 - Martin Fowler, *Anemic Domain Model* (2003)

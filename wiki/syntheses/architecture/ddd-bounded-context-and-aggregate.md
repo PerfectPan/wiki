@@ -282,12 +282,7 @@ Eric Evans 在蓝皮书中对仓储的核心定义是：**它在概念上模拟�
 - [[wiki/topics/architecture/ddd|DDD]]：领域驱动设计的核心概念、统一语言与战略战术建模总览。
 - [[wiki/topics/architecture/dependency-injection|Dependency Injection]]：依赖注入的设计模式、实现方式与在应用组装根中的核心落地准则。
 
-## Source Pointers
+## 来源指针
 
-- Martin Fowler, BoundedContext: https://martinfowler.com/bliki/BoundedContext.html
-- Martin Fowler, AnemicDomainModel: https://martinfowler.com/bliki/AnemicDomainModel.html
 - Effect 文档（Context / Layer / 依赖注入）: https://effect.website/docs/requirements-management/services/ 与 https://effect.website/docs/requirements-management/layers/
-- ArchUnit: https://www.archunit.org/
-- jMolecules: https://github.com/xmolecules/jmolecules
-- Spring Modulith: https://spring.io/projects/spring-modulith
 - Eric Evans, Domain-Driven Design (2003)；Vaughn Vernon, Implementing Domain-Driven Design (2013)

@@ -137,4 +137,3 @@ class Ask<A> {
 
 - `raw/sources/effect-ts.md`：`Effect.d.ts`、`Context.d.ts` 的类型定义位置，编译器打印的逐行类型，函数写法与类写法的对比结果，少写 `*` 与失败分支的实测
 - `raw/sources/javascript-generators.md`：生成器类型参数的推导规则与 `Ask<A>` 实验
-- [MDN · yield*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/yield*)

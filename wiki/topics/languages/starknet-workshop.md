@@ -36,7 +36,3 @@ source_refs:
 				- 非零知识
 			- 非简洁性
 		- 交互式
-
-## Source Pointers
-
-- `raw/sources/starknet-workshop.md`

@@ -86,7 +86,3 @@ source_refs:
 	      "version": 4
 	  }
 	  ```
-
-## Source Pointers
-
-- `raw/sources/xv6.md`

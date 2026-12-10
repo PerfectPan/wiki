@@ -69,11 +69,3 @@ Raft 的本地执行不代表协作数据也只在本地。其隐私政策称，
 
 - [[wiki/topics/product/orca|Orca]]
 - [[wiki/comparisons/product/raft-vs-orca|Raft vs Orca：多 Agent 协作与本地执行]]
-
-## 来源指针
-
-- [Raft 官网与 FAQ](https://raft.build/zh-cn/)
-- [Raft Computers](https://docs.raft.build/features/server/computers/)
-- [Raft Runtime](https://docs.raft.build/features/agents/runtime/)
-- [Raft External Agents](https://docs.raft.build/features/agents/external/)
-- [Raft 隐私政策](https://raft.build/zh-cn/privacy/)

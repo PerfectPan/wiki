@@ -40,7 +40,3 @@ source_refs:
 - https://leetcode.cn/problems/maximum-sum-of-3-non-overlapping-subarrays/description/
 	- ![CleanShot 2023-11-20 at 12.38.58@2x.png](raw/assets/cleanshot-2023-11-20-at-12-38-58-2x-1700455141533-0.png)
 -
-
-## Source Pointers
-
-- `raw/sources/two-pointer.md`

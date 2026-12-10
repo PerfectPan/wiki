@@ -4,8 +4,8 @@ description: DPoP（RFC 9449）把 OAuth access_token / refresh_token 绑定到�
 type: topic
 category: architecture
 created: 2026-11-25
-updated: 2026-11-25
-timestamp: 2026-11-25
+updated: 2026-12-09
+timestamp: 2026-12-09
 tags:
   - dpop
   - oauth
@@ -258,4 +258,5 @@ const accessToken = await new SignJWT({ sub: userId, cnf: { jkt } })
 - [[wiki/topics/architecture/oauth|OAuth]]
 - [[wiki/topics/architecture/jwt|JWT]]
 - [[wiki/topics/systems/asymmetric-cryptography|非对称加密与数字签名]]
+- [[wiki/topics/systems/https-and-tls|HTTPS、TLS 1.3 与 SSL 证书]]
 - [[wiki/comparisons/architecture/session-vs-jwt-vs-dual-token|Session vs JWT vs 双 Token]]

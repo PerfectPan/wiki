@@ -48,9 +48,3 @@ source_refs:
 		- Going back to the PC analogy, it’s as if each service was a PC part that was manufactured in isolation, and then there’s an **assembly line** (which corresponds to the composition root) where we assemble all the individual parts into a PC.
 		- It’s only when all parts are composed together, we can **turn on the PC**.
 		- So, when our container is ready to be used, we must call it in the application’s **entry point**.
-
-## Source Pointers
-
-- `raw/sources/dependency-injection.md`
-- https://inversify.io/
-- https://blog.codeminer42.com/dependency-injection-in-js-ts-part-1/

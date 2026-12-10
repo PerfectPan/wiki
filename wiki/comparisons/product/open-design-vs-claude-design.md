@@ -133,12 +133,3 @@ flowchart LR
 ## 相关页面
 
 - [[wiki/syntheses/product/open-design-implementation-investigation|OpenDesign 实现调研]]
-
-## 来源指针
-
-- [Introducing Claude Design by Anthropic Labs](https://www.anthropic.com/news/claude-design-anthropic-labs)
-- [Get started with Claude Design](https://support.claude.com/en/articles/14604416-get-started-with-claude-design)
-- [Set up your design system in Claude Design](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)
-- [Claude Design admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/14604406-claude-design-admin-guide-for-team-and-enterprise-plans)
-- [Claude Design subscription usage and pricing](https://support.claude.com/en/articles/14667344-claude-design-subscription-usage-and-pricing)
-- [[wiki/syntheses/product/open-design-implementation-investigation|OpenDesign 实现调研]]

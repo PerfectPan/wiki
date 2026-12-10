@@ -186,8 +186,3 @@ Agent 循环由模型生成任务和工具任务组成。输入受理后先保�
 - [[wiki/topics/ai/agent-harness|Agent Harness]]
 - [[wiki/syntheses/ai/agent-harness-runtime-architecture|Agent Harness 运行时架构与演进]]
 - [[wiki/syntheses/ai/agent-loop-control-boundaries|Agent 循环工作流的控制边界]]
-
-## 来源指针
-
-- [[raw/sources/agentscope-durable.md|访问元信息与验证限制]]
-- [Durable Agent 详解：如何让 Agent 在云端长期稳定运行](https://mp.weixin.qq.com/s/z8JHkCyOVVKrXpKH-vy6tw)（刘军；访问 2026-11-04 Asia/Shanghai）

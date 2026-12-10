@@ -52,8 +52,7 @@ source_refs:
 - 依赖主观体验的需求（如动画是否自然舒适、系统是否符合预期）难以写成无歧义的数学公式。
 - 模型在形式化目标时可能出现“偷偷弱化定理条件再将其证出”的偏差，因此仍需要可执行的软件测试来反向校验形式化定义是否符合原意。
 
-## 相关页面与来源
+## 相关页面
 
 - [[wiki/topics/architecture/software-engineering|软件工程]]
 - [[wiki/topics/languages/lambda-calculus|Lambda 演算]]
-- [nju-se-software-quality-2.md](raw/sources/nju-se-software-quality-2.md)

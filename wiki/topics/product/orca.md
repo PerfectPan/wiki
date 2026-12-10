@@ -19,6 +19,7 @@ source_refs:
   - https://www.onorca.dev/docs/remote-servers
   - https://www.onorca.dev/docs/telemetry
   - https://github.com/stablyai/orca
+  - https://www.onorca.dev/enterprise
 ---
 
 # Orca
@@ -73,12 +74,3 @@ Orca 有 Enterprise 页面、团队 rollout、已批准的 Agent/集成和组织
 
 - [[wiki/topics/product/raft|Raft]]
 - [[wiki/comparisons/product/raft-vs-orca|Raft vs Orca：多 Agent 协作与本地执行]]
-
-## 来源指针
-
-- [Orca Docs](https://www.onorca.dev/docs)
-- [Supported agents](https://www.onorca.dev/docs/agents/supported)
-- [Orca Remote Servers](https://www.onorca.dev/docs/remote-servers)
-- [Orca Enterprise](https://www.onorca.dev/enterprise)
-- [Orca Privacy & Telemetry](https://www.onorca.dev/docs/telemetry)
-- [stablyai/orca](https://github.com/stablyai/orca)

@@ -15,6 +15,7 @@ tags:
 source_refs:
   - raw/sources/2026-09-01-details-that-make-interfaces-feel-better.md
   - https://jakub.kr/writing/details-that-make-interfaces-feel-better
+  - https://github.com/jakubkrehel/make-interfaces-feel-better
 ---
 
 # 界面质感细节
@@ -69,9 +70,3 @@ Jakub Krehel（design engineer）的界面打磨清单，核心论点：**好界
 - [[ui-element-naming]] —— 元素层面的语言
 - [[print-editorial-design-terms]] —— 印刷侧的同类「精确词汇表」
 - [[ai-assisted-design-quality-boundary]] —— AI 生成设计的质量判断
-
-## 来源指针
-
-- `raw/sources/2026-09-01-details-that-make-interfaces-feel-better.md`（全文转录）
-- https://jakub.kr/writing/details-that-make-interfaces-feel-better
-- skill: https://github.com/jakubkrehel/make-interfaces-feel-better

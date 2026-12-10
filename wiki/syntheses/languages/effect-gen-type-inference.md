@@ -132,9 +132,3 @@ class Ask<A> {
 - **失败分支要写 `return yield*`。** `yield* Effect.fail(…)` 的类型是 `never`，但控制流分析不会因此认为后面的代码不可达。不写 `return` 时，后续 `user.name` 报 `'user' is possibly 'undefined'`。
 - **对外导出的函数写返回类型。** 推导出的 E、R 与预期不符时，错误会报在这个函数上，而不是在远处的调用方。
 - **`next` 不做类型检查。** `EffectIterator.next` 接受 `any`，类型能对上是因为 fiber 送回的一定是执行该 Effect 得到的 A。业务代码不要手动驱动 Effect 的迭代器，运行一律通过 `Effect.runPromise`、`ManagedRuntime` 等入口。
-
-## 来源指针
-
-- `raw/sources/effect-ts.md`：`Effect.d.ts`、`Context.d.ts` 的类型定义位置，编译器打印的逐行类型，函数写法与类写法的对比结果，少写 `*` 与失败分支的实测
-- `raw/sources/javascript-generators.md`：生成器类型参数的推导规则与 `Ask<A>` 实验
-- [MDN · yield*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/yield*)

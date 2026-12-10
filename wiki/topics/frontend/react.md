@@ -107,7 +107,3 @@ source_refs:
 	- SSR / RSC 支持（zustand 无法支持，jotai 可以）
 	- 解决 tearing 问题 vs 支持并发渲染
 - [[suspense]]
-
-## Source Pointers
-
-- `raw/sources/react.md`

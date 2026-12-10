@@ -77,12 +77,8 @@ flowchart LR
 2. **私钥泄露即身份沦陷**：私钥一旦被导出，攻击者即可伪造合法签名或解密历史密文（若未启用前向保密）。浏览器端可通过 Web Crypto API 的 `extractable: false` 降低明文导出风险，原生客户端可借助 Keychain、Keystore 或硬件安全区（TEE / Secure Enclave）保管私钥。
 3. **计算开销高于对称算法**：每次非对称签名或验签的 CPU 成本明显高于 HMAC/AES，高频链路需要评估网关验签开销与请求头体积。
 
-## 来源与相关页面
+## 相关页面
 
-- RFC 8017（PKCS #1: RSA Cryptography Specifications Version 2.2）：https://www.rfc-editor.org/rfc/rfc8017
-- RFC 8446（The Transport Layer Security (TLS) Protocol Version 1.3）：https://www.rfc-editor.org/rfc/rfc8446
-- RFC 7515（JSON Web Signature (JWS)）：https://www.rfc-editor.org/rfc/rfc7515
-- NIST FIPS 186-5（Digital Signature Standard）：https://csrc.nist.gov/pubs/fips/186-5/final
 - [[wiki/topics/systems/https-and-tls|HTTPS、TLS 1.3 与 SSL 证书]]
 - [[wiki/topics/architecture/jwt|JWT]]
 - [[wiki/topics/architecture/dpop|DPoP]]

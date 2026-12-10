@@ -17,6 +17,7 @@ source_refs:
   - https://apps.extensions.modelcontextprotocol.io/
   - https://a2ui.org/
   - https://json-render.dev/docs/catalog
+  - https://github.com/vercel-labs/json-render/releases/tag/v0.21.0
 ---
 
 # 生成式 UI 的社区演进与工程边界
@@ -89,11 +90,3 @@ A2UI 稳定版已有动作事件，候选版又在扩展双向函数调用；不
 - [[wiki/topics/ai/mcp|MCP]]
 - [[wiki/syntheses/frontend/same-origin-iframe-sandbox-design|同源 iframe 沙箱设计]]
 - [[wiki/syntheses/frontend/interactive-ui-accessibility-baseline|交互式 UI 的可访问性基线]]
-
-## 来源指针
-
-- [[raw/sources/generative-ui-community-evolution|社区版本、规范位置与证据对照表]]
-- [[raw/sources/michael-liv-claude-generative-ui|原文与复现项目的证据记录]]
-- [MCP Apps 规范与 SDK](https://apps.extensions.modelcontextprotocol.io/)
-- [A2UI 规范版本](https://a2ui.org/)
-- [json-render v0.21.0](https://github.com/vercel-labs/json-render/releases/tag/v0.21.0)

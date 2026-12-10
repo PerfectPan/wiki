@@ -315,9 +315,3 @@ Plugin extends { $InferServerPlugin?: infer SP }   // $InferServerPlugin 标了 
 ## 相关页面
 
 - [[typescript]]
-
-## 来源指针
-
-- Better Auth v1.6.23: `plugins/additional-fields/client.mjs`（运行时代码 4 行）、`client.d.mts`（类型声明 100 行）、`client/types.d.mts`（`InferUserFromClient`）、`types/helper.d.mts`（`UnionToIntersection` 等）
-- `@tanstack/start-client-core`: `createServerFn.d.ts`（`ServerFnBuilder`、`ServerFnWithTypes`）、`createMiddleware.d.ts`（`IntersectAllValidatorInputs`）
-- `@tanstack/router-core`: `link.d.ts`（`ParsePathParams`）、`route.d.ts`（`RouteTypes`）、`routeInfo.d.ts`（`RouteById`）

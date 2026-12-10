@@ -14,6 +14,7 @@ tags:
 source_refs:
   - raw/sources/sandbox.md
   - wiki/syntheses/systems/container-resource-isolation-oversubscription.md
+  - https://docs.microsandbox.dev/
 ---
 
 # Sandbox
@@ -43,7 +44,3 @@ source_refs:
 - [[wiki/syntheses/systems/serverless-app-layering-isolation|Serverless 应用分层与隔离]]
 - [[wiki/comparisons/ai/cloudflare-computer-vs-layerfs-vs-space|Agent 工作区方案对比：Cloudflare Computer vs LayerFS vs Perplexity SPACE]]
 - [[wiki/comparisons/frontend/javascript-sandbox-approaches|JavaScript 沙箱方案对比]]
-
-## 来源指针
-
-- MicroSandbox 文档：https://docs.microsandbox.dev/

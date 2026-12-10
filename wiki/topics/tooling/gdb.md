@@ -31,7 +31,3 @@ source_refs:
 	- https://sourceware.org/gdb/onlinedocs/gdb/Python.html#Python
 	- https://www.gdbgui.com/
 	- https://wizardforcel.gitbooks.io/100-gdb-tips/content/print-STL-container.html
-
-## Source Pointers
-
-- `raw/sources/gdb.md`

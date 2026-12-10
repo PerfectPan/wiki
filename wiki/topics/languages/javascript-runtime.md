@@ -21,7 +21,3 @@ source_refs:
 - 社区的一些实现：
 	- https://tryandromeda.dev/
 -
-
-## Source Pointers
-
-- `raw/sources/javascript-runtime.md`

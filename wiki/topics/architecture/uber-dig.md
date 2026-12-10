@@ -164,8 +164,3 @@ Go 语言在编译为可执行文件后，其二进制运行时中依然完整�
 - [[wiki/topics/architecture/dependency-injection|Dependency Injection]]：依赖注入的核心概念、实现方式与在应用组装根中的核心落地准则。
 - [[wiki/syntheses/architecture/ddd-bounded-context-and-aggregate|限界上下文、聚合与仓储]]：系统解析限界上下文语义边界、聚合一致性边界、facade 暴露机制以及仓储解耦。
 - [[wiki/syntheses/architecture/ddd-implementation-approaches|DDD 的实现方式与取舍]]：全面梳理 DDD 在工程落地中的四种做法、仓储一致性约定、前后端模型共用与 Effect 定位。
-
-## Source Pointers
-
-- uber-go/dig 官方文档: https://pkg.go.dev/go.uber.org/dig （涵盖 `As`、`Name`、`Group`、`Scope`、`Export`）
-- Effect 官方文档（Context / Layer / 依赖注入）: https://effect.website/docs/requirements-management/services/ 与 https://effect.website/docs/requirements-management/layers/

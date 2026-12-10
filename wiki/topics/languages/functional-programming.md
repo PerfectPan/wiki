@@ -20,7 +20,3 @@ source_refs:
 	- **Traversal 允许同时访问和更新多个字段**。
 - [[algebraic-effects]]
 -
-
-## Source Pointers
-
-- `raw/sources/functional-programming.md`

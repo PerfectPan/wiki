@@ -36,7 +36,3 @@ source_refs:
 - ShadowRealm 是运行在同一进程的，挂在全局上的一个对象，跨进程可以走 web worker，同一进程会比 iframe 轻量
 - Compartment 相较于 ShadowRealm 可控制的会更多（模块依赖图，解析 specifier 可以自定义 hook），全局实例对象（Array，Function，Object，etc...）的 prototype 是共享的，实例还是隔离的，ShadowRealm 是隔离的，创建会比 ShadowRealm 更轻量一些
 	- 和 lockdown 提案一起使用，防止原型链污染
-
-## Source Pointers
-
-- `raw/sources/secure-ecmascript.md`

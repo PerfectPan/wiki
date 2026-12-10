@@ -79,8 +79,3 @@ source_refs:
 - RSC 和打包器强耦合：服务端渲染时客户端组件要变成模块引用（见上面的 `M1`），客户端要能按引用加载对应 chunk。这需要构建时把 `'use client'` 模块拆出来并生成模块映射，所以 RSC 实现依赖具体的打包器集成，例如 `react-server-dom-webpack`、`@vitejs/plugin-rsc`。
 - 和 Astro islands 对比：Astro 在服务端把页面渲染成 HTML，只有标记了 `client:*` 的组件作为 island 在浏览器 hydrate，其余部分不发 JS；它不传类似 RSC 的组件树协议，交互后的服务端更新也不在这套机制里。
 - 交互后的更新：React 只做「解码 payload 成元素值 → `setState` 替换 → reconcile」，没有局部合并 payload 的 API。框架差别在替换粒度，见 [[wiki/syntheses/frontend/rsc-update-path-next-vs-tanstack|RSC 交互后的更新链路]]。
-
-## Source Pointers
-
-- `raw/sources/rsc.md`
-- `raw/sources/rsc-update-path-local-demos.md`

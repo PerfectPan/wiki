@@ -26,7 +26,3 @@ source_refs:
   // Windows 上隐藏菜单栏
   this.browserWindow.setMenu(null);
   ```
-
-## Source Pointers
-
-- `raw/sources/electron.md`

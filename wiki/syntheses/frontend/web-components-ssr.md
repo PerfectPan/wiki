@@ -45,7 +45,7 @@ Web Components 能不能像普通 SSR 框架那样先在服务端产出 HTML？�
 - 这页还没有覆盖 hydration、事件恢复以及不同 Web Components 实现库的差异。
 - 如果后续仓库里积累了更多例子，可以继续拆成 topic，例如专门记录 Lit 的 SSR 路线。
 
-## 来源指针
+## 相关页面
 
 - [[wiki/topics/frontend/lit|Lit]]
 - [[wiki/topics/frontend/ssr|SSR]]

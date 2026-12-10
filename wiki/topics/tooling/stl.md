@@ -20,7 +20,3 @@ source_refs:
 	  geneSet[node].merge(geneSet[child]); // 一定是从小的并到大的
 	  ```
 -
-
-## Source Pointers
-
-- `raw/sources/stl.md`

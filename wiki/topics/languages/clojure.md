@@ -659,7 +659,3 @@ source_refs:
 
   ```
 -
-
-## Source Pointers
-
-- `raw/sources/clojure.md`

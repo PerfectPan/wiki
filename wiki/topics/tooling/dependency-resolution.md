@@ -35,8 +35,3 @@ source_refs:
 - [[algorithm]]
 - [[yarn]]
 - [[monorepo]]
-
-## 来源指针
-
-- [Dependency Resolution Made Simple](https://borretti.me/article/dependency-resolution-made-simple)
-- [Dart pub solver](https://github.com/dart-lang/pub/blob/master/doc/solver.md)

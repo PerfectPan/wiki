@@ -15,6 +15,8 @@ tags:
 source_refs:
   - wiki/topics/systems/sandbox.md
   - wiki/syntheses/systems/serverless-app-layering-isolation.md
+  - https://docs.kernel.org/admin-guide/cgroup-v2.html
+  - https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
 ---
 
 # 容器资源隔离与超卖机制
@@ -104,8 +106,3 @@ source_refs:
 - [[wiki/topics/systems/sandbox|Sandbox]]
 - [[wiki/syntheses/systems/serverless-app-layering-isolation|Serverless 应用分层与隔离]]
 - [[wiki/comparisons/systems/thread-isolation-vs-process-isolation|线程级隔离 vs 进程级隔离]]
-
-## 来源指针
-
-- cgroups 官方文档：https://docs.kernel.org/admin-guide/cgroup-v2.html
-- Kubernetes 资源管理：https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/

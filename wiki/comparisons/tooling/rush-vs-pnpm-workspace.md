@@ -22,6 +22,10 @@ source_refs:
   - https://github.com/wso2/agent-manager/pull/1555
   - https://github.com/dependabot/dependabot-core/issues/2270
   - https://github.com/dependabot/dependabot-core/issues/16397
+  - https://github.com/microsoft/rushstack/issues/5863
+  - https://github.com/renovatebot/renovate/issues/3681
+  - https://2024.stateofjs.com/en-US/libraries/monorepo_tools/
+  - https://2025.stateofjs.com/en-US/other-tools/
 ---
 # Rush vs pnpm workspace
 
@@ -112,12 +116,3 @@ pnpm 正在从包管理器扩展成覆盖整个 workspace 的工具链（以 pnp
 - [[wiki/topics/tooling/monorepo|Monorepo]]
 - [[wiki/topics/tooling/dependency-resolution|Dependency Resolution]]
 - [[wiki/topics/tooling/npm-trusted-publishers|npm Trusted Publishers]]
-
-## 来源指针
-
-- 版本快照、逐项证据、迁移案例、下载量和本地实测记录：[[raw/sources/rush-vs-pnpm-workspace]]
-- [Rush 首页](https://rushjs.io/)、[rushstack#4011](https://github.com/microsoft/rushstack/issues/4011)、[RFC #5863](https://github.com/microsoft/rushstack/issues/5863)
-- [pnpm workspaces](https://pnpm.io/workspaces)、[pnpm versioning](https://pnpm.io/versioning)、pnpm v11.13.0 / v11.25.0 / v12.4.0 / v12.12.0 release notes
-- [dependabot-core#2270](https://github.com/dependabot/dependabot-core/issues/2270)、[dependabot-core#16397](https://github.com/dependabot/dependabot-core/issues/16397)、[renovate#3681](https://github.com/renovatebot/renovate/issues/3681)
-- [State of JS 2024 monorepo tools](https://2024.stateofjs.com/en-US/libraries/monorepo_tools/)、[State of JS 2025 other tools](https://2025.stateofjs.com/en-US/other-tools/)
-- 安装布局图由生图工具绘制，内容依据 rushjs.io 的 `useWorkspaces` 说明和上述 raw 记录，不是官方图。

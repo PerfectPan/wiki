@@ -114,7 +114,7 @@ fetched: 2026-08-18
 `raw/sources/` 的素材提升到 `wiki/` 时：
 
 1. 补充正式 frontmatter（title、type、category、created、tags、source_refs）
-2. 整理内容结构（摘要、关键点、相关页面、来源指针）
+2. 整理内容结构（摘要、关键点、相关页面；来源统一写入 frontmatter `source_refs`，不在正文另设 `## 来源指针` 小节）
 3. `source_refs` 指向 `raw/sources/` 里的素材
 4. 更新 `index.md` 导航
 

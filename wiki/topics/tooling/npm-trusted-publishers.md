@@ -32,7 +32,3 @@ source_refs:
 
 - [[npm-package-publishing-practices]]
 - [[frontend-dependency-management-strategy]]
-
-## 来源指针
-
-- [npm Trusted Publishers](https://docs.npmjs.com/trusted-publishers)

@@ -26,6 +26,9 @@ source_refs:
   - wiki/comparisons/frontend/overlayscrollbars-vs-simplebar-vs-perfect-scrollbar.md
   - https://www.rareui.com/
   - https://transitions.dev/
+  - https://github.com/JaceThings/Lisse/wiki
+  - https://github.com/JaceThings/Lisse/wiki/Limitations
+  - https://modern-css.com/centering-elements-without-the-transform-hack/
 ---
 
 # Awesome Component Libraries
@@ -67,22 +70,8 @@ source_refs:
 
 ## 相关页面
 
-- [[wiki/topics/frontend/animejs|Anime.js]] —— 与 Motion 的接口关系。
+- [[wiki/topics/frontend/animejs|Anime.js]] —— 与 Motion 的接口关系及接入依据。
 - [[wiki/syntheses/frontend/shadcn-registry-component-distribution|shadcn Registry 组件分发模式]] —— 本索引多数条目依赖的分发机制
 - [[wiki/topics/frontend/transitions-dev|Transitions.dev]]
 - [[wiki/topics/design/interface-polish-details|界面质感细节]] —— 动效组的「可抄成品」入口
-
-## 来源指针
-
-- [Anime.js](https://animejs.com/)、[[wiki/topics/frontend/animejs|接口与接入依据]]。
-- [Its Hover](https://www.itshover.com/icons)、[[raw/sources/its-hover|组件与许可核查]]。
-- [Lisse](https://corne.rs/)：[文档](https://github.com/JaceThings/Lisse/wiki)、[使用限制](https://github.com/JaceThings/Lisse/wiki/Limitations)。
-- [Modern CSS](https://modern-css.com/)：[居中示例](https://modern-css.com/centering-elements-without-the-transform-hack/)。
-
-- `raw/sources/2026-09-09-rare-ui.md`（Rare UI 合并素材：官网首页 / 组件列表 / GitHub 元信息 / 两个组件页抽查）
-- `raw/sources/2026-07-26-transitions-dev.md`
-- `raw/sources/2026-05-08-custom-scrollbar-library-source-review.md`
-- https://www.rareui.com/
-- https://transitions.dev/
-- [[wiki/syntheses/frontend/shadcn-registry-component-distribution|shadcn Registry 组件分发模式]]
 - [[wiki/comparisons/frontend/overlayscrollbars-vs-simplebar-vs-perfect-scrollbar|自定义滚动条库选型]]

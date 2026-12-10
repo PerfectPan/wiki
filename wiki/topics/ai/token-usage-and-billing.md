@@ -24,6 +24,11 @@ source_refs:
   - raw/sources/claude-prompt-caching-pricing.md
   - https://code.claude.com/docs/en/prompt-caching
   - https://platform.claude.com/docs/en/about-claude/pricing
+  - https://www.respan.ai/articles/claude-prompt-caching
+  - https://code.claude.com/docs/en/model-config
+  - https://code.claude.com/docs/en/settings-reference
+  - https://www.turboai.dev/blog/claude-code-idle-compaction-guide
+  - https://zenn.dev/zozotech/articles/1a26d1775c06f7
 ---
 # Token 与计费统计标准
 
@@ -181,15 +186,3 @@ idle compaction 挂在自动压缩体系下面，开关和阈值分三层，不�
 - [[code-agent]]
 - [[llm-101]]
 - [[chat-completions-vs-messages-vs-responses]]
-
-## 来源指针
-
-- `raw/sources/2026-08-03-llm-101-conversation.md`
-- `raw/sources/claude-code-multi-agent-token-audit.md`（多 agent 任务的账单拆分与 transcript 统计）
-- `raw/sources/claude-code-prompt-caching-docs.md`（[How Claude Code uses prompt caching](https://code.claude.com/docs/en/prompt-caching)：compact 请求结构、缓存分层、TTL 桶）
-- `raw/sources/claude-code-model-config-docs.md`（[Model configuration](https://code.claude.com/docs/en/model-config)：auto-compact window 的设置入口、优先级与默认阈值）
-- `raw/sources/claude-code-settings-reference.md`（[All settings](https://code.claude.com/docs/en/settings-reference)：`autoCompactEnabled`、`autoCompactWindow`、`idleCompaction` 的定义）
-- `raw/sources/claude-code-idle-compaction.md`（[idle compaction 指南](https://www.turboai.dev/blog/claude-code-idle-compaction-guide)：触发条件表与版本时间线）
-- `raw/sources/claude-code-autocompact-settings.md`（[Zenn：自動コンパクト設定整理](https://zenn.dev/zozotech/articles/1a26d1775c06f7)：设置入口的单位差异与实测）
-- `raw/sources/claude-prompt-caching-pricing.md`（[Respan：缓存定价与 TTL](https://www.respan.ai/articles/claude-prompt-caching)）
-- [Claude 价格](https://platform.claude.com/docs/en/about-claude/pricing)

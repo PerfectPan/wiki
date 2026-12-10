@@ -58,7 +58,3 @@ source_refs:
 	      }
 	  };
 	  ```
-
-## Source Pointers
-
-- `raw/sources/monotonic-stack.md`

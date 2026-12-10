@@ -193,14 +193,6 @@ flowchart LR
 - [[wiki/topics/ai/botmux|Botmux：在飞书中使用本地 Coding CLI]]
 - [[wiki/syntheses/architecture/machine-identity-and-agent-provisioning|机器身份与 Agent 节点自举授权范式]]
 
-## 来源指针
-
-- [[raw/sources/building-always-on-agents|Anthropic《Building always-on agents》核查记录]]
-- [[raw/sources/deepseek-superagent|DeepSeek《Exploring Super-agent Design》与 dsh-superagent-prototype 核查记录]]
-- [Anthropic: Building always-on agents][always-on]（William Hu，2026-11-13）
-- [DeepSeek Harness: Exploring Super-agent Design: Towards a More Autonomous Agent System][dsh-article]（Yujia Qiao 等，2026-11-01）
-- [deepseek-ai/dsh-superagent-prototype][dsh-readme]（固定提交 `8c32a9dc5d72c033816c6a8110b37f40cf94fba4`）：[000 Philosophy][dsh-phil]、[001 Domain model][dsh-domain]、[002 Authorization][dsh-auth]、[003 Execution][dsh-exec]、[007 Architecture][dsh-arch]
-
 [always-on]: https://claude.com/resources/articles/building-always-on-agents
 [dsh-article]: https://x.com/DeepSeekHarness/status/2116857257245987236
 [dsh-readme]: https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/README.md

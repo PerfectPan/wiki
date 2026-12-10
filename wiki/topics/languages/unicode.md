@@ -136,7 +136,3 @@ source_refs:
 
 		  ```
 -
-
-## Source Pointers
-
-- `raw/sources/unicode.md`

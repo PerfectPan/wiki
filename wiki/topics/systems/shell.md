@@ -77,7 +77,3 @@ Shell 是命令解释器和脚本语言，可以交互执行，也可以读取�
 		  done
 		  echo $SOURCE
 		  ```
-
-## Source Pointers
-
-- `raw/sources/shell.md`

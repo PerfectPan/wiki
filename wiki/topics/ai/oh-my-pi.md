@@ -43,9 +43,3 @@ omp 是一个终端 coding agent。本页主要记录它的 TTSR（Time-Travelin
 - [[wiki/comparisons/ai/agent-output-checks|Agent 输出检查：TTSR、权限规则与 PreToolUse hooks]]
 - [[agent-harness]]
 - [[code-agent]]
-
-## 来源指针
-
-- [[raw/sources/2026-09-25-ttsr|TTSR 文档存档]]
-- [TTSR 官方文档](https://omp.sh/docs/ttsr)
-- [oh-my-pi 仓库](https://github.com/can1357/oh-my-pi)

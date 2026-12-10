@@ -152,7 +152,3 @@ source_refs:
 - 还支持面向切面编程（AOP）的装饰器，这个跟 DI 关系应该不是很大（？），就是类似函数的执行前，执行后，报错等时期的执行的函数，以后再研究
 - TODO 输出 dependency graph
 - TODO 为什么要再写一个 DI 框架？
-
-## Source Pointers
-
-- `raw/sources/opensumi-di.md`

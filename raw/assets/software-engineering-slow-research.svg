@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 540" width="1080" height="540" role="img">
+  <defs>
+    <pattern id="dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.05" fill="#e6dfd3"/>
+    </pattern>
+  </defs>
+  <rect x="4" y="4" width="1072" height="532" rx="18" fill="#fdfbf7" stroke="#ded7ca" stroke-width="1.6"/>
+  <rect x="12" y="12" width="1056" height="516" rx="14" fill="url(#dot-grid)"/>
+  <path d="M 36.0 52.6 Q 266.0 48.9 496.0 52.0" fill="none" stroke="#ddd6fe" stroke-width="11.0" stroke-linecap="round" opacity="0.65"/>
+  <text x="36.0" y="52.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="22" font-weight="700" fill="#222933" text-anchor="start">学术群体智能：分布式思考链与快/慢反馈分叉</text>
+  <text x="36.0" y="76.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="13" font-weight="400" fill="#5c6673" text-anchor="start">依据 NJU《生成式软件工程》第 16 讲 Slide 12–17（蒋炎岩，2026-12-08）</text>
+  <rect x="39.5" y="102.0" width="1008.0" height="186.0" rx="12.0" fill="#000000" opacity="0.045"/>
+  <rect x="38.2" y="100.2" width="1007.1" height="185.1" rx="12.0" fill="#e9f2fd" opacity="0.55"/>
+  <path d="M 47.8 97.2 Q 539.6 98.0 1031.3 98.2 Q 1043.6 97.9 1043.7 109.8 Q 1043.3 191.2 1043.3 272.7 Q 1043.5 283.8 1032.3 284.0 Q 540.2 284.9 48.1 283.5 Q 36.1 283.6 36.1 272.4 Q 34.7 190.9 35.5 109.4 Q 35.5 98.6 47.8 97.2" fill="none" stroke="#2d6cb5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1.00"/>
+  <path d="M 48.6 98.2 Q 540.4 97.3 1032.1 98.8 Q 1044.0 97.6 1043.1 110.7 Q 1042.7 191.1 1044.8 271.5 Q 1043.8 283.9 1032.6 283.6 Q 540.5 282.6 48.4 283.4 Q 36.6 283.5 35.3 273.2 Q 36.0 191.3 35.3 109.4 Q 36.6 98.4 48.6 98.2" fill="none" stroke="#2d6cb5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="56.0" y="126.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="15" font-weight="700" fill="#1c4a80" text-anchor="start">理想循环：全人类一起维护的“分布式思考链”</text>
+  <rect x="61.5" y="150.0" width="280.0" height="112.0" rx="12.0" fill="#000000" opacity="0.045"/>
+  <rect x="60.2" y="148.2" width="279.1" height="111.1" rx="12.0" fill="#ffffff" opacity="1.00"/>
+  <path d="M 70.7 146.8 Q 198.5 147.3 326.3 146.1 Q 337.7 145.9 338.1 157.6 Q 338.5 201.8 338.7 245.9 Q 337.7 258.0 326.4 257.5 Q 197.8 257.2 69.3 258.1 Q 58.4 257.5 58.8 245.9 Q 57.0 201.9 57.6 157.8 Q 57.9 146.3 70.7 146.8" fill="none" stroke="#2d6cb5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1.00"/>
+  <path d="M 70.7 147.0 Q 198.3 145.6 325.8 145.1 Q 337.9 145.8 338.0 158.6 Q 336.9 202.5 337.9 246.4 Q 337.9 258.1 325.9 258.1 Q 198.5 257.6 71.0 257.7 Q 58.0 257.6 58.1 246.0 Q 59.1 202.5 59.1 159.0 Q 58.2 145.4 70.7 147.0" fill="none" stroke="#2d6cb5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="198.0" y="174.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="14" font-weight="700" fill="#1c4a80" text-anchor="middle">① 产业实践长出真问题</text>
+  <text x="76.0" y="198.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12" font-weight="400" fill="#222933" text-anchor="start">• 从业者在一线遇到具体故障与瓶颈</text>
+  <text x="76.0" y="217.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12" font-weight="400" fill="#222933" text-anchor="start">• 例：GDB 4.16→4.17 改 17.8 万行，</text>
+  <text x="76.0" y="236.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12" font-weight="400" fill="#222933" text-anchor="start">  DDD 传参失效如何快速定位？</text>
+  <path d="M 341.7 200.3 Q 369.6 200.1 396.0 200.0" fill="none" stroke="#2d6cb5" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M 341.2 200.1 Q 368.0 199.2 396.0 200.0" fill="none" stroke="#2d6cb5" stroke-width="1.4" stroke-linecap="round" opacity="0.48"/>
+  <path d="M 388.7 205.3 L 396.0 200.0 L 388.7 194.7" fill="none" stroke="#2d6cb5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="403.5" y="150.0" width="286.0" height="112.0" rx="12.0" fill="#000000" opacity="0.045"/>
+  <rect x="402.2" y="148.2" width="285.1" height="111.1" rx="12.0" fill="#ffffff" opacity="1.00"/>
+  <path d="M 411.6 146.2 Q 542.6 144.6 673.7 145.4 Q 685.6 146.6 686.0 158.4 Q 686.0 202.4 685.6 246.5 Q 686.4 258.5 673.2 258.0 Q 542.2 257.3 411.2 258.4 Q 400.2 258.0 399.5 246.7 Q 400.2 202.3 400.5 157.8 Q 399.8 145.9 411.6 146.2" fill="none" stroke="#6d48b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1.00"/>
+  <path d="M 413.2 146.5 Q 543.6 146.2 674.0 145.8 Q 685.7 145.5 685.8 157.9 Q 686.3 202.1 686.4 246.3 Q 685.7 258.1 674.6 258.7 Q 542.9 259.3 411.2 258.6 Q 400.4 257.6 400.2 245.9 Q 399.1 202.5 400.7 159.2 Q 400.1 145.6 413.2 146.5" fill="none" stroke="#6d48b8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="543.0" y="174.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="14" font-weight="700" fill="#4c2f87" text-anchor="middle">② 学术提炼方法、工具与思想</text>
+  <text x="418.0" y="198.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12" font-weight="400" fill="#222933" text-anchor="start">• Delta Debugging（ESEC/FSE '99）：</text>
+  <text x="418.0" y="217.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12" font-weight="400" fill="#222933" text-anchor="start">  自动二分缩减锁定唯一故障行</text>
+  <text x="418.0" y="236.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12" font-weight="400" fill="#222933" text-anchor="start">• ICSE 经典：Parnas / Inscape / Randoop</text>
+  <path d="M 689.5 199.6 Q 717.0 200.0 744.0 200.0" fill="none" stroke="#6d48b8" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M 689.5 199.2 Q 717.1 199.3 744.0 200.0" fill="none" stroke="#6d48b8" stroke-width="1.4" stroke-linecap="round" opacity="0.48"/>
+  <path d="M 736.7 205.3 L 744.0 200.0 L 736.7 194.7" fill="none" stroke="#6d48b8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="751.5" y="150.0" width="274.0" height="112.0" rx="12.0" fill="#000000" opacity="0.045"/>
+  <rect x="750.2" y="148.2" width="273.1" height="111.1" rx="12.0" fill="#ffffff" opacity="1.00"/>
+  <path d="M 759.6 146.7 Q 885.2 146.2 1010.8 145.2 Q 1022.4 145.9 1022.6 158.3 Q 1021.3 202.3 1022.8 246.3 Q 1021.6 258.1 1009.7 258.1 Q 884.9 257.5 760.1 258.4 Q 748.4 258.0 748.0 246.1 Q 746.9 202.2 748.6 158.3 Q 747.9 146.2 759.6 146.7" fill="none" stroke="#1f7a74" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1.00"/>
+  <path d="M 760.8 146.4 Q 884.9 145.3 1009.0 146.6 Q 1021.7 145.7 1022.3 158.6 Q 1022.4 202.9 1022.0 247.1 Q 1022.3 258.5 1010.1 258.0 Q 885.6 257.7 761.1 258.2 Q 748.4 258.2 748.5 246.5 Q 746.9 202.5 748.9 158.6 Q 748.2 146.6 760.8 146.4" fill="none" stroke="#1f7a74" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="885.0" y="174.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="14" font-weight="700" fill="#155450" text-anchor="middle">③ 论文/博客注入他人上下文</text>
+  <text x="766.0" y="198.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12" font-weight="400" fill="#222933" text-anchor="start">• 好论文能压成推文或短博客启发同行</text>
+  <text x="766.0" y="217.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12" font-weight="400" fill="#222933" text-anchor="start">• injected context ↔ context injection</text>
+  <text x="766.0" y="236.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12" font-weight="400" fill="#222933" text-anchor="start">• 48 届 ICSE 3,621 标题里问题反复重现</text>
+  <path d="M 879.4 144.4 Q 544.8 120.2 210.0 144.0" fill="none" stroke="#1f7a74" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="7 5"/>
+  <path d="M 216.1 138.8 L 210.0 144.0 L 216.8 148.2" fill="none" stroke="#1f7a74" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="545.0" y="116.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="11.5" font-weight="600" fill="#155450" text-anchor="middle">启发下一代实践者继续造新软件、提出新问题</text>
+  <path d="M 239.4 286.4 Q 217.8 305.5 195.0 326.0" fill="none" stroke="#2f855a" stroke-width="2.0" stroke-linecap="round"/>
+  <path d="M 239.9 286.7 Q 217.7 305.7 195.0 326.0" fill="none" stroke="#2f855a" stroke-width="1.3" stroke-linecap="round" opacity="0.48"/>
+  <path d="M 196.9 317.2 L 195.0 326.0 L 204.0 325.1" fill="none" stroke="#2f855a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 539.6 286.7 Q 539.2 306.8 540.0 326.0" fill="none" stroke="#c53b45" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="7 5"/>
+  <path d="M 534.7 318.7 L 540.0 326.0 L 545.3 318.7" fill="none" stroke="#c53b45" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 840.2 285.7 Q 862.1 306.0 885.0 326.0" fill="none" stroke="#c47d17" stroke-width="2.0" stroke-linecap="round"/>
+  <path d="M 840.5 285.5 Q 861.8 307.0 885.0 326.0" fill="none" stroke="#c47d17" stroke-width="1.3" stroke-linecap="round" opacity="0.48"/>
+  <path d="M 876.0 325.1 L 885.0 326.0 L 883.1 317.2" fill="none" stroke="#c47d17" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="39.5" y="334.0" width="316.0" height="182.0" rx="12.0" fill="#000000" opacity="0.045"/>
+  <rect x="38.2" y="332.2" width="315.1" height="181.1" rx="12.0" fill="#e6f5ea" opacity="1.00"/>
+  <path d="M 47.2 330.1 Q 193.9 330.4 340.6 329.7 Q 351.7 330.5 352.2 341.3 Q 353.1 420.9 351.3 500.6 Q 351.5 512.0 340.2 512.0 Q 193.9 512.3 47.7 512.5 Q 35.4 511.7 36.0 499.9 Q 34.9 420.7 36.4 341.6 Q 35.6 330.3 47.2 330.1" fill="none" stroke="#2f855a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1.00"/>
+  <path d="M 48.0 330.2 Q 194.6 329.9 341.2 329.6 Q 351.9 330.6 352.7 341.6 Q 351.5 420.5 352.0 499.3 Q 351.4 512.1 339.2 511.8 Q 193.6 512.9 47.9 511.9 Q 36.3 512.3 36.8 499.8 Q 36.2 420.6 35.0 341.4 Q 36.1 329.4 48.0 330.2" fill="none" stroke="#2f855a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="56.0" y="358.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="14.5" font-weight="700" fill="#1f5f3f" text-anchor="start">快反馈：开源项目（Slide 17）</text>
+  <text x="56.0" y="386.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="400" fill="#222933" text-anchor="start">• 例：unkernel.dev 把完整 Linux 放进</text>
+  <text x="56.0" y="408.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="400" fill="#222933" text-anchor="start">  浏览器 WebAssembly，打开即试用。</text>
+  <text x="56.0" y="430.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="400" fill="#222933" text-anchor="start">• 当天收到关注、贡献乃至商业机会。</text>
+  <text x="56.0" y="452.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="400" fill="#222933" text-anchor="start">• 能马上验证的想法更适合直接放进</text>
+  <text x="56.0" y="474.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="400" fill="#222933" text-anchor="start">  开源社区或产业一线落地。</text>
+  <rect x="385.5" y="334.0" width="316.0" height="182.0" rx="12.0" fill="#000000" opacity="0.045"/>
+  <rect x="384.2" y="332.2" width="315.1" height="181.1" rx="12.0" fill="#fde8e8" opacity="1.00"/>
+  <rect x="382.0" y="330.0" width="316.0" height="182.0" rx="12.0" fill="none" stroke="#c53b45" stroke-width="1.8" stroke-dasharray="7 5" stroke-linecap="round"/>
+  <text x="402.0" y="358.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="14.5" font-weight="700" fill="#92242c" text-anchor="start">异化风险：刷指标与权力金字塔</text>
+  <text x="402.0" y="386.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="400" fill="#222933" text-anchor="start">• 审稿人与 GPT 偏好什么就写什么，</text>
+  <text x="402.0" y="408.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="400" fill="#222933" text-anchor="start">  演变为 reward hacking（Slide 16）。</text>
+  <text x="402.0" y="430.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="400" fill="#222933" text-anchor="start">• 大家都抢容易量化出分数的短平快题。</text>
+  <text x="402.0" y="452.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="400" fill="#222933" text-anchor="start">• 讲者链《科研劝退信》警示经费驱动</text>
+  <text x="402.0" y="474.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="400" fill="#222933" text-anchor="start">  体系把“慢科研”逼成“快科研”。</text>
+  <rect x="731.5" y="334.0" width="316.0" height="182.0" rx="12.0" fill="#000000" opacity="0.045"/>
+  <rect x="730.2" y="332.2" width="315.1" height="181.1" rx="12.0" fill="#fef4dc" opacity="1.00"/>
+  <path d="M 740.6 330.8 Q 886.7 329.0 1032.8 329.2 Q 1044.3 330.1 1043.9 341.7 Q 1045.3 420.8 1044.1 500.0 Q 1043.6 512.0 1032.1 512.7 Q 885.7 513.2 739.4 511.7 Q 728.2 512.1 727.4 499.6 Q 729.3 420.7 727.9 341.7 Q 728.3 330.5 740.6 330.8" fill="none" stroke="#c47d17" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1.00"/>
+  <path d="M 740.3 329.3 Q 886.1 330.3 1032.0 330.0 Q 1044.5 329.7 1044.5 342.5 Q 1043.2 421.0 1044.3 499.5 Q 1043.5 512.5 1031.0 511.5 Q 885.7 511.5 740.3 511.9 Q 728.3 512.5 728.1 500.1 Q 729.0 421.6 728.5 343.2 Q 727.7 330.0 740.3 329.3" fill="none" stroke="#c47d17" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="748.0" y="358.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="14.5" font-weight="700" fill="#8a5308" text-anchor="start">讲者呼吁：把“慢科研”留给学术界</text>
+  <text x="748.0" y="386.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="400" fill="#222933" text-anchor="start">• 1999 年评审 Delta Debugging 时，很</text>
+  <text x="748.0" y="408.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="400" fill="#222933" text-anchor="start">  难预知它 10 年后获得影响力奖。</text>
+  <text x="748.0" y="430.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="400" fill="#222933" text-anchor="start">• 有些问题眼下等不到反馈，却可能让</text>
+  <text x="748.0" y="452.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="400" fill="#222933" text-anchor="start">  十年后的工程师换一种做事方式。</text>
+  <text x="748.0" y="474.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="400" fill="#222933" text-anchor="start">• 现实矛盾：评价看眼前，人也爱快反馈。</text>
+</svg>

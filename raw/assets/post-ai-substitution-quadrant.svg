@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 620" width="1040" height="620" role="img">
+  <defs>
+    <pattern id="dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.05" fill="#e6dfd3"/>
+    </pattern>
+  </defs>
+  <rect x="4" y="4" width="1032" height="612" rx="18" fill="#fdfbf7" stroke="#ded7ca" stroke-width="1.6"/>
+  <rect x="12" y="12" width="1016" height="596" rx="14" fill="url(#dot-grid)"/>
+  <path d="M 36.0 52.6 Q 226.0 49.5 416.0 52.0" fill="none" stroke="#bbf7d0" stroke-width="11.0" stroke-linecap="round" opacity="0.65"/>
+  <text x="36.0" y="52.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="22" font-weight="700" fill="#222933" text-anchor="start">AI 替代风险与人类稀缺性二维定位</text>
+  <text x="36.0" y="76.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="13" font-weight="400" fill="#5c6673" text-anchor="start">将原作者“屏幕脑力受挤压”诊断与反方“新稀缺性迁移”合在同一视图（本文综合定性示意，非统计预测）</text>
+  <rect x="120" y="118" width="425.0" height="210.0" fill="#e6f5ea" opacity="0.55"/>
+  <rect x="545.0" y="118" width="425.0" height="210.0" fill="#f2ecfc" opacity="0.50"/>
+  <rect x="120" y="328.0" width="425.0" height="210.0" fill="#f4f0e8" opacity="0.55"/>
+  <rect x="545.0" y="328.0" width="425.0" height="210.0" fill="#fde8e8" opacity="0.52"/>
+  <path d="M 128.3 118.4 Q 545.1 117.2 961.9 118.7 Q 969.7 118.1 969.6 125.7 Q 968.8 327.7 970.0 529.6 Q 970.1 538.6 962.1 538.5 Q 544.6 536.7 127.2 537.3 Q 120.3 538.4 120.4 529.2 Q 120.6 328.0 119.3 126.8 Q 120.1 118.0 128.3 118.4" fill="none" stroke="#222933" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1.00"/>
+  <path d="M 129.0 118.7 Q 545.9 118.3 962.7 118.0 Q 969.6 118.0 968.8 125.4 Q 969.8 328.0 971.0 530.6 Q 969.6 538.0 962.3 539.0 Q 545.7 538.4 129.1 538.0 Q 120.1 537.4 121.0 529.1 Q 120.1 327.4 120.0 125.8 Q 120.5 118.0 129.0 118.7" fill="none" stroke="#222933" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <path d="M 544.7 118.5 Q 545.3 327.6 545.3 538.2" fill="none" stroke="#5c6673" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <path d="M 119.8 328.6 Q 545.4 329.3 970.1 327.9" fill="none" stroke="#5c6673" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <text x="136.0" y="146.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="14" font-weight="700" fill="#1f5f3f" text-anchor="start">具身照护与真人在场区</text>
+  <text x="954.0" y="146.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="14" font-weight="700" fill="#4c2f87" text-anchor="end">头部共识与最终担责区</text>
+  <text x="136.0" y="522.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="14" font-weight="700" fill="#4a443c" text-anchor="start">线下实体缓冲带</text>
+  <text x="954.0" y="522.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="14" font-weight="700" fill="#92242c" text-anchor="end">中层屏幕高替代挤压区</text>
+  <text x="120.0" y="568.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="13" font-weight="700" fill="#222933" text-anchor="start">◀ 强线下与实体操作</text>
+  <text x="970.0" y="568.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="13" font-weight="700" fill="#222933" text-anchor="end">纯屏幕与符号产出 ▶</text>
+  <text x="60.0" y="164.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="700" fill="#222933" text-anchor="middle">需共识、</text>
+  <text x="60.0" y="182.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="700" fill="#222933" text-anchor="middle">担责或</text>
+  <text x="60.0" y="200.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="700" fill="#222933" text-anchor="middle">真人在场</text>
+  <text x="60.0" y="218.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="700" fill="#222933" text-anchor="middle">▲</text>
+  <text x="60.0" y="462.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="700" fill="#222933" text-anchor="middle">▼</text>
+  <text x="60.0" y="480.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="700" fill="#222933" text-anchor="middle">易被算力</text>
+  <text x="60.0" y="498.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="700" fill="#222933" text-anchor="middle">直接复制</text>
+  <circle cx="308.0" cy="203.0" r="8.5" fill="#e6f5ea"/>
+  <ellipse cx="307.3" cy="201.9" rx="8.2" ry="8.5" transform="rotate(11.8 307.0 202.0)" fill="none" stroke="#2f855a" stroke-width="2.2" opacity="1.00"/>
+  <ellipse cx="306.6" cy="202.3" rx="8.4" ry="8.0" transform="rotate(-7.1 307.0 202.0)" fill="none" stroke="#2f855a" stroke-width="1.5" opacity="0.50"/>
+  <circle cx="307.0" cy="202.0" r="3.2" fill="#2f855a"/>
+  <rect x="321.0" y="188.0" width="184.0" height="28.0" rx="8.0" fill="#ffffff" opacity="0.94"/>
+  <path d="M 329.4 187.5 Q 412.8 187.1 496.3 188.4 Q 505.1 188.3 505.1 196.3 Q 506.1 202.0 504.4 207.6 Q 505.2 215.6 497.8 215.2 Q 413.5 216.0 329.1 215.2 Q 321.6 215.8 320.3 207.3 Q 321.3 201.7 321.0 196.2 Q 320.8 187.4 329.4 187.5" fill="none" stroke="#2f855a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="1.00"/>
+  <path d="M 329.0 187.3 Q 413.6 186.7 498.2 187.9 Q 504.7 188.1 506.0 196.7 Q 505.9 202.2 504.7 207.6 Q 504.6 216.0 496.2 215.1 Q 413.0 215.2 329.8 214.9 Q 320.9 215.4 320.4 207.8 Q 321.9 201.6 321.5 195.5 Q 321.0 187.6 329.0 187.3" fill="none" stroke="#2f855a" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="413.0" y="206.5" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="600" fill="#1f5f3f" text-anchor="middle">高触感医护 / 养老 / 育儿</text>
+  <circle cx="376.0" cy="287.0" r="8.5" fill="#e5f5f3"/>
+  <ellipse cx="374.8" cy="285.5" rx="8.4" ry="8.1" transform="rotate(8.8 375.0 286.0)" fill="none" stroke="#1f7a74" stroke-width="2.2" opacity="1.00"/>
+  <ellipse cx="374.8" cy="286.3" rx="8.2" ry="7.9" transform="rotate(2.2 375.0 286.0)" fill="none" stroke="#1f7a74" stroke-width="1.5" opacity="0.50"/>
+  <circle cx="375.0" cy="286.0" r="3.2" fill="#1f7a74"/>
+  <rect x="389.0" y="272.0" width="140.8" height="28.0" rx="8.0" fill="#ffffff" opacity="0.94"/>
+  <path d="M 397.3 271.6 Q 459.3 271.2 521.3 271.7 Q 530.4 272.3 530.4 280.3 Q 528.5 285.9 529.5 291.4 Q 529.9 300.5 522.2 300.7 Q 460.0 300.7 397.7 300.3 Q 389.2 300.1 389.8 292.0 Q 388.3 286.3 389.6 280.6 Q 389.0 272.2 397.3 271.6" fill="none" stroke="#1f7a74" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="1.00"/>
+  <path d="M 397.0 272.1 Q 459.2 272.0 521.5 273.0 Q 530.1 272.5 529.6 280.0 Q 530.6 285.7 528.9 291.4 Q 529.9 300.4 520.9 299.0 Q 458.6 300.9 396.2 299.4 Q 388.5 299.5 387.9 292.3 Q 387.7 286.5 388.8 280.6 Q 389.1 271.7 397.0 272.1" fill="none" stroke="#1f7a74" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="459.4" y="290.5" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="600" fill="#155450" text-anchor="middle">现场演出与活人竞技</text>
+  <circle cx="767.0" cy="186.2" r="8.5" fill="#f2ecfc"/>
+  <ellipse cx="766.4" cy="185.3" rx="9.1" ry="8.3" transform="rotate(6.2 766.0 185.2)" fill="none" stroke="#6d48b8" stroke-width="2.2" opacity="1.00"/>
+  <ellipse cx="766.2" cy="184.9" rx="7.9" ry="8.2" transform="rotate(2.8 766.0 185.2)" fill="none" stroke="#6d48b8" stroke-width="1.5" opacity="0.50"/>
+  <circle cx="766.0" cy="185.2" r="3.2" fill="#6d48b8"/>
+  <rect x="566.8" y="171.2" width="185.2" height="28.0" rx="8.0" fill="#ffffff" opacity="0.94"/>
+  <path d="M 574.9 170.9 Q 659.8 171.2 744.6 171.9 Q 752.1 171.1 751.2 179.8 Q 752.4 185.7 752.7 191.5 Q 752.0 199.1 744.1 199.0 Q 659.6 197.9 575.1 199.3 Q 566.8 199.4 566.4 190.5 Q 566.8 184.7 566.6 178.8 Q 566.2 171.4 574.9 170.9" fill="none" stroke="#6d48b8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="1.00"/>
+  <path d="M 574.4 170.9 Q 659.4 172.2 744.3 171.4 Q 751.8 171.1 751.9 178.2 Q 751.1 185.3 752.2 192.3 Q 752.3 199.2 743.8 198.3 Q 659.7 199.7 575.6 200.3 Q 566.7 199.5 566.9 190.2 Q 567.8 184.9 567.6 179.5 Q 566.8 170.8 574.4 170.9" fill="none" stroke="#6d48b8" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="659.4" y="189.7" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="600" fill="#4c2f87" text-anchor="middle">超级 IP 公共仪式（GTA6）</text>
+  <circle cx="699.0" cy="261.8" r="8.5" fill="#fef4dc"/>
+  <ellipse cx="697.5" cy="260.5" rx="8.1" ry="8.3" transform="rotate(6.2 698.0 260.8)" fill="none" stroke="#c47d17" stroke-width="2.2" opacity="1.00"/>
+  <ellipse cx="698.3" cy="260.9" rx="8.7" ry="8.1" transform="rotate(-7.2 698.0 260.8)" fill="none" stroke="#c47d17" stroke-width="1.5" opacity="0.50"/>
+  <circle cx="698.0" cy="260.8" r="3.2" fill="#c47d17"/>
+  <rect x="712.0" y="246.8" width="197.2" height="28.0" rx="8.0" fill="#ffffff" opacity="0.94"/>
+  <path d="M 720.3 246.4 Q 810.6 246.0 900.9 246.3 Q 908.7 246.5 908.6 254.8 Q 909.2 260.5 909.6 266.3 Q 909.3 274.4 901.4 274.3 Q 810.4 274.9 719.4 274.4 Q 712.2 274.7 712.4 267.5 Q 712.4 260.8 711.9 254.0 Q 711.5 246.6 720.3 246.4" fill="none" stroke="#c47d17" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="1.00"/>
+  <path d="M 720.8 247.8 Q 811.1 247.6 901.3 245.7 Q 908.8 246.8 908.4 255.8 Q 910.3 261.3 910.3 266.7 Q 909.3 275.1 900.3 273.7 Q 810.6 275.2 720.9 275.0 Q 712.6 275.0 711.5 266.1 Q 710.9 259.9 712.9 253.8 Q 712.5 246.8 720.8 247.8" fill="none" stroke="#c47d17" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="810.6" y="265.3" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="600" fill="#8a5308" text-anchor="middle">司法 / 医疗 / 治理终责签字</text>
+  <circle cx="699.0" cy="387.8" r="8.5" fill="#fde8e8"/>
+  <ellipse cx="697.6" cy="386.5" rx="8.9" ry="8.9" transform="rotate(-2.0 698.0 386.8)" fill="none" stroke="#c53b45" stroke-width="2.2" opacity="1.00"/>
+  <ellipse cx="697.8" cy="386.7" rx="8.5" ry="7.9" transform="rotate(-2.9 698.0 386.8)" fill="none" stroke="#c53b45" stroke-width="1.5" opacity="0.50"/>
+  <circle cx="698.0" cy="386.8" r="3.2" fill="#c53b45"/>
+  <rect x="712.0" y="372.8" width="154.0" height="28.0" rx="8.0" fill="#ffffff" opacity="0.94"/>
+  <path d="M 719.7 373.4 Q 788.6 373.7 857.5 372.3 Q 866.5 372.7 865.7 380.7 Q 864.7 386.5 865.8 392.4 Q 866.1 401.3 858.8 400.7 Q 789.4 402.2 719.9 400.0 Q 712.2 400.3 712.6 392.9 Q 712.6 386.8 712.6 380.7 Q 712.1 372.5 719.7 373.4" fill="none" stroke="#c53b45" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="1.00"/>
+  <path d="M 719.6 373.1 Q 789.3 372.0 859.0 372.0 Q 866.3 373.0 866.0 381.4 Q 866.3 386.5 867.2 391.6 Q 866.5 401.0 857.0 401.3 Q 788.5 400.3 720.1 400.4 Q 712.5 401.0 711.2 392.9 Q 712.2 386.6 712.3 380.3 Q 711.8 372.8 719.6 373.1" fill="none" stroke="#c53b45" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="789.0" y="391.3" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="600" fill="#92242c" text-anchor="middle">腰部游戏与内容创作者</text>
+  <circle cx="767.0" cy="438.2" r="8.5" fill="#fde8e8"/>
+  <ellipse cx="765.7" cy="437.0" rx="8.5" ry="8.2" transform="rotate(1.6 766.0 437.2)" fill="none" stroke="#c53b45" stroke-width="2.2" opacity="1.00"/>
+  <ellipse cx="766.4" cy="437.3" rx="8.0" ry="8.5" transform="rotate(6.4 766.0 437.2)" fill="none" stroke="#c53b45" stroke-width="1.5" opacity="0.50"/>
+  <circle cx="766.0" cy="437.2" r="3.2" fill="#c53b45"/>
+  <rect x="554.8" y="423.2" width="197.2" height="28.0" rx="8.0" fill="#ffffff" opacity="0.94"/>
+  <path d="M 562.4 423.9 Q 652.8 421.9 743.3 423.0 Q 751.5 422.6 751.6 430.4 Q 751.0 436.9 751.9 443.5 Q 751.9 450.8 743.8 450.6 Q 653.1 452.6 562.4 452.0 Q 555.4 451.3 555.4 443.8 Q 555.1 437.8 554.3 431.8 Q 554.3 423.0 562.4 423.9" fill="none" stroke="#c53b45" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="1.00"/>
+  <path d="M 564.0 423.7 Q 653.8 422.2 743.6 422.9 Q 752.2 423.0 753.0 430.5 Q 751.4 436.3 752.5 442.0 Q 752.5 451.6 744.5 450.9 Q 653.9 451.6 563.3 450.2 Q 554.2 451.6 554.6 442.4 Q 553.6 437.2 556.0 432.0 Q 554.9 423.6 564.0 423.7" fill="none" stroke="#c53b45" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="653.4" y="441.7" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="600" fill="#92242c" text-anchor="middle">常规代码 / 设计 / 合同初审</text>
+  <circle cx="784.0" cy="488.6" r="8.5" fill="#fde8e8"/>
+  <ellipse cx="782.5" cy="487.3" rx="8.7" ry="8.0" transform="rotate(5.3 783.0 487.6)" fill="none" stroke="#c53b45" stroke-width="2.2" opacity="1.00"/>
+  <ellipse cx="783.4" cy="488.0" rx="7.8" ry="8.7" transform="rotate(-6.6 783.0 487.6)" fill="none" stroke="#c53b45" stroke-width="1.5" opacity="0.50"/>
+  <circle cx="783.0" cy="487.6" r="3.2" fill="#c53b45"/>
+  <rect x="579.0" y="473.6" width="190.0" height="28.0" rx="8.0" fill="#ffffff" opacity="0.94"/>
+  <path d="M 587.8 473.1 Q 674.7 474.3 761.6 472.9 Q 769.4 473.8 768.2 482.0 Q 768.6 488.0 769.6 494.1 Q 768.8 501.7 760.2 501.6 Q 673.2 500.9 586.2 501.0 Q 578.6 502.0 578.5 493.0 Q 578.6 487.6 579.6 482.3 Q 578.7 473.2 587.8 473.1" fill="none" stroke="#c53b45" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="1.00"/>
+  <path d="M 586.1 474.4 Q 673.6 472.5 761.2 472.4 Q 769.1 474.0 768.4 481.6 Q 768.0 487.1 769.0 492.7 Q 769.6 501.3 760.6 501.2 Q 673.3 501.5 586.1 501.0 Q 578.7 502.1 579.0 492.7 Q 579.2 487.6 578.0 482.4 Q 578.5 473.3 586.1 474.4" fill="none" stroke="#c53b45" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="674.0" y="492.1" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="600" fill="#92242c" text-anchor="middle">作曲编曲演唱（Suno 替代）</text>
+</svg>

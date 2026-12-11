@@ -71,4 +71,5 @@ flowchart LR
 
 - [[wiki/topics/architecture/software-design|Software Design]]
 - [[wiki/topics/architecture/software-release-and-ops|软件发布与运维]]
+- [[wiki/syntheses/architecture/software-engineering-future|软件工程的未来]]
 - [[wiki/topics/languages/formal-verification|形式化验证]]

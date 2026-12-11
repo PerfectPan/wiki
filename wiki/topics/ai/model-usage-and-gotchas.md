@@ -4,8 +4,8 @@ description: 记录模型使用中的具体问题、处理技巧和适用范围�
 type: topic
 category: ai
 created: 2026-09-15
-updated: 2026-10-08
-timestamp: 2026-10-08
+updated: 2026-12-10
+timestamp: 2026-12-10
 tags:
   - llm
   - agent
@@ -21,6 +21,8 @@ source_refs:
   - https://code.claude.com/docs/en/hooks
   - raw/sources/claude-code-multi-agent-token-audit.md
   - https://code.claude.com/docs/en/prompt-caching
+  - https://claude.dev/blog/unhobbling-agent-harnesses/
+  - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5
 ---
 
 # 模型使用与常见问题
@@ -175,6 +177,39 @@ Promptfoo 的 [自定义脚本接口](https://www.promptfoo.dev/docs/providers/c
 
 ## Claude Code
 
+### Claude 5 这类强模型不需要那么多约束
+
+**适用范围：Anthropic 面向 Claude 5 系列强模型（Opus 5 / 5.5、Fable 5 / 5.2）总结的提示词与 harness（包裹在模型外层的运行环境，负责提示词、工具和执行流程）实践。状态：外部经验整理（依据 Lance Martin 2026-12-08 文章 [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) 及 [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5)），本仓库尚未自行复现。**
+
+早期模型容易出错，往往要靠大量写死的步骤规则、功能单一的专用工具和中途审查来防错。模型能力提高后，保留这些旧约束通常只会增加成本，却不提升准确率；原文把这套做法概括为「去掉多余的限制，给模型留出判断空间」（*getting out of Claude's way*）。其中少在执行中途插手、改在任务结束时验收、尽量给通用工具的思路对其他强模型也有参考价值，但原文的全部实验数据、API 参数和多项行为规则均只针对 Claude 5 系列，未经跨厂商验证，不能当成跨模型通则。
+
+#### 提示词怎么写
+
+- **删掉多余的系统提示词和固定步骤**：面向 Opus 5 和 Fable 5，Claude Code 删掉 80% 以上的系统提示词（含多条写死的步骤规则），内部编程评测未测出效果下降。做法是把写死的规则改为交代目标、原因和完成标准，由模型结合代码库上下文自行判断，不同层级分别怎么精简见 [[wiki/syntheses/ai/claude-5-context-engineering|Claude 5 时代的上下文工程]]。不要求严格按顺序做的任务不硬塞步骤清单，保留下来的规则写明适用条件和原因。
+- **不堆砌 `IMPORTANT` / `MUST` / `CRITICAL` 和空泛的谨慎要求**：Claude 5 系列对系统提示词更敏感，堆大写强调词会让模型盲目加力、难以控制轻重；想调节思考和工作深度，应改用 API 的 `effort` 参数（控制模型思考深度的设置）。在 Anthropic 的 44 单客服测试集里，加入「be extra careful on every ticket」（每单都格外小心）后，模型在退款单上多查了一次没人要求的客户退款历史，平均每单成本上升约 11%（1.59¢ 升至 1.77¢）。
+
+#### 过程检查、思考与任务分工
+
+- **改在任务结束时验收，不要每次调工具前都审查**：Opus 4.5 在耗时较长的开发任务中曾需要每阶段检查，Opus 4.6 起改为任务结束时按明确完成标准做一次验收检查，只把具体失败项退回修改并限制重试次数（如 Claude Code 的 `/goal`）。在 44 单测试中，每次调工具前都加一个模型做审查，平均每单成本上升约 89%（1.81¢ 升至 3.42¢），准确率无提升。安全和权限检查仍须留在执行前。
+- **去掉模型自查后的多余复查**：Opus 5 起模型会主动核查结果，再固定要求它「再查一遍」只会触发重复调用。同一测试中，要求 Opus 5.5 在退款或升级工单（转交上级处理）后重查订单，平均每单成本上升约 23%（1.59¢ 升至 1.95¢），表现无提升。
+- **去掉外加的思考标签和专用思考工具**：Claude 4 起支持在工具调用之间自动边做边想（原生交替思考，interleaved thinking），`<brainstorm>` 思考标签和专门用来打草稿的 `think` 工具大多已没必要。在 Opus 5.5 上，要求在正文写出内部推理过程还可能触发 `reasoning_extraction` 安全检查（用来拦截套取内部推理的规则）导致拒答；需要看思考摘要时，应改读 API 返回的 `thinking` 块（专门输出思考内容的字段）。
+- **不强制把任务拆给子 agent**：多个企业部署显示，单个 agent 配合按需加载的 Skills（需要时才载入的任务指南），表现常优于提前按固定角色拆好的多 agent 团队。44 单测试中，强制把核查信息交给专门的子 agent（对照组是提供该子 agent 但不强制调用），平均每单成本上升约 55%（1.63¢ 升至 2.52¢），因为子 agent 查完后主 agent 常会重查同一订单。只需说明什么时候值得分出去做，由模型自己根据是否需要隔离上下文（避免细节占满主对话）来决定拆分。
+
+#### 工具、预算、耗时与问题上报
+
+- **工具设计的三条原则**：原文对怎么给模型配工具给出三条明确原则：
+  1. 给模型接口简单的通用工具（例如 shell 或 SQL）。费马大定理形式化证明实验（用代码验证数学证明）中，用 git 和共享 SQL 数据库替代专门写的调度与发消息工具后，早期版 Fable 5.2 自行建表协调 1,000 个 agent，完成更快且输出 token 降为约三分之一。
+  2. 避免提供功能重叠的单一用途工具。
+  3. 只保留两类专用小工具：一是用来限制权限或操作范围的，二是经过测试确认确实有用的。
+- **按模型重新定好并展示 token 预算**：Opus 4.8 及之前默认关闭深度思考（thinking），Opus 5.5 默认始终开启，按老版本设的预算容易偏小。在每轮处理 12 单的班次测试中（展示预算倒计时，但用完不强行中断），6,000 token 下模型临近耗尽时提前停工并写下无人接手的交接笔记，每班次后 5 单解决率仅 41%（18 班次共 90 单中解决 37 单），调到 40,000 token 时达 100%（90/90）。同时应保留固定上限防止失控。
+- **告诉模型已经过了多久（elapsed time）**：设有超时却不告诉模型已经耗时多久，模型容易误判剩余时间。Opus 5.5 对已耗时提示响应很灵敏（如附带 `elapsed 340s / 1200s`），能据此安排进度并在多 agent 场景同时并行处理更多任务，外层程序仍须保留真正的超时中止机制。
+- **无人值守任务提供问题上报工具**：批处理、评测或后台无人值守任务应提供专门工具，让模型上报任务或环境异常（如缺失文件、失效的密钥或凭据、出错却不返回错误提示的工具）并返回固定确认，避免卡住时原地空转，也便于排查 harness 缺陷（Anthropic 官方 `claude-api` skill 中的 `/claude-api harness-audit` 命令用于检查自定义 agent 的 harness 代码是否残留过时约束，也会检查无人值守任务是否缺这项工具）。
+
+#### 适用范围与数据说明
+
+- **外部实验数据，本仓库未复现**：上述 +89%、+55%、+23%、+11% 及 6,000 与 40,000 token 对照均来自 Anthropic 的 44 单简化版客服测试集（文中明确二次复查实验跑在 Opus 5.5，其余对照图未逐一标明模型型号，预算测试统计 18 班次后 5 单）。系统提示词删 80%+ 来自 Claude Code 内部评测，`/claude-api prompt-audit` 与 `/claude-api harness-audit` 审计命令平均降低成本约 23% 为人为放入 8 类常见坏写法（5 类提示词 + 3 类 harness 反模式）后的示意结果。以上数据本仓库均未复现，仅作参考假设。
+- **适用前提与跨模型限制**：减少过程约束的前提是强模型配合明确完成标准和可靠验收（单元测试、校验脚本或明确验收条件），弱模型、轻量模型或早期型号仍需要更多专用小工具、分步引导和中途检查，不能照搬。安全限制、权限检查、不可逆操作前的确认与防失控固定上限不应删去。原文未测试 Gemini 或 GPT 等其他模型，`effort` 参数、thinking 默认开启和正文写推理触发拒答属 Claude 5 系列特定行为，跨模型或升级版本时应用自己的真实任务重新测试为准。
+
 ### 叫回闲置的 subagent 会整段重写缓存
 
 **适用范围：Claude Code 用 subagent 分多轮完成任务（实现、复审、修改、rebase）。状态：自行统计一次约一天的多 agent 开发任务的 transcript 验证。**
@@ -195,3 +230,4 @@ Promptfoo 的 [自定义脚本接口](https://www.promptfoo.dev/docs/providers/c
 - [[agent-harness]]
 - [[code-agent]]
 - [[token-usage-and-billing]]
+- [[wiki/syntheses/ai/claude-5-context-engineering|Claude 5 时代的上下文工程]]

@@ -34,5 +34,7 @@
   { "term": "硬限制", "suggestion": "按语境用「固定上限」「不可放宽的上限」或写明具体字节/数量限制", "exceptions": [] },
   { "term": "算法族", "suggestion": "直接写「常见算法」「算法类型」或具体算法名（如 RSA、ECDSA）", "exceptions": [] },
   { "term": "信任根", "suggestion": "写明具体依据，例如签名公钥、证书链起点或内容是否可信", "exceptions": [] },
-  { "term": "漂移", "suggestion": "写明具体现象，例如理解偏差、偏离预期、版本不同步或格式不一致", "exceptions": ["数据漂移", "概念漂移", "时钟漂移", "套准漂移"] }
+  { "term": "漂移", "suggestion": "写明具体现象，例如理解偏差、偏离预期、版本不同步或格式不一致", "exceptions": ["数据漂移", "概念漂移", "时钟漂移", "套准漂移"] },
+  { "term": "推理脚手架", "suggestion": "写明具体做法或工具，例如 <brainstorm> 思考标签、专用 think 工具或外加思考步骤", "exceptions": [] },
+  { "term": "减负", "suggestion": "写明具体删掉了哪些约束、步骤、工具或人工流程", "exceptions": [] }
 ]

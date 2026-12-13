@@ -64,6 +64,7 @@
   - [[wiki/topics/architecture/jwt|JWT]]
   - [[wiki/topics/architecture/oauth|OAuth]]
   - [[wiki/topics/architecture/dpop|DPoP]]
+  - [[wiki/topics/architecture/workload-authorization-grant|Workload Authorization Grant（WAG）]]
   - [[wiki/topics/architecture/otp|OTP]]
   - [[wiki/topics/architecture/software-design|Software Design]]
   - [[wiki/topics/architecture/software-engineering|软件工程]]

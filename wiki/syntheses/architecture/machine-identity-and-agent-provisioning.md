@@ -106,5 +106,6 @@ sequenceDiagram
 ## 相关页面
 
 - [[wiki/topics/architecture/oauth|OAuth]]：授权码与设备码流程标准规范。
+- [[wiki/topics/architecture/workload-authorization-grant|Workload Authorization Grant（WAG）]]：平台短期 JWT 换取外部 OAuth `access_token` 的无静态密钥工作负载授权协议。
 - [[wiki/topics/ai/botmux-team-federation|Botmux 团队联邦与平台鉴权]]：单机本地密钥、内网联邦预共享密钥与中心平台模式的具体工程实现。
 - [[wiki/syntheses/architecture/authentication-api-design|登录态的服务端接口设计]]：浏览器会话、JWT 与双 Token 的设计对照。

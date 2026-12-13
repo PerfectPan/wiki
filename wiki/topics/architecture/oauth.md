@@ -541,6 +541,7 @@ flowchart TB
 
 - [[wiki/topics/architecture/jwt|JWT]]
 - [[wiki/topics/architecture/dpop|DPoP]]
+- [[wiki/topics/architecture/workload-authorization-grant|Workload Authorization Grant（WAG）]]
 - [[wiki/topics/ai/mcp-authorization|MCP 授权流程]]
 - [[wiki/comparisons/architecture/session-vs-jwt-vs-dual-token|Session vs JWT vs 双 Token]]
 - [[sso]]

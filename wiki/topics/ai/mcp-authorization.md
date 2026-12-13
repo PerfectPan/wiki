@@ -363,6 +363,7 @@ MCP 安全章节要求丢弃不含 `state` 或 `state` 不一致的结果。2026
 ## 相关页面
 
 - [[wiki/topics/architecture/oauth|OAuth]]：本页用到的各个 RFC 的原理
+- [[wiki/topics/architecture/workload-authorization-grant|Workload Authorization Grant（WAG）]]：面向无人值守工作负载与 AI Agent 的 MCP 联邦授权方案
 - [[wiki/topics/ai/mcp|MCP]]
 - [[wiki/topics/ai/mcp-2026-07-28|MCP 2026-07-28 规范变更]]
 - [[wiki/topics/ai/mcp-remote|mcp-remote]]

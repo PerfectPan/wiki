@@ -279,6 +279,7 @@
   - [[wiki/syntheses/ai/post-ai-human-value-and-distribution|后 AI 时代人的价值与分配问题]]
 - `architecture`
   - [[wiki/syntheses/architecture/software-engineering-future|软件工程的未来]]
+  - [[wiki/syntheses/architecture/software-engineering-human-factors|软件工程中的人类因素]]
   - [[wiki/syntheses/architecture/machine-identity-and-agent-provisioning|机器身份与 Agent 节点自举授权范式]]
   - [[wiki/syntheses/architecture/authentication-api-design|登录态的服务端接口设计]]
   - [[wiki/syntheses/architecture/ddd-bounded-context-and-aggregate|限界上下文、聚合与仓储]]

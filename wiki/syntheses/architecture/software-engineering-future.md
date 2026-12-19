@@ -165,6 +165,7 @@ AI Coding Agent（人工智能编程代理，能自主读写代码、调用工�
 
 ## 相关页面
 
+- [[wiki/syntheses/architecture/software-engineering-human-factors|软件工程中的人类因素]]（同课程第 17 讲延伸：从技术链条走向组织、资源分配、办公室政治与 AI 时代免责内卷）
 - [[wiki/topics/architecture/software-engineering|软件工程]]（调试理论、可测性架构与软件测试基础）
 - [[wiki/topics/architecture/software-release-and-ops|软件发布与运维]]（跨环境分发、零停机迁移与线上可靠性边界）
 - [[wiki/topics/architecture/open-source-ecosystem|开源软件生态]]（AI 低质量 PR 冲击、维护者审查成本与供应链安全）

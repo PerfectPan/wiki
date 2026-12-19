@@ -14,7 +14,6 @@ tags:
 source_refs:
   - https://www.tastelab.xyz/
   - raw/sources/taste-skill.md
-  - wiki/syntheses/ai/skill-engineering-artifact-protocol.md
   - raw/sources/2026-08-06-bento-slides-skill-review.md
   - raw/sources/2026-05-12-ai-cli-skill-review.md
   - raw/sources/2026-05-06-codex-pet-skill-article.md
@@ -32,7 +31,7 @@ source_refs:
 
 ## 摘要
 
-这里收录具有使用或学习价值的外部 Agent skill，每项保留用途、分级和来源。理解 skill 的设计方法，可阅读 [[skill-engineering-artifact-protocol|Skill 的交付内容与结果检查]]。
+这里收录具有使用或学习价值的外部 Agent skill，每项保留用途、分级和来源。
 
 ## 分级
 
@@ -49,11 +48,11 @@ source_refs:
 | Skill | 一句话 | 指针 |
 | --- | --- | --- |
 | **bento-slides** | 只改 `#bento-doc` JSON 做单文件 deck；强制内容→chart/morph/state 映射，反 bullet 墙 | 产品 [[bento]] · [SKILL.md](https://github.com/nyblnet/bento/blob/main/plugins/bento-slides/skills/bento-slides/SKILL.md) · [[raw/sources/2026-08-06-bento-slides-skill-review.md\|评审]] |
-| **hatch-pet**（范式锚点） | 图像生成收成可加载资产流水线：manifest、确定性编译、QA、局部 repair | [[skill-engineering-artifact-protocol]] · [[raw/sources/2026-05-06-codex-pet-skill-article.md\|来源]] |
+| **hatch-pet**（范式锚点） | 图像生成收成可加载资产流水线：manifest、确定性编译、QA、局部 repair | [[raw/sources/2026-05-06-codex-pet-skill-article.md\|来源]] |
 | **mono-color** | 生成单墨/双色印刷风图像：把色板、布局、排版等取值写进 JSON 目录，交付前过 20 项 checklist，"不抄参考"变成 10 个结构变量至少改 4 个；evals 带断言进 CI | [SKILL.md](https://github.com/yanliudesign/mono-color-skill/blob/main/SKILL.md) · [[raw/sources/2026-09-01-mono-color-skill-review.md\|评审]] |
 | **hallmark** | 反 AI-slop 建页：先选页面结构（21 种，不重复最近 3 个），交付前过 58 项检查；`study` 只提取结构不抄像素，`audit` 只诊断不改 | [SKILL.md](https://github.com/nutlope/hallmark/blob/main/skills/hallmark/SKILL.md) · [[raw/sources/2026-09-01-hallmark-skill-review.md\|评审]] · [[ai-slop]] |
 | **handdraw-style-prompter** | 274 个风格编号 + 118 条排版图型出中英双语提示词；模型能力清单决定要不要垫图，未知一律兜底，参考图带「只抽画风、不沿用主体」隔离声明，378 行脚本校验数据与资产不变量 | [SKILL.md](https://github.com/yang0/handraw-style/blob/master/skills/handdraw-style-prompter/SKILL.md) · [[raw/sources/2026-09-22-handdraw-style-prompter-review.md\|评审]] |
-| **hand-drawn-explainer-video-nikola** | 中文手绘讲解视频：两条不可混称的路线（逐笔落墨 / 程序动画），交付真实 MP4 + SRT + 时间轴 + 可编辑工程；13 条含反例的 evals，验收要求看边界帧并声明自动检查管不了语义 | [SKILL.md](https://github.com/hi-nikola/hand-drawn-explainer-video-nikola/blob/main/SKILL.md) · [[raw/sources/2026-09-22-hand-drawn-explainer-video-nikola-review.md\|评审]] · [[hand-drawn-style-explainer-video-constraints]] |
+| **hand-drawn-explainer-video-nikola** | 中文手绘讲解视频：两条不可混称的路线（逐笔落墨 / 程序动画），交付真实 MP4 + SRT + 时间轴 + 可编辑工程；13 条含反例的 evals，验收要求看边界帧并声明自动检查管不了语义 | [SKILL.md](https://github.com/hi-nikola/hand-drawn-explainer-video-nikola/blob/main/SKILL.md) · [[raw/sources/2026-09-22-hand-drawn-explainer-video-nikola-review.md\|评审]] |
 
 ### 可参考
 
@@ -64,14 +63,11 @@ source_refs:
 
 ### 偏薄
 
-（暂无单独挂名条目。判据页用 ai-cli 说明「可用但不老练」时，可下沉到本级。）
+（暂无单独挂名条目。如果某个 skill 只有零散经验、缺少产物格式与检查要求，可下沉到本级。）
 
 ## 相关页面
 
-- [[skill-engineering-artifact-protocol]] — Skill 设计方法与案例
-- [[hand-drawn-style-explainer-video-constraints]] — 两个手绘类案例的域内综合
 - [[ai-slop]] — hallmark 反模式的语义层归纳
 - [[bento]] — bento-slides 背后的单文件 slides 产品
 - [[code-agent]]
 - [[ai-cli]]
-- [[agent-native-generative-cli-artifact-protocol]]

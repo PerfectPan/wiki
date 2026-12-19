@@ -330,8 +330,6 @@ Escape 和关闭按钮均可关闭，焦点返回原卡片；若卡片已被筛�
 - [[wiki/topics/frontend/ui-element-naming|UI 元素命名]]：先说明哪个组件和状态发生变化。
 - [[wiki/topics/design/interface-polish-details|界面质感细节]]：进一步调整可中断动画、入场顺序与退场节奏。
 - [[wiki/topics/frontend/transitions-dev|Transitions.dev]]：查阅微交互参考。
-- [[wiki/syntheses/frontend/flip-layout-animation-mental-model|FLIP 布局动画的心智模型]]：理解布局变化的实现。
-- [[wiki/syntheses/frontend/interactive-ui-accessibility-baseline|交互式 UI 的可访问性基线]]：检查完整操作流程。
 
 [part1]: https://x.com/AdrianPunk115/status/2099485951701721585
 [part2]: https://x.com/AdrianPunk115/status/2099772129478869309

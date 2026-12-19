@@ -61,8 +61,6 @@ Harness 是用户自主权的载体：
 - **代码边生成边运行**：长程序不必等全部写完再跑。Framer Harness 2 把模型已经写完整的语句切成 cell 立刻送 Web Worker 执行，模型同时继续写后面的代码；遇到提前 return 或终止性错误时取消后续 token 生成，把节省范围从输入 token 扩到输出 token，同时保留已应用的修改。详见 [[wiki/topics/ai/framer-harness-2|Framer Harness 2]]。
 - **状态存储与生态分化**：多 Agent 协作状态是依托本地文件系统还是云端托管会话，以及选用跨模型的中立 Harness 还是云厂商全家桶，正在成为两条平行的工程路线。
 
-具体维度的案例与技术细节见 [[wiki/syntheses/ai/agent-harness-runtime-architecture|Agent Harness 运行时架构与演进]]。
-
 ### 6. 与上层编排平台的边界
 
 Harness 负责**单个 Agent** 的运行循环。像 QM、Raft、Orca 这类产品属于更上层的 **Agent Orchestration Platform**，提供多租户、Scope 隔离、权限审批、多端接入、沙箱执行和多 Harness 路由等能力。详见 [[agent-orchestration-platform]]。
@@ -74,7 +72,3 @@ Harness 负责**单个 Agent** 的运行循环。像 QM、Raft、Orca 这类产�
 - [[wiki/topics/ai/framer-harness-2|Framer Harness 2]]
 - [[wiki/topics/ai/tetral|Tetral]]
 - [[wiki/topics/ai/pi-durable|Pi Durable]]
-- [[wiki/syntheses/ai/agent-harness-runtime-architecture|Agent Harness 运行时架构与演进]]
-- [[wiki/syntheses/ai/agent-harness-evolution-paradigm|Agent Harness 演进范式]]
-- [[wiki/syntheses/ai/agent-team-roles-and-collaboration|Agent 团队的角色分工与协作模式]]
-- [[wiki/syntheses/ai/sandboxed-agent-workflows|动态工作流：用沙箱脚本编排多 Agent]]

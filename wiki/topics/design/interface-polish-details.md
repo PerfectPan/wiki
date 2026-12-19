@@ -22,7 +22,7 @@ source_refs:
 
 ## 摘要
 
-Jakub Krehel（design engineer）的界面打磨清单，核心论点：**好界面很少来自单一决策，而是小细节的复利（compound）**。11 个细节可归为四组——文本、形状与边界、动效、对齐。每个细节都给了可直接执行的 CSS/Motion 值，属于「把品味拆成可验收规则」的实操版（与 [[skill-engineering-artifact-protocol]] 里「把主观判断变成可逐条检查的规则」的思路一致；作者后来也把它做成了 agent skill，见下文）。
+Jakub Krehel（design engineer）的界面打磨清单，核心论点：**好界面很少来自单一决策，而是小细节的复利（compound）**。11 个细节可归为四组——文本、形状与边界、动效、对齐。每个细节都给了可直接执行的 CSS/Motion 值，把主观审美拆成可逐条检查的规则；作者后来也把它做成了 agent skill，见下文。
 
 ## 文本
 
@@ -60,7 +60,7 @@ Jakub Krehel（design engineer）的界面打磨清单，核心论点：**好界
 
 ## 与 Skill 工程化的联系
 
-作者把这篇文章转成了可安装的 agent skill：`npx skills add jakubkrehel/make-interfaces-feel-better`（支持 Claude Code、Codex、Cursor Agent、Gemini CLI，项目内 `/make-interfaces-feel-better` 触发）。这与 [[skill-engineering-artifact-protocol]] 记录的路线一致：**先把品味拆成可逐条检查的规则（本文 11 条即是），再封装为 skill**。该 skill 本身未做对照判据评审，暂不进 [[awesome-agent-skills]] 索引；后续如评审，本文可作为其领域事实层。
+作者把这篇文章转成了可安装的 agent skill：`npx skills add jakubkrehel/make-interfaces-feel-better`（支持 Claude Code、Codex、Cursor Agent、Gemini CLI，项目内 `/make-interfaces-feel-better` 触发），做法是**先把品味拆成可逐条检查的规则（本文 11 条即是），再封装为 skill**。该 skill 本身未做对照判据评审，暂不进 [[awesome-agent-skills]] 索引；后续如评审，本文可作为其领域事实层。
 
 ## 相关页面
 
@@ -69,4 +69,3 @@ Jakub Krehel（design engineer）的界面打磨清单，核心论点：**好界
 - [[ui-design-styles]] —— 风格坐标系；本文是跨风格的质感基线
 - [[ui-element-naming]] —— 元素层面的语言
 - [[print-editorial-design-terms]] —— 印刷侧的同类「精确词汇表」
-- [[ai-assisted-design-quality-boundary]] —— AI 生成设计的质量判断

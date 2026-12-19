@@ -185,7 +185,7 @@ Promptfoo 的 [自定义脚本接口](https://www.promptfoo.dev/docs/providers/c
 
 #### 提示词怎么写
 
-- **删掉多余的系统提示词和固定步骤**：面向 Opus 5 和 Fable 5，Claude Code 删掉 80% 以上的系统提示词（含多条写死的步骤规则），内部编程评测未测出效果下降。做法是把写死的规则改为交代目标、原因和完成标准，由模型结合代码库上下文自行判断，不同层级分别怎么精简见 [[wiki/syntheses/ai/claude-5-context-engineering|Claude 5 时代的上下文工程]]。不要求严格按顺序做的任务不硬塞步骤清单，保留下来的规则写明适用条件和原因。
+- **删掉多余的系统提示词和固定步骤**：面向 Opus 5 和 Fable 5，Claude Code 删掉 80% 以上的系统提示词（含多条写死的步骤规则），内部编程评测未测出效果下降。做法是把写死的规则改为交代目标、原因和完成标准，由模型结合代码库上下文自行判断。不要求严格按顺序做的任务不硬塞步骤清单，保留下来的规则写明适用条件和原因。
 - **不堆砌 `IMPORTANT` / `MUST` / `CRITICAL` 和空泛的谨慎要求**：Claude 5 系列对系统提示词更敏感，堆大写强调词会让模型盲目加力、难以控制轻重；想调节思考和工作深度，应改用 API 的 `effort` 参数（控制模型思考深度的设置）。在 Anthropic 的 44 单客服测试集里，加入「be extra careful on every ticket」（每单都格外小心）后，模型在退款单上多查了一次没人要求的客户退款历史，平均每单成本上升约 11%（1.59¢ 升至 1.77¢）。
 
 #### 过程检查、思考与任务分工
@@ -230,4 +230,3 @@ Promptfoo 的 [自定义脚本接口](https://www.promptfoo.dev/docs/providers/c
 - [[agent-harness]]
 - [[code-agent]]
 - [[token-usage-and-billing]]
-- [[wiki/syntheses/ai/claude-5-context-engineering|Claude 5 时代的上下文工程]]

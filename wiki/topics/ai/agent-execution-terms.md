@@ -99,7 +99,6 @@ OpenTelemetry 的 [#332][otel-turn] 最初按完整用户交互描述 turn，作
 - [[wiki/topics/ai/agent-harness|Agent Harness]]
 - [[wiki/topics/ai/agent-client-protocol|Agent Client Protocol]]
 - [[wiki/topics/ai/agent-memory|Agent Memory]]
-- [[wiki/syntheses/ai/agent-loop-control-boundaries|Agent 循环工作流的控制边界]]
 
 [pi-readme]: https://github.com/earendil-works/pi/blob/e12dbfc9299049dc2e7a974612fec32001a7ba8a/packages/agent/README.md#event-flow
 [dsh-glossary]: https://github.com/deepseek-ai/deepseek-harness/blob/39163dd30f703a79079e2d2446545cff3c453738/docs/glossary.zh.md#循环层级

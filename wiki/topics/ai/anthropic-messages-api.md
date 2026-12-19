@@ -48,4 +48,3 @@ Anthropic Messages 是 Claude 官方对话与工具协议。思想仍是「messa
 - [[responses-api]]
 - [[chat-completions-vs-messages-vs-responses]]
 - [[code-agent]]
-- [[llm-101]]

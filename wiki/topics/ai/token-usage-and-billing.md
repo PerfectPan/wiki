@@ -181,8 +181,6 @@ idle compaction 挂在自动压缩体系下面，开关和阈值分三层，不�
 
 ## 相关页面
 
-- [[kv-cache-vs-request-cache]]
 - [[model-usage-and-gotchas]]
 - [[code-agent]]
-- [[llm-101]]
 - [[chat-completions-vs-messages-vs-responses]]

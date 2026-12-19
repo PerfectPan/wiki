@@ -266,6 +266,4 @@ explainer 还直接点名了 Salesforce：
 ## 相关页面
 
 - [[wiki/comparisons/frontend/javascript-sandbox-approaches|JavaScript 沙箱方案对比]]
-- [[wiki/syntheses/frontend/same-origin-iframe-sandbox-design|同源 iframe 沙箱设计]]
 - [[wiki/topics/systems/sandbox|Sandbox]]
-- [[wiki/syntheses/systems/electron-extension-isolation-boundaries|Electron 扩展隔离边界]]

@@ -176,4 +176,3 @@ flowchart LR
 
 - [[wiki/topics/ai/agent|Agent]]
 - [[wiki/topics/ai/mcp|MCP]]
-- [[wiki/syntheses/ai/agent-native-system-interface-design|Agent Native 系统接口设计]]

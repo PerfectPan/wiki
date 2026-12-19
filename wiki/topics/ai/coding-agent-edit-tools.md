@@ -75,7 +75,7 @@ Roo Code 一家就把这层的参数空间铺开了：`edit`（默认只替换�
 
 把修改写成一份可解析的变更描述，一次调用覆盖多个文件、多个修改点。
 
-**Codex 的 `apply_patch`** 是这一类的代表。它被注册成 freeform tool，参数不是 JSON 而是一段必须匹配 Lark grammar 的文本——本质上是 constrained decoding 在工具层的用法，见 [[llm-structured-output-reliability]]。语法核心只有十几行，支持四种文件级意图（Add / Delete / Update / Move），`@@` 可以只写一个、也可以在后面跟一行函数或类名当上下文线索，**不写行号**。
+**Codex 的 `apply_patch`** 是这一类的代表。它被注册成 freeform tool，参数不是 JSON 而是一段必须匹配 Lark grammar 的文本——本质上是 constrained decoding 在工具层的用法。语法核心只有十几行，支持四种文件级意图（Add / Delete / Update / Move），`@@` 可以只写一个、也可以在后面跟一行函数或类名当上下文线索，**不写行号**。
 
 它的执行链路把职责切得很干净：解析只回答“文本是否合法”，验证回答“能否应用到当前文件”，执行才动文件系统。写入前会把整份 patch 在内存里试算一遍，拿到 `new_content` 和用于展示的 unified diff，之后才收集受影响路径（含 Move 的目标路径）交给 sandbox policy 与审批。执行阶段是逐项顺序提交，**不是跨文件事务**：第三个 hunk 失败，前两个不回滚，失败结果里会带上已经提交的 delta。细节见 `raw/sources/2026-09-13-codex-apply-patch.md`。
 
@@ -143,7 +143,4 @@ Morph 和 Relace 把这条路线做成了独立服务，工具形态也很像：
 
 - [[code-agent]]
 - [[agent-harness]]
-- [[coding-agent-shell-git-permissions]]
-- [[llm-structured-output-reliability]]
-- [[agent-native-generative-cli-artifact-protocol]]
 - [[openai-programmatic-tool-calling]]

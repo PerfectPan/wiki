@@ -197,7 +197,7 @@ GitHub CLI（`gh`）、AWS CLI、Vercel CLI 等官方第一方工具访问自研
 - **终端 CLI / 桌面工具场景**：
   CLI 缺乏独立业务后端为其代持凭据，亦无浏览器的自动 Cookie 管理容器。CLI 程序身兼调用方与执行宿主，因此必须通过设备码（Device Flow）将 Access Token 领回本地，并依赖操作系统级安全存储（macOS Keychain 或受限文件）自行管理令牌的持久化与刷新。
 
-针对非个人交互型客户端、需要在后台无人类干预常驻运行的计算节点（如 Agent、CI Runner、Kubernetes 节点），则进一步演进为独立的机器资产开户自举范式，详见 [[wiki/syntheses/architecture/machine-identity-and-agent-provisioning|机器身份与 Agent 节点自举授权范式]]。
+针对非个人交互型客户端、需要在后台无人类干预常驻运行的计算节点（如 Agent、CI Runner、Kubernetes 节点），通常采用独立的机器身份注册与凭据签发流程，不复用面向个人的交互式登录。
 
 ## 对接陌生服务时，RFC 6749 缺的几块
 

@@ -162,4 +162,3 @@ flowchart TD
 
 - [[wiki/topics/frontend/awesome-component-libraries|Awesome Component Libraries]]
 - [[wiki/topics/design/web-motion-vocabulary|网页动效词汇与描述方法]]
-- [[wiki/syntheses/frontend/flip-layout-animation-mental-model|FLIP 布局动画的心智模型]]

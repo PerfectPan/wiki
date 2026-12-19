@@ -26,7 +26,3 @@ source_refs: []
   - 把 Node 能力和 JSAPI 以宿主受控方式暴露；
   - 通过封装 context 和接口边界强化沙箱能力。
 - 这说明小程序运行时本质上是“受控宿主 + Web 技术栈”的组合，而不是浏览器的简单裁剪版。
-
-## 相关页面
-
-- [[mini-program-runtime-architecture]]

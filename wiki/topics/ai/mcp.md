@@ -95,7 +95,7 @@ Anthropic 在 2024-11-25 开源 MCP，希望用一套协议替代每个 AI 应�
 - 初始化时可签发 `Mcp-Session-Id`；
 - 仍保留双向请求、通知和 capability negotiation。
 
-它让远程 MCP 可用，但把本地长连接模型也带进了 Web 基础设施：多实例服务往往需要 sticky session、共享 session store，网关还可能需要理解 JSON-RPC body。[[mcp-sse-multi-instance-routing]] 记录的正是这一阶段的工程问题。
+它让远程 MCP 可用，但把本地长连接模型也带进了 Web 基础设施：多实例服务往往需要 sticky session、共享 session store，网关还可能需要理解 JSON-RPC body。
 
 ### 2025-06：交互、结构化结果与安全补强
 
@@ -231,6 +231,4 @@ MCP 扩大了 Agent 的行动面，也扩大了风险面。至少要区分四层
 - [[wiki/topics/ai/skills-over-mcp|Skills over MCP]]
 - [[wiki/topics/ai/mcp-file-uploads|MCP 文件传输（File Uploads）]]
 - [[mcp-client]]
-- [[mcp-sse-multi-instance-routing]]
 - [[mcp-remote]]
-- [[wiki/syntheses/ai/agent-harness-runtime-architecture|Agent Harness 运行时架构与演进]]

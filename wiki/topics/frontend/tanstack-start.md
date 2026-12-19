@@ -42,8 +42,6 @@ TanStack Start 是基于 TanStack Router 和 Vite 的全栈 React 框架。服�
 3. 数据变化时 core 调 `router.stores.setMatches(...)`（`router-core/src/stores.ts:153`）写 atom，组件用 `useSelector` 订阅，底层是 `useSyncExternalStoreWithSelector`（`react-store/src/useSelector.ts:60`）。
 4. `Transitioner.tsx:31` 把 `router.startTransition` 换成 `React.startTransition`，所以提交 match 的那次写入发生在 React transition 里。
 
-`router.invalidate()` 到 `setMatches` 的完整调用链见 [[wiki/syntheses/frontend/rsc-update-path-next-vs-tanstack|RSC 交互后的更新链路]]。
-
 ### 限制
 
 - RSC 支持标为 experimental，API 和响应格式可能随版本变化。
@@ -52,4 +50,3 @@ TanStack Start 是基于 TanStack Router 和 Vite 的全栈 React 框架。服�
 ## 相关页面
 
 - [[wiki/topics/frontend/rsc|RSC]]
-- [[wiki/syntheses/frontend/rsc-update-path-next-vs-tanstack|RSC 交互后的更新链路：Next 与 TanStack Start]]

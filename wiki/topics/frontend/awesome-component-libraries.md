@@ -22,7 +22,6 @@ source_refs:
   - raw/sources/2026-09-09-rare-ui.md
   - raw/sources/2026-07-26-transitions-dev.md
   - raw/sources/2026-05-08-custom-scrollbar-library-source-review.md
-  - wiki/syntheses/frontend/shadcn-registry-component-distribution.md
   - wiki/comparisons/frontend/overlayscrollbars-vs-simplebar-vs-perfect-scrollbar.md
   - https://www.rareui.com/
   - https://transitions.dev/
@@ -71,7 +70,6 @@ source_refs:
 ## 相关页面
 
 - [[wiki/topics/frontend/animejs|Anime.js]] —— 与 Motion 的接口关系及接入依据。
-- [[wiki/syntheses/frontend/shadcn-registry-component-distribution|shadcn Registry 组件分发模式]] —— 本索引多数条目依赖的分发机制
 - [[wiki/topics/frontend/transitions-dev|Transitions.dev]]
 - [[wiki/topics/design/interface-polish-details|界面质感细节]] —— 动效组的「可抄成品」入口
 - [[wiki/comparisons/frontend/overlayscrollbars-vs-simplebar-vs-perfect-scrollbar|自定义滚动条库选型]]

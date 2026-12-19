@@ -123,7 +123,3 @@ source_refs:
 
 		  ```
 -
-
-## Source Pointers
-
-- `raw/sources/knapsack-dp.md`

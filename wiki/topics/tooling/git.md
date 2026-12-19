@@ -19,6 +19,7 @@ source_refs:
   - https://cli.github.com/manual/gh_auth_setup-git
   - https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification
   - https://gnupg.org/documentation/manuals/gnupg/OpenPGP-Key-Management.html
+  - https://git-scm.com/docs/gitformat-signature
 ---
 # Git
 
@@ -168,11 +169,4 @@ git verify-commit HEAD
 
 ## 来源指针
 
-- `raw/sources/git.md`
 - [[raw/sources/2026-09-16-git-auth-signing|Git 认证与提交签名整理记录]]：本次讨论的问题与官方来源目录。
-- [Git 凭据机制](https://git-scm.com/docs/gitcredentials)
-- [Git 签名格式](https://git-scm.com/docs/gitformat-signature)
-- [Git 配置](https://git-scm.com/docs/git-config)
-- [GitHub CLI 凭据助手配置](https://cli.github.com/manual/gh_auth_setup-git)
-- [GitHub 提交签名验证](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification)
-- [GnuPG 密钥管理](https://gnupg.org/documentation/manuals/gnupg/OpenPGP-Key-Management.html)

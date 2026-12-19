@@ -19,6 +19,7 @@ source_refs:
   - https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/
   - wiki/topics/architecture/oauth.md
   - wiki/topics/ai/botmux-team-federation.md
+  - https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-managedinstances.html
 ---
 
 # 机器身份与 Agent 节点自举授权范式
@@ -107,11 +108,3 @@ sequenceDiagram
 - [[wiki/topics/architecture/oauth|OAuth]]：授权码与设备码流程标准规范。
 - [[wiki/topics/ai/botmux-team-federation|Botmux 团队联邦与平台鉴权]]：单机本地密钥、内网联邦预共享密钥与中心平台模式的具体工程实现。
 - [[wiki/syntheses/architecture/authentication-api-design|登录态的服务端接口设计]]：浏览器会话、JWT 与双 Token 的设计对照。
-
-## 来源指针
-
-- RFC 8628 OAuth 2.0 Device Authorization Grant：https://www.rfc-editor.org/rfc/rfc8628
-- GitHub Self-hosted Runners Architecture：https://docs.github.com/en/actions/hosting-your-own-runners/managing-self-hosted-runners/about-self-hosted-runners
-- Kubernetes kubeadm Bootstrap Tokens：https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-token/
-- Cloudflare Tunnel Architecture：https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/
-- AWS SSM Hybrid Activations：https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-managedinstances.html

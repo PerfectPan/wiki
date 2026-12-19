@@ -67,10 +67,8 @@ flowchart LR
 
 当需要比测试更强的保证（例如证明并发协议不死锁、或代码满足特定数学性质）时，可以进一步引入 [[wiki/topics/languages/formal-verification|形式化验证]]。软件通过测试与验证后，跨环境分发、零停机升级与线上稳定性保障见 [[wiki/topics/architecture/software-release-and-ops|软件发布与运维]]。
 
-## 相关页面与来源
+## 相关页面
 
 - [[wiki/topics/architecture/software-design|Software Design]]
 - [[wiki/topics/architecture/software-release-and-ops|软件发布与运维]]
 - [[wiki/topics/languages/formal-verification|形式化验证]]
-- [nju-se-software-quality-1.md](raw/sources/nju-se-software-quality-1.md)
-- [nju-se-software-quality-2.md](raw/sources/nju-se-software-quality-2.md)

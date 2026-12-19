@@ -29,7 +29,3 @@ source_refs:
 
 - [[mcp]]
 - [[oauth]]
-
-## 来源指针
-
-- [mcp-remote](https://www.npmjs.com/package/mcp-remote)

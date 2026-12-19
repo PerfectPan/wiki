@@ -21,7 +21,3 @@ source_refs:
 	- 直接 Ctrl + A 然后按 c 即可切换到 monitor，好像不用 monitor 选项，有时间看下为啥
 - info mem 查看地址空间
 - (Ctrl + A) + x 结束 qemu
-
-## Source Pointers
-
-- `raw/sources/qemu.md`

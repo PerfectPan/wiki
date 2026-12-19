@@ -158,7 +158,3 @@ PTC 的 hosted runtime 是隔离层，不是业务授权层。即使请求允许
 - [[llm-structured-output-reliability]]
 - [[coding-agent-shell-git-permissions]]
 - [[wiki/syntheses/ai/agent-harness-runtime-architecture|Agent Harness 运行时架构与演进]]
-
-## 来源指针
-
-- [OpenAI：Programmatic Tool Calling](https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling)

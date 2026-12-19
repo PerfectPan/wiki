@@ -14,7 +14,3 @@ source_refs:
 
 - [[interprocess communication]]: 进程间通信
 -
-
-## Source Pointers
-
-- `raw/sources/terminology.md`

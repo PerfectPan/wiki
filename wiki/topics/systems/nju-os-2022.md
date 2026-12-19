@@ -25,7 +25,3 @@ source_refs:
 - [[filesystem-api]]
 - [[fat-and-unix-filesystem]]
 - [[concurrency-control-mutex]]
-
-## Source Pointers
-
-- `raw/sources/nju-os-2022.md`

@@ -32,7 +32,3 @@ source_refs:
 	- 文件描述符: open, close, pipe, dup, read, write
 	- 状态机管理: fork, execve, exit, wait, signal, kill, setpgid, getpgid
 	- …
-
-## Source Pointers
-
-- `raw/sources/syscalls-and-shell.md`

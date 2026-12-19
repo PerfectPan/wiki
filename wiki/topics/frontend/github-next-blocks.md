@@ -37,7 +37,3 @@ source_refs:
       // `setProps` with `bundle` is called once, then `setProps` with `props` one or more times
   ```
 -
-
-## Source Pointers
-
-- `raw/sources/github-next-blocks.md`

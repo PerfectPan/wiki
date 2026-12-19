@@ -120,15 +120,3 @@ Plotkin 与 Pretnar 在 2009 年把异常处理推广到所有能用"一组操�
 			  // `files`数组里现在有所有的文件了
 			  ```
 	- 代数效应同样允许我们不用写太多脚手架代码就能把业务逻辑和实现它的效应的具体代码分离开。比如说，我们可以在测试中用一个伪造的文件系统和日志系统来代替上面的生产环境
-
-## Source Pointers
-
-- `raw/sources/algebraic-effects.md`
-- `raw/sources/javascript-generators.md`：用生成器模拟 perform / resume 的实验与限制
-- `raw/sources/effect-ts.md`：Effect 的 Service、中断与 Scope 实现位置
-- [Plotkin & Pretnar · Handlers of Algebraic Effects（ESOP 2009）](https://link.springer.com/chapter/10.1007/978-3-642-00590-9_7)
-- [Wikipedia · Effect system](https://en.wikipedia.org/wiki/Effect_system)
-- [OCaml 手册 · Effect handlers](https://ocaml.org/manual/5.5/effects.html)
-- [Koka 手册](https://koka-lang.github.io/koka/doc/book.html)
-- [Dan Abramov · Algebraic Effects for the Rest of Us](https://overreacted.io/algebraic-effects-for-the-rest-of-us/)
-- `raw/assets/algebraic-effects-throw-vs-perform.png`：按本页内容生成的手绘风格示意图（codex 图像生成），对比 throw 与 perform / resume 的控制流。

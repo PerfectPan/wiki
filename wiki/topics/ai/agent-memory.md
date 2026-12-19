@@ -85,9 +85,4 @@ Mt. Moon 案例中，错误的 PokéCenter 方位笔记让模型反复走旧路�
 - [[wiki/syntheses/ai/agent-memory-implementation|如何实现 Agent Memory]]：采集、存储、修订、撤回和验收的实现方法。
 - [[wiki/comparisons/ai/agent-memory-approaches|Agent 记忆方案对比]]
 
-## 来源指针
-
-- [Anthropic 记忆实验][anthropic-memory]
-- [[raw/sources/anthropic-components-of-agent-memory|阅读证据与资料范围]]
-
 [anthropic-memory]: https://www.anthropic.com/research/components-of-agent-memory

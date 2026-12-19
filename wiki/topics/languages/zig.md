@@ -65,7 +65,3 @@ source_refs:
   ```
 - 介绍 zig build: https://ikrima.dev/dev-notes/zig/zig-build/
 - https://zig.news/xq/zig-build-explained-part-1-59lf
-
-## Source Pointers
-
-- `raw/sources/zig.md`

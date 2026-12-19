@@ -19,7 +19,3 @@ source_refs:
 	- 手机（短信验证码）
 	- 安全令牌
 	- 认证器
-
-## Source Pointers
-
-- `raw/sources/otp.md`

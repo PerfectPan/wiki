@@ -105,12 +105,6 @@ DeepSeek Harness 将常驻型 Super-agent / Personal Agent 的目标体验归纳
 - [[wiki/syntheses/ai/agent-harness-runtime-architecture|Agent Harness 运行时架构与演进]]
 - [[wiki/topics/ai/botmux|Botmux：在飞书中使用本地 Coding CLI]]
 
-## 来源指针
-
-- [[raw/sources/building-always-on-agents|Anthropic《Building always-on agents》核查记录]]（William Hu，2026-11-13）
-- [[raw/sources/deepseek-superagent|DeepSeek《Exploring Super-agent Design》与 dsh-superagent-prototype 核查记录]]（2026-11-01，原型仓库固定提交 `8c32a9dc5d72c033816c6a8110b37f40cf94fba4`）
-- [[raw/sources/personal-agent-protocol|Personal Agent Protocol（Poppy）v1.0 核查记录]]（2026-11-10 / v1.0）
-
 [always-on]: https://claude.com/resources/articles/building-always-on-agents
 [dsh-article]: https://x.com/DeepSeekHarness/status/2116857257245987236
 [dsh-phil]: https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/docs/000-philosophy.md

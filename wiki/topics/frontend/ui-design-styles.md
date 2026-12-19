@@ -96,9 +96,3 @@ UI 设计风格不是审美偏好，而是界面在四个基本问题上的一�
 - [[print-editorial-design-terms]] —— 物理印刷侧的词汇表，与本页的 UI 风格坐标系互补
 - [[ui-element-naming]] —— 元素层面的"叫什么"，与本页的"是什么风"互为表里
 - [[wiki/topics/frontend/transitions-dev|Transitions.dev]] —— 动效参考，风格的时序维度
-
-## 来源指针
-
-- `raw/sources/2026-08-14-name-that-vibe.md`（Name That Vibe 站点事实与词条解剖）
-- https://namethatui.com/styles
-- https://namethatui.com/styles/glassmorphism

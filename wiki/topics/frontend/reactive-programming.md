@@ -34,7 +34,3 @@ source_refs:
 		- bottom-up
 			- 策略则是每个上游更新后，mark 它的下游为 dirty
 			- 事务结束后，从 leaf node 开始反向求值即可
-
-## Source Pointers
-
-- `raw/sources/reactive-programming.md`

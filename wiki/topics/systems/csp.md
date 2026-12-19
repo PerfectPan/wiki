@@ -14,7 +14,3 @@ source_refs:
 
 - https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP
 -
-
-## Source Pointers
-
-- `raw/sources/csp.md`

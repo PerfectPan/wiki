@@ -24,7 +24,3 @@ source_refs:
 - 这个也是可以降级的 https://github.com/quantizor/markdown-to-jsx
 - micromark 的性能问题：https://github.com/micromark/micromark/pull/171
 -
-
-## Source Pointers
-
-- `raw/sources/markdown.md`

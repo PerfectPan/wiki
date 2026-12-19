@@ -28,6 +28,12 @@ source_refs:
   - https://github.com/googlearchive/caja
   - https://github.com/Agoric/realms-shim
   - https://github.com/ajvincent/es-membrane
+  - https://github.com/tc39/proposal-compartments
+  - https://chromestatus.com/feature/5638053476433920
+  - https://www.figma.com/blog/how-we-built-the-figma-plugin-system/
+  - https://developer.salesforce.com/docs/platform/lightning-components-security/guide/get-started-compare-lws-locker.html
+  - https://developer.salesforce.com/docs/platform/lightning-components-security/guide/lws-architecture.html
+  - https://github.com/tvcutsem/harmony-reflect/blob/master/examples/membrane.js
 ---
 # JavaScript 沙箱方案对比
 
@@ -86,15 +92,6 @@ source_refs:
 - **OOPIF**：out-of-process iframe，Site Isolation 下跨站 iframe 跑在单独的渲染进程里。
 - **逃逸**：沙箱代码绕过边界拿到宿主对象，同堆的 Proxy 方案漏拦一个 trap 就可能发生。
 
-## 来源指针
+## 相关页面
 
 - [[wiki/topics/frontend/near-membrane|near-membrane]]：实现细节、ShadowRealm 和归档
-- `raw/assets/js-sandbox-isolation-layers.png`：脚本（matplotlib）按本页三档画的米色底手绘风格示意，不是任何项目的官方素材
-- `raw/sources/near-membrane.md`：各方案的核对记录、日期和待确认项
-- [SES](https://github.com/endojs/endo/tree/master/packages/ses)、[Compartments 提案](https://github.com/tc39/proposal-compartments)
-- [ShadowRealm 提案](https://github.com/tc39/proposal-shadowrealm)、[chromestatus](https://chromestatus.com/feature/5638053476433920)
-- [qiankun](https://github.com/umijs/qiankun)、[micro-app](https://github.com/jd-opensource/micro-app)、[wujie](https://github.com/Tencent/wujie)
-- [vm2](https://github.com/patriksimek/vm2)、[isolated-vm](https://github.com/laverdet/isolated-vm)、[workerd](https://github.com/cloudflare/workerd)
-- [quickjs-emscripten](https://github.com/justjake/quickjs-emscripten)、Figma：[How we built the Figma plugin system](https://www.figma.com/blog/how-we-built-the-figma-plugin-system/)、[An update on plugin security](https://www.figma.com/blog/an-update-on-plugin-security/)
-- [Caja](https://github.com/googlearchive/caja)、[realms-shim](https://github.com/Agoric/realms-shim)、[es-membrane](https://github.com/ajvincent/es-membrane)、[harmony-reflect membrane 示例](https://github.com/tvcutsem/harmony-reflect/blob/master/examples/membrane.js)
-- LWS：[How LWS Compares to Lightning Locker](https://developer.salesforce.com/docs/platform/lightning-components-security/guide/get-started-compare-lws-locker.html)、[LWS 架构](https://developer.salesforce.com/docs/platform/lightning-components-security/guide/lws-architecture.html)

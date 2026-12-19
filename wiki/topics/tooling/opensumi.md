@@ -17,7 +17,3 @@ source_refs:
 - 本身应该是以一个模块作为基础单元，这个模块可能会具体做什么事情，它需要扩展视图，注册 UI 组件，然后前后端有服务来连接
 - #@opensumi/di
 -
-
-## Source Pointers
-
-- `raw/sources/opensumi.md`

@@ -26,7 +26,3 @@ source_refs:
 	- https://github.com/fjzzq2002/is-my-problem-new
 - [[binary-search]]
 - https://github.com/yosupo06/library-checker-problems/tree/master
-
-## Source Pointers
-
-- `raw/sources/algorithm.md`

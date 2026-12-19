@@ -58,8 +58,3 @@ source_refs:
 	- 坑：中国银行转出有限额（卡太久不用了就限制额度，说是防止电诈），我的卡目前是只有 5000（还不是非柜面的额度），只能去银行临时提额度，app 上申请还要等待
 - 出金路线
 	- 蚂蚁银行——香港支付宝——大陆支付宝
-
-## Source Pointers
-
-- `raw/sources/personal-finance.md`
-- https://www.youtube.com/watch?v=kl6vaq5iecs

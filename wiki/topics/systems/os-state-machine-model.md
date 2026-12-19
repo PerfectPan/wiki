@@ -51,7 +51,3 @@ source_refs:
   ```
 - ![CleanShot 2023-01-22 at 22.16.09@2x.png](../../../raw/assets/cleanshot-2023-01-22-at-22-16-09-2x-1674396977371-0.png)
 -
-
-## Source Pointers
-
-- `raw/sources/os-state-machine-model.md`

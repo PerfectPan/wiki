@@ -21,7 +21,3 @@ source_refs:
 - 多思考，多尝试
 - [[Tailwind]] 可能是构建慢的原因，要多考虑
 - 构建分为编译文件，形成 graph 图，然后 emit，tree shaking 看着是发生在 emit 阶段，所以并不会让 hmr 变快，因为 graph 图还是要分析依赖的
-
-## Source Pointers
-
-- `raw/sources/bundle.md`

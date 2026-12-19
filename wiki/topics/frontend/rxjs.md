@@ -24,7 +24,3 @@ source_refs:
 	- https://github.com/teambition/teambition-sdk
 - https://cycle.js.org/getting-started.html
 -
-
-## Source Pointers
-
-- `raw/sources/rxjs.md`

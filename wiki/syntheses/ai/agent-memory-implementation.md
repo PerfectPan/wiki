@@ -212,15 +212,9 @@ flowchart LR
 | 撤回时同步处理正文状态与生成的搜索索引 | [[raw/sources/gbrain#撤回为何需要修改多个对象\|gbrain 撤回实现]] | 停止后续召回与物理擦除是不同结果 |
 | 常驻少量规则，其他内容按需读取并限制预算 | [Letta MemFS](https://docs.letta.com/concepts/memfs)、[agentmemory context][a-context] | 实际召回质量与 token 用量需在目标宿主测量 |
 
-## 来源与相关页面
+## 相关页面
 
 - [[wiki/topics/ai/agent-memory|Agent Memory]]
-- [[raw/sources/gbrain]]
-- [[raw/sources/memu]]
-- [[raw/sources/agentmemory]]
-- [[raw/sources/letta-context-repositories]]
-- [[raw/sources/anthropic-components-of-agent-memory|Anthropic 记忆实验阅读证据]]
-- [Anthropic 记忆实验][anthropic-memory]
 - [[wiki/comparisons/ai/agent-memory-approaches|Agent 记忆方案对比]]
 - [[wiki/syntheses/ai/auditable-local-agent-memory-architecture|可审计的本地 Agent 记忆架构]]
 - [[wiki/syntheses/ai/agent-proactive-context-management|Agent 主动上下文管理]]

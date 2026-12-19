@@ -112,20 +112,9 @@ flowchart LR
 - 被映射的文件不 emit JS；若还要在运行时加载同扩展名文件，需要 bundler / loader 另开一条路。
 - TypeScript 不替你推断领域类型（例如 SQL 的 Params / Row）；那是 mapper 实现的责任。
 
-### 来源
-
-- [Announcing TypeScript 7.1 Beta](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/)
-- [microsoft/typescript-go#4712](https://github.com/microsoft/typescript-go/pull/4712)
-- [[raw/sources/reylo-typescript-content-mapper|核查记录]]（含 Content Mapper 与 Reylo 对照）
-
 落地示例见 [[wiki/syntheses/languages/reylo-sql-import-typescript|Reylo：SQL import 进 TypeScript 的实现原理]]（开发库 PREPARE 推类型 + 运行时 loader）。
 
 ## 相关页面
 
 - [[wiki/syntheses/languages/reylo-sql-import-typescript|Reylo：SQL import 进 TypeScript 的实现原理]]
 - [[wiki/syntheses/languages/typescript-phantom-type-carriers|TypeScript Phantom Type Carriers]]
-
-## Source Pointers
-
-- `raw/sources/typescript.md`
-- `raw/sources/reylo-typescript-content-mapper.md`

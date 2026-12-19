@@ -73,8 +73,3 @@ source_refs:
 - [[wiki/topics/ai/pi-durable|Pi Durable]]
 - [[wiki/topics/ai/agent-harness|Agent Harness]]
 - [[wiki/syntheses/ai/agent-harness-runtime-architecture|Agent Harness 运行时架构与演进]]
-
-## 来源指针
-
-- [[raw/sources/agentscope-durable.md]]、[微信原文](https://mp.weixin.qq.com/s/z8JHkCyOVVKrXpKH-vy6tw)
-- [[raw/sources/2026-10-02-pi-durable.md]]、[[wiki/topics/ai/pi-durable|Pi Durable topic]]

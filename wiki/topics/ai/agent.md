@@ -60,18 +60,8 @@ Agent 引入模型后，同一任务可能得到不同方案，因此需要对�
 - [[wiki/topics/ai/personal-agent-protocol|Personal Agent Protocol（Poppy）]]
 - [[wiki/topics/ai/agent-execution-terms|Agent 执行术语：session、turn、run 与 step]]
 - [[code-agent]]
-- [[workflow-vs-agent]]
+- [[wiki/comparisons/ai/workflow-vs-agent|Workflow vs Agent]]
 - [[agent-client-protocol]]
 - [[agent-native-system-interface-design]]
 - [[wiki/topics/ai/agent-harness|Agent Harness]]
 - [[wiki/syntheses/ai/llm-structured-output-reliability|LLM 结构化输出的可靠性边界]]
-
-## 来源指针
-
-- `raw/sources/agent.md`
-- https://github.com/Aider-AI/aider
-- https://github.com/agno-agi/agno
-- [kimmking：开发Agent和传统软件工程有哪些区别？](https://www.zhihu.com/question/2024177621341075284/answer/2095217865989399922)，发布于 2026-10-18。
-- [[raw/sources/kimmking-agent-engineering|来源核查记录]]。
-- [[wiki/comparisons/ai/workflow-vs-agent|Workflow vs Agent]]。
-- [[wiki/syntheses/ai/llm-structured-output-reliability|LLM 结构化输出的可靠性边界]]。

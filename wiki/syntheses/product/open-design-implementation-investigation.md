@@ -228,14 +228,3 @@ OpenDesign 的扩展策略不是单点 plugin API，而是几类不同生命周�
 ## 相关页面
 
 - [[wiki/comparisons/product/open-design-vs-claude-design|OpenDesign vs Claude Design]]
-
-## 来源指针
-
-- `nexu-io/open-design@20c61f7732fa65ff656d3636327d99d6f7560f2d`
-- `README.md`
-- `AGENTS.md`
-- `docs/architecture.md`
-- `docs/agent-adapters.md`
-- `docs/skills-protocol.md`
-- `plugins/spec/SPEC.md`
-- `specs/current/automation-self-evolution.md`

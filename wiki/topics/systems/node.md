@@ -20,7 +20,3 @@ source_refs:
 - ESM 环境下已经没有内置的 `__dirname`
 	- 常见替代方式是先通过 `fileURLToPath(import.meta.url)` 得到 `__filename`，再用 `dirname(__filename)` 推出目录
 -
-
-## Source Pointers
-
-- `raw/sources/node.md`

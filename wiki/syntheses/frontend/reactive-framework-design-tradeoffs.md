@@ -14,6 +14,7 @@ tags:
 source_refs:
   - raw/sources/2026-09-23-solid-2-vs-octane.md
   - https://gist.github.com/aleclarson/0f4266d63fd83c7a5ea5512441bbea0c
+  - https://gist.github.com/aleclarson/829c10aa7d287944ef75e1c2a90bef06
 ---
 
 # Reactive Framework 的设计取舍：Solid 2 与 Octane
@@ -76,9 +77,3 @@ Gannaway 转述了有人选择用 agent 改善现有 React 应用、而不迁移
 
 - [[frontend-framework-four-eras]]
 - [[state-management]]
-
-## 来源指针
-
-- [[raw/sources/2026-09-23-solid-2-vs-octane|原帖与评论存档]]
-- [Solid 2 vs Octane](https://gist.github.com/aleclarson/0f4266d63fd83c7a5ea5512441bbea0c)
-- [原帖作者整理的双方观点](https://gist.github.com/aleclarson/829c10aa7d287944ef75e1c2a90bef06)

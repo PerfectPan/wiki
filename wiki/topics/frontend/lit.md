@@ -32,7 +32,3 @@ source_refs:
 - 后续更新的时候也直接用 Part 更新就好了
 - 总的来说感觉 Lit 的实现很小巧，很好的保留的核心的实现，也暴露了一定的扩展能力给到外部的开发者，controller 的实现也很精妙，UI 与逻辑分离
 -
-
-## Source Pointers
-
-- `raw/sources/lit.md`

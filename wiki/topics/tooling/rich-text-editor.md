@@ -15,8 +15,3 @@ source_refs:
 # 富文本编辑器
 
 - https://prosekit.dev/
-
-## Source Pointers
-
-- `raw/sources/rich-text-editor.md`
-- https://prosekit.dev/

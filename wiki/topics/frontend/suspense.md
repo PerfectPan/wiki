@@ -37,7 +37,3 @@ source_refs:
 		  ```
 - 可以辅助阅读：[https://juejin.cn/post/7248606482014896185](https://juejin.cn/post/7248606482014896185)
 -
-
-## Source Pointers
-
-- `raw/sources/suspense.md`

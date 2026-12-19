@@ -20,6 +20,9 @@ source_refs:
   - https://agentclientprotocol.com/protocol/v1/prompt-turn
   - https://agentclientprotocol.com/protocol/v2/migration
   - https://agentclientprotocol.com/announcements/acp-v2-draft
+  - https://agentclientprotocol.com/protocol/v2/prompt-lifecycle
+  - https://agentclientprotocol.com/rfds/v2/overview
+  - https://agentclientprotocol.com/rfds/v2/prompt
 ---
 # Agent Client Protocol
 
@@ -387,13 +390,3 @@ stdio 仍是主路径；v2 明确 JSON-RPC **batch**，但不要 batch `initiali
 - [[agent]]
 - [[mcp]]
 - [[mcp-client]]
-
-## 来源指针
-
-- 调研笔记：[[raw/sources/2026-08-06-agent-client-protocol-v1-v2-research.md]]
-- [Introduction](https://agentclientprotocol.com/get-started/introduction)
-- [Architecture](https://agentclientprotocol.com/get-started/architecture)
-- [v1 Overview](https://agentclientprotocol.com/protocol/v1/overview) / [Prompt Turn](https://agentclientprotocol.com/protocol/v1/prompt-turn)
-- [v2 Migration](https://agentclientprotocol.com/protocol/v2/migration) / [Prompt Lifecycle](https://agentclientprotocol.com/protocol/v2/prompt-lifecycle)
-- [ACP v2 Draft 公告](https://agentclientprotocol.com/announcements/acp-v2-draft)
-- [v2 RFD overview](https://agentclientprotocol.com/rfds/v2/overview) / [Prompt RFD](https://agentclientprotocol.com/rfds/v2/prompt)

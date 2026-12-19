@@ -18,7 +18,7 @@ description: 巡检 Wiki 的页面结构、frontmatter、链接与来源指针�
 - 巡检 `wiki/` 下页面是否重复、冲突、孤立或过时
 - 检查 `index.md` 是否遗漏 `wiki/` 页面或存在断链
 - 检查跨页 `[[wikilink]]`、`raw/assets/` 图片引用及本地 `source_refs` 路径是否有效
-- 检查页面是否缺少 `source_refs` 依据（有补充定位/说明时正文是否缺少来源指针）
+- 检查页面是否缺少 `source_refs` 依据，以及文末是否残留多余的 `## 来源指针` / `## Source Pointers` 小节
 - 不要改写 `raw/` 中的原始资料
 - 如需修复，优先产出小范围、可审阅的变更
 

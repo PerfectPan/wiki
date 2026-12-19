@@ -19,7 +19,3 @@ source_refs:
 - ast -> doc ast -> print
 - 基于 https://homepages.inf.ed.ac.uk/wadler/papers/prettier/prettier.pdf 这篇论文
 -
-
-## Source Pointers
-
-- `raw/sources/prettier.md`

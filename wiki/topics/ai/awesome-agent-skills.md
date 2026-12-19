@@ -22,6 +22,11 @@ source_refs:
   - raw/sources/2026-09-01-hallmark-skill-review.md
   - raw/sources/2026-09-22-handdraw-style-prompter-review.md
   - raw/sources/2026-09-22-hand-drawn-explainer-video-nikola-review.md
+  - https://github.com/nyblnet/bento
+  - https://github.com/yanliudesign/mono-color-skill
+  - https://github.com/nutlope/hallmark
+  - https://github.com/yang0/handraw-style
+  - https://github.com/hi-nikola/hand-drawn-explainer-video-nikola
 ---
 # Awesome Agent Skills
 
@@ -70,19 +75,3 @@ source_refs:
 - [[code-agent]]
 - [[ai-cli]]
 - [[agent-native-generative-cli-artifact-protocol]]
-
-## 来源指针
-
-- [TasteLab](https://www.tastelab.xyz/)、[[raw/sources/taste-skill|Taste skill 源码核查]]。
-- `raw/sources/2026-09-01-hallmark-skill-review.md`
-- `raw/sources/2026-09-01-mono-color-skill-review.md`
-- `raw/sources/2026-08-06-bento-slides-skill-review.md`
-- `raw/sources/2026-05-12-ai-cli-skill-review.md`
-- `raw/sources/2026-05-06-codex-pet-skill-article.md`
-- `raw/sources/2026-09-22-handdraw-style-prompter-review.md`
-- `raw/sources/2026-09-22-hand-drawn-explainer-video-nikola-review.md`
-- https://github.com/nyblnet/bento
-- https://github.com/yanliudesign/mono-color-skill
-- https://github.com/nutlope/hallmark
-- https://github.com/yang0/handraw-style
-- https://github.com/hi-nikola/hand-drawn-explainer-video-nikola

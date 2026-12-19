@@ -82,7 +82,3 @@ source_refs:
 - https://leetcode.cn/problems/maximum-sum-of-3-non-overlapping-subarrays/ #Leecode
 	- 三个无重叠子数组的最大和
 	- ![CleanShot 2023-11-20 at 12.31.49@2x.png](raw/assets/cleanshot-2023-11-20-at-12-31-49-2x-1700454718343-0.png)
-
-## Source Pointers
-
-- `raw/sources/dynamic-programming.md`

@@ -18,7 +18,3 @@ source_refs:
 	- E(X) = 1/2 * (1) + 1/2 * (1 + E(x - 1) + E(x))，后面 1/2 表示上涨了 1kg，这个时候用 E(x-1) 的期望天数下降回 0 (到体重 W 的时候上限就变成了 W + L，这里就只能最多上涨 x - 1)，然后再用 E(x) 下降 1kg
 	- 最后求出等式为 E(x) = 2 * x + 1
 -
-
-## Source Pointers
-
-- `raw/sources/probability.md`

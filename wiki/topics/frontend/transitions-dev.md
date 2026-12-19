@@ -47,10 +47,3 @@ source_refs:
 ## Related Pages
 
 - [[wiki/topics/frontend/css|CSS]]
-
-## Source Pointers
-
-- `raw/sources/2026-07-26-transitions-dev.md`
-- https://transitions.dev/
-- https://transitions.dev/skill.html
-- https://github.com/Jakubantalik/transitions.dev

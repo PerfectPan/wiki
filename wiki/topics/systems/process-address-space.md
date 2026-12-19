@@ -36,7 +36,3 @@ source_refs:
 	- 除非 mmap 显示指定、映射共享文件或共享内存多线程
 - ![CleanShot 2022-07-09 at 17.35.05@2x.png](raw/assets/cleanshot-2022-07-09-at-17-35-05-2x-1657359318362-0.png)
 -
-
-## Source Pointers
-
-- `raw/sources/process-address-space.md`

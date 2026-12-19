@@ -39,7 +39,3 @@ source_refs:
 - [[trie]]
 - [[border-tree]]
 -
-
-## Source Pointers
-
-- `raw/sources/string.md`

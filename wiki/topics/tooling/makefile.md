@@ -37,7 +37,3 @@ source_refs:
 	- 文件名：dir, notdir, suffix, basename, addsuffix,addprefix, join, wildcard
 	- 其他：foreach, call, origin
 - 用 include 来引入其他的 makefile
-
-## Source Pointers
-
-- `raw/sources/makefile.md`

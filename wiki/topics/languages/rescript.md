@@ -15,7 +15,3 @@ source_refs:
 - https://github.com/fhammerschmidt/awesome-rescript#readme
 - 关于 ReScript 编译产物目录位置的讨论：
 	- https://forum.rescript-lang.org/t/how-to-config-the-output-js-file-position-in-rescript/3947
-
-## Source Pointers
-
-- `raw/sources/rescript.md`

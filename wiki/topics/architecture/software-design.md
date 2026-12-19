@@ -78,7 +78,3 @@ source_refs:
 		  ```
 		- 复杂度和分歧其实并没有被消灭，当增加或者减少一个终端时，我们还是得作出相应的处理。当这些分歧被我们从业务逻辑里转移到了**配置文件**中，业务逻辑变成了和终端无关
 - ![CleanShot 2025-03-30 at 14.17.03@2x.png](raw/assets/cleanshot-2025-03-30-at-14-17-03-2x-1743315439014-0.png)
-
-## Source Pointers
-
-- `raw/sources/software-design.md`

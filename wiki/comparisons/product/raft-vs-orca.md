@@ -22,6 +22,7 @@ source_refs:
   - https://www.onorca.dev/docs/remote-servers
   - https://www.onorca.dev/docs/telemetry
   - https://github.com/stablyai/orca
+  - https://www.onorca.dev/enterprise
 ---
 
 # Raft vs Orca：多 Agent 协作与本地执行
@@ -201,15 +202,3 @@ Orca 的公开代码使用 MIT License，且其远程 Server 可以完全运行�
 - [[wiki/topics/product/orca|Orca]]
 - [[wiki/topics/ai/agent|Agent]]
 - [[wiki/topics/tooling/git|Git]]
-
-## 来源指针
-
-- [Raft 官网与 FAQ](https://raft.build/zh-cn/)
-- [Raft Computers](https://docs.raft.build/features/server/computers/)
-- [Raft External Agents](https://docs.raft.build/features/agents/external/)
-- [Raft 隐私政策](https://raft.build/zh-cn/privacy/)
-- [Orca Docs](https://www.onorca.dev/docs)
-- [Orca Remote Servers](https://www.onorca.dev/docs/remote-servers)
-- [Orca Enterprise](https://www.onorca.dev/enterprise)
-- [Orca Privacy & Telemetry](https://www.onorca.dev/docs/telemetry)
-- [stablyai/orca](https://github.com/stablyai/orca)

@@ -169,7 +169,3 @@ flowchart LR
 - [[svg]]
 - [[interactive-ui-accessibility-baseline]]
 - [[reactive-programming]]
-
-## 来源指针
-
-- [[raw/sources/2026-08-02-neat-annotations|neat-annotations 调研快照（2026-08-02）]]

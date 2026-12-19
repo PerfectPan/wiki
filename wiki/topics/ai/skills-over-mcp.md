@@ -16,6 +16,9 @@ source_refs:
   - raw/sources/claude-skills-over-mcp-tasks-and-more.md
   - https://modelcontextprotocol.io/extensions/skills/overview
   - https://claude.com/resources/articles/skills-over-mcp-tasks-and-more
+  - https://modelcontextprotocol.io/seps/2640-skills-extension
+  - https://github.com/modelcontextprotocol/ext-skills/blob/main/specification/beta/skills.mdx
+  - https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers
 ---
 # Skills over MCP
 
@@ -143,11 +146,3 @@ sequenceDiagram
 - [[wiki/topics/ai/mcp-file-uploads|MCP 文件传输（File Uploads）]]
 - [[wiki/syntheses/ai/skill-engineering-artifact-protocol|Skill 工程化的产物协议范式]]
 - [[wiki/topics/ai/awesome-agent-skills|Awesome Agent Skills]]
-
-## 来源指针
-
-- [Skills over MCP 概览](https://modelcontextprotocol.io/extensions/skills/overview)与 [SEP-2640](https://modelcontextprotocol.io/seps/2640-skills-extension)
-- [ext-skills Beta 规范全文（`specification/beta/skills.mdx`）](https://github.com/modelcontextprotocol/ext-skills/blob/main/specification/beta/skills.mdx)：含目录读取、清单快照与 Security Considerations 细则
-- [Claude Code MCP 文档：Use skills from MCP servers](https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers)：含版本号、权限规则、扫描上限与不支持环境清单
-- [Anthropic 公告：MCP servers can now ship skills, run tasks, and more with Claude](https://claude.com/resources/articles/skills-over-mcp-tasks-and-more)
-- `raw/sources/claude-skills-over-mcp-tasks-and-more.md`：本次公告存档与规范核查记录

@@ -39,9 +39,3 @@ Prompt 是提供给模型的输入，可以包含任务指令、上下文、示�
 | `limited` | 存在明显限制或作为反例保留 |
 
 这些值不是测试结果，也不能跨模型和任务保证效果。仅凭文本是否包含失败案例或详细步骤，无法证明一条提示词更好。分级是否值得继续维护，仍是提示词库设计中的待定问题。
-
-## 教程与来源
-
-- [Anthropic Prompt Engineering Interactive Tutorial](https://github.com/anthropics/prompt-eng-interactive-tutorial)
-- [[raw/sources/prompt|原有 Prompt 素材]]
-- [[raw/sources/2026-09-22-lenny-world-class-designer|设计提示词文章存档]]

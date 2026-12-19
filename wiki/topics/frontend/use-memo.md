@@ -74,7 +74,3 @@ source_refs:
 		  }
 		  ```
 	- React 虽说在会重渲染整颗子树（还没到 DOM 渲染那一步），但看起来如果一个对象没有变化（指向）的话是不会继续往下渲染的，相当于有这么一个基本的优化，之前都是因为每次都 create 新的 jsx 导致产生了新的对象，所以会有整棵子树都会重渲染的错觉
-
-## Source Pointers
-
-- `raw/sources/use-memo.md`

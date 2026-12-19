@@ -127,7 +127,3 @@ Futex = spin + mutex
 - 软件不够，硬件来凑（自旋锁）
 - 用户不够，内核来凑（互斥锁）
 - Fast path / Slow path 是性能优化的重要途径
-
-## Source Pointers
-
-- `raw/sources/concurrency-control-mutex.md`

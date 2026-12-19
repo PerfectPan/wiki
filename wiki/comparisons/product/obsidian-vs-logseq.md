@@ -46,9 +46,6 @@ source_refs:
 - 仓库内暂时没有 `wiki/topics/product/Obsidian.md` 或对应 raw 页面，因此关于 Obsidian 的插件选择、移动端体验、链接组织方式等细节还缺少本地一手材料。
 - 仓库内也缺少用户自身从 Logseq 迁移到当前 wiki 结构时的真实案例；如果后续沉淀出迁移经验，这一页应该补一次基于实操的更新。
 
-## 来源指针
+## 相关页面
 
-- `AGENTS.md`：仓库目标明确为“文件优先、兼容 Obsidian”，并强调长期可读与 PR 审阅。
-- `deep-research-report.md`：工具对比表将 Obsidian 标为“主库强烈推荐”，将 Logseq 标为“主库可选（偏折衷）”；同时给出 “Obsidian（主库）” 的 MVP 和最终推荐路线。
 - `wiki/topics/product/logseq.md`
-- `raw/sources/logseq.md`

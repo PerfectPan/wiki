@@ -70,7 +70,3 @@ source_refs:
 	- 中文路由没有兼容似乎
 	- server component 套 client component 似乎会报错
 	- layout 偶现丢失
-
-## Source Pointers
-
-- `raw/sources/waku.md`

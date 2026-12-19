@@ -90,7 +90,3 @@ source_refs:
   }
 
   ```
-
-## Source Pointers
-
-- `raw/sources/tapable.md`

@@ -101,17 +101,6 @@ OpenTelemetry 的 [#332][otel-turn] 最初按完整用户交互描述 turn，作
 - [[wiki/topics/ai/agent-memory|Agent Memory]]
 - [[wiki/syntheses/ai/agent-loop-control-boundaries|Agent 循环工作流的控制边界]]
 
-## 来源指针
-
-- [pi：事件序列、生命周期与输入队列][pi-readme]，源码快照 `e12dbfc9299049dc2e7a974612fec32001a7ba8a`。
-- [DSH：目标与循环层级术语][dsh-glossary]，源码快照 `39163dd30f703a79079e2d2446545cff3c453738`。
-- [OpenAI Agents SDK Runner][openai-runner]、[会话管理][openai-conversations]、[会话记忆示例][openai-memory]。
-- [Claude Agent SDK：Turns and messages][claude-loop]、[服务端工具][claude-server-tools]、[工具结果格式][claude-tool-results]。
-- [Vercel AI SDK：Tool Calling][ai-sdk]。
-- [ACP v1：Prompt Turn][acp-turn]。
-- [OpenTelemetry #332：turn 的计数与定义讨论][otel-turn]、[#418：非规范性术语表提案][otel-glossary]。
-- [Weave Router：术语层级与旧命名][weave]，源码快照 `424e57b678c05fe61ac8b73c063c1cad20557635`。
-
 [pi-readme]: https://github.com/earendil-works/pi/blob/e12dbfc9299049dc2e7a974612fec32001a7ba8a/packages/agent/README.md#event-flow
 [dsh-glossary]: https://github.com/deepseek-ai/deepseek-harness/blob/39163dd30f703a79079e2d2446545cff3c453738/docs/glossary.zh.md#循环层级
 [openai-runner]: https://openai.github.io/openai-agents-python/ref/run/

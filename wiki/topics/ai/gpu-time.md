@@ -56,9 +56,3 @@ gpu-time 是一个实验性的小型神经模型解析器，把英文（和西�
 ## 相关页面
 
 - [[wiki/syntheses/ai/llm-101|大模型 101]]——对比参考：参数量光谱另一端（百亿级 LLM）的基本概念
-
-## 来源指针
-
-- [[raw/sources/2026-09-28-gpu-time|gpu-time 来源存档]]
-- [gpu-time 官网](https://gpu-time.arikko.dev/)
-- [arikchakma/gpu-time 仓库](https://github.com/arikchakma/gpu-time)

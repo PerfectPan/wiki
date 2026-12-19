@@ -43,7 +43,7 @@ source_refs:
 - 这页目前总结的是工程边界，还没有覆盖 `html2canvas` 在不同浏览器上的差异表现。
 - 如果后续仓库里出现实际打印实现，可以再补一页更具体的“打印导出方案清单”。
 
-## 来源指针
+## 相关页面
 
 - [[wiki/topics/frontend/css|CSS]]
 - [[wiki/topics/frontend/svg|SVG]]

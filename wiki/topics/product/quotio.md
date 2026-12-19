@@ -100,8 +100,3 @@ macOS 界面约每三秒读取一次后端状态，这不等于每三秒向服�
 
 - [[wiki/topics/ai/token-usage-and-billing|Token 与计费统计标准]]
 - [[wiki/topics/tooling/ai-cli|ai-cli]]
-
-## 来源指针
-
-- [Quotio 官网](https://www.quotio.dev/)、[固定版本源码](https://github.com/nguyenphutrong/quotio/tree/71f427f7488e592406104d98936ff142000383d7)。
-- [[raw/sources/quotio|源码版本、证据对照表与未测试项]]。

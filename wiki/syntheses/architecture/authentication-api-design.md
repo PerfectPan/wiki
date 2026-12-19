@@ -312,13 +312,8 @@ stateDiagram-v2
 
 上线前须确定采用哪种登录态、撤销时效、重新认证体验、MFA、缓存和存储故障策略。三种方案的取舍见 [[wiki/comparisons/architecture/session-vs-jwt-vs-dual-token|Session vs JWT vs 双 Token]]。
 
-## 相关页面与来源
+## 相关页面
 
-- [[wiki/comparisons/architecture/session-vs-jwt-vs-dual-token|Session vs JWT vs 双 Token]]、[[wiki/topics/architecture/jwt|JWT]]、[[oauth]]
-- [OWASP Session Management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
-- [RFC 6749](https://www.rfc-editor.org/rfc/rfc6749)
-- [RFC 6750](https://www.rfc-editor.org/rfc/rfc6750)
-- [RFC 9700](https://www.rfc-editor.org/rfc/rfc9700)
-- [RFC 8725](https://www.rfc-editor.org/rfc/rfc8725)
-- [MDN Cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies)
-- [OWASP CSRF Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
+- [[wiki/comparisons/architecture/session-vs-jwt-vs-dual-token|Session vs JWT vs 双 Token]]
+- [[wiki/topics/architecture/jwt|JWT]]
+- [[wiki/topics/architecture/oauth|oauth]]

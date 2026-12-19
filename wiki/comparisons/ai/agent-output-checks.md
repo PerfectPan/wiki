@@ -48,10 +48,6 @@ PreToolUse 可以检查 edit/write 的输入内容，不一定需要解析 diff�
 - 权限规则的匹配范围取决于工具；不能仅凭一个文件读取规则，就声称所有可能的读取途径都被禁止。
 - 这些来源没有提供相同工作负载下的性能对比。本页不对 TTSR、权限匹配和 hooks 的成本排序。
 
-## 来源指针
+## 相关页面
 
-- [[raw/sources/2026-09-25-ttsr|TTSR 文档存档]]
-- [omp TTSR](https://omp.sh/docs/ttsr)
-- [Claude Code hooks](https://code.claude.com/docs/en/hooks)
-- [Claude Code permissions](https://code.claude.com/docs/en/permissions)
 - [[wiki/topics/ai/oh-my-pi|omp（oh-my-pi）]]

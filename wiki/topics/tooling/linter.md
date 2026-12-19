@@ -18,7 +18,3 @@ source_refs:
 	- 要优化这些，就需要改 ESLint 的内部架构，让 parser 能感知执行上下文／并发设置；让插件／parser 能共享某些类型信息或依赖图；让跨文件规则／import 插件／typescript-eslint 的 type checker 部分能以一种共享或分片的方式运行，而不是每个文件每个线程都完整跑一次。
 	- 这些改动风险高、影响面大，而且会牵扯到向后兼容、配置兼容性、插件生态等问题。
 -
-
-## Source Pointers
-
-- `raw/sources/linter.md`

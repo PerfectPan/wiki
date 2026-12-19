@@ -4,7 +4,8 @@ description: 梳理 CA 证书签名、系统代理与正反向代理的区别，
 type: topic
 category: systems
 created: 2026-04-12
-updated: 2026-04-25
+updated: 2026-12-10
+timestamp: 2026-12-10
 tags:
   - network
   - tls
@@ -25,6 +26,7 @@ source_refs:
 	- 对称密钥负责后续大部分数据通信
 	- 如果需要服务端也验证客户端，则要再引入双向认证或其他身份方案
 
-## Source Pointers
+## 相关页面
 
-- `raw/sources/computer-network.md`
+- [[wiki/topics/systems/https-and-tls|HTTPS、TLS 1.3 与 SSL 证书]]
+- [[wiki/topics/systems/asymmetric-cryptography|非对称加密与数字签名]]

@@ -16,7 +16,3 @@ source_refs:
 - https://consen.github.io/2018/01/19/submit-linux-kernel-patch/
 - ![CleanShot 2023-01-22 at 22.25.09@2x.png](raw/assets/cleanshot-2023-01-22-at-22-25-09-2x-1674397531732-0.png)
 -
-
-## Source Pointers
-
-- `raw/sources/linux.md`

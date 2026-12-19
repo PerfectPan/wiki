@@ -32,7 +32,3 @@ source_refs:
 	  netsh advfirewall firewall add rule name=WSL2 dir=in action=allow protocol=TCP localport=2222
 	  ```
 -
-
-## Source Pointers
-
-- `raw/sources/ssh.md`

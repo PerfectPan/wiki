@@ -17,6 +17,7 @@ source_refs:
   - raw/sources/2026-09-22-hand-drawn-explainer-video-nikola-review.md
   - https://github.com/yang0/handraw-style
   - https://github.com/hi-nikola/hand-drawn-explainer-video-nikola
+  - https://github.com/geeklee/srt-whiteboard-animation
 ---
 # 手绘风格与讲解视频的工程约束
 
@@ -142,11 +143,3 @@ flowchart LR
 - [[awesome-agent-skills]] — 两个 Skill 的收录条目与分级
 - [[skill-engineering-artifact-protocol]] — 判据页，两个案例的完整分析在那边
 - [[ai-slop]] — 反 AI 味的语义层归纳
-
-## 来源指针
-
-- `raw/sources/2026-09-22-handdraw-style-prompter-review.md`
-- `raw/sources/2026-09-22-hand-drawn-explainer-video-nikola-review.md`
-- https://github.com/yang0/handraw-style
-- https://github.com/hi-nikola/hand-drawn-explainer-video-nikola
-- https://github.com/geeklee/srt-whiteboard-animation

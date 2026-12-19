@@ -50,7 +50,3 @@ source_refs:
 	    }, [roomId]); // ✅ All dependencies declared
 	    // ...
 	  ```
-
-## Source Pointers
-
-- `raw/sources/use-effect.md`

@@ -140,12 +140,6 @@ Botmux 让聊天消息获得了操作执行机的入口。部署时应把飞书�
 - [[wiki/topics/systems/terminal|Terminal：终端、TTY 与 Shell]]
 - [[wiki/topics/tooling/cmux|cmux]]
 
-## 来源指针
-
-- [[raw/sources/botmux|Botmux 证据底稿]]：来源快照、代码位置、历史反馈和验证记录。
-- [固定源码快照](https://github.com/deepcoldy/botmux/tree/a5bff44b7d8676e316d5969d928eb21ee1b48024)
-- [v3.36.0 发布说明](https://github.com/deepcoldy/botmux/releases/tag/v3.36.0)
-
 [position]: https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/README.md#L29-L35
 [scenarios]: https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/README.md#L70-L81
 [adapters]: https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/README.md#L97-L125
@@ -156,7 +150,6 @@ Botmux 让聊天消息获得了操作执行机的入口。部署时应把飞书�
 [permission-config]: https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/docs-site/docs/zh/bots-json.md#L207-L223
 [cli-config]: https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/docs-site/docs/zh/bots-json.md#L42-L61
 [workbench]: https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/docs/agent-workbench.md#L5-L25
-[workbench-entry]: https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/docs/agent-workbench.md#L43-L90
 [event-connection]: https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/docs-site/docs/zh/quickstart.md#L77-L90
 [terminal-network]: https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/docs-site/docs/zh/web-terminal.md#L22-L47
 [zero-injection]: https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/README.md#L83-L95
@@ -170,9 +163,5 @@ Botmux 让聊天消息获得了操作执行机的入口。部署时应把飞书�
 [terminal-browser]: https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/src/worker.ts#L21061-L21070
 [terminal-input]: https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/src/worker.ts#L20237-L20320
 [terminal-close]: https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/src/worker.ts#L20333-L20341
-[dashboard-token]: https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/src/dashboard/auth.ts#L136-L189
 [terminal-write-token]: https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/src/core/terminal-write-auth.ts#L102-L119
-[terminal-read-grant]: https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/src/dashboard/terminal-view-capability.ts#L46-L80
-[terminal-listen]: https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/src/config.ts#L294-L314
-[worker-listen]: https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/src/utils/worker-http.ts#L11-L20
 [terminal-read-auth]: https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/src/worker.ts#L2290-L2373

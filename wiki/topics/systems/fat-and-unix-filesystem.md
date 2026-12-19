@@ -35,7 +35,3 @@ source_refs:
 	- FAT / inside / …
 	- 文件和目录文件
 -
-
-## Source Pointers
-
-- `raw/sources/fat-and-unix-file-system.md`

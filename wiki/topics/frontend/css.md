@@ -31,7 +31,3 @@ source_refs:
 
 - [[wiki/topics/frontend/css-anchor-positioning|CSS Anchor Positioning]]
 - [[wiki/topics/frontend/transitions-dev|Transitions.dev]]
-
-## Source Pointers
-
-- `raw/sources/css.md`

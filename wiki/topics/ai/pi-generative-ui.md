@@ -15,6 +15,7 @@ source_refs:
   - raw/sources/michael-liv-claude-generative-ui.md
   - https://michaellivs.com/blog/reverse-engineering-claude-generative-ui
   - https://github.com/Michaelliv/pi-generative-ui/releases/tag/v0.3.0
+  - https://github.com/Michaelliv/pi-generative-ui/tree/d1abf2cb38fbf54c4b91d06677c700193d495887
 ---
 
 # pi-generative-ui：read_me 与 show_widget 工具设计
@@ -175,10 +176,3 @@ Pi 扩展负责工具调用和窗口管理，WebView 负责显示内容和执行
 - [[wiki/syntheses/ai/generative-ui-evolution|生成式 UI 的社区演进与工程边界]]
 - [[wiki/topics/ai/agent-harness|Agent Harness]]
 - [[wiki/syntheses/frontend/same-origin-iframe-sandbox-design|同源 iframe 沙箱设计]]
-
-## 来源指针
-
-- [[raw/sources/michael-liv-claude-generative-ui|文章与 Pi 源码证据、核查范围]]
-- [Michael Liv 原文](https://michaellivs.com/blog/reverse-engineering-claude-generative-ui)
-- [pi-generative-ui v0.3.0](https://github.com/Michaelliv/pi-generative-ui/releases/tag/v0.3.0)
-- [固定源码快照](https://github.com/Michaelliv/pi-generative-ui/tree/d1abf2cb38fbf54c4b91d06677c700193d495887)

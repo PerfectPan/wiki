@@ -40,7 +40,3 @@ source_refs:
 	- 这类题很多时候转成前后缀枚举或长度固定的滑窗会更自然
 - 需要把一个 `pair` 放进集合做判重时，可以直接用 `set<pair<int, int>>`
 	- 如果常数或存储形式不合适，也可以把 `pair` 压成单个整数再放进集合
-
-## Source Pointers
-
-- `raw/sources/problem-solving.md`

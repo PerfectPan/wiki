@@ -29,7 +29,3 @@ source_refs:
 	  ```
 - `mut self` 在需要所有权转移并且需要修改对象的场景下特别有用，尤其是在实现构建器模式或链式调用时。这种模式既保证了内存安全，又提供了良好的 API 设计
 -
-
-## Source Pointers
-
-- `raw/sources/rust.md`

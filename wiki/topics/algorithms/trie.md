@@ -26,7 +26,3 @@ source_refs:
 		- 将数字插入 01 Trie 中，枚举 $x$，从高到低考虑 $x$ 的每一个二进制位 $bit$，在 01 Trie 上寻找 $y$：从根出发，如果有 $!bit$ 边，则走 $!bit$ 边，否则只能走 $bit$ 边，这样贪心的找
 - https://leetcode.cn/problems/extra-characters-in-a-string/
 	- 连续查询一个字符串每个位置为结尾的子串是否在字典里可以用 Trie 来优化查询，而不是直接用哈希表
-
-## Source Pointers
-
-- `raw/sources/trie.md`

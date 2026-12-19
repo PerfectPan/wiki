@@ -50,8 +50,3 @@ cmux 是一个 macOS 上的 AI agent 终端编排器（内嵌 ghostty 终端）�
 - [[code-agent]]
 - [[agent]]
 - [[wiki/syntheses/tooling/aggregator-agent-cli-architecture-observations|聚合型 Agent CLI 的架构设计观察]]
-
-## 来源指针
-
-- 本机 cmux.app（`/Applications/cmux.app`）的 wrapper 脚本原文阅读，2026-08-08
-- [[raw/sources/2026-08-08-cmux-investigation|cmux 实现机制调查]]（env 变量、shim 与 wrapper 关键片段）

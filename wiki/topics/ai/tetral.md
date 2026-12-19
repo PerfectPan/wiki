@@ -120,8 +120,3 @@ sequenceDiagram
 - [[agent-orchestration-platform]]
 - [[wiki/syntheses/ai/agent-harness-runtime-architecture|Agent Harness 运行时架构与演进]]
 - [[obelisk]]
-
-## 来源指针
-
-- [raw/sources/2026-09-06-the-next-scaling-problem.md](../../../raw/sources/2026-09-06-the-next-scaling-problem.md)
-- [The Next Scaling Problem — Tetral Blog](https://tetral.ai/blog/the-next-scaling-problem/)

@@ -34,10 +34,6 @@ source_refs:
 	  </svg>
 	  ```
 
-## Source Pointers
-
-- `raw/sources/svg.md`
-
 ## 相关页面
 
 - [[wiki/syntheses/frontend/svg-icon-auto-morph-implementation|SVG 图标自动 Morph 的实现路径]]

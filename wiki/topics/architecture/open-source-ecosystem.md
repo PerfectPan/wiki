@@ -126,7 +126,3 @@ Rich Sutton（2019）在《The Bitter Lesson》中指出，可随算力扩展的
 - [[wiki/syntheses/tooling/mini-shai-hulud-npm-supply-chain|Mini Shai-Hulud npm 供应链攻击]]
 - [[wiki/syntheses/career/structured-interview-and-behavioral-probing|结构化面试与行为追问]]
 - [[wiki/topics/tooling/dependency-resolution|Dependency Resolution]]
-
-## 来源指针
-
-- 时间线、案例数据、六维对比表原文及公开原始参考链接的逐项核对记录，见 [[raw/sources/nju-se-open-source-ecosystem#幻灯片抽帧核正记录|nju-se-open-source-ecosystem]]。

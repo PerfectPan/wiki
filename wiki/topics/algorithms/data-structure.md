@@ -17,7 +17,3 @@ source_refs:
 - [[monotonic-stack]]
 - [[wiki/topics/algorithms/segment-tree.md|Segment Tree]]
 -
-
-## Source Pointers
-
-- `raw/sources/data-structure.md`

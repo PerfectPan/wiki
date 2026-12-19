@@ -24,7 +24,3 @@ source_refs:
 			- `head -c 512 [device] | xxd`
 	- Linux 内核中最多也是质量最低的代码
 - 可以理解设备驱动在 Liunx 环境下实现了 file_operations 的函数签名，Linunx 暴露了设备注册的方法，整体就插件化了
-
-## Source Pointers
-
-- `raw/sources/device-drivers.md`

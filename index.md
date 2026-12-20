@@ -340,6 +340,8 @@
   - [[wiki/syntheses/product/open-design-implementation-investigation|OpenDesign 实现调研]]
   - [[wiki/syntheses/product/delta-product-architecture-investigation|Delta 产品与架构调研]]
   - [[wiki/syntheses/product/short-link-product-value|短链服务的产品价值]]
+  - [[wiki/syntheses/product/personal-agent-product-design|Personal Agent 产品设计的判断与做法]]
+  - [[wiki/syntheses/product/personal-agent-opportunities-and-startup|Personal Agent 的机会与创业路线]]
 
 ## 对比页
 

@@ -1,11 +1,11 @@
 ---
 title: Personal Agent 与 Super-agent
-description: 脱离单次手动会话、在后台跨渠道响应事件并代表用户或团队并发执行任务的常驻型自主 Agent：核心特征、端到端数据流、内部运行时与外部协议版图，以及工程限制。另附产品视角下以人为中心的定义、与任务型 Agent 的分界和成立条件。
+description: 脱离单次手动会话、在后台跨渠道响应事件并代表用户或团队并发执行任务的常驻型自主 Agent：核心特征、端到端数据流、内部运行时与外部协议版图，以及工程限制。另附产品视角下以人为中心的定义、与任务型 Agent 的分界、输入侧能力维度和成立条件。
 type: topic
 category: ai
 created: 2026-11-16
-updated: 2026-12-20
-timestamp: 2026-12-20
+updated: 2026-12-21
+timestamp: 2026-12-21
 tags:
   - agent
   - personal-agent
@@ -22,6 +22,8 @@ source_refs:
   - https://personalagentprotocol.org
   - raw/sources/qi-junyuan-today-ai-interview.md
   - https://www.bilibili.com/video/BV1UjCEzxETh/
+  - raw/sources/yusen-super-input.md
+  - https://x.com/yusen/status/2134858025735500233
 ---
 
 # Personal Agent 与 Super-agent
@@ -71,6 +73,13 @@ DeepSeek Harness 将常驻型 Super-agent / Personal Agent 的目标体验归纳
 齐俊元用一个提问区分两者：“你想解决的是一群人把 AI 用得很深入的问题，还是更多人可以把 AI 用得无处不在的问题。”（齐俊元访谈 03:24）表中后两行是他对任务型 Agent 的描述：多任务、上下文天然隔离、对时间节奏不敏感（03:24、03:46）。
 
 这类产品到这一代模型才做得出来，需要两个条件同时成立：模型能深度了解一个人，并且能在执行任务时用上这份了解。了解不只来自用户说过的内容，还来自 Agent 替用户在系统里做连接和执行的过程。齐俊元对现状的描述是“勉强在一些人身上是个能用的产品”，很多用户留存很高，同时出错的概率仍然很多（齐俊元访谈 03:15–03:17）。
+
+从输入能力的构成看，戴雨森（`@yusen`）在 2026 年 12 月的[《Super Input：下一代 AI 超级应用的机会》][yusen-super-input]中进一步把“了解用户”拆成两层，用来区分常规的事件触发助理和更完整的 Personal Agent：
+
+- **第三人称外在观察（持续实时智能注意力，Persistent Real-Time Intelligent Attention）**：不只接入邮件、日程、代码库等离散上下文，还借助全双工实时视频理解等多模态能力持续在场观察外部变化，补齐过去大模型“高智能但低持续注意力”的短板。
+- **第一人称内在理解（心智理论，Theory of Mind）**：不只记录外部发生了什么客观事件，还基于持续上下文推断用户的目标、预期、担忧、验证中的判断以及想做却未做的事。缺少这一层时，纯事件驱动的 Personal Agent 容易停留在“带智能的 IFTTT”，漏掉长程多因素变化和“本该发生却没发生”的信号。
+
+在这个视角下，理想的 Personal Agent 往往呈现 **Super Input，Minimal Output（大输入、小输出）** 形态：每天持续消化海量外部与个人信号，但只在关键时刻给出一次准确提示或帮用户做出关键决定，而不是以对话轮数或生成长度刷存在感（[戴雨森《Super Input》][yusen-super-input]）。
 
 本页后文讲的唤醒、路由、记忆和权限是这类产品的工程基础。产品层面的具体做法见 [[wiki/syntheses/product/personal-agent-product-design|Personal Agent 产品设计的判断与做法]]，机会和创业路线见 [[wiki/syntheses/product/personal-agent-opportunities-and-startup|Personal Agent 的机会与创业路线]]。
 
@@ -134,3 +143,4 @@ DeepSeek Harness 将常驻型 Super-agent / Personal Agent 的目标体验归纳
 [dsh-auth]: https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/docs/002-authorization.md
 [poppy-intro]: https://personalagentprotocol.org/docs/introduction.md
 [poppy-spec]: https://personalagentprotocol.org/docs/1.0/spec.md
+[yusen-super-input]: https://x.com/yusen/status/2134858025735500233

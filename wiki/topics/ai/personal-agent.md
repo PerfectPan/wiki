@@ -1,6 +1,6 @@
 ---
 title: Personal Agent 与 Super-agent
-description: 脱离单次手动会话、在后台跨渠道响应事件并代表用户或团队并发执行任务的常驻型自主 Agent：核心特征、端到端数据流、内部运行时与外部协议版图，以及工程限制。另附产品视角下以人为中心的定义、输入侧能力维度、人与 Agent 共用操作台案例（Rex）和成立条件。
+description: 脱离单次手动会话、在后台跨渠道响应事件并代表用户或团队并发执行任务的常驻型自主 Agent：核心特征、端到端数据流、内部运行时与外部协议版图，以及工程限制。另附产品视角下以人为中心的定义、与任务型 Agent 的分界、输入侧能力维度和成立条件。
 type: topic
 category: ai
 created: 2026-11-16
@@ -24,9 +24,6 @@ source_refs:
   - https://www.bilibili.com/video/BV1UjCEzxETh/
   - raw/sources/yusen-super-input.md
   - https://x.com/yusen/status/2134858025735500233
-  - https://x.com/mitchellh/status/2135139540893577598
-  - https://www.superlogical.com/rex
-  - https://www.superlogical.com/rex/changelog
 ---
 
 # Personal Agent 与 Super-agent
@@ -84,20 +81,7 @@ DeepSeek Harness 将常驻型 Super-agent / Personal Agent 的目标体验归纳
 
 在这个视角下，理想的 Personal Agent 往往呈现 **Super Input，Minimal Output（大输入、小输出）** 形态：每天持续消化海量外部与个人信号，但只在关键时刻给出一次准确提示或帮用户做出关键决定，而不是以对话轮数或生成长度刷存在感（[戴雨森《Super Input》][yusen-super-input]）。
 
-本页后文讲的唤醒、路由、记忆和权限是这类产品的工程基础。产品层面的具体做法见 [[wiki/syntheses/product/personal-agent-product-design|Personal Agent 产品设计的判断与做法]]，机会和创业路线见 [[wiki/syntheses/product/personal-agent-opportunities-and-startup|Personal Agent 的机会与创业路线]]。
-
-## 工作台视角：人与 Agent 共用的操作台（Rex 非终端 Block）
-
-上面《Super Input》从“输入覆盖与第一人称理解”切入，在终端与 Agent 交界处还存在另一条产品探索：把工作环境直接做成**人与 Agent 共用的跨机器操作台**。Superlogical 的 [Rex][rex-site] 将会话运行在本地或远端 Rex Server 上，让多机操作像在本机一样无缝切换；2026-12-21，Mitchell Hashimoto 发布约 10 分钟演示视频（无官方字幕，视频演示细节据本地转写整理；帖子正文与版本说明见 [X 演示帖][rex-demo] 与 [Changelog][rex-changelog]，对应预览版 Mac `1.0.2-preview.1` / Server `1.1.0-preview.2`），展示了首批用 Block SDK 在运行时注册的**非终端 block**：
-
-- **等宽 TUI 外观，但无 PTY / shell**：演示了文件系统浏览器与通用文件查看器 block（`com.superlogical.viewer.file`）。画面仍是等宽字符网格，但底层不经过 [[wiki/topics/systems/terminal|PTY]]、shell 或子进程，因此翻阅 15 万行 CSV 时翻页流畅。帖子说明同一 block 未来可声明多种 UI 形态，除 TUI 外还将支持原生图形界面。
-- **类桌面应用的块管理与可替换打开程序**：block 可像桌面应用一样自由挪动、拆分布局，并声明自己能打开的文件类型；实际交由哪个 block 打开由服务端配置（如 `open.handlers`）决定，用户可替换为第三方实现。
-- **系统原生拖放与跨机器传文件**：接入操作系统原生窗口交互，可把文件从 Finder 或某台机器的文件浏览器直接拖到另一台机器的终端或 block 中，跨主机传输（拖入终端时自动填入路径）。
-- **向 Agent 暴露结构化方法与事件**：block 对外暴露自定义方法与事件（例如读取当前 `selected file`），Agent 可自行发现并调用，工作方式类似 [[wiki/topics/ai/mcp|MCP]] server。人和 Agent 由此共享同一组可操作对象，而不必靠 Agent 抓取终端屏幕文本来猜测人正在看什么。
-
-帖子文字还提到几项**尚未在本次视频中演示**的后续能力：自定义右键菜单（即使在 TUI 形态下也调用系统原生菜单）、多窗口以及音视频流（[X 演示帖][rex-demo]）。
-
-在产品定位上，Mitchell Hashimoto 在[演示帖][rex-demo]中写道，2026 年人们还在拿 Rex 和终端模拟器或 `tmux` 类比，但拉长时间后，演进速度与方向（`velocity`）上的微小差别会演变为巨大的「位置（`position`）」差；据上述本地转写，他在视频中也提到当下人们常拿它和终端/`tmux` 比速度、未来拉开的差别在「位置」，并在路演被问及竞争对手时回答了 Windows / macOS / Linux。需要区分的是，关于长期「位置」分化以及对标操作系统的说法均属于作者本人的判断与愿景，而非既定结论；当前非终端 block 仍处于早期预览阶段，图形 UI 与第三方生态尚未成型。与前文《Super Input》强调持续采集跨场景上下文不同，这条路线试图先把人和 Agent 共同工作的操作面与结构化接口统一起来（关于输入侧与产品设计的讨论见 [[wiki/syntheses/product/personal-agent-product-design|Personal Agent 产品设计的判断与做法]]）。
+本页后文讲的唤醒、路由、记忆和权限是这类产品的工程基础。产品层面的具体做法见 [[wiki/syntheses/product/personal-agent-product-design|Personal Agent 产品设计的判断与做法]]，机会和创业路线见 [[wiki/syntheses/product/personal-agent-opportunities-and-startup|Personal Agent 的机会与创业路线]]。另有一类侧重跨机器终端多路复用与结构化 Block 协作的开发者工作台（不属于 Personal Agent 范畴），见 [[wiki/topics/tooling/rex|Rex]]。
 
 ## 核心数据流与系统全貌
 
@@ -150,7 +134,7 @@ DeepSeek Harness 将常驻型 Super-agent / Personal Agent 的目标体验归纳
 - [[wiki/syntheses/ai/agent-loop-control-boundaries|Agent 循环工作流的控制边界]]
 - [[wiki/syntheses/ai/agent-harness-runtime-architecture|Agent Harness 运行时架构与演进]]
 - [[wiki/topics/ai/botmux|Botmux：在飞书中使用本地 Coding CLI]]
-- [[wiki/topics/systems/terminal|Terminal：终端模拟器、PTY 与程序]]
+- [[wiki/topics/tooling/rex|Rex]]
 - [[wiki/syntheses/product/personal-agent-product-design|Personal Agent 产品设计的判断与做法]]
 - [[wiki/syntheses/product/personal-agent-opportunities-and-startup|Personal Agent 的机会与创业路线]]
 
@@ -161,6 +145,3 @@ DeepSeek Harness 将常驻型 Super-agent / Personal Agent 的目标体验归纳
 [poppy-intro]: https://personalagentprotocol.org/docs/introduction.md
 [poppy-spec]: https://personalagentprotocol.org/docs/1.0/spec.md
 [yusen-super-input]: https://x.com/yusen/status/2134858025735500233
-[rex-demo]: https://x.com/mitchellh/status/2135139540893577598
-[rex-site]: https://www.superlogical.com/rex
-[rex-changelog]: https://www.superlogical.com/rex/changelog

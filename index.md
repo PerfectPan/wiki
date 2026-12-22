@@ -142,6 +142,7 @@
   - [[wiki/topics/tooling/opensumi|opensumi]]
   - [[wiki/topics/tooling/pnpm-versioning|pnpm 原生发版]]
   - [[wiki/topics/tooling/raycast|Raycast]]
+  - [[wiki/topics/tooling/rex|Rex]]
   - [[wiki/topics/tooling/rolldown|Rolldown]]
   - [[wiki/topics/tooling/sourcemap|SourceMap]]
   - [[wiki/topics/tooling/stl|STL]]

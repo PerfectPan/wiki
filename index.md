@@ -69,6 +69,7 @@
   - [[wiki/topics/architecture/software-engineering|软件工程]]
   - [[wiki/topics/architecture/software-release-and-ops|软件发布与运维]]
   - [[wiki/topics/architecture/open-source-ecosystem|开源软件生态]]
+  - [[wiki/topics/architecture/nju-gse-2026-course-summary|2026 南京大学「生成式软件工程」课程总结（第 18 讲）]]
   - [[wiki/topics/architecture/sso|SSO]]
 - `ai`
   - [[wiki/topics/ai/model-usage-and-gotchas|模型使用与常见问题]]

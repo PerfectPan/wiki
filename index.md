@@ -100,6 +100,7 @@
   - [Chat Completions](wiki/topics/ai/chat-completions.md)
   - [gpu-time](wiki/topics/ai/gpu-time.md)
   - [OpenAI Programmatic Tool Calling](wiki/topics/ai/openai-programmatic-tool-calling.md)
+  - [Tool Calling 与 Code Mode](wiki/topics/ai/tool-calling-code-mode.md)
   - [omp（oh-my-pi）](wiki/topics/ai/oh-my-pi.md)
   - [Obelisk](wiki/topics/ai/obelisk.md)
   - [Code Agent](wiki/topics/ai/code-agent.md)

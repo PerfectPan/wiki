@@ -101,6 +101,7 @@
   - [[wiki/topics/ai/chat-completions|Chat Completions]]
   - [[wiki/topics/ai/gpu-time|gpu-time]]
   - [[wiki/topics/ai/openai-programmatic-tool-calling|OpenAI Programmatic Tool Calling]]
+  - [[wiki/topics/ai/tool-calling-code-mode|Tool Calling 与 Code Mode]]
   - [[wiki/topics/ai/oh-my-pi|omp（oh-my-pi）]]
   - [[wiki/topics/ai/obelisk|Obelisk]]
   - [[wiki/topics/ai/code-agent|Code Agent]]

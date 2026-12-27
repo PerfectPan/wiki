@@ -52,6 +52,7 @@
   - [whyframe](wiki/topics/frontend/whyframe.md)
   - [zustand](wiki/topics/frontend/zustand.md)
 - `design`
+  - [Awesome 3D Assets](wiki/topics/design/awesome-3d-assets.md)
   - [界面质感细节](wiki/topics/design/interface-polish-details.md)
   - [印刷与编辑设计术语](wiki/topics/design/print-editorial-design-terms.md)
   - [网页动效词汇与描述方法](wiki/topics/design/web-motion-vocabulary.md)

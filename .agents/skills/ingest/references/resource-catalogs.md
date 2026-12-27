@@ -10,6 +10,7 @@
 | --- | --- |
 | `wiki/topics/frontend/awesome-component-libraries.md` | [component-library-criteria.md](component-library-criteria.md) |
 | `wiki/topics/ai/awesome-agent-skills.md` | [agent-skill-criteria.md](agent-skill-criteria.md) |
+| `wiki/topics/design/awesome-3d-assets.md` | [3d-asset-criteria.md](3d-asset-criteria.md) |
 
 一个 awesome 索引维护一份专属标准，不按全部 Wiki 分类预建规则。新增 awesome 索引前，先与用户讨论收录范围和专属标准；确定后再创建索引、对应参考文件，并更新此表。维护现有索引时直接沿用已确定的标准，无需重复讨论。
 

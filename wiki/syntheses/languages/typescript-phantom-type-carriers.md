@@ -314,4 +314,4 @@ Plugin extends { $InferServerPlugin?: infer SP }   // $InferServerPlugin 标了 
 
 ## 相关页面
 
-- [[typescript]]
+- [typescript](../../topics/languages/typescript.md)

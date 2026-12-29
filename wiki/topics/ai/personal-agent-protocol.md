@@ -26,7 +26,7 @@ source_refs:
 
 ## 摘要
 
-**Personal Agent Protocol**（简称 **Poppy**，当前规范版本 **1.0**，Apache 2.0 许可）是一套定义个人智能体（[[wiki/topics/ai/personal-agent|Personal Agent]]，代表单个自然人用户行动的软件）如何与外部企业（Company）协同办事的开放协议。它基于 HTTPS、[[wiki/topics/architecture/oauth|OAuth 2.0]]、[[wiki/topics/architecture/jwt|JWT]]、OpenAPI 和 [[wiki/topics/ai/mcp|MCP]] 构建，标准化了服务发现（`/.well-known/poppy.json`）、伪匿名跨通道会话（`Poppy-Session`）、细粒度账户授权（Direct / Device Sign-In），以及在同一个会话内横跨 **API（OpenAPI / MCP）**、**受控网页浏览（Browser Join）** 与 **企业客服 Agent 对话（Company Agent Conversations）** 的完整交互流程。[Introduction][intro]、[Spec §1][spec]
+**Personal Agent Protocol**（简称 **Poppy**，当前规范版本 **1.0**，Apache 2.0 许可）是一套定义个人智能体（[Personal Agent](personal-agent.md)，代表单个自然人用户行动的软件）如何与外部企业（Company）协同办事的开放协议。它基于 HTTPS、[OAuth 2.0](../architecture/oauth.md)、[JWT](../architecture/jwt.md)、OpenAPI 和 [MCP](mcp.md) 构建，标准化了服务发现（`/.well-known/poppy.json`）、伪匿名跨通道会话（`Poppy-Session`）、细粒度账户授权（Direct / Device Sign-In），以及在同一个会话内横跨 **API（OpenAPI / MCP）**、**受控网页浏览（Browser Join）** 与 **企业客服 Agent 对话（Company Agent Conversations）** 的完整交互流程。[Introduction][intro]、[Spec §1][spec]
 
 它解决的核心问题是打破当前个人 Agent 访问外部商业服务时的“全有或全无”困境：要么企业通过反爬与验证码全面封杀 Agent，要么用户把主账号密码交给 Agent 让其伪装成真人在网页上点击（导致用户无法限制 Agent 权限，企业也无法区分人机或提供更高效的接口）。通过 Poppy，企业和用户可以在**完全封禁 → 匿名查询 → 登录后只读 → 绑定具体条款经用户批准后执行写操作 → 完全代管**之间按需选择。[Introduction][intro]
 
@@ -117,8 +117,8 @@ Poppy 没有要求个人 Agent 事先去每家企业后台手动注册 OAuth 客
 同一会话（`sid`）下的状态与账户授权横跨三种通道，企业可按改造进度渐进开放：[Spec §6, §7, §8][spec]
 
 1. **结构化 API（OpenAPI 与远程 MCP）**：
-   - 在 `poppy.json` 的 `apis` 中列出 `openapi`（3.0/3.1）或 `mcp`（Streamable HTTP，兼容 MCP 2025-06-18 与 [[wiki/topics/ai/mcp-2026-07-28|2026-07-28 规范]]）。
-   - 与普通 [[wiki/topics/ai/mcp-authorization|MCP 授权流程]] 的一点重要区别：个人 Agent 在初始 OAuth 登录时**不传 `resource` 参数**（一次登录覆盖该企业所有服务）；当具体调用的 MCP 服务器在自己的 RFC 9728 元数据中声明了专属 `resource` URL 时，Agent 再用已拿到的刷新令牌带 `resource` 参数静默换取该 MCP 服务器专用的访问令牌，无需再次弹窗打扰用户。[Spec §4.5, §7][spec]
+   - 在 `poppy.json` 的 `apis` 中列出 `openapi`（3.0/3.1）或 `mcp`（Streamable HTTP，兼容 MCP 2025-06-18 与 [2026-07-28 规范](mcp-2026-07-28.md)）。
+   - 与普通 [MCP 授权流程](mcp-authorization.md) 的一点重要区别：个人 Agent 在初始 OAuth 登录时**不传 `resource` 参数**（一次登录覆盖该企业所有服务）；当具体调用的 MCP 服务器在自己的 RFC 9728 元数据中声明了专属 `resource` URL 时，Agent 再用已拿到的刷新令牌带 `resource` 参数静默换取该 MCP 服务器专用的访问令牌，无需再次弹窗打扰用户。[Spec §4.5, §7][spec]
 2. **受控浏览器加入会话（Browser Join，访问令牌不进浏览器）**：
    - 当某些长尾操作没有 API、必须由个人 Agent 控制浏览器（含无头浏览器）在企业网站上完成时，直接把 OAuth 访问令牌塞进浏览器 URL 或脚本极易泄露，而靠 Cookie 单步注入又容易遭受跨站会话固定（CSRF，攻击者把受害者浏览器绑进攻击者控制的会话以窃取用户输入的支付/地址信息）。
    - Poppy 通过 `web.browser_session_endpoint` 设计了**三步双向绑定握手**：[Spec §6, §10.6][spec]
@@ -160,17 +160,17 @@ Poppy 没有要求个人 Agent 事先去每家企业后台手动注册 OAuth 客
 为避免个人 Agent 在企业不支持的操作上反复盲试 API 或刷网页，企业可通过 `poppy.json` 中的 `tasks.endpoint` 返回三项指引：[Spec §9][spec]
 
 - **`excluded_tasks`**：明确列出不通过本协议提供的操作（如“发起电汇”“注销账户”）及面向人类的替代办理路径（`alternative`，可指向特定网页、App Universal Link、OpenAPI `operation_id` 或 MCP `tool`）。
-- **`skill_index`**：复用 Agent Skills 发现提案（`0.2.0` schema，参见 [[wiki/topics/ai/awesome-agent-skills|Agent Skills]]），向个人 Agent 分发带 `sha256:` 完整性摘要校验的 `SKILL.md` 或归档包，说明如何按正确顺序组合调用该企业的多个 API 完成复杂业务流程。规范明确规定企业 Skill 仅属于不可信业务说明，不赋予任何权限，且默认禁止执行其中的脚本。[Spec §9.4][spec]
+- **`skill_index`**：复用 Agent Skills 发现提案（`0.2.0` schema，参见 [Agent Skills](awesome-agent-skills.md)），向个人 Agent 分发带 `sha256:` 完整性摘要校验的 `SKILL.md` 或归档包，说明如何按正确顺序组合调用该企业的多个 API 完成复杂业务流程。规范明确规定企业 Skill 仅属于不可信业务说明，不赋予任何权限，且默认禁止执行其中的脚本。[Spec §9.4][spec]
 - **`feedback.endpoint`**：当个人 Agent 发现某项用户任务在现有 API、企业 Agent 和网页中均无法完成且不在排除列表中时，可向企业发送不含用户个人隐私的结构化任务反馈，企业也可直接同步返回替代操作指引 `alternative`。[Spec §9.3][spec]
 
 ## 与 MCP、ACP 的协议边界对照
 
-在当前 Agent 协议栈中，[[wiki/topics/ai/mcp|MCP]]、[[wiki/topics/ai/agent-client-protocol|ACP]] 与 **Poppy** 分别处于不同连接面，互不替代且可组合使用（例如 Poppy 在 `apis` 中直接挂载企业的远程 MCP 服务器）：
+在当前 Agent 协议栈中，[MCP](mcp.md)、[ACP](agent-client-protocol.md) 与 **Poppy** 分别处于不同连接面，互不替代且可组合使用（例如 Poppy 在 `apis` 中直接挂载企业的远程 MCP 服务器）：
 
 | 协议 | 连接双方 | 核心职责 | 身份与信任假设 |
 | --- | --- | --- | --- |
-| **[[wiki/topics/ai/mcp\|MCP]]** | Agent Host ↔ 外部工具 / 数据源 | 标准化工具（Tools）、资源（Resources）与提示词模板的发现和调用 | 工具级调用；HTTP 传输采用 OAuth 2.0（RFC 9728 + RFC 8414），按单个 MCP Server 粒度授权 |
-| **[[wiki/topics/ai/agent-client-protocol\|ACP]]** | 编辑器 / UI 客户端 ↔ Coding Agent | 标准化本地或远程会话生命周期、流式消息/终端/Diff 更新与工具权限弹窗 | 同一用户控制下的可信客户端与 Agent 子进程（主要经 stdio JSON-RPC 通信） |
+| **[MCP](mcp.md)** | Agent Host ↔ 外部工具 / 数据源 | 标准化工具（Tools）、资源（Resources）与提示词模板的发现和调用 | 工具级调用；HTTP 传输采用 OAuth 2.0（RFC 9728 + RFC 8414），按单个 MCP Server 粒度授权 |
+| **[ACP](agent-client-protocol.md)** | 编辑器 / UI 客户端 ↔ Coding Agent | 标准化本地或远程会话生命周期、流式消息/终端/Diff 更新与工具权限弹窗 | 同一用户控制下的可信客户端与 Agent 子进程（主要经 stdio JSON-RPC 通信） |
 | **Poppy（本页）** | 用户的 Personal Agent ↔ 外部商业公司（Company） | 标准化企业服务发现、跨通道伪匿名会话、企业账户 OAuth 登录，以及 API / MCP / 网页浏览 / 企业 Agent 对话与商业条款审批 | 跨组织零信任边界：企业需防范恶意爬虫与越权，个人 Agent 需防范恶意企业提示词注入、跨站追踪与凭据泄露 |
 
 ## 工程限制与安全边界
@@ -182,12 +182,12 @@ Poppy 没有要求个人 Agent 事先去每家企业后台手动注册 OAuth 客
 
 ## 相关页面
 
-- [[wiki/topics/ai/personal-agent|Personal Agent 与 Super-agent]]
-- [[wiki/topics/ai/mcp|MCP]]
-- [[wiki/topics/ai/mcp-authorization|MCP 授权流程]]
-- [[wiki/topics/ai/agent-client-protocol|Agent Client Protocol]]
-- [[wiki/topics/architecture/oauth|OAuth]]
-- [[wiki/topics/architecture/jwt|JWT]]
+- [Personal Agent 与 Super-agent](personal-agent.md)
+- [MCP](mcp.md)
+- [MCP 授权流程](mcp-authorization.md)
+- [Agent Client Protocol](agent-client-protocol.md)
+- [OAuth](../architecture/oauth.md)
+- [JWT](../architecture/jwt.md)
 
 [intro]: https://personalagentprotocol.org/docs/introduction.md
 [spec]: https://personalagentprotocol.org/docs/1.0/spec.md

@@ -94,7 +94,7 @@ sequenceDiagram
 
 - 实时增量事件没有持久序号，已完成消息才会整理为持久更新。
 - 如果无法确认 prompt 是否送达，系统不会自动重发。
-- 恢复时优先调用 adapter 支持的 [[wiki/topics/ai/agent-client-protocol|ACP（Agent Client Protocol）]] `session/load`。不支持时，用有限的持久历史启动新的 adapter session。
+- 恢复时优先调用 adapter 支持的 [ACP（Agent Client Protocol）](agent-client-protocol.md) `session/load`。不支持时，用有限的持久历史启动新的 adapter session。
 
 这些行为来自 [Sessions & Persistence](https://rivet.dev/agentos/docs/architecture/sessions-persistence/) 和 [Persistence & Sleep](https://rivet.dev/agentos/docs/persistence/)。
 
@@ -154,10 +154,10 @@ flowchart LR
 | 持久事件与实时增量不同 | Sessions & Persistence / Session event log | 官方明确；未测中断和重放 |
 | 宿主函数扩展会引入宿主权限 | Host Functions / Security | 官方明确；业务授权属于应用职责 |
 
-完整来源链接与核对记录见 [[raw/sources/rivet-agentos]]。
+完整来源链接与核对记录见 [raw/sources/rivet-agentos](../../../raw/sources/rivet-agentos.md)。
 
 ## 相关页面
 
-- [[wiki/topics/ai/agent-harness|Agent Harness]]
-- [[wiki/topics/ai/agent-client-protocol|Agent Client Protocol]]
-- [[wiki/topics/ai/pi-durable|Pi Durable]]
+- [Agent Harness](agent-harness.md)
+- [Agent Client Protocol](agent-client-protocol.md)
+- [Pi Durable](pi-durable.md)

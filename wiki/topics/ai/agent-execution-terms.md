@@ -95,10 +95,10 @@ OpenTelemetry 的 [#332][otel-turn] 最初按完整用户交互描述 turn，作
 
 ## 相关页面
 
-- [[wiki/topics/ai/agent|Agent]]
-- [[wiki/topics/ai/agent-harness|Agent Harness]]
-- [[wiki/topics/ai/agent-client-protocol|Agent Client Protocol]]
-- [[wiki/topics/ai/agent-memory|Agent Memory]]
+- [Agent](agent.md)
+- [Agent Harness](agent-harness.md)
+- [Agent Client Protocol](agent-client-protocol.md)
+- [Agent Memory](agent-memory.md)
 
 [pi-readme]: https://github.com/earendil-works/pi/blob/e12dbfc9299049dc2e7a974612fec32001a7ba8a/packages/agent/README.md#event-flow
 [dsh-glossary]: https://github.com/deepseek-ai/deepseek-harness/blob/39163dd30f703a79079e2d2446545cff3c453738/docs/glossary.zh.md#循环层级

@@ -24,7 +24,7 @@ source_refs:
 
 当 AI Coding Agent（人工智能编程代理）把写代码变成廉价、随时可得的供给之后，决定一个软件项目能不能做成、成果归谁分配、组织为什么长出层级与流程的真正约束是什么？在软件工程内部的技术框架（`intent → spec → implementation`）之外，人类社会的交易成本、资源分配、管理带宽、激励错位、社区治理与免责流程怎样反过来塑造代码架构与个体职业路径？
 
-本页以南京大学 2026 秋《生成式软件工程》第 17 讲《软件工程中的人类因素》（蒋炎岩，2026-12-15 发布，[B 站视频 BV1zTUNzXEDr](https://www.bilibili.com/video/BV1zTUNzXEDr/)，时长 `1:35:12`；[官方 30 页课件](https://jyywiki.cn/GSE/2026/slides17.html)；[文字讲义](https://jyywiki.cn/GSE/2026/lect17.md)；逐页核对见 [[raw/sources/nju-se-software-engineering-human-factors|核查记录]]）为主线，结合其引用的经济学、开源治理与事故复盘样本，并与同课程第 16 讲（[[wiki/syntheses/architecture/software-engineering-future|软件工程的未来]]）做脉络对照。文中区分**可核验的外部事实与案例**与**讲者课堂判断（一家之言）**。
+本页以南京大学 2026 秋《生成式软件工程》第 17 讲《软件工程中的人类因素》（蒋炎岩，2026-12-15 发布，[B 站视频 BV1zTUNzXEDr](https://www.bilibili.com/video/BV1zTUNzXEDr/)，时长 `1:35:12`；[官方 30 页课件](https://jyywiki.cn/GSE/2026/slides17.html)；[文字讲义](https://jyywiki.cn/GSE/2026/lect17.md)；逐页核对见 [核查记录](../../../raw/sources/nju-se-software-engineering-human-factors.md)）为主线，结合其引用的经济学、开源治理与事故复盘样本，并与同课程第 16 讲（[软件工程的未来](software-engineering-future.md)）做脉络对照。文中区分**可核验的外部事实与案例**与**讲者课堂判断（一家之言）**。
 
 ## 简答
 
@@ -69,7 +69,7 @@ source_refs:
 ### 交易成本、管理成本与“星期五归谁”
 
 - **平台边界（饿了么与科斯定理）**：2008 年张旭豪与室友在上海交大宿舍自己送饭起步，一年后发展到 **50 家**餐馆加盟。按科斯（1937）[《企业的性质》](https://onlinelibrary.wiley.com/doi/10.1111/j.1468-0335.1937.tb00002.x)分析，三家餐馆各自找人送同一栋宿舍楼的沟通、议价和履约开销属于**交易成本**，平台统一派单降低了这笔成本；但平台不会干脆买下全部餐馆，因为管厨师、改菜单带来的**管理成本**会超过省下的交易成本。而当平台长大走向行业垄断后，又必然要面对商家资质、平台分成与外部监管等社会约束。
-- **效率提升后的分配权**：假设工程师改进派单算法，让骑手每单少等 **3 分钟**、每小时从 **4 单**增至 **5 单**——单价维持 **5 元**则骑手时薪升至 **25 元**，若单价同步调至 **4 元**则骑手时薪仍是 **20 元**。派单算法是工程师写的，单价却不是工程师定的。同理，程序员用 AI 提效 **25%**、五天的活四天干完之后，讲者抛出的问题是：**“星期五归谁？”**（关于宏观分配与一次/二次分配的延伸讨论见 [[wiki/syntheses/ai/post-ai-human-value-and-distribution|后 AI 时代人的价值与分配问题]]）。
+- **效率提升后的分配权**：假设工程师改进派单算法，让骑手每单少等 **3 分钟**、每小时从 **4 单**增至 **5 单**——单价维持 **5 元**则骑手时薪升至 **25 元**，若单价同步调至 **4 元**则骑手时薪仍是 **20 元**。派单算法是工程师写的，单价却不是工程师定的。同理，程序员用 AI 提效 **25%**、五天的活四天干完之后，讲者抛出的问题是：**“星期五归谁？”**（关于宏观分配与一次/二次分配的延伸讨论见 [后 AI 时代人的价值与分配问题](../ai/post-ai-human-value-and-distribution.md)）。
 - **宏观预算如何落成一行结账代码**：2024 年全国人大批准中央预算，当年 **1 万亿元**超长期特别国债拆分为 **7,000 亿元**国家重大战略与安全能力建设、**3,000 亿元**设备更新与消费品以旧换新；国家发改委提项目清单、财政部下达资金、地方按进度执行。落实到江苏省消费品补贴政策，买一台 **5,000 元**一级能效笔记本电脑享受 **20%** 补贴（立减 **1,000 元**）——结账程序里的系数 `0.2`，正是宏观社会制度层层拆解后的末端投影。
 
 ### 思想实验：5 万名学生如何分 1,000 个 Qoder 席位
@@ -147,7 +147,7 @@ source_refs:
 
 ### 开源社区的治理（Governance）演进
 
-开源治理的核心是回答三件事：**谁有权合并代码、分歧时听谁的、裁判自己成当事方时怎么办**（与本库 [[wiki/topics/architecture/open-source-ecosystem|开源软件生态]] 的社区规则互为补充）：
+开源治理的核心是回答三件事：**谁有权合并代码、分歧时听谁的、裁判自己成当事方时怎么办**（与本库 [开源软件生态](../../topics/architecture/open-source-ecosystem.md) 的社区规则互为补充）：
 
 - **Linux 内核（多层信任链）**：按 [Linux 内核开发文档](https://kernel.org/doc/html/v6.14/process/2.Process.html#how-patches-get-into-the-kernel)，2.6.38 周期合入 **9,500+** 个补丁中，Linus Torvalds 亲自挑选的只有 **112 个**。哪怕握有最终决定权，也必须靠子系统维护者逐级传递信任。
 - **Python（个人拍板转向委员会）**：2018 年海象运算符 `:=` 争议后，BDFL（终身仁慈独裁者）Guido van Rossum [宣布卸任](https://mail.python.org/pipermail/python-committers/2018-July/005664.html)且不指定接班人；2019 年核心开发者投票选出首届五人指导委员会，[Guido 以 45 票排名第一](https://peps.python.org/pep-8100/#results)——“大家愿意听他的”与“争议永远由他一人拍板”是两回事。
@@ -197,7 +197,7 @@ source_refs:
 
 ## 与第 16 讲的脉络对照
 
-将第 17 讲《软件工程中的人类因素》与一周前的第 16 讲《软件工程的未来》（[[wiki/syntheses/architecture/software-engineering-future|软件工程的未来]]，[B 站视频 BV1MokZzBEmx](https://www.bilibili.com/video/BV1MokZzBEmx/)）放在同一条课程主线上对照，能清楚看到两讲之间“延续、转向、新增与未再展开”的四层关系：
+将第 17 讲《软件工程中的人类因素》与一周前的第 16 讲《软件工程的未来》（[软件工程的未来](software-engineering-future.md)，[B 站视频 BV1MokZzBEmx](https://www.bilibili.com/video/BV1MokZzBEmx/)）放在同一条课程主线上对照，能清楚看到两讲之间“延续、转向、新增与未再展开”的四层关系：
 
 ![手绘示意图：三层对照 NJU 第 16 讲与第 17 讲——上方列出延续的五条共同主线，中部对比分析重心、大厂态度、新增风险、学生建议四处转向，下方列出第 16 讲重点讨论但第 17 讲未再展开的四块内容](../../../raw/assets/human-factors-lect16-vs-lect17.svg)
 
@@ -218,14 +218,14 @@ source_refs:
 
 - **单场课程视角的性质**：本页的核心框架、组织类比（如政治课筛选管理人才、做题家 `&&` 路径、向上管理上下文工程）与职业建议源自蒋炎岩单场高校公开课的综合论述，属于启发式分析框架而非跨行业大样本统计结论；其中可核验的外部事实（科斯 1937、Xia 等人 2017、Perry 等人 2022、2024 年特别国债与江苏补贴政策、Linux/Python/Node.js/Rust 治理记录、金融学同行评审实验、2022 Atlassian 事故复盘、DORA 变更审批研究）已在正文中分别注明出处。
 - **赛马模型与工程迁移的前提**：$P = 0.5 + 0.5q$ 的赛马概率模型假定了工期相同、验收标准一致且只需单队达标，实际组织中还要计入双倍人力开销、失败队伍士气损耗与赛后合并成本；同理，用第二个 Agent 验收第一个 Agent 时，如果两者共享同一模型家族或同一份有偏提示词，条件概率 $q$ 可能远低于独立假设。
-- **“完整交付”与“系统防错”的现实分工**：第 17 讲强调工程师向完整交付和 Agent 管理转型，并不意味着底层系统能力变得不重要——恰如 Atlassian 事故所示，能写出防呆试运行和最小权限接口的人，本身就必须懂线上状态与故障边界（见 [[wiki/topics/architecture/software-release-and-ops|软件发布与运维]]）。
+- **“完整交付”与“系统防错”的现实分工**：第 17 讲强调工程师向完整交付和 Agent 管理转型，并不意味着底层系统能力变得不重要——恰如 Atlassian 事故所示，能写出防呆试运行和最小权限接口的人，本身就必须懂线上状态与故障边界（见 [软件发布与运维](../../topics/architecture/software-release-and-ops.md)）。
 
 ## 相关页面
 
-- [[wiki/syntheses/architecture/software-engineering-future|软件工程的未来]]（同课程第 16 讲对照：需求对齐、独立验收、软件形态分化与慢科研）
-- [[wiki/syntheses/ai/post-ai-human-value-and-distribution|后 AI 时代人的价值与分配问题]]（宏观视角的智力资本化、行业两极挤压与一次/二次分配路线）
-- [[wiki/topics/architecture/software-engineering|软件工程]]（`Intent → Spec → Impl`、调试理论、可测性架构与软件测试基础）
-- [[wiki/topics/architecture/open-source-ecosystem|开源软件生态]]（开源社区规范、Goodhart's Law 与低质量 PR 审查压力）
-- [[wiki/topics/architecture/software-release-and-ops|软件发布与运维]]（生产环境变更风险、灰度回滚与线上可靠性兜底）
-- [[wiki/syntheses/ai/plan-mode-and-human-understanding|Plan Mode：如何规划，以及哪些决定需要人参与]]（`Spec / Defaults / Gap` 与人类把关边界）
-- [[wiki/syntheses/ai/git-agent-collaboration-friction|Git 与 Agent 协作的摩擦点和演进方向]]（多 Agent 并行下的代码审查与过程上下文）
+- [软件工程的未来](software-engineering-future.md)（同课程第 16 讲对照：需求对齐、独立验收、软件形态分化与慢科研）
+- [后 AI 时代人的价值与分配问题](../ai/post-ai-human-value-and-distribution.md)（宏观视角的智力资本化、行业两极挤压与一次/二次分配路线）
+- [软件工程](../../topics/architecture/software-engineering.md)（`Intent → Spec → Impl`、调试理论、可测性架构与软件测试基础）
+- [开源软件生态](../../topics/architecture/open-source-ecosystem.md)（开源社区规范、Goodhart's Law 与低质量 PR 审查压力）
+- [软件发布与运维](../../topics/architecture/software-release-and-ops.md)（生产环境变更风险、灰度回滚与线上可靠性兜底）
+- [Plan Mode：如何规划，以及哪些决定需要人参与](../ai/plan-mode-and-human-understanding.md)（`Spec / Defaults / Gap` 与人类把关边界）
+- [Git 与 Agent 协作的摩擦点和演进方向](../ai/git-agent-collaboration-friction.md)（多 Agent 并行下的代码审查与过程上下文）

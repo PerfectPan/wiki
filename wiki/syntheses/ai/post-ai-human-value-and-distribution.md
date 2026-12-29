@@ -23,7 +23,7 @@ source_refs:
 
 当 AI 在绝大多数脑力任务上超越普通人之后，智力劳动的市场定价与行业格局会发生什么变化？人的不可替代价值会转向哪里？面对产出向算力和头部平台集中，不同的财富分配与制度路线各自试图解决什么问题，又卡在哪些现实瓶颈上？
 
-本页聚焦宏观劳动价值与财富分配议题，以游戏制作人冯骥的政经评论[《后 AI 时代最重要的问题》](https://mp.weixin.qq.com/s/Cx4glqRTxpIbUv6MiAA-9w)（公众号「冯骥Yocar」，2026-11-27，非实证经济学论文；逐节定位与核验见 [[raw/sources/fengji-post-ai-important-question|核查记录]]）为主要讨论起点，将其判断放回经济史、现实政策实验与政治经济学争论中交叉审视，清晰区分**代表主张**、**可核验事实与政策样本**及**反方与综合判断**。（软件工程一线的工具与岗位演化见文末相关页面，本页不混用工程课程材料。）
+本页聚焦宏观劳动价值与财富分配议题，以游戏制作人冯骥的政经评论[《后 AI 时代最重要的问题》](https://mp.weixin.qq.com/s/Cx4glqRTxpIbUv6MiAA-9w)（公众号「冯骥Yocar」，2026-11-27，非实证经济学论文；逐节定位与核验见 [核查记录](../../../raw/sources/fengji-post-ai-important-question.md)）为主要讨论起点，将其判断放回经济史、现实政策实验与政治经济学争论中交叉审视，清晰区分**代表主张**、**可核验事实与政策样本**及**反方与综合判断**。（软件工程一线的工具与岗位演化见文末相关页面，本页不混用工程课程材料。）
 
 ## 简答
 
@@ -121,8 +121,8 @@ source_refs:
 
 ## 相关页面
 
-- [[wiki/topics/ai/ai-slop|AI Slop]]
-- [[wiki/syntheses/ai/plan-mode-and-human-understanding|Plan Mode：如何规划，以及哪些决定需要人参与]]
-- [[wiki/syntheses/product/ai-assisted-design-quality-boundary|AI 辅助设计的质量边界]]
-- [[wiki/topics/architecture/open-source-ecosystem|开源软件生态]]
-- [[wiki/syntheses/architecture/software-engineering-future|软件工程的未来]]（工程视角下的瓶颈转移、验证方式与程序员定位；本页聚焦宏观劳动与分配，不混用软件工程课程讲座作主源）
+- [AI Slop](../../topics/ai/ai-slop.md)
+- [Plan Mode：如何规划，以及哪些决定需要人参与](plan-mode-and-human-understanding.md)
+- [AI 辅助设计的质量边界](../product/ai-assisted-design-quality-boundary.md)
+- [开源软件生态](../../topics/architecture/open-source-ecosystem.md)
+- [软件工程的未来](../architecture/software-engineering-future.md)（工程视角下的瓶颈转移、验证方式与程序员定位；本页聚焦宏观劳动与分配，不混用软件工程课程讲座作主源）

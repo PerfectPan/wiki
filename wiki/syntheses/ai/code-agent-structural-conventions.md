@@ -59,7 +59,7 @@ code agent 常见失败不是完全不知道该做什么，而是从几个样例
 
 传统测试验证行为，TypeScript 验证类型，ESLint 验证文件内代码风格。`konsistent` 验证的是另一层：仓库结构与模块接口是否保持可预测。
 
-这和 [[agent-native-generative-cli-artifact-protocol]]、[[agent-native-system-interface-design]] 是同一类思路：不要指望模型记住所有隐性规则，而是给它一个低熵、可检查、可修复的操作面。结构 linter 不是让 agent 更聪明，而是让 agent 犯错后能被确定性系统尽早拦住。
+这和 [agent-native-generative-cli-artifact-protocol](agent-native-generative-cli-artifact-protocol.md)、[agent-native-system-interface-design](agent-native-system-interface-design.md) 是同一类思路：不要指望模型记住所有隐性规则，而是给它一个低熵、可检查、可修复的操作面。结构 linter 不是让 agent 更聪明，而是让 agent 犯错后能被确定性系统尽早拦住。
 
 ### 4. 供应链边界必须收紧
 
@@ -86,7 +86,7 @@ code agent 常见失败不是完全不知道该做什么，而是从几个样例
 
 ## 相关页面
 
-- [[code-agent]]
-- [[agent-native-system-interface-design]]
-- [[agent-native-generative-cli-artifact-protocol]]
-- [[linter]]
+- [code-agent](../../topics/ai/code-agent.md)
+- [agent-native-system-interface-design](agent-native-system-interface-design.md)
+- [agent-native-generative-cli-artifact-protocol](agent-native-generative-cli-artifact-protocol.md)
+- [linter](../../topics/tooling/linter.md)

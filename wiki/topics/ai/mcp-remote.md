@@ -27,5 +27,5 @@ source_refs:
 
 ## 相关页面
 
-- [[mcp]]
-- [[oauth]]
+- [mcp](mcp.md)
+- [oauth](../architecture/oauth.md)

@@ -35,7 +35,7 @@ source_refs:
 
 1. **防御 XSS 凭据窃取**：前端 JavaScript 缺乏受操作系统内核保护的安全钥匙串，若让前端直接持有长效 Access Token 并存储在 `localStorage`，页面将完全暴露在 XSS（跨站脚本注入）或第三方依赖投毒的致命风险下；而服务端签发的 `HttpOnly; Secure; SameSite` Cookie 在浏览器内核层面阻断了前端脚本读取，构筑起底层安全隔离墙；
 2. **一方业务边界纯粹性**：业务系统内部的 API 交互与租户鉴权必须完全基于自研服务的一方身份（自有 Session ID 或业务 JWT）流转，外部第三方平台的 Access Token 仅在后端作为外部数据代理凭据使用，严禁穿透至前端或污染自有业务调用链；
-3. **与无头客户端（CLI）的架构分流**：缺乏独立业务服务代持凭据、亦无浏览器 Cookie 容器的无头 CLI / 桌面工具（如 `lark-cli`），则直接通过设备码流程（RFC 8628）获取 Token 并由操作系统钥匙串加密持久化，两类客户端按运行宿主环境遵循不同的凭据架构，详见 [[wiki/topics/architecture/oauth|OAuth]] 与 [[wiki/syntheses/architecture/machine-identity-and-agent-provisioning|机器身份与 Agent 节点自举授权范式]]。
+3. **与无头客户端（CLI）的架构分流**：缺乏独立业务服务代持凭据、亦无浏览器 Cookie 容器的无头 CLI / 桌面工具（如 `lark-cli`），则直接通过设备码流程（RFC 8628）获取 Token 并由操作系统钥匙串加密持久化，两类客户端按运行宿主环境遵循不同的凭据架构，详见 [OAuth](../../topics/architecture/oauth.md) 与 [机器身份与 Agent 节点自举授权范式](machine-identity-and-agent-provisioning.md)。
 
 ## 三种方案的整体流程
 
@@ -310,10 +310,10 @@ stateDiagram-v2
 | Cookie 属性与 CSRF 控制各有用途 | MDN Cookies、OWASP CSRF | 本例只适用于同源 Web |
 | 期限、路径、表结构和严格重试策略 | 本页设计示例 | 尚未实现或进行负载测试 |
 
-上线前须确定采用哪种登录态、撤销时效、重新认证体验、MFA、缓存和存储故障策略。三种方案的取舍见 [[wiki/comparisons/architecture/session-vs-jwt-vs-dual-token|Session vs JWT vs 双 Token]]。
+上线前须确定采用哪种登录态、撤销时效、重新认证体验、MFA、缓存和存储故障策略。三种方案的取舍见 [Session vs JWT vs 双 Token](../../comparisons/architecture/session-vs-jwt-vs-dual-token.md)。
 
 ## 相关页面
 
-- [[wiki/comparisons/architecture/session-vs-jwt-vs-dual-token|Session vs JWT vs 双 Token]]
-- [[wiki/topics/architecture/jwt|JWT]]
-- [[wiki/topics/architecture/oauth|oauth]]
+- [Session vs JWT vs 双 Token](../../comparisons/architecture/session-vs-jwt-vs-dual-token.md)
+- [JWT](../../topics/architecture/jwt.md)
+- [oauth](../../topics/architecture/oauth.md)

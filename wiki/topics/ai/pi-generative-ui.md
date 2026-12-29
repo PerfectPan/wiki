@@ -173,4 +173,4 @@ Pi 扩展负责工具调用和窗口管理，WebView 负责显示内容和执行
 
 ## 相关页面
 
-- [[wiki/topics/ai/agent-harness|Agent Harness]]
+- [Agent Harness](agent-harness.md)

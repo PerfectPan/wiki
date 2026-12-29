@@ -32,6 +32,6 @@ source_refs:
 
 ## 相关页面
 
-- [[algorithm]]
-- [[yarn]]
-- [[monorepo]]
+- [algorithm](../algorithms/algorithm.md)
+- [yarn](yarn.md)
+- [monorepo](monorepo.md)

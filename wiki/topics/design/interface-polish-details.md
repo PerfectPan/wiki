@@ -52,7 +52,7 @@ Jakub Krehel（design engineer）的界面打磨清单，核心论点：**好界
 - **动画必须可中断**：用户经常中途改变意图（菜单展开到一半想做别的）——不可中断的动画让界面「感觉坏了」，iOS 对此执行得非常普遍。经验法则：**CSS transition 朝最新状态重定向，适合交互；keyframes 时间线固定，适合一次性序列**
 - **入场拆分 stagger**：入场动画通常是 `opacity + blur + translateY(8px)` 的组合；与其整块动画，不如拆成小块错峰——标题/描述/按钮逐块延迟 100ms，大标题可拆到逐词 80ms；参考时长 800ms `cubic-bezier(0.25, 0.46, 0.45, 0.94)`
 - **退场要克制**：退场不应复制入场的注意力——要么滑出整屏（`calc(-100% - 4px)`，宽 + padding），要么只动 `opacity + blur(4px)` 不动位移；spring `duration: 0.45, bounce: 0`
-- **组件级动效可抄成品**：需要“少见且有质感”的完整动效组件时，查 [[awesome-component-libraries|组件库收录索引]]（Rare UI 等；分级、素材与注意点在索引页，本文不重复）
+- **组件级动效可抄成品**：需要“少见且有质感”的完整动效组件时，查 [组件库收录索引](../frontend/awesome-component-libraries.md)（Rare UI 等；分级、素材与注意点在索引页，本文不重复）
 
 ## 对齐
 
@@ -60,12 +60,12 @@ Jakub Krehel（design engineer）的界面打磨清单，核心论点：**好界
 
 ## 与 Skill 工程化的联系
 
-作者把这篇文章转成了可安装的 agent skill：`npx skills add jakubkrehel/make-interfaces-feel-better`（支持 Claude Code、Codex、Cursor Agent、Gemini CLI，项目内 `/make-interfaces-feel-better` 触发），做法是**先把品味拆成可逐条检查的规则（本文 11 条即是），再封装为 skill**。该 skill 本身未做对照判据评审，暂不进 [[awesome-agent-skills]] 索引；后续如评审，本文可作为其领域事实层。
+作者把这篇文章转成了可安装的 agent skill：`npx skills add jakubkrehel/make-interfaces-feel-better`（支持 Claude Code、Codex、Cursor Agent、Gemini CLI，项目内 `/make-interfaces-feel-better` 触发），做法是**先把品味拆成可逐条检查的规则（本文 11 条即是），再封装为 skill**。该 skill 本身未做对照判据评审，暂不进 [awesome-agent-skills](../ai/awesome-agent-skills.md) 索引；后续如评审，本文可作为其领域事实层。
 
 ## 相关页面
 
-- [[wiki/topics/design/web-motion-vocabulary|网页动效词汇与描述方法]] —— 查找悬停、滚动和组件动效词汇，把状态变化、时序和中断写成明确需求
-- [[transitions-dev]] —— 动效参考库，与本文的动效组互补
-- [[ui-design-styles]] —— 风格坐标系；本文是跨风格的质感基线
-- [[ui-element-naming]] —— 元素层面的语言
-- [[print-editorial-design-terms]] —— 印刷侧的同类「精确词汇表」
+- [网页动效词汇与描述方法](web-motion-vocabulary.md) —— 查找悬停、滚动和组件动效词汇，把状态变化、时序和中断写成明确需求
+- [transitions-dev](../frontend/transitions-dev.md) —— 动效参考库，与本文的动效组互补
+- [ui-design-styles](../frontend/ui-design-styles.md) —— 风格坐标系；本文是跨风格的质感基线
+- [ui-element-naming](../frontend/ui-element-naming.md) —— 元素层面的语言
+- [print-editorial-design-terms](print-editorial-design-terms.md) —— 印刷侧的同类「精确词汇表」

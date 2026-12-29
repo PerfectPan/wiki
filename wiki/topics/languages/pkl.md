@@ -27,4 +27,4 @@ Pkl 是一门面向配置生成的语言，目标是把原本静态、重复、�
 
 ## 相关页面
 
-- [[programming-language]]
+- [programming-language](../../../raw/sources/programming-language.md)

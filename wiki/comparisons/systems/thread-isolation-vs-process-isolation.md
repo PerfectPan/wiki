@@ -41,5 +41,5 @@ source_refs:
 
 ## 相关页面
 
-- [[wiki/topics/systems/processes-on-os|操作系统上的进程]]
-- [[wiki/topics/systems/sandbox|Sandbox]]
+- [操作系统上的进程](../../topics/systems/processes-on-os.md)
+- [Sandbox](../../topics/systems/sandbox.md)

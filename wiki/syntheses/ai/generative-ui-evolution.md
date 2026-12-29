@@ -24,7 +24,7 @@ source_refs:
 
 ## 当前理解
 
-Michael Liv 原文最值得复用的机制是：先通过 `read_me` 给模型提供按任务组织的设计说明，再通过 `show_widget` 接收生成的代码。两个工具的输入、返回和模块组成见 [[wiki/topics/ai/pi-generative-ui|read_me 与 show_widget 工具设计]]。
+Michael Liv 原文最值得复用的机制是：先通过 `read_me` 给模型提供按任务组织的设计说明，再通过 `show_widget` 接收生成的代码。两个工具的输入、返回和模块组成见 [read_me 与 show_widget 工具设计](../../topics/ai/pi-generative-ui.md)。
 
 生成式 UI（用户界面）已经从“生成一段能显示的 HTML”发展出多条工程路线：自由生成代码并放进受控运行环境；为工具界面统一宿主通信；把模型输出限制为应用认识的组件、数据和动作。它们解决不同问题，不能按一条替代关系排序。
 
@@ -86,7 +86,7 @@ A2UI 稳定版已有动作事件，候选版又在扩展双向函数调用；不
 
 ## 相关页面
 
-- [[wiki/topics/ai/pi-generative-ui|pi-generative-ui：read_me 与 show_widget 工具设计]]
-- [[wiki/topics/ai/mcp|MCP]]
-- [[wiki/syntheses/frontend/same-origin-iframe-sandbox-design|同源 iframe 沙箱设计]]
-- [[wiki/syntheses/frontend/interactive-ui-accessibility-baseline|交互式 UI 的可访问性基线]]
+- [pi-generative-ui：read_me 与 show_widget 工具设计](../../topics/ai/pi-generative-ui.md)
+- [MCP](../../topics/ai/mcp.md)
+- [同源 iframe 沙箱设计](../frontend/same-origin-iframe-sandbox-design.md)
+- [交互式 UI 的可访问性基线](../frontend/interactive-ui-accessibility-baseline.md)

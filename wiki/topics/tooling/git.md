@@ -164,8 +164,8 @@ git verify-commit HEAD
 
 ## 相关页面
 
-- [[wiki/topics/systems/ssh|SSH]]
+- [SSH](../systems/ssh.md)
 
 ## 来源指针
 
-- [[raw/sources/2026-09-16-git-auth-signing|Git 认证与提交签名整理记录]]：本次讨论的问题与官方来源目录。
+- [Git 认证与提交签名整理记录](../../../raw/sources/2026-09-16-git-auth-signing.md)：本次讨论的问题与官方来源目录。

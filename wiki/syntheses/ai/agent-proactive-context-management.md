@@ -62,8 +62,8 @@ source_refs:
 
 ## 相关页面
 
-- [[agent]]
-- [[code-agent]]
-- [[agent-native-generative-cli-artifact-protocol]]
-- [[git-agent-collaboration-friction]]
-- [[skill-engineering-artifact-protocol]]
+- [agent](../../topics/ai/agent.md)
+- [code-agent](../../topics/ai/code-agent.md)
+- [agent-native-generative-cli-artifact-protocol](agent-native-generative-cli-artifact-protocol.md)
+- [git-agent-collaboration-friction](git-agent-collaboration-friction.md)
+- [skill-engineering-artifact-protocol](skill-engineering-artifact-protocol.md)

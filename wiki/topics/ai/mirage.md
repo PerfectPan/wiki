@@ -174,5 +174,5 @@ flowchart LR
 
 ## 相关页面
 
-- [[wiki/topics/ai/agent|Agent]]
-- [[wiki/topics/ai/mcp|MCP]]
+- [Agent](agent.md)
+- [MCP](mcp.md)

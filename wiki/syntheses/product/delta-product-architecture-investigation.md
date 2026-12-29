@@ -240,7 +240,7 @@ flowchart LR
 
 **1. 真正的变量是工作单元，不是 agent 能力。** 主流 CLI agent 的单位是“一次会话 + 一个工作目录”，会话结束后对话留在模型侧、改动留在 git 里，两者之间只有一条时间线能对齐。Delta 让 thread 同时持有对话与工作副本，于是三类此前很难做到的操作变成默认能力：整体回退、就地评论、实时共享。
 
-**2. DeltaDB 是在为“引用”找稳定锚点，而为找到这个锚点，它把文件拆成了 fragment。** 官方那句 “a reference anchors to a change rather than a line number and survives as the code moves” 说的是同一件在别处反复被讨论的事：行号是脆弱的标识。[[coding-agent-edit-tools]] 里各家 patch 格式去掉行号、改用上下文匹配，是同一个问题在编辑层的解法；Delta 把它下沉到版本控制层（文件在底层是有稳定身份的 fragment，见《Xanadu》一文），代价是要自己造一套存储与收敛机制。
+**2. DeltaDB 是在为“引用”找稳定锚点，而为找到这个锚点，它把文件拆成了 fragment。** 官方那句 “a reference anchors to a change rather than a line number and survives as the code moves” 说的是同一件在别处反复被讨论的事：行号是脆弱的标识。[coding-agent-edit-tools](../../topics/ai/coding-agent-edit-tools.md) 里各家 patch 格式去掉行号、改用上下文匹配，是同一个问题在编辑层的解法；Delta 把它下沉到版本控制层（文件在底层是有稳定身份的 fragment，见《Xanadu》一文），代价是要自己造一套存储与收敛机制。
 
 **3. 这是“替掉 GitHub”叙事的第一个交付物，不是又一个 agent 客户端。** 官方把 PR 称作“the first part of the GitHub workflow we're leaving behind”，并把 thread 立为软件开发的基本单位（“continuous engineering”）。但它同时明确了自己不能一步到位：thread 也是 git 分支、git 仓库照常用、团队可以只让部分人搬进来。这种“激进叙事 + 渐进落地”的组合是它在同类产品里比较少见的地方。
 
@@ -307,10 +307,10 @@ flowchart LR
 
 ## 相关页面
 
-- [[coding-agent-edit-tools]]
-- [[coding-agent-shell-git-permissions]]
-- [[git-agent-collaboration-friction]]
-- [[crdt-data-compression]]（DeltaDB 默认保留所有版本，代价压力就在这一类问题上）
-- [[agent-harness]]
-- [[code-agent]]
-- [[wiki/syntheses/ai/agent-harness-runtime-architecture|Agent Harness 运行时架构与演进]]
+- [coding-agent-edit-tools](../../topics/ai/coding-agent-edit-tools.md)
+- [coding-agent-shell-git-permissions](../ai/coding-agent-shell-git-permissions.md)
+- [git-agent-collaboration-friction](../ai/git-agent-collaboration-friction.md)
+- [crdt-data-compression](../systems/crdt-data-compression.md)（DeltaDB 默认保留所有版本，代价压力就在这一类问题上）
+- [agent-harness](../../topics/ai/agent-harness.md)
+- [code-agent](../../topics/ai/code-agent.md)
+- [Agent Harness 运行时架构与演进](../ai/agent-harness-runtime-architecture.md)

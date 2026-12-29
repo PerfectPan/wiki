@@ -161,4 +161,4 @@ Go 语言在编译为可执行文件后，其二进制运行时中依然完整�
 
 ## 相关页面
 
-- [[wiki/topics/architecture/dependency-injection|Dependency Injection]]：依赖注入的核心概念、实现方式与在应用组装根中的核心落地准则。
+- [Dependency Injection](dependency-injection.md)：依赖注入的核心概念、实现方式与在应用组装根中的核心落地准则。

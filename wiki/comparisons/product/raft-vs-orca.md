@@ -198,7 +198,7 @@ Orca 的公开代码使用 MIT License，且其远程 Server 可以完全运行�
 
 ## 相关页面
 
-- [[wiki/topics/product/raft|Raft]]
-- [[wiki/topics/product/orca|Orca]]
-- [[wiki/topics/ai/agent|Agent]]
-- [[wiki/topics/tooling/git|Git]]
+- [Raft](../../topics/product/raft.md)
+- [Orca](../../topics/product/orca.md)
+- [Agent](../../topics/ai/agent.md)
+- [Git](../../topics/tooling/git.md)

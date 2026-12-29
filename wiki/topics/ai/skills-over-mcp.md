@@ -140,8 +140,8 @@ sequenceDiagram
 
 ## 相关页面
 
-- [[wiki/topics/ai/mcp|MCP]]
-- [[wiki/topics/ai/mcp-2026-07-28|MCP 2026-07-28 规范变更]]
-- [[wiki/topics/ai/mcp-tasks|MCP Tasks]]
-- [[wiki/topics/ai/mcp-file-uploads|MCP 文件传输（File Uploads）]]
-- [[wiki/topics/ai/awesome-agent-skills|Awesome Agent Skills]]
+- [MCP](mcp.md)
+- [MCP 2026-07-28 规范变更](mcp-2026-07-28.md)
+- [MCP Tasks](mcp-tasks.md)
+- [MCP 文件传输（File Uploads）](mcp-file-uploads.md)
+- [Awesome Agent Skills](awesome-agent-skills.md)

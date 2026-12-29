@@ -30,4 +30,4 @@ Electron Deep Link 的核心不是“如何解析一个 URL”，而是如何让
 
 ## 相关页面
 
-- [[electron]]
+- [electron](electron.md)

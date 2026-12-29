@@ -53,7 +53,7 @@ HarnessX 论文把 agent harness 定义为模型与环境之间的运行时中�
 - control processor：何时继续、停止、重试、切换策略；
 - evaluation processor：如何判定一轮执行是否真的变好。
 
-这和 [[agent-native-system-interface-design]] 的 DSL / IR / validation 思路是同一类工程选择：模型外部需要一个低熵、可验证的操作面。
+这和 [agent-native-system-interface-design](agent-native-system-interface-design.md) 的 DSL / IR / validation 思路是同一类工程选择：模型外部需要一个低熵、可验证的操作面。
 
 ### 2. Trace 是 harness 演化的原材料，不只是日志
 
@@ -118,8 +118,8 @@ HarnessX 进一步提出 harness-model co-evolution：harness 改进产生 traje
 
 ## 相关页面
 
-- [[agent]]
-- [[code-agent]]
-- [[agent-native-system-interface-design]]
-- [[agent-native-generative-cli-artifact-protocol]]
-- [[llm-structured-output-reliability]]
+- [agent](../../topics/ai/agent.md)
+- [code-agent](../../topics/ai/code-agent.md)
+- [agent-native-system-interface-design](agent-native-system-interface-design.md)
+- [agent-native-generative-cli-artifact-protocol](agent-native-generative-cli-artifact-protocol.md)
+- [llm-structured-output-reliability](llm-structured-output-reliability.md)

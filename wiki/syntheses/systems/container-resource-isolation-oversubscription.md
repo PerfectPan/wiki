@@ -103,6 +103,6 @@ source_refs:
 
 ## 相关页面
 
-- [[wiki/topics/systems/sandbox|Sandbox]]
-- [[wiki/syntheses/systems/serverless-app-layering-isolation|Serverless 应用分层与隔离]]
-- [[wiki/comparisons/systems/thread-isolation-vs-process-isolation|线程级隔离 vs 进程级隔离]]
+- [Sandbox](../../topics/systems/sandbox.md)
+- [Serverless 应用分层与隔离](serverless-app-layering-isolation.md)
+- [线程级隔离 vs 进程级隔离](../../comparisons/systems/thread-isolation-vs-process-isolation.md)

@@ -51,7 +51,7 @@ source_refs:
 
 OAuth 2.0（RFC 6749）是一套**授权协议**：客户端获得限定访问范围的 access_token 后访问资源。授权可由资源所有者参与，也可采用客户端凭证等不需要用户交互的方式。
 
-它规定"怎么拿到 token"，不规定"token 长什么样"。token 可以是随机字符串，也可以是 [[wiki/topics/architecture/jwt|JWT]]。OAuth 本身也不负责"用户是谁"，这部分由建在它之上的 OpenID Connect（OIDC）补上。
+它规定"怎么拿到 token"，不规定"token 长什么样"。token 可以是随机字符串，也可以是 [JWT](jwt.md)。OAuth 本身也不负责"用户是谁"，这部分由建在它之上的 OpenID Connect（OIDC）补上。
 
 ## 四个角色
 
@@ -125,7 +125,7 @@ RFC 9700（OAuth 2.0 安全最佳实践）已明确弃用隐式模式，推荐�
 三种实际做法落在这条轴的不同位置：
 
 - **Auth0 的 SPA**：每个接入应用是一个独立 application，自己在 **Allowed Callback URLs** 里登记回调，`redirect_uri` 必须命中这份列表。SPA 属于公开客户端（官方文档：single-page apps and native apps are public），不持有 secret，必须走 PKCE，token 由浏览器跨源请求 `/oauth/token` 换取。弹窗模式用 `response_mode=web_message`，`redirect_uri` 取 `window.location.origin`，这个 origin 还要登记进 **Allowed Web Origins**；`code` 由 Auth0 的页面 `postMessage` 给开启弹窗的页面，`auth0-spa-js` 的 `runPopup` 先要求消息来自 Auth0 域，再比对 `state`。它也先开一个空白弹窗、等授权 URL 拿到之后再把弹窗指过去（`openPopup('')` 之后设 `location.href`），理由和一般弹窗登录一样：`window.open` 必须落在用户点击的同步调用栈里。Auth0 支持子域通配和 `https://{organization_name}.example.com` 这类占位符，但官方不建议在生产用通配，推荐占位符。
-- **komo 托管版**：一个 Google 客户端服务全部接入站点，回调只能固定在评论 API 域，`code` 兑换在服务端完成，再用 `postMessage` 把 komo 自己的会话 token 交给站点。见 [[wiki/topics/product/komo|komo]]。
+- **komo 托管版**：一个 Google 客户端服务全部接入站点，回调只能固定在评论 API 域，`code` 兑换在服务端完成，再用 `postMessage` 把 komo 自己的会话 token 交给站点。见 [komo](../product/komo.md)。
 - **Supabase**：回调固定在自己的项目域（`<ref>.supabase.co/auth/v1/callback`），但 `client_id` 和 secret 由客户自己在 Google 建好再填给 Supabase。这说明「回调域固定」和「客户自带客户端」是两件可以分开选的事。
 
 一处与第三方 cookie 有关的边界：`auth0-spa-js` 的静默续期用隐藏 iframe 请求 `/authorize`（`prompt=none` 加 `web_message`），这个请求能不能带上 Auth0 域的会话 cookie 取决于浏览器对第三方 cookie 的处理。Auth0 在跨源登录文档里写明现代浏览器会限制或阻止第三方 cookie，并建议把应用和 Auth0 放在同一个顶级域；该文档讲的是嵌入式登录，它对 SPA 静默续期的影响范围本次没有逐条核对。
@@ -216,7 +216,7 @@ GitHub CLI（`gh`）、AWS CLI、Vercel CLI 等官方第一方工具访问自研
 | token 被拿去别的 API 用怎么办？ | RFC 8707 | Resource Indicators |
 | 回调里的 code 是哪个授权服务器签发的？ | RFC 9207 | mix-up 攻击与 RFC 9207 iss |
 
-下文把授权服务器简称 AS（authorization server）。这些规范在 MCP 里怎么串成一条链、MCP 额外强制了什么，见 [[wiki/topics/ai/mcp-authorization|MCP 授权流程]]。
+下文把授权服务器简称 AS（authorization server）。这些规范在 MCP 里怎么串成一条链、MCP 额外强制了什么，见 [MCP 授权流程](../ai/mcp-authorization.md)。
 
 ![米色底手绘风格时序图：MCP 客户端、浏览器（用户）、MCP 服务器（资源服务器）、授权服务器四条泳道，按发现、注册、授权、换 token、调用分组，步骤编号 ① 到 ⑧ 和正文一致：401 后读受保护资源元数据和授权服务器元数据，拿 client_id，经浏览器打开 /authorize 并由浏览器把 code 带回本机回调，核对 state 和 iss，换 token，带 token 访问；实线是请求，虚线是响应，橙色标出 MCP 新增或强制的部分](../../../raw/assets/oauth-mcp-discovery-sequence.png)
 
@@ -392,7 +392,7 @@ client_assertion_type=urn%3Aietf%3Aparams%3Aoauth%3Aclient-assertion-type%3Ajwt-
 client_assertion=eyJhbGciOiJFUzI1NiIsImtpZCI6ImtleS0yMDI2LTAxIiwidHlwIjoiSldUIn0.<payload>.<signature>
 ```
 
-`client_assertion` 是一个标准三段式 JWS 形式的 [[wiki/topics/architecture/jwt|JWT]]（签名不加密，前两段为明文 Base64URL 编码；签名与验签方向差异见 [[wiki/topics/systems/asymmetric-cryptography|非对称加密与数字签名]]）。
+`client_assertion` 是一个标准三段式 JWS 形式的 [JWT](jwt.md)（签名不加密，前两段为明文 Base64URL 编码；签名与验签方向差异见 [非对称加密与数字签名](../systems/asymmetric-cryptography.md)）。
 
 解码后的典型 Header 与 Payload：
 
@@ -543,7 +543,7 @@ state=c71e…  →  { issuer: B, code_verifier: v2, redirect_uri, resource, 发�
 ## 进一步加固：PAR、DPoP 与 OAuth 2.1
 
 - **PAR（RFC 9126，Pushed Authorization Requests）**：客户端先在后台把授权参数 POST 给 AS（机密客户端可以顺便做客户端认证），拿回一个短期的 `request_uri`，浏览器只带 `client_id` 和 `request_uri` 去授权页，参数不会在浏览器里被篡改或泄露。RFC 9126 的示例响应是 `{"request_uri": "urn:example:bwc4JK-ESC0w8acc191e-Y1LTC2", "expires_in": 90}`。
-- **DPoP（RFC 9449）**：把 token 绑到客户端持有的一把私钥上，每次请求附带一个用私钥签名的 `DPoP` 头，只偷到 token、没有私钥就用不了，详见 [[wiki/topics/architecture/dpop|DPoP]]。它是下文「refresh_token 的安全要求」里「绑定发送方」的一种做法，另一种是 RFC 8705 的 mTLS。
+- **DPoP（RFC 9449）**：把 token 绑到客户端持有的一把私钥上，每次请求附带一个用私钥签名的 `DPoP` 头，只偷到 token、没有私钥就用不了，详见 [DPoP](dpop.md)。它是下文「refresh_token 的安全要求」里「绑定发送方」的一种做法，另一种是 RFC 8705 的 mTLS。
 - **OAuth 2.1（`draft-ietf-oauth-v2-1`，本次核对时是 -16，仍是草案）**：把 RFC 6749、6750、7636、8252 和 RFC 9700 的主要结论合成一份：所有客户端都要用 PKCE，删掉隐式模式和密码模式，回调地址精确匹配，token 不能放在 URL 查询参数里，公开客户端的 refresh_token 要么绑定发送方要么一次性使用。
 
 ## access_token 的三种实现
@@ -585,8 +585,8 @@ flowchart TB
 ```
 
 - OAuth 管授权：第三方应用能访问什么。
-- OIDC 在授权码流程上加了 `openid` scope 和 `id_token`，回答"用户是谁"，常用于 [[sso]] 和"用 XX 账号登录"。
-- JWT 只是格式。只做自己系统的前后端登录，不需要 OAuth，用 Session 或 JWT + refresh_token 即可，见 [[wiki/comparisons/architecture/session-vs-jwt-vs-dual-token|Session vs JWT vs 双 Token]]。
+- OIDC 在授权码流程上加了 `openid` scope 和 `id_token`，回答"用户是谁"，常用于 [sso](sso.md) 和"用 XX 账号登录"。
+- JWT 只是格式。只做自己系统的前后端登录，不需要 OAuth，用 Session 或 JWT + refresh_token 即可，见 [Session vs JWT vs 双 Token](../../comparisons/architecture/session-vs-jwt-vs-dual-token.md)。
 
 ## refresh_token 的安全要求（RFC 9700 §4.14）
 
@@ -602,12 +602,12 @@ flowchart TB
 - 一般第三方应用要先去系统注册获取 client id 和 secret
 - 第三方应用会向系统携带 client id，告诉系统是谁在请求，用户授权以后会 redirect 到第三方应用的网址，携带授权码，然后请求业务后端，业务后端用 client id 和 secret 加授权码去请求系统的令牌，再跳回到前端（可以是裸的令牌，可以是和业务绑定后的 token），然后前端就可以用这个令牌（以用户的身份）去请求用户在系统的信息了
 - 看着向 Github 注册的 **Homepage URL** 和 **Authorization callback URL** 不会校验端口，只会校验域名和 callback 的 path
-- ~~TODO 如何结合这个进一步设计登录态？~~ 见 [[wiki/comparisons/architecture/session-vs-jwt-vs-dual-token|Session vs JWT vs 双 Token]]
+- ~~TODO 如何结合这个进一步设计登录态？~~ 见 [Session vs JWT vs 双 Token](../../comparisons/architecture/session-vs-jwt-vs-dual-token.md)
 
 ## 相关页面
 
-- [[wiki/topics/architecture/jwt|JWT]]
-- [[wiki/topics/architecture/dpop|DPoP]]
-- [[wiki/topics/ai/mcp-authorization|MCP 授权流程]]
-- [[wiki/comparisons/architecture/session-vs-jwt-vs-dual-token|Session vs JWT vs 双 Token]]
-- [[sso]]
+- [JWT](jwt.md)
+- [DPoP](dpop.md)
+- [MCP 授权流程](../ai/mcp-authorization.md)
+- [Session vs JWT vs 双 Token](../../comparisons/architecture/session-vs-jwt-vs-dual-token.md)
+- [sso](sso.md)

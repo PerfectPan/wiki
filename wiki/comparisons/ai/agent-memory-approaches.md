@@ -202,10 +202,10 @@ Context Repositories 的设计让 agent 用终端和文件工具维护记忆，�
 
 ## 相关页面
 
-- [[wiki/syntheses/ai/agent-memory-implementation|如何实现 Agent Memory]]：综合这些方案的写入、检索、纠错与验收方法。
-- [[wiki/syntheses/ai/auditable-local-agent-memory-architecture|可审计的本地 Agent 记忆架构]]
-- [[wiki/syntheses/ai/agent-proactive-context-management|Agent 主动上下文管理]]
-- [[wiki/topics/ai/obelisk|Obelisk]]
+- [如何实现 Agent Memory](../../syntheses/ai/agent-memory-implementation.md)：综合这些方案的写入、检索、纠错与验收方法。
+- [可审计的本地 Agent 记忆架构](../../syntheses/ai/auditable-local-agent-memory-architecture.md)
+- [Agent 主动上下文管理](../../syntheses/ai/agent-proactive-context-management.md)
+- [Obelisk](../../topics/ai/obelisk.md)
 
 [g-engine]: https://github.com/garrytan/gbrain/blob/5b5891069413b28b2fe3a50675116d67d5a1e145/src/core/engine-factory.ts
 [g-search]: https://github.com/garrytan/gbrain/blob/5b5891069413b28b2fe3a50675116d67d5a1e145/src/core/search/hybrid.ts

@@ -39,7 +39,7 @@ source_refs:
 
 ## 一段话结论
 
-先想清楚防什么。只防前端应用互相踩全局，用 qiankun、micro-app、wujie；要第三方组件同步改宿主 DOM、平台管它能碰什么，走 [[wiki/topics/frontend/near-membrane|near-membrane]]（LWS）路线；要防恶意代码，A 档（同线程同堆）里只有 SES 按安全边界设计，而且 A 档都挡不住死循环和侧信道。更稳的是 B 档独立堆（QuickJS-wasm、单独进程里的 isolated-vm），或 C 档独立线程、进程（Worker、跨域 iframe、容器 / VM），代价是只能异步发消息。ShadowRealm 停在 Stage 2.7，别指望。
+先想清楚防什么。只防前端应用互相踩全局，用 qiankun、micro-app、wujie；要第三方组件同步改宿主 DOM、平台管它能碰什么，走 [near-membrane](../../topics/frontend/near-membrane.md)（LWS）路线；要防恶意代码，A 档（同线程同堆）里只有 SES 按安全边界设计，而且 A 档都挡不住死循环和侧信道。更稳的是 B 档独立堆（QuickJS-wasm、单独进程里的 isolated-vm），或 C 档独立线程、进程（Worker、跨域 iframe、容器 / VM），代价是只能异步发消息。ShadowRealm 停在 Stage 2.7，别指望。
 
 ![米色底手绘风格示意图：JS 沙箱按隔离了什么分三档。A 同线程同堆只隔全局或内置对象：同 Realm 换全局、SES Compartment、同源 iframe、near-membrane、ShadowRealm；B 独立的堆：isolated-vm、workerd、QuickJS 编译成 wasm；C 独立线程或进程只能异步发消息：Web Worker、跨域 iframe、独立进程容器或 VM。每项标出能否同步调用、是否按防恶意代码设计，橙色标签表示按防恶意代码设计](../../../raw/assets/js-sandbox-isolation-layers.png)
 
@@ -94,4 +94,4 @@ source_refs:
 
 ## 相关页面
 
-- [[wiki/topics/frontend/near-membrane|near-membrane]]：实现细节、ShadowRealm 和归档
+- [near-membrane](../../topics/frontend/near-membrane.md)：实现细节、ShadowRealm 和归档

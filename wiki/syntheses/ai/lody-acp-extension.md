@@ -127,6 +127,6 @@ Lody 将所有扩展集中在 `acp-extension-core` 纯类型库中，保持标�
 
 ## 相关页面
 
-- [[wiki/topics/ai/agent-client-protocol|Agent Client Protocol]]
-- [[wiki/topics/ai/mcp|MCP]]
-- [[wiki/syntheses/ai/agent-harness-evolution-paradigm|Agent Harness 演进范式]]
+- [Agent Client Protocol](../../topics/ai/agent-client-protocol.md)
+- [MCP](../../topics/ai/mcp.md)
+- [Agent Harness 演进范式](agent-harness-evolution-paradigm.md)

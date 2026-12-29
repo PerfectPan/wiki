@@ -31,7 +31,7 @@ source_refs:
 
 Botmux 的跨部署组队让多台机器上的独立飞书机器人发现队友、建立团队信任并加入协作群。团队中心负责名册和组群，任务消息经过飞书，各机器人仍在自己的机器、会话和 CLI（命令行工具）中执行，不合并磁盘或模型上下文。[两条团队入口][multi-bot]、[飞书发送实现][send]
 
-本文说明公开主仓提交 `a5bff44b7d8676e316d5969d928eb21ee1b48024` 的实现，不推定旧版本、未来版本或线上平台具备相同行为。源码核查记录见 [[raw/sources/botmux]]。
+本文说明公开主仓提交 `a5bff44b7d8676e316d5969d928eb21ee1b48024` 的实现，不推定旧版本、未来版本或线上平台具备相同行为。源码核查记录见 [raw/sources/botmux](../../../raw/sources/botmux.md)。
 
 ![跨机器协作：团队目录同步名册、群与有限状态，任务和结果通过共享飞书群传递；两个部署分别保留自己的 Session、CLI 和工作目录。](../../../raw/assets/botmux-team-collaboration.png)
 
@@ -131,7 +131,7 @@ sequenceDiagram
 - **同步令牌 (`syncToken`) —— 访问 Hub 的长期身份证**：Hub 在 Spoke 成功入队后签发的 24 字节随机 secret；Spoke 后续定期向 Hub 报心跳（`/sync`）、拉取团队名册（`/roster`）以及发起组群（`/group`）时均在请求头中携带此令牌，Hub 比对本地持久化记录完成鉴权；[syncToken][federation-store]
 - **反向委托令牌 (`delegationToken`) —— 反向调用的授权凭证**：Spoke 入队时本地生成的反向密钥；当 Hub 需要反向要求 Spoke 调用本地机器人创建飞书群或补齐负责人时，Hub 向 Spoke 回调出示此令牌，Spoke 比对本地 membership 记录予以授权。[反向 token 匹配][membership]
 
-接口调用使用 HTTP `Authorization: Bearer <secret>` 传递凭证，鉴权机制为本地精确字符串比对。相关架构概念见 [[wiki/topics/architecture/oauth|OAuth]] 和 [[wiki/topics/architecture/jwt|JWT]]。
+接口调用使用 HTTP `Authorization: Bearer <secret>` 传递凭证，鉴权机制为本地精确字符串比对。相关架构概念见 [OAuth](../architecture/oauth.md) 和 [JWT](../architecture/jwt.md)。
 
 | 请求 | 接收方实际读取的凭据 | 验证后做什么 |
 | --- | --- | --- |
@@ -193,7 +193,7 @@ sequenceDiagram
 
 默认接力应明确点名 B。该版本还存在消息监听器和 `autoStartOnNewTopic` 的主动触发分支，后者要求新话题种子形态、配置与额外 bot 群消息权限，不能据此让普通未点名回复都触发。平台机器人大厅只学习 bot 身份，不把 bot 打卡当任务。[接收、学习与路由][event-route]
 
-已有群的任务不逐条经过 Hub，也不带 `syncToken`。Hub 断联影响最新目录、看板、组群和委托；本地信任缺失或过期也会影响后续处理，不能承诺完全离线运行。会话与工作目录的独立性见 [[wiki/topics/ai/botmux-session-runtime|Botmux 会话与运行时]]。
+已有群的任务不逐条经过 Hub，也不带 `syncToken`。Hub 断联影响最新目录、看板、组群和委托；本地信任缺失或过期也会影响后续处理，不能承诺完全离线运行。会话与工作目录的独立性见 [Botmux 会话与运行时](botmux-session-runtime.md)。
 
 ## 平台绑定、机器认证与人的登录
 
@@ -261,10 +261,10 @@ sequenceDiagram
 
 ## 相关页面
 
-- [[wiki/topics/ai/botmux|Botmux]]
-- [[wiki/topics/ai/botmux-session-runtime|Botmux 会话与运行时]]
-- [[wiki/topics/architecture/oauth|OAuth]]
-- [[wiki/topics/architecture/jwt|JWT]]
+- [Botmux](botmux.md)
+- [Botmux 会话与运行时](botmux-session-runtime.md)
+- [OAuth](../architecture/oauth.md)
+- [JWT](../architecture/jwt.md)
 
 [multi-bot]: https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/docs-site/docs/zh/multi-bot.mdx#L13-L50
 [dashboard-token]: https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/docs-site/docs/zh/dashboard.md#L13-L29

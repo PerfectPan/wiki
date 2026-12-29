@@ -26,7 +26,7 @@ timestamp: 2026-10-25
 
 ## 1. TypeScript 如何暴露能力
 
-能力本身在 TypeScript 主题页：[[wiki/topics/languages/typescript#Content Mapper（7.1）|Content Mapper（7.1）]]。
+能力本身在 TypeScript 主题页：[Content Mapper（7.1）](../../topics/languages/typescript.md#Content%20Mapper（7.1）)。
 
 这里只记和 Reylo 相关的接点：
 
@@ -115,6 +115,6 @@ flowchart TB
 
 ## 相关页面
 
-- [[wiki/topics/languages/typescript#Content Mapper（7.1）|TypeScript · Content Mapper（7.1）]]
-- [[wiki/topics/languages/typescript|TypeScript]]
-- [[wiki/syntheses/languages/typescript-phantom-type-carriers|TypeScript Phantom Type Carriers]]（另一类让类型信息跨边界的手法，和 Content Mapper 不是同一件事）
+- [TypeScript · Content Mapper（7.1）](../../topics/languages/typescript.md#Content%20Mapper（7.1）)
+- [TypeScript](../../topics/languages/typescript.md)
+- [TypeScript Phantom Type Carriers](typescript-phantom-type-carriers.md)（另一类让类型信息跨边界的手法，和 Content Mapper 不是同一件事）

@@ -21,7 +21,7 @@ source_refs:
 
 ## 摘要
 
-JWT（JSON Web Token，RFC 7519）是一种表示 JSON claims 的 token 格式，可使用 JWS 保护完整性，或使用 JWE 加密。服务端必须验证密码学保护与所需 claims；是否查询会话、权限或撤销状态，由应用设计决定。JWT 不规定获取流程，可以用于 [[oauth]] 等协议。
+JWT（JSON Web Token，RFC 7519）是一种表示 JSON claims 的 token 格式，可使用 JWS 保护完整性，或使用 JWE 加密。服务端必须验证密码学保护与所需 claims；是否查询会话、权限或撤销状态，由应用设计决定。JWT 不规定获取流程，可以用于 [oauth](oauth.md) 等协议。
 
 本页主要讨论 JWS 形式的 JWT（RFC 7515）：**签名或 MAC 不会加密内容**。需要内容保密时可使用 JWE（RFC 7516）；签名与加密也可以嵌套。
 
@@ -80,7 +80,7 @@ HMAC 的签发方与验证方共享密钥，因此每个持有密钥的验证方
 
 ## 签名 ≠ 加密
 
-- 签名（JWS）保证内容没被改过，不保证内容保密；非对称算法中签名与加密的操作方向区别见 [[wiki/topics/systems/asymmetric-cryptography|非对称加密与数字签名]]。
+- 签名（JWS）保证内容没被改过，不保证内容保密；非对称算法中签名与加密的操作方向区别见 [非对称加密与数字签名](../systems/asymmetric-cryptography.md)。
 - 传输保密靠 HTTPS。
 - 内容本身需要对持有者保密时，才用 JWE。JWE 的紧凑格式是五段：header、加密后的内容密钥、IV、密文、认证标签。
 
@@ -92,7 +92,7 @@ HMAC 的签发方与验证方共享密钥，因此每个持有密钥的验证方
 2. **不能原地续期**：`exp` 在签名覆盖范围内，改了就验不过。续期只能签一个新 token。
 3. **Bearer token 泄露后存在可用时间窗口**：短有效期可以限制窗口，但应结合撤销需求、凭证存储与实际风险确定期限。JWT 格式本身不提供防重放能力。
 
-这几条如何在工程上取舍，见 [[wiki/comparisons/architecture/session-vs-jwt-vs-dual-token|Session vs JWT vs 双 Token]]。
+这几条如何在工程上取舍，见 [Session vs JWT vs 双 Token](../../comparisons/architecture/session-vs-jwt-vs-dual-token.md)。
 
 ## 常见攻击与防御
 
@@ -119,6 +119,6 @@ RFC 8725（JWT Best Current Practices）列出了主要问题：
 
 ## 相关页面
 
-- [[oauth]]
-- [[wiki/comparisons/architecture/session-vs-jwt-vs-dual-token|Session vs JWT vs 双 Token]]
-- [[sso]]
+- [oauth](oauth.md)
+- [Session vs JWT vs 双 Token](../../comparisons/architecture/session-vs-jwt-vs-dual-token.md)
+- [sso](sso.md)

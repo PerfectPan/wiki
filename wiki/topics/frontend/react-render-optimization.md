@@ -31,5 +31,5 @@ React 渲染优化的关键不是“到处包 `memo`”，而是先识别状态�
 
 ## 相关页面
 
-- [[react]]
+- [react](react.md)
 - React Context 粒度与 Selector 路径（待补页）

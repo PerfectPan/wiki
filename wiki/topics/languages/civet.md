@@ -26,5 +26,5 @@ Civet 是一门面向 JavaScript / TypeScript 生态的语言层尝试，定位�
 
 ## 相关页面
 
-- [[typescript]]
-- [[programming-language]]
+- [typescript](typescript.md)
+- [programming-language](../../../raw/sources/programming-language.md)

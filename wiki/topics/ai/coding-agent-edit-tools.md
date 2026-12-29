@@ -141,6 +141,6 @@ Morph 和 Relace 把这条路线做成了独立服务，工具形态也很像：
 
 ## 相关页面
 
-- [[code-agent]]
-- [[agent-harness]]
-- [[openai-programmatic-tool-calling]]
+- [code-agent](code-agent.md)
+- [agent-harness](agent-harness.md)
+- [openai-programmatic-tool-calling](openai-programmatic-tool-calling.md)

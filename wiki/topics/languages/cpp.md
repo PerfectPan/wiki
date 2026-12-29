@@ -12,7 +12,7 @@ source_refs:
 ---
 # C++
 
-- [[stl]]
+- [stl](../tooling/stl.md)
 - 常用库函数
 	- 字符串转数字 std::stoi https://en.cppreference.com/w/cpp/string/basic_string/stol
 	- 生成 id 数组：iota(id.begin(), id.end(), init_value); https://en.cppreference.com/w/cpp/algorithm/iota

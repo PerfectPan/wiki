@@ -54,5 +54,5 @@ source_refs:
 
 ## 相关页面
 
-- [[wiki/topics/architecture/software-engineering|软件工程]]
-- [[wiki/topics/languages/lambda-calculus|Lambda 演算]]
+- [软件工程](../architecture/software-engineering.md)
+- [Lambda 演算](lambda-calculus.md)

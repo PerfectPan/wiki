@@ -40,6 +40,6 @@ omp 是一个终端 coding agent。本页主要记录它的 TTSR（Time-Travelin
 
 ## 相关页面
 
-- [[wiki/comparisons/ai/agent-output-checks|Agent 输出检查：TTSR、权限规则与 PreToolUse hooks]]
-- [[agent-harness]]
-- [[code-agent]]
+- [Agent 输出检查：TTSR、权限规则与 PreToolUse hooks](../../comparisons/ai/agent-output-checks.md)
+- [agent-harness](agent-harness.md)
+- [code-agent](code-agent.md)

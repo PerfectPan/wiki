@@ -216,7 +216,7 @@ Promptfoo 的 [自定义脚本接口](https://www.promptfoo.dev/docs/providers/c
 
 协调者让写代码的 subagent 交付后等 review，再用 SendMessage 叫回它修问题或 rebase。subagent 的缓存只保留 5 分钟（主会话在订阅额度内是 1 小时），等 review 往往超过 5 分钟，被叫回后的第一次请求要按写入价把整个上下文重写一遍，之后每次请求还要重读这份已经很大的上下文。1M 上下文的模型接近 1M 才自动压缩，subagent 的上下文常涨到 700k～900k，这个问题更明显。
 
-这次任务里，被叫回的后续轮次输入侧花费 $298，比各自第一轮的 $203 还多；缓存过期后的整段重写约占总额 20%。计价方式和统计方法见 [[token-usage-and-billing]]。
+这次任务里，被叫回的后续轮次输入侧花费 $298，比各自第一轮的 $203 还多；缓存过期后的整段重写约占总额 20%。计价方式和统计方法见 [token-usage-and-billing](token-usage-and-billing.md)。
 
 处理办法：
 
@@ -227,6 +227,6 @@ Promptfoo 的 [自定义脚本接口](https://www.promptfoo.dev/docs/providers/c
 
 ## 相关页面
 
-- [[agent-harness]]
-- [[code-agent]]
-- [[token-usage-and-billing]]
+- [agent-harness](agent-harness.md)
+- [code-agent](code-agent.md)
+- [token-usage-and-billing](token-usage-and-billing.md)

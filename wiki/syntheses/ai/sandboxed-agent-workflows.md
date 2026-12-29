@@ -125,6 +125,6 @@ return agent({ task: "汇总技术评估", input: analyses });
 
 ## 相关页面
 
-- [[wiki/topics/ai/agent-harness|Agent Harness]]
-- [[wiki/syntheses/ai/agent-harness-runtime-architecture|Agent Harness 运行时架构与演进]]
-- [[wiki/syntheses/ai/agent-team-roles-and-collaboration|Agent 团队的角色分工与协作模式]]
+- [Agent Harness](../../topics/ai/agent-harness.md)
+- [Agent Harness 运行时架构与演进](agent-harness-runtime-architecture.md)
+- [Agent 团队的角色分工与协作模式](agent-team-roles-and-collaboration.md)

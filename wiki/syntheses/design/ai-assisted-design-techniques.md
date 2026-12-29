@@ -71,6 +71,6 @@ source_refs:
 
 ## 相关页面
 
-- [[wiki/topics/ai/prompt|prompt]]
-- [[wiki/syntheses/product/ai-assisted-design-quality-boundary|AI 辅助设计的质量边界]]
-- [[wiki/topics/design/interface-polish-details|界面质感细节]]
+- [prompt](../../topics/ai/prompt.md)
+- [AI 辅助设计的质量边界](../product/ai-assisted-design-quality-boundary.md)
+- [界面质感细节](../../topics/design/interface-polish-details.md)

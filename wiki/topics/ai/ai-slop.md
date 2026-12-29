@@ -105,4 +105,4 @@ AI slop 不是“用了 AI 就一定很差”，而是生成式默认选择在�
 
 ## 相关页面
 
-- [[wiki/topics/ai/awesome-agent-skills|Awesome Agent Skills]] 收录了 hallmark。
+- [Awesome Agent Skills](awesome-agent-skills.md) 收录了 hallmark。

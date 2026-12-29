@@ -160,5 +160,5 @@ flowchart TD
 
 ## 相关页面
 
-- [[wiki/topics/frontend/awesome-component-libraries|Awesome Component Libraries]]
-- [[wiki/topics/design/web-motion-vocabulary|网页动效词汇与描述方法]]
+- [Awesome Component Libraries](awesome-component-libraries.md)
+- [网页动效词汇与描述方法](../design/web-motion-vocabulary.md)

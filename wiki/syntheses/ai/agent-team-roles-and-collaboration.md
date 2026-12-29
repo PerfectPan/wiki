@@ -163,8 +163,8 @@ Cursor 实验中，agent swarm 的输入是 835 页 SQLite 手册（即规格）
 
 ## 相关页面
 
-- [[wiki/topics/ai/agent|Agent]]
-- [[wiki/topics/ai/code-agent|Code Agent]]
-- [[wiki/syntheses/ai/agent-harness-evolution-paradigm|Agent Harness 演进范式]]
-- [[wiki/syntheses/ai/agent-loop-control-boundaries|Agent 循环工作流的控制边界]]
-- [[wiki/syntheses/ai/agent-driven-wiki-maintenance|Agent 驱动 Wiki 的维护流程]]
+- [Agent](../../topics/ai/agent.md)
+- [Code Agent](../../topics/ai/code-agent.md)
+- [Agent Harness 演进范式](agent-harness-evolution-paradigm.md)
+- [Agent 循环工作流的控制边界](agent-loop-control-boundaries.md)
+- [Agent 驱动 Wiki 的维护流程](agent-driven-wiki-maintenance.md)

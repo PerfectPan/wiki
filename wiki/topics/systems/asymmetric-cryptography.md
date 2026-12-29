@@ -52,8 +52,8 @@ flowchart LR
 
 数字签名不隐藏内容，而是证明「内容确实由私钥持有人签发，且签发后未被修改」：
 
-- **HTTPS 网站证书（CA 签发）**：CA（Certificate Authority，证书颁发机构）用自己的私钥给网站证书签名；浏览器与操作系统出厂内置受信任 CA 的公钥，访问网站时用 CA 公钥验签，确认目标网站不是假冒站点（详拆见 [[wiki/topics/systems/https-and-tls|HTTPS、TLS 1.3 与 SSL 证书]]）。
-- **JWT 与 DPoP**：授权服务器用服务端私钥签发 [[wiki/topics/architecture/jwt|JWT]] `access_token`，多个业务网关用服务端公钥各自验签，避免把签发权限暴露给每个业务服务；[[wiki/topics/architecture/dpop|DPoP]] 则反过来由客户端用本地私钥对单次请求签名，服务端用客户端公钥验签，防止 token 被复制后异地盗用。
+- **HTTPS 网站证书（CA 签发）**：CA（Certificate Authority，证书颁发机构）用自己的私钥给网站证书签名；浏览器与操作系统出厂内置受信任 CA 的公钥，访问网站时用 CA 公钥验签，确认目标网站不是假冒站点（详拆见 [HTTPS、TLS 1.3 与 SSL 证书](https-and-tls.md)）。
+- **JWT 与 DPoP**：授权服务器用服务端私钥签发 [JWT](../architecture/jwt.md) `access_token`，多个业务网关用服务端公钥各自验签，避免把签发权限暴露给每个业务服务；[DPoP](../architecture/dpop.md) 则反过来由客户端用本地私钥对单次请求签名，服务端用客户端公钥验签，防止 token 被复制后异地盗用。
 - **Git Commit 签名（GitHub `Verified` 标识）**：开发者用本地 GPG 或 SSH 私钥给每次提交签名；代码托管平台用开发者上传的公钥验签，确认提交确实来自本人。
 - **软件安装包代码签名（macOS / iOS / Windows）**：开发者或应用商店用私钥对安装包签名；操作系统在安装或运行前用对应公钥验签，防止软件包在分发过程中被植入恶意代码。
 - **区块链转账交易**：用户用钱包私钥对转账交易签名并广播；全网节点用对应的公钥（或由公钥派生的地址）验签，确认资金转移确实经过账户持有人授权。
@@ -79,6 +79,6 @@ flowchart LR
 
 ## 相关页面
 
-- [[wiki/topics/systems/https-and-tls|HTTPS、TLS 1.3 与 SSL 证书]]
-- [[wiki/topics/architecture/jwt|JWT]]
-- [[wiki/topics/architecture/dpop|DPoP]]
+- [HTTPS、TLS 1.3 与 SSL 证书](https-and-tls.md)
+- [JWT](../architecture/jwt.md)
+- [DPoP](../architecture/dpop.md)

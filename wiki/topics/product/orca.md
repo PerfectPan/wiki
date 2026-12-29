@@ -72,5 +72,5 @@ Orca 有 Enterprise 页面、团队 rollout、已批准的 Agent/集成和组织
 
 ## 相关页面
 
-- [[wiki/topics/product/raft|Raft]]
-- [[wiki/comparisons/product/raft-vs-orca|Raft vs Orca：多 Agent 协作与本地执行]]
+- [Raft](raft.md)
+- [Raft vs Orca：多 Agent 协作与本地执行](../../comparisons/product/raft-vs-orca.md)

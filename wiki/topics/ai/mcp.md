@@ -146,7 +146,7 @@ Anthropic 在 2024-11-25 开源 MCP，希望用一套协议替代每个 AI 应�
 - OAuth / OIDC 加强 issuer 校验和凭据签发方绑定，Dynamic Client Registration 转向 Client ID Metadata Documents；
 - Roots、Sampling、Logging 和旧 HTTP + SSE transport 进入弃用期。
 
-逐项对照 2025-11-25 的变化、删除与弃用清单，以及为什么新版可以放在普通负载均衡后面，见 [[wiki/topics/ai/mcp-2026-07-28|MCP 2026-07-28 规范变更]]；授权的完整流程与加固项见 [[wiki/topics/ai/mcp-authorization|MCP 授权流程]]。
+逐项对照 2025-11-25 的变化、删除与弃用清单，以及为什么新版可以放在普通负载均衡后面，见 [MCP 2026-07-28 规范变更](mcp-2026-07-28.md)；授权的完整流程与加固项见 [MCP 授权流程](mcp-authorization.md)。
 
 这使远程 MCP 更接近标准 HTTP 工作负载：请求可落到任意实例，更容易部署到 serverless、edge 和普通负载均衡后，也更容易接入缓存、观测和企业身份系统。
 
@@ -162,11 +162,11 @@ MCP 在 2026-11 迎来开源两周年，已转入 Linux Foundation 旗下的 Age
 | --- | --- | --- | --- |
 | MCP Apps | `io.modelcontextprotocol/ui` | Stable | 在对话内嵌隔离 iframe 交互界面；Claude 已支持 |
 | 认证扩展 | `io.modelcontextprotocol/enterprise-managed-authorization`、`oauth-client-credentials` | Stable | 企业 IdP 统一授权与 M2M 认证；Claude 已支持 Enterprise Managed Auth |
-| MCP Tasks | `io.modelcontextprotocol/tasks` | Beta（目标晋升 Core；`2026-07-28` schema 为 Stable） | 异步长任务句柄与轮询；2026-11-24 在 Claude / Claude Code 进入 GA（Pro / Max / Ultra 可用，Team / Enterprise 逐步开放），详见 [[wiki/topics/ai/mcp-tasks\|MCP Tasks]] |
-| Skills over MCP | `io.modelcontextprotocol/skills` | Beta（SEP-2640 Final） | 随工具分发 `SKILL.md` 及辅助文件，按需读取并做摘要校验；2026-11-24 在 Claude / Claude Code 进入公开 Beta，详见 [[wiki/topics/ai/skills-over-mcp\|Skills over MCP]] |
+| MCP Tasks | `io.modelcontextprotocol/tasks` | Beta（目标晋升 Core；`2026-07-28` schema 为 Stable） | 异步长任务句柄与轮询；2026-11-24 在 Claude / Claude Code 进入 GA（Pro / Max / Ultra 可用，Team / Enterprise 逐步开放），详见 [MCP Tasks](mcp-tasks.md) |
+| Skills over MCP | `io.modelcontextprotocol/skills` | Beta（SEP-2640 Final） | 随工具分发 `SKILL.md` 及辅助文件，按需读取并做摘要校验；2026-11-24 在 Claude / Claude Code 进入公开 Beta，详见 [Skills over MCP](skills-over-mcp.md) |
 | MCP Events | `io.modelcontextprotocol/events` | Beta | 上游系统事件订阅（轮询、推送或 Webhook） |
 | Server Cards | `ext-server-card`（SEP-2127） | Beta | 连接前通过 HTTP 发现服务器元数据 |
-| File Uploads | `io.modelcontextprotocol/files` | Experimental 草案 | 通过 `upload_required` 与 `_meta.downloads` 带外收发大文件，不经模型上下文；2026-11-24 起在 Claude / Claude Code 逐步推出，详见 [[wiki/topics/ai/mcp-file-uploads\|MCP 文件传输（File Uploads）]] |
+| File Uploads | `io.modelcontextprotocol/files` | Experimental 草案 | 通过 `upload_required` 与 `_meta.downloads` 带外收发大文件，不经模型上下文；2026-11-24 起在 Claude / Claude Code 逐步推出，详见 [MCP 文件传输（File Uploads）](mcp-file-uploads.md) |
 
 同一时期，核心规范中的 Elicitation（表单与 URL 确认）也在 Claude 与 Claude Code 进入 GA；客户端侧通过 Tool Search 延迟加载工具定义，在多服务器场景下可将工具定义上下文开销降低 85% 以上。总体上看，MCP 已从「单次同步工具调用通道」扩展为支持方法论分发（Skills）、后台长任务（Tasks）、中途确认（Elicitation）与带外大文件交换（File Uploads）的远程能力层。
 
@@ -225,10 +225,10 @@ MCP 扩大了 Agent 的行动面，也扩大了风险面。至少要区分四层
 
 ## 相关页面
 
-- [[wiki/topics/ai/mcp-2026-07-28|MCP 2026-07-28 规范变更]]
-- [[wiki/topics/ai/mcp-authorization|MCP 授权流程]]
-- [[wiki/topics/ai/mcp-tasks|MCP Tasks]]
-- [[wiki/topics/ai/skills-over-mcp|Skills over MCP]]
-- [[wiki/topics/ai/mcp-file-uploads|MCP 文件传输（File Uploads）]]
-- [[mcp-client]]
-- [[mcp-remote]]
+- [MCP 2026-07-28 规范变更](mcp-2026-07-28.md)
+- [MCP 授权流程](mcp-authorization.md)
+- [MCP Tasks](mcp-tasks.md)
+- [Skills over MCP](skills-over-mcp.md)
+- [MCP 文件传输（File Uploads）](mcp-file-uploads.md)
+- [mcp-client](mcp-client.md)
+- [mcp-remote](mcp-remote.md)

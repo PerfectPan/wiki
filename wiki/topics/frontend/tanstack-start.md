@@ -49,4 +49,4 @@ TanStack Start 是基于 TanStack Router 和 Vite 的全栈 React 框架。服�
 
 ## 相关页面
 
-- [[wiki/topics/frontend/rsc|RSC]]
+- [RSC](rsc.md)

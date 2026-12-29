@@ -141,7 +141,7 @@ sequenceDiagram
 
 ## 相关页面
 
-- [[wiki/topics/ai/mcp|MCP]]
-- [[wiki/topics/ai/mcp-2026-07-28|MCP 2026-07-28 规范变更]]
-- [[wiki/topics/ai/skills-over-mcp|Skills over MCP]]
-- [[wiki/topics/ai/mcp-file-uploads|MCP 文件传输（File Uploads）]]
+- [MCP](mcp.md)
+- [MCP 2026-07-28 规范变更](mcp-2026-07-28.md)
+- [Skills over MCP](skills-over-mcp.md)
+- [MCP 文件传输（File Uploads）](mcp-file-uploads.md)

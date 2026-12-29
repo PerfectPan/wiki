@@ -91,6 +91,6 @@ versioning:
 
 ## 相关页面
 
-- [[wiki/comparisons/tooling/rush-vs-pnpm-workspace|Rush vs pnpm workspace]]
-- [[wiki/topics/tooling/monorepo|Monorepo]]
-- [[wiki/topics/tooling/npm-trusted-publishers|npm Trusted Publishers]]
+- [Rush vs pnpm workspace](../../comparisons/tooling/rush-vs-pnpm-workspace.md)
+- [Monorepo](monorepo.md)
+- [npm Trusted Publishers](npm-trusted-publishers.md)

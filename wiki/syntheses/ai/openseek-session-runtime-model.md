@@ -150,8 +150,8 @@ TUI 自己不跑 agent。它管理一个长生命周期 serve engine，向 stdin
 
 ## 相关页面
 
-- [[openseek-architecture-overview]]
-- [[openseek-tool-protocol-and-evals]]
-- [[coding-agent-shell-git-permissions]]
-- [[agent]]
-- [[code-agent]]
+- [openseek-architecture-overview](openseek-architecture-overview.md)
+- [openseek-tool-protocol-and-evals](openseek-tool-protocol-and-evals.md)
+- [coding-agent-shell-git-permissions](coding-agent-shell-git-permissions.md)
+- [agent](../../topics/ai/agent.md)
+- [code-agent](../../topics/ai/code-agent.md)

@@ -129,6 +129,6 @@ Perfect Scrollbar 底层仍操作宿主元素的 `scrollTop / scrollLeft`，但�
 
 ## 相关页面
 
-- [[wiki/topics/frontend/css|CSS]]
-- [[wiki/syntheses/frontend/interactive-ui-accessibility-baseline|交互式 UI 的可访问性基线]]
-- [[wiki/topics/frontend/react-render-optimization|React Render Optimization]]
+- [CSS](../../topics/frontend/css.md)
+- [交互式 UI 的可访问性基线](../../syntheses/frontend/interactive-ui-accessibility-baseline.md)
+- [React Render Optimization](../../topics/frontend/react-render-optimization.md)

@@ -173,6 +173,6 @@ CRDT 库解决的是「一篇文档内部怎么合并」。目录怎么同步、
 
 ## 相关页面
 
-- [[wiki/syntheses/systems/crdt-data-compression|CRDT 数据压缩策略]]
-- [[wiki/syntheses/ai/lody-acp-extension|Lody 在 ACP 之上的协议扩展]]
-- [[wiki/comparisons/product/obsidian-vs-logseq|Obsidian vs Logseq]]
+- [CRDT 数据压缩策略](crdt-data-compression.md)
+- [Lody 在 ACP 之上的协议扩展](../ai/lody-acp-extension.md)
+- [Obsidian vs Logseq](../../comparisons/product/obsidian-vs-logseq.md)

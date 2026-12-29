@@ -163,11 +163,11 @@ flowchart LR
 
 ## 相关页面
 
-- [[openseek-architecture-overview]]
-- [[openseek-session-runtime-model]]
-- [[openseek-tool-protocol-and-evals]]
-- [[code-agent]]
-- [[agent]]
-- [[git-agent-collaboration-friction]]
-- [[sandbox]]
-- [[shell]]
+- [openseek-architecture-overview](openseek-architecture-overview.md)
+- [openseek-session-runtime-model](openseek-session-runtime-model.md)
+- [openseek-tool-protocol-and-evals](openseek-tool-protocol-and-evals.md)
+- [code-agent](../../topics/ai/code-agent.md)
+- [agent](../../topics/ai/agent.md)
+- [git-agent-collaboration-friction](git-agent-collaboration-friction.md)
+- [sandbox](../../topics/systems/sandbox.md)
+- [shell](../../topics/systems/shell.md)

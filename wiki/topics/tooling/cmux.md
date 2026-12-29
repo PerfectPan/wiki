@@ -47,5 +47,5 @@ cmux 是一个 macOS 上的 AI agent 终端编排器（内嵌 ghostty 终端）�
 
 ## 相关页面
 
-- [[code-agent]]
-- [[agent]]
+- [code-agent](../ai/code-agent.md)
+- [agent](../ai/agent.md)

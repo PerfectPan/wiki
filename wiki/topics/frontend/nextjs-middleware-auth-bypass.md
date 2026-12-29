@@ -27,5 +27,5 @@ source_refs: []
 
 ## 相关页面
 
-- [[software-design]]
-- [[oauth]]
+- [software-design](../architecture/software-design.md)
+- [oauth](../architecture/oauth.md)

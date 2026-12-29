@@ -40,7 +40,7 @@ Responses API 是 OpenAI 面向 agent 产品线的主协议之一：一次调用
 
 ## 相关页面
 
-- [[chat-completions]]
-- [[anthropic-messages-api]]
-- [[chat-completions-vs-messages-vs-responses]]
-- [[code-agent]]
+- [chat-completions](chat-completions.md)
+- [anthropic-messages-api](anthropic-messages-api.md)
+- [chat-completions-vs-messages-vs-responses](../../comparisons/ai/chat-completions-vs-messages-vs-responses.md)
+- [code-agent](code-agent.md)

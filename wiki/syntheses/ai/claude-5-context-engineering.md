@@ -102,8 +102,8 @@ Claude Code 团队披露，面向 Claude Opus 5 和 Claude Fable 5 等新模型�
 
 ## 相关页面
 
-- [[agent-proactive-context-management]]
-- [[skill-engineering-artifact-protocol]]
-- [[agent-harness-evolution-paradigm]]
-- [[prompt]]
-- [[code-agent]]
+- [agent-proactive-context-management](agent-proactive-context-management.md)
+- [skill-engineering-artifact-protocol](skill-engineering-artifact-protocol.md)
+- [agent-harness-evolution-paradigm](agent-harness-evolution-paradigm.md)
+- [prompt](../../topics/ai/prompt.md)
+- [code-agent](../../topics/ai/code-agent.md)

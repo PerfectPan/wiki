@@ -32,4 +32,4 @@ HTTP 并没有为 `GET` 请求的 body 赋予明确语义，因此它既不是�
 
 ## 相关页面
 
-- [[http]]
+- [http](../../../raw/sources/http.md)

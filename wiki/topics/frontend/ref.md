@@ -16,7 +16,7 @@ source_refs:
 
 - ref 是一种逃离 React 现有体系的方式，存储 DOM，timer ID，etc..
 - 它的值不会触发 React 的二次渲染
-- 可以通过 [[use-ref]] 去获取一个 ref 对象
+- 可以通过 [use-ref](use-ref.md) 去获取一个 ref 对象
 - 不要在渲染的时候去读取 ref.current，这会造成意料之外的结果
 - 如果你需要一个值看，它的改变不需要触发 UI 的渲染，使用 ref 会比 state 更加的高效
 - ```js

@@ -23,7 +23,7 @@ source_refs:
 
 SPACE（Sandboxed Platform for Agentic Code Execution，[perplexityai/SPACE](https://github.com/perplexityai/SPACE)，Rust，Apache-2.0，2026-10 初开源）是一套自己部署的沙箱服务。应用通过 HTTP API 创建 Linux 环境、执行命令、读输出、暂停、挂起、唤醒和删除；每个沙箱是一台独立的 [Firecracker](https://firecracker-microvm.github.io/) 微虚拟机（microVM），靠 KVM 硬件虚拟化隔离。它还带一个兼容 E2B 的接口层（ECW），可以直接用 E2B 的 Python SDK。可以理解为开源、自托管版的 E2B。
 
-它管的是「整台机器」这一层：给 agent 一台隔离的机器，负责这台机器的启动、暂停、挂起和恢复。它没有内容寻址存储，也没有文件级历史，持久化发生在挂起、停止、快照这些生命周期节点上。和 [[wiki/topics/ai/cloudflare-computer|Cloudflare Computer]]、[[wiki/topics/ai/layerfs|LayerFS]] 的分工见 [[wiki/comparisons/ai/cloudflare-computer-vs-layerfs-vs-space|三者对比]]。
+它管的是「整台机器」这一层：给 agent 一台隔离的机器，负责这台机器的启动、暂停、挂起和恢复。它没有内容寻址存储，也没有文件级历史，持久化发生在挂起、停止、快照这些生命周期节点上。和 [Cloudflare Computer](cloudflare-computer.md)、[LayerFS](layerfs.md) 的分工见 [三者对比](../../comparisons/ai/cloudflare-computer-vs-layerfs-vs-space.md)。
 
 ![手绘架构图：应用经 API 和 PostgreSQL 写期望状态，集群控制器调度到工作节点服务；节点服务用 jailer 启动 Firecracker microVM，根盘是 ext4 镜像；数据面单独转发命令流；挂起时内存和磁盘快照经 btrfs send 与 zstd 上传对象存储](../../../raw/assets/perplexity-space-architecture.png)
 
@@ -96,9 +96,9 @@ SPACE（Sandboxed Platform for Agentic Code Execution，[perplexityai/SPACE](htt
 
 ## 相关页面
 
-- [[wiki/comparisons/ai/cloudflare-computer-vs-layerfs-vs-space|Cloudflare Computer vs LayerFS vs Perplexity SPACE]]
-- [[wiki/topics/ai/cloudflare-computer|Cloudflare Computer]]
-- [[wiki/topics/ai/layerfs|LayerFS]]
-- [[wiki/topics/systems/qemu|QEMU]]
-- [[wiki/comparisons/systems/thread-isolation-vs-process-isolation|线程级隔离 vs 进程级隔离]]
-- [[wiki/topics/systems/sandbox|Sandbox]]
+- [Cloudflare Computer vs LayerFS vs Perplexity SPACE](../../comparisons/ai/cloudflare-computer-vs-layerfs-vs-space.md)
+- [Cloudflare Computer](cloudflare-computer.md)
+- [LayerFS](layerfs.md)
+- [QEMU](../systems/qemu.md)
+- [线程级隔离 vs 进程级隔离](../../comparisons/systems/thread-isolation-vs-process-isolation.md)
+- [Sandbox](../systems/sandbox.md)

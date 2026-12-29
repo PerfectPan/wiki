@@ -23,7 +23,7 @@ source_refs:
 
 ## 摘要
 
-[Transitions.dev](https://transitions.dev/) 是一套可交互的 product UI transition 菜谱站（约 20+ 种：modal、dropdown、badge、tabs、skeleton、accordion 等）。主用法是打开网站看观感、复制 CSS；入口挂在 [[wiki/topics/frontend/css|CSS]] 的参考清单里。
+[Transitions.dev](https://transitions.dev/) 是一套可交互的 product UI transition 菜谱站（约 20+ 种：modal、dropdown、badge、tabs、skeleton、accordion 等）。主用法是打开网站看观感、复制 CSS；入口挂在 [CSS](css.md) 的参考清单里。
 
 ## 何时打开
 
@@ -46,4 +46,4 @@ source_refs:
 
 ## Related Pages
 
-- [[wiki/topics/frontend/css|CSS]]
+- [CSS](css.md)

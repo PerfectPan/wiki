@@ -30,5 +30,5 @@ source_refs:
 
 ## 相关页面
 
-- [[typescript]]
-- [[wiki/topics/architecture/opensumi-di|@opensumi/di]]
+- [typescript](typescript.md)
+- [@opensumi/di](../architecture/opensumi-di.md)

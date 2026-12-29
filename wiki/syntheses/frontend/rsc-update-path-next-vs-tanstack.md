@@ -110,6 +110,6 @@ TanStack Start 里路由组件默认是客户端组件，只有 server function 
 
 ## 相关页面
 
-- [[wiki/topics/frontend/rsc|RSC]]
-- [[wiki/topics/frontend/tanstack-start|TanStack Start]]
-- [[wiki/syntheses/frontend/rsc-protocol-rendering-mental-model|RSC 的协议与渲染心智模型]]
+- [RSC](../../topics/frontend/rsc.md)
+- [TanStack Start](../../topics/frontend/tanstack-start.md)
+- [RSC 的协议与渲染心智模型](rsc-protocol-rendering-mental-model.md)

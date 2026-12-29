@@ -29,7 +29,7 @@ source_refs:
 	- 分析可执行文件：objcopy, objdump, readelf, addr2line, size, nm
 - 运行时分析可执行文件的状态
 	- gcc (-static -g)
-	- 类似 [[sourcemap]] 将 assembly 状态映射到「C 世界」状态的函数
+	- 类似 [sourcemap](../tooling/sourcemap.md) 将 assembly 状态映射到「C 世界」状态的函数
 		- https://dwarfstd.org/
 - ABI 是描述了应用程序和操作系统之间约定的接口 / 格式
 - 汇编器生成二进制指令序列的过程中有些地址会不知道，先填一个 0，最终链接的时候要填上，满足一个等式：S + A - P（S 代表目标函数的地址，A 代表一个偏移量，P 代表 callq 的地址，其实就是 S - (P - A)）

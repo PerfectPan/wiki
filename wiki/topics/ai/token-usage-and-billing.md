@@ -181,6 +181,6 @@ idle compaction 挂在自动压缩体系下面，开关和阈值分三层，不�
 
 ## 相关页面
 
-- [[model-usage-and-gotchas]]
-- [[code-agent]]
-- [[chat-completions-vs-messages-vs-responses]]
+- [model-usage-and-gotchas](model-usage-and-gotchas.md)
+- [code-agent](code-agent.md)
+- [chat-completions-vs-messages-vs-responses](../../comparisons/ai/chat-completions-vs-messages-vs-responses.md)

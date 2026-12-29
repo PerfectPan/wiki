@@ -231,3 +231,83 @@ test("allows synthesis-to-topic, topic-to-comparison, and comparison-to-synthesi
     cleanup();
   }
 });
+
+test("counts markdown and reference links toward index.md coverage and validates relative paths", () => {
+  const { dir, cleanup } = makeFixture({
+    "index.md": [
+      "# Nav",
+      "- [Agent](wiki/topics/ai/agent.md)",
+      "- [MCP][mcp]",
+      "![Cover](raw/assets/cover.png)",
+      "",
+      "[mcp]: wiki/topics/ai/mcp.md",
+    ].join("\n"),
+    "raw/assets/cover.png": "png",
+    "wiki/topics/ai/agent.md": [
+      "---",
+      "title: Agent",
+      "---",
+      "See [MCP](mcp.md#Overview%20Section), [Spaced](my%20note.md), [Bracket](<./my note.md>), [Ref][spaced], and [Self](#Details).",
+      "",
+      "[spaced]: <./my note.md>",
+    ].join("\n"),
+    "wiki/topics/ai/mcp.md": "---\ntitle: MCP\n---\n## Overview Section\n",
+    "wiki/topics/ai/my note.md": "---\ntitle: My Note\n---\nBody\n",
+  });
+  try {
+    const res = checkLinks(dir);
+    // my note.md is intentionally absent from index.md to verify markdown-mode coverage reporting.
+    assert.equal(res.errorCount, 1);
+    assert.equal(res.warningCount, 0);
+    assert.equal(res.issues[0]?.file, "index.md");
+    assert.ok(res.issues[0]?.message.includes("wiki/topics/ai/my note.md"));
+  } finally {
+    cleanup();
+  }
+});
+
+test("reports broken reference-style links across all files while ignoring external URLs and footnotes", () => {
+  const { dir, cleanup } = makeFixture({
+    "index.md": [
+      "# Nav",
+      "- [Agent](wiki/topics/ai/agent.md)",
+      "- [Guide](wiki/syntheses/ai/agent-guide.md)",
+      "",
+      "[broken-idx]: wiki/topics/ai/missing.md",
+    ].join("\n"),
+    "wiki/topics/ai/agent.md": [
+      "---",
+      "title: Agent",
+      "---",
+      "See [ext][ext], [bad][bad], and footnote[^1].",
+      "",
+      "[ext]: https://example.com/docs",
+      "[bad]: ./nope.md",
+      "[^1]: Footnote text should not be checked as a file path.",
+    ].join("\n"),
+    "wiki/syntheses/ai/agent-guide.md": [
+      "---",
+      "title: Agent Guide",
+      "---",
+      "See [good][good] and [missing][missing].",
+      "",
+      "[good]: ../../topics/ai/agent.md",
+      "[missing]: ../../topics/ai/gone.md",
+    ].join("\n"),
+  });
+  try {
+    const res = checkLinks(dir);
+    assert.equal(res.errorCount, 3);
+    assert.deepEqual(
+      res.issues.map((i) => ({ file: i.file, line: i.line, level: i.level })),
+      [
+        { file: "index.md", line: 5, level: "error" },
+        { file: "wiki/syntheses/ai/agent-guide.md", line: 7, level: "error" },
+        { file: "wiki/topics/ai/agent.md", line: 7, level: "error" },
+      ],
+    );
+    assert.ok(res.issues.every((i) => i.message.includes("断链引用式链接")));
+  } finally {
+    cleanup();
+  }
+});

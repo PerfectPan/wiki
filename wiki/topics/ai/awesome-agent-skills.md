@@ -47,19 +47,19 @@ source_refs:
 
 | Skill | 一句话 | 指针 |
 | --- | --- | --- |
-| **bento-slides** | 只改 `#bento-doc` JSON 做单文件 deck；强制内容→chart/morph/state 映射，反 bullet 墙 | 产品 [[bento]] · [SKILL.md](https://github.com/nyblnet/bento/blob/main/plugins/bento-slides/skills/bento-slides/SKILL.md) · [[raw/sources/2026-08-06-bento-slides-skill-review.md\|评审]] |
-| **hatch-pet**（范式锚点） | 图像生成收成可加载资产流水线：manifest、确定性编译、QA、局部 repair | [[raw/sources/2026-05-06-codex-pet-skill-article.md\|来源]] |
-| **mono-color** | 生成单墨/双色印刷风图像：把色板、布局、排版等取值写进 JSON 目录，交付前过 20 项 checklist，"不抄参考"变成 10 个结构变量至少改 4 个；evals 带断言进 CI | [SKILL.md](https://github.com/yanliudesign/mono-color-skill/blob/main/SKILL.md) · [[raw/sources/2026-09-01-mono-color-skill-review.md\|评审]] |
-| **hallmark** | 反 AI-slop 建页：先选页面结构（21 种，不重复最近 3 个），交付前过 58 项检查；`study` 只提取结构不抄像素，`audit` 只诊断不改 | [SKILL.md](https://github.com/nutlope/hallmark/blob/main/skills/hallmark/SKILL.md) · [[raw/sources/2026-09-01-hallmark-skill-review.md\|评审]] · [[ai-slop]] |
-| **handdraw-style-prompter** | 274 个风格编号 + 118 条排版图型出中英双语提示词；模型能力清单决定要不要垫图，未知一律兜底，参考图带「只抽画风、不沿用主体」隔离声明，378 行脚本校验数据与资产不变量 | [SKILL.md](https://github.com/yang0/handraw-style/blob/master/skills/handdraw-style-prompter/SKILL.md) · [[raw/sources/2026-09-22-handdraw-style-prompter-review.md\|评审]] |
-| **hand-drawn-explainer-video-nikola** | 中文手绘讲解视频：两条不可混称的路线（逐笔落墨 / 程序动画），交付真实 MP4 + SRT + 时间轴 + 可编辑工程；13 条含反例的 evals，验收要求看边界帧并声明自动检查管不了语义 | [SKILL.md](https://github.com/hi-nikola/hand-drawn-explainer-video-nikola/blob/main/SKILL.md) · [[raw/sources/2026-09-22-hand-drawn-explainer-video-nikola-review.md\|评审]] |
+| **bento-slides** | 只改 `#bento-doc` JSON 做单文件 deck；强制内容→chart/morph/state 映射，反 bullet 墙 | 产品 [bento](../product/bento.md) · [SKILL.md](https://github.com/nyblnet/bento/blob/main/plugins/bento-slides/skills/bento-slides/SKILL.md) · [评审](../../../raw/sources/2026-08-06-bento-slides-skill-review.md) |
+| **hatch-pet**（范式锚点） | 图像生成收成可加载资产流水线：manifest、确定性编译、QA、局部 repair | [来源](../../../raw/sources/2026-05-06-codex-pet-skill-article.md) |
+| **mono-color** | 生成单墨/双色印刷风图像：把色板、布局、排版等取值写进 JSON 目录，交付前过 20 项 checklist，"不抄参考"变成 10 个结构变量至少改 4 个；evals 带断言进 CI | [SKILL.md](https://github.com/yanliudesign/mono-color-skill/blob/main/SKILL.md) · [评审](../../../raw/sources/2026-09-01-mono-color-skill-review.md) |
+| **hallmark** | 反 AI-slop 建页：先选页面结构（21 种，不重复最近 3 个），交付前过 58 项检查；`study` 只提取结构不抄像素，`audit` 只诊断不改 | [SKILL.md](https://github.com/nutlope/hallmark/blob/main/skills/hallmark/SKILL.md) · [评审](../../../raw/sources/2026-09-01-hallmark-skill-review.md) · [ai-slop](ai-slop.md) |
+| **handdraw-style-prompter** | 274 个风格编号 + 118 条排版图型出中英双语提示词；模型能力清单决定要不要垫图，未知一律兜底，参考图带「只抽画风、不沿用主体」隔离声明，378 行脚本校验数据与资产不变量 | [SKILL.md](https://github.com/yang0/handraw-style/blob/master/skills/handdraw-style-prompter/SKILL.md) · [评审](../../../raw/sources/2026-09-22-handdraw-style-prompter-review.md) |
+| **hand-drawn-explainer-video-nikola** | 中文手绘讲解视频：两条不可混称的路线（逐笔落墨 / 程序动画），交付真实 MP4 + SRT + 时间轴 + 可编辑工程；13 条含反例的 evals，验收要求看边界帧并声明自动检查管不了语义 | [SKILL.md](https://github.com/hi-nikola/hand-drawn-explainer-video-nikola/blob/main/SKILL.md) · [评审](../../../raw/sources/2026-09-22-hand-drawn-explainer-video-nikola-review.md) |
 
 ### 可参考
 
 | Skill | 一句话 | 指针 |
 | --- | --- | --- |
-| **Taste（TasteLab）** | 用浏览器截图与 DOM 数值整理设计参数和取舍，交付 Markdown + JSON 并检查；依赖 Playwright MCP，设计意图仍属推断，许可文件与部分检查标准待核对。 | [官网](https://www.tastelab.xyz/) · [SKILL.md](https://github.com/senlindesign/taste-skill/blob/6dce223f2f5665d3636ca9a44ec3a7aa1322a9b8/SKILL.md) · [[raw/sources/taste-skill\|核查]] |
-| **ai-cli** | 工具边界与 `-o` 防二进制污染 stdout 有 gotcha；默认协议 / 成本 / 失败 / 负例仍薄 | [[ai-cli]] · [[raw/sources/2026-05-12-ai-cli-skill-review.md\|评审]] |
+| **Taste（TasteLab）** | 用浏览器截图与 DOM 数值整理设计参数和取舍，交付 Markdown + JSON 并检查；依赖 Playwright MCP，设计意图仍属推断，许可文件与部分检查标准待核对。 | [官网](https://www.tastelab.xyz/) · [SKILL.md](https://github.com/senlindesign/taste-skill/blob/6dce223f2f5665d3636ca9a44ec3a7aa1322a9b8/SKILL.md) · [核查](../../../raw/sources/taste-skill.md) |
+| **ai-cli** | 工具边界与 `-o` 防二进制污染 stdout 有 gotcha；默认协议 / 成本 / 失败 / 负例仍薄 | [ai-cli](../tooling/ai-cli.md) · [评审](../../../raw/sources/2026-05-12-ai-cli-skill-review.md) |
 
 ### 偏薄
 
@@ -67,7 +67,7 @@ source_refs:
 
 ## 相关页面
 
-- [[ai-slop]] — hallmark 反模式的语义层归纳
-- [[bento]] — bento-slides 背后的单文件 slides 产品
-- [[code-agent]]
-- [[ai-cli]]
+- [ai-slop](ai-slop.md) — hallmark 反模式的语义层归纳
+- [bento](../product/bento.md) — bento-slides 背后的单文件 slides 产品
+- [code-agent](code-agent.md)
+- [ai-cli](../tooling/ai-cli.md)

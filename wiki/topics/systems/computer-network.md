@@ -28,5 +28,5 @@ source_refs:
 
 ## 相关页面
 
-- [[wiki/topics/systems/https-and-tls|HTTPS、TLS 1.3 与 SSL 证书]]
-- [[wiki/topics/systems/asymmetric-cryptography|非对称加密与数字签名]]
+- [HTTPS、TLS 1.3 与 SSL 证书](https-and-tls.md)
+- [非对称加密与数字签名](asymmetric-cryptography.md)

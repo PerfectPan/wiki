@@ -12,7 +12,7 @@ source_refs:
 ---
 # Monorepo
 
-- 使用 [[yarn]] workspace 来管理依赖，使用 [[Lerna]] 来管理 [[npm]] 包的版本发布。
+- 使用 [yarn](yarn.md) workspace 来管理依赖，使用 Lerna 来管理 npm 包的版本发布。
 	- 推荐阅读：https://zhuanlan.zhihu.com/p/71385053
 - 评价标准和框架对比：https://monorepo.tools/
 - 感觉能够管理好依赖（增量下载），然后能解决包发布就能基本能解决 monorepo 的问题了？远程 cache 这些感觉还用不太到。构建并行化其实还不知道怎么检测的
@@ -21,5 +21,5 @@ source_refs:
 
 ## 相关页面
 
-- [[wiki/comparisons/tooling/rush-vs-pnpm-workspace|Rush vs pnpm workspace]]：Rush 在 pnpm 外加了哪些层，小型仓库怎么选
-- [[wiki/topics/tooling/pnpm-versioning|pnpm 原生发版]]：不装 changesets 的 workspace 发版流程
+- [Rush vs pnpm workspace](../../comparisons/tooling/rush-vs-pnpm-workspace.md)：Rush 在 pnpm 外加了哪些层，小型仓库怎么选
+- [pnpm 原生发版](pnpm-versioning.md)：不装 changesets 的 workspace 发版流程

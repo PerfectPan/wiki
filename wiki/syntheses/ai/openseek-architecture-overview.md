@@ -125,8 +125,8 @@ OpenSeek 的关键是每个阶段都落入 session event，而不是只在内存
 
 ## 相关页面
 
-- [[openseek-session-runtime-model]]
-- [[openseek-tool-protocol-and-evals]]
-- [[coding-agent-shell-git-permissions]]
-- [[code-agent]]
-- [[agent-native-generative-cli-artifact-protocol]]
+- [openseek-session-runtime-model](openseek-session-runtime-model.md)
+- [openseek-tool-protocol-and-evals](openseek-tool-protocol-and-evals.md)
+- [coding-agent-shell-git-permissions](coding-agent-shell-git-permissions.md)
+- [code-agent](../../topics/ai/code-agent.md)
+- [agent-native-generative-cli-artifact-protocol](agent-native-generative-cli-artifact-protocol.md)

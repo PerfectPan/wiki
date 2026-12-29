@@ -56,5 +56,5 @@ agent 把代价放大了：人还能靠截图和上下文补全歧义，agent �
 
 ## 相关页面
 
-- [[ui-design-styles]] —— 本页是元素层面的"叫什么"，风格是界面层面的"是什么风"
-- [[wiki/topics/frontend/transitions-dev|Transitions.dev]] —— 动效参考
+- [ui-design-styles](ui-design-styles.md) —— 本页是元素层面的"叫什么"，风格是界面层面的"是什么风"
+- [Transitions.dev](transitions-dev.md) —— 动效参考

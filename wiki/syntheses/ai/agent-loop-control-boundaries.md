@@ -103,10 +103,10 @@ Agent loop 可以理解为一组逐步上升的自动化交接层：
 
 ## 相关页面
 
-- [[wiki/topics/ai/agent|Agent]]
-- [[wiki/topics/ai/code-agent|Code Agent]]
-- [[wiki/comparisons/ai/workflow-vs-agent|Workflow vs Agent]]
-- [[wiki/syntheses/ai/skill-engineering-artifact-protocol|Skill 工程化的产物协议范式]]
-- [[wiki/syntheses/ai/agent-proactive-context-management|Agent 主动上下文管理]]
-- [[wiki/syntheses/ai/agent-native-system-interface-design|Agent Native 系统接口设计]]
-- [[wiki/syntheses/ai/agent-harness-runtime-architecture|Agent Harness 运行时架构与演进]]：工具调用、恢复和资源隔离的具体实现边界。
+- [Agent](../../topics/ai/agent.md)
+- [Code Agent](../../topics/ai/code-agent.md)
+- [Workflow vs Agent](../../comparisons/ai/workflow-vs-agent.md)
+- [Skill 工程化的产物协议范式](skill-engineering-artifact-protocol.md)
+- [Agent 主动上下文管理](agent-proactive-context-management.md)
+- [Agent Native 系统接口设计](agent-native-system-interface-design.md)
+- [Agent Harness 运行时架构与演进](agent-harness-runtime-architecture.md)：工具调用、恢复和资源隔离的具体实现边界。

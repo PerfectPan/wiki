@@ -31,5 +31,5 @@ Chrome DevTools 里看到 `Provisional headers are shown` 时，不要只盯 hea
 
 ## 相关页面
 
-- [[chrome-devtools]]
-- [[computer-network]]
+- [chrome-devtools](../tooling/chrome-devtools.md)
+- [computer-network](computer-network.md)

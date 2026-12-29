@@ -28,8 +28,8 @@
 - 语义后缀按工具约定保留，例如 `check-jargon.test.ts`。点分隔的是后缀，名称主体仍用 kebab-case。
 - `AGENTS.md`、`SCHEMA.md`、`README.md`、`SKILL.md`、`LICENSE` 等约定文件，以及工具要求的 `.gitignore`、`.github/pull_request_template.md` 等固定名称保留原样；不要借例外命名普通知识页面。
 - 已在目标分支存在的文件不批量改名，修改正文也不要求改名；尚未合入的 PR 新增文件遵守新规则。
-- 文件名与展示标题分开：frontmatter 的 `title` 和正文标题可以使用中文。链接使用实际路径，必要时用显示文本，例如 `[[wiki/topics/architecture/jwt|JWT]]`。
-- wikilink 别名：`[[实际路径|显示文本]]` 中竖线左侧是链接目标、右侧是渲染文本；指向页内小节用 `[[路径#小节]]`。Markdown 表格内竖线与列分隔冲突，别名需转义写成 `\|`（如 `[[wiki/topics/ai/prompt\|Prompt]]`）。批量改文件名时只替换目标路径，显示文本保持原样。
+- 文件名与展示标题分开：frontmatter 的 `title` 和正文标题可以使用中文。站内链接统一使用相对当前文件的标准 Markdown 链接，例如 `[JWT](../architecture/jwt.md)`、`[Agent](wiki/topics/ai/agent.md)`（从 `index.md` 出发）。
+- 链接格式与小节锚点：`[显示文本](相对路径.md)` 中方括号内为渲染文本、圆括号内为相对当前文件的路径；指向页内或跨页小节用 `#小节`（小节名含空格时用 `%20` 编码）。不再使用 `[[wikilink]]`，表格内也不再需要 `\|` 转义。批量改文件名时只替换目标路径，显示文本保持原样。
 - 重命名新增文件时，同步修改导航、页面链接、来源指针及 PR 中的路径说明；原始素材正文不因命名规则改写。
 
 ### 原始素材命名
@@ -70,7 +70,7 @@ timestamp: 2026-04-12
 ## 正文尾节
 
 - 所有来源统一写入 frontmatter 的 `source_refs`，不再在文末单设 `## 来源指针` / `## Source Pointers` 小节。
-- 文末尾节只保留 `## 相关页面`，用于汇集站内页面双链。同一目标出现多次时合并为一条，保留有用的关系说明；若无相关页面则省略该节。Topic 页面的 `## 相关页面` 同样不得链向 `wiki/syntheses/`。
+- 文末尾节只保留 `## 相关页面`，用于汇集站内页面链接。同一目标出现多次时合并为一条，保留有用的关系说明；若无相关页面则省略该节。Topic 页面的 `## 相关页面` 同样不得链向 `wiki/syntheses/`。
 - 正文仍在使用的 Markdown 引用式链接定义（`[id]: url`）继续保留在文件末尾，不另加来源小节标题。
 
 ## OKF 兼容约定
@@ -85,8 +85,7 @@ timestamp: 2026-04-12
 4. `resource` 是 OKF-compatible 来源字段。普通页面无需手写镜像，导出工具自动从 `source_refs` 生成；仅在描述外部资源（带 `resource_type`）或需要与 `source_refs` 区分时显式填写。
 5. 如果页面描述真实外部资源，使用可选 `resource_type` 表达资源对象类型，例如 `API Endpoint`、`Automation Job`、`Metric`、`BigQuery Table`。
 6. 使用 `timestamp` 作为 OKF-compatible 更新时间字段。手写页面时可以与 `updated` 相同；未来导出工具可以自动生成。
-7. 仓库内部可以继续使用 `[[wikilink]]`，但 OKF 导出时应转换为标准 Markdown 链接。
-8. `raw/sources/` 继续作为事实层，不因 OKF 兼容而把未成熟资料直接提升到 `wiki/`。
+7. `raw/sources/` 继续作为事实层，不因 OKF 兼容而把未成熟资料直接提升到 `wiki/`。
 
 字段映射：
 
@@ -184,7 +183,7 @@ source_refs:
 
 ## 相关页面
 
-- [[相关页面]]
+- [相关页面](./related-page.md)
 ```
 
 示例：
@@ -227,7 +226,7 @@ source_refs:
 
 ## 相关页面
 
-- [[相关页面]]
+- [相关页面](./related-page.md)
 ```
 
 示例：
@@ -267,7 +266,7 @@ source_refs:
 
 ## 相关页面
 
-- [[相关页面]]
+- [相关页面](./related-page.md)
 ```
 
 示例：

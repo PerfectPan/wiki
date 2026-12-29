@@ -140,6 +140,6 @@ flowchart LR
 
 ## 相关页面
 
-- [[awesome-agent-skills]] — 两个 Skill 的收录条目与分级
-- [[skill-engineering-artifact-protocol]] — 判据页，两个案例的完整分析在那边
-- [[ai-slop]] — 反 AI 味的语义层归纳
+- [awesome-agent-skills](../../topics/ai/awesome-agent-skills.md) — 两个 Skill 的收录条目与分级
+- [skill-engineering-artifact-protocol](skill-engineering-artifact-protocol.md) — 判据页，两个案例的完整分析在那边
+- [ai-slop](../../topics/ai/ai-slop.md) — 反 AI 味的语义层归纳

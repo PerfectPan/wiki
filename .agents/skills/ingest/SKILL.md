@@ -169,7 +169,7 @@ source_refs:
 
 ## 相关页面
 
-- [[相关页面]]
+- [相关页面](./related-page.md)
 ```
 
 ### synthesis 页面结构
@@ -199,7 +199,7 @@ source_refs:
 
 ## 相关页面
 
-- [[相关页面]]
+- [相关页面](./related-page.md)
 ```
 
 ### comparison 页面结构
@@ -228,7 +228,7 @@ source_refs:
 
 ## 相关页面
 
-- [[相关页面]]
+- [相关页面](./related-page.md)
 ```
 
 ## 第七步：写作规则
@@ -240,7 +240,8 @@ source_refs:
 3. 优先保留原始内容的措辞和结构（轻改原则）
 4. 中文书写，保留清晰的英文术语
 5. 不要改写或删除 raw/ 中的原始资料
-6. **Topic 不得链向 Synthesis**：`wiki/topics/` 页面（正文、文末 `## 相关页面` 与 frontmatter `source_refs`）不得链接到 `wiki/syntheses/`；综合性的理解放在 Synthesis 中，由 Synthesis 链向相关 Topic。
+6. 站内链接统一使用相对当前文件的标准 Markdown 链接（如 `[Agent](../ai/agent.md)`），不再使用 `[[wikilink]]`
+7. **Topic 不得链向 Synthesis**：`wiki/topics/` 页面（正文、文末 `## 相关页面` 与 frontmatter `source_refs`）不得链接到 `wiki/syntheses/`；综合性的理解放在 Synthesis 中，由 Synthesis 链向相关 Topic。
 
 各类页面的正文组织和语言要求见 [页面类型与写作参考](references/page-writing.md)。raw 只按独立证据价值保留，不重复撰写 topic 的完整说明。
 

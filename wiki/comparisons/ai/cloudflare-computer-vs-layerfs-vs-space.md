@@ -26,7 +26,7 @@ source_refs:
 
 ## 一段话结论
 
-这三个不是同一层的东西：[[wiki/topics/ai/perplexity-space|SPACE]] 管整台机器，每个沙箱一台 Firecracker microVM；[[wiki/topics/ai/cloudflare-computer|Cloudflare Computer]] 管一个一直在的工作区，运行时可以换；[[wiki/topics/ai/layerfs|LayerFS]] 管文件历史，能大量分叉、随时回退。跑不可信代码选 SPACE，在 Cloudflare 上要长期工作区选 Cloudflare Computer，要大量分叉试错看 LayerFS（还是开发预览版），少量并行只改源码用 git worktree。三者能叠：外面 SPACE 或 Cloudflare Computer，里面 LayerFS 管文件（按职责推的，没见过实际这么用的项目）。
+这三个不是同一层的东西：[SPACE](../../topics/ai/perplexity-space.md) 管整台机器，每个沙箱一台 Firecracker microVM；[Cloudflare Computer](../../topics/ai/cloudflare-computer.md) 管一个一直在的工作区，运行时可以换；[LayerFS](../../topics/ai/layerfs.md) 管文件历史，能大量分叉、随时回退。跑不可信代码选 SPACE，在 Cloudflare 上要长期工作区选 Cloudflare Computer，要大量分叉试错看 LayerFS（还是开发预览版），少量并行只改源码用 git worktree。三者能叠：外面 SPACE 或 Cloudflare Computer，里面 LayerFS 管文件（按职责推的，没见过实际这么用的项目）。
 
 ![米色底手绘风格示意图：上中下三层，机器层是 Perplexity SPACE，工作区层是 Cloudflare Computer，文件历史层是 LayerFS；右侧说明三者可以叠着用](../../../raw/assets/agent-workspace-layers.png)
 
@@ -55,7 +55,7 @@ source_refs:
 - **MCTS、RL rollout 这类大量分叉、随时回退**：LayerFS。只能单机，不保证断电安全，调度层要自己接。
 - **少量并行、只改源码**：git worktree。依赖要重装，只管 Git 跟踪的文件。
 
-只读了文档和关键源码，只跑过 LayerFS 的物化模式（[[wiki/topics/ai/layerfs#实际运行结果|运行结果]]），没测性能。
+只读了文档和关键源码，只跑过 LayerFS 的物化模式（[运行结果](../../topics/ai/layerfs.md#实际运行结果)），没测性能。
 
 ## 名词
 
@@ -72,4 +72,4 @@ source_refs:
 
 ## 相关页面
 
-- [[wiki/topics/ai/cloudflare-computer|Cloudflare Computer]]、[[wiki/topics/ai/layerfs|LayerFS]]、[[wiki/topics/ai/perplexity-space|Perplexity SPACE]]：各自的实现细节和源码位置
+- [Cloudflare Computer](../../topics/ai/cloudflare-computer.md)、[LayerFS](../../topics/ai/layerfs.md)、[Perplexity SPACE](../../topics/ai/perplexity-space.md)：各自的实现细节和源码位置

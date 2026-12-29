@@ -50,4 +50,4 @@ PreToolUse 可以检查 edit/write 的输入内容，不一定需要解析 diff�
 
 ## 相关页面
 
-- [[wiki/topics/ai/oh-my-pi|omp（oh-my-pi）]]
+- [omp（oh-my-pi）](../../topics/ai/oh-my-pi.md)

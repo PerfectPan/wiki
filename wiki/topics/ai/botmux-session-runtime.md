@@ -25,7 +25,7 @@ source_refs:
 
 Botmux 的普通本地会话采用双层进程架构：主 Daemon 负责接收飞书长连接消息并维护逻辑会话，由独立的 Session Worker 子进程具体操作真实的 agent CLI（命令行程序）。在默认 tmux 后端下，CLI 运行在独立常驻 tmux server 的 pane 中，使 CLI 的终端生命周期与 Worker 进程解耦。模型推理、工具选择和 Agent 执行循环仍由 Claude Code、Codex 等 CLI 自身实现，Botmux 在外侧提供消息路由、输入调度、结果投递与会话恢复支持。
 
-本文基于源码快照 `a5bff44b7d8676e316d5969d928eb21ee1b48024` 的普通本地托管路径。总体定位见 [[wiki/topics/ai/botmux|Botmux]]，跨部署协作见 [[wiki/topics/ai/botmux-team-federation|Botmux 团队联邦与身份鉴权]]。
+本文基于源码快照 `a5bff44b7d8676e316d5969d928eb21ee1b48024` 的普通本地托管路径。总体定位见 [Botmux](botmux.md)，跨部署协作见 [Botmux 团队联邦与身份鉴权](botmux-team-federation.md)。
 
 依据：[Worker 构造 CLI 参数](https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/src/worker.ts#L16664-L16710)、[向后端交付启动参数](https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/src/worker.ts#L18361-L18377)。
 
@@ -91,7 +91,7 @@ CLI 进程接收输入后，在其自身的执行环境中调用模型推理、�
 
 ## Harness 添加了哪些运行支持
 
-这里的 Harness 指 Botmux 围绕原生 CLI 构建的外围执行支撑体系，负责环境注入、技能分发与执行监视。相关概念见 [[wiki/topics/ai/agent-harness|Agent Harness]]。
+这里的 Harness 指 Botmux 围绕原生 CLI 构建的外围执行支撑体系，负责环境注入、技能分发与执行监视。相关概念见 [Agent Harness](agent-harness.md)。
 
 | 内容 | 挂载位置与使用方式 | 作用与边界 |
 | --- | --- | --- |
@@ -218,7 +218,7 @@ adopt 是例外：它观察用户原有进程，不能在目标缺失时擅自�
 
 ## 相关页面
 
-- [[wiki/topics/ai/botmux|Botmux]]：对象说明与整体职责。
-- [[wiki/topics/ai/botmux-team-federation|Botmux 团队发现与协作]]：跨部署发现、信任和消息协作。
-- [[wiki/topics/systems/terminal|Terminal：终端、TTY 与 Shell]]：终端字节与显示机制。
-- [[wiki/topics/ai/agent-harness|Agent Harness]]：模型、运行循环与外侧运行支持的概念边界。
+- [Botmux](botmux.md)：对象说明与整体职责。
+- [Botmux 团队发现与协作](botmux-team-federation.md)：跨部署发现、信任和消息协作。
+- [Terminal：终端、TTY 与 Shell](../systems/terminal.md)：终端字节与显示机制。
+- [Agent Harness](agent-harness.md)：模型、运行循环与外侧运行支持的概念边界。

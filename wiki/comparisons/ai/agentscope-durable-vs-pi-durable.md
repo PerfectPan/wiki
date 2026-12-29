@@ -24,7 +24,7 @@ source_refs:
 
 ## 一段话结论
 
-两者解决的是同一类问题：**仅保存对话历史不足以恢复任务，需要把任务进度、工具意图和结果变为可提交、可调度的状态。** 数据模型名词几乎一一对应（Conversation / Entry / Document / Task / Submission / Commit），工具恢复同样采用「先持久化调用意图，再依据 safe / unsafe 策略决定能否重放」，邮件类例子也都依赖外部幂等。差别在产品与宿主：[[wiki/topics/ai/agentscope-durable|AgentScope Durable]] 基于 AgentScope HarnessAgent 实现，并接入阿里云 AgentCore（Session Store、Brain–Hands）；[[wiki/topics/ai/pi-durable|Pi Durable]] 是 npm 包 `@earendil-works/pi-durable`，在库内提供 Session 与调度，进程内独占存储与唤醒由宿主负责。**概念相近不等于同一代码库**；本文未做源码同源考证。
+两者解决的是同一类问题：**仅保存对话历史不足以恢复任务，需要把任务进度、工具意图和结果变为可提交、可调度的状态。** 数据模型名词几乎一一对应（Conversation / Entry / Document / Task / Submission / Commit），工具恢复同样采用「先持久化调用意图，再依据 safe / unsafe 策略决定能否重放」，邮件类例子也都依赖外部幂等。差别在产品与宿主：[AgentScope Durable](../../topics/ai/agentscope-durable.md) 基于 AgentScope HarnessAgent 实现，并接入阿里云 AgentCore（Session Store、Brain–Hands）；[Pi Durable](../../topics/ai/pi-durable.md) 是 npm 包 `@earendil-works/pi-durable`，在库内提供 Session 与调度，进程内独占存储与唤醒由宿主负责。**概念相近不等于同一代码库**；本文未做源码同源考证。
 
 ## 备选项各自是什么
 
@@ -49,7 +49,7 @@ source_refs:
 | safe / unsafe | 双方策略均为 safe 才重跑，否则 interrupted | 框架不自动把外部写操作变成幂等 |
 | 五封邮件类例子 | 核心例子 | Pi Durable 测试里也有按 key 去重的转账/副作用示范 |
 
-**Document ≠ Task。** 不存在单一的「task document」对象；业务事实保存在 Document，执行进度保存在 Task，二者常在同一次 Commit 中一起更新。两者为什么不能合并、工具结果分别存储在何处、Task 是否按工具建模，见 AgentScope 主题页的 [[wiki/topics/ai/agentscope-durable#Document 与 Task：事实和进度是两类数据|Document 与 Task 分工]]一节；配图也在该页。可运行的恢复测试对照见本页「差异与取舍」中 Pi Durable 一行。
+**Document ≠ Task。** 不存在单一的「task document」对象；业务事实保存在 Document，执行进度保存在 Task，二者常在同一次 Commit 中一起更新。两者为什么不能合并、工具结果分别存储在何处、Task 是否按工具建模，见 AgentScope 主题页的 [Document 与 Task 分工](../../topics/ai/agentscope-durable.md#Document%20与%20Task：事实和进度是两类数据)一节；配图也在该页。可运行的恢复测试对照见本页「差异与取舍」中 Pi Durable 一行。
 
 ## 差异与取舍
 
@@ -69,7 +69,7 @@ source_refs:
 
 ## 相关页面
 
-- [[wiki/topics/ai/agentscope-durable|AgentScope Durable]]
-- [[wiki/topics/ai/pi-durable|Pi Durable]]
-- [[wiki/topics/ai/agent-harness|Agent Harness]]
-- [[wiki/syntheses/ai/agent-harness-runtime-architecture|Agent Harness 运行时架构与演进]]
+- [AgentScope Durable](../../topics/ai/agentscope-durable.md)
+- [Pi Durable](../../topics/ai/pi-durable.md)
+- [Agent Harness](../../topics/ai/agent-harness.md)
+- [Agent Harness 运行时架构与演进](../../syntheses/ai/agent-harness-runtime-architecture.md)

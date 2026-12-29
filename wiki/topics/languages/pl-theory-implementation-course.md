@@ -14,9 +14,9 @@ source_refs:
 # 程序语言理论与实现公开课
 
 - 每种语言的抽象都有一定的 cost
-- codegen 阶段：[[栈]]的访问速度是大于[[堆]]的访问速度，[[寄存器]]的访问速度是大于栈的访问速度，会基于此做一些处理
-- 很多语言会编译到 [[LLVM]] 后端，然后都交由 LLVM 去做处理
-- [[IR]] 会有一步线性化，因为 [[CPU]] 是接受线性的指令集（优化表述？）
+- codegen 阶段：栈的访问速度是大于堆的访问速度，寄存器的访问速度是大于栈的访问速度，会基于此做一些处理
+- 很多语言会编译到 LLVM 后端，然后都交由 LLVM 去做处理
+- IR 会有一步线性化，因为 CPU 是接受线性的指令集（优化表述？）
 - 局部变量的语义与编译过程
 	- 变量名是静态的，可以考虑抹掉
 	- expr -> nameless expr（递归使用了宿主语言的栈）-> 栈式虚拟机指令
@@ -43,7 +43,7 @@ source_refs:
     | Fn(string, lambda)
     | App(lambda, lambda)
   ```
-- [[lambda-calculus|Lambda 演算]]足够小，可以来做形式化的证明
+- [Lambda 演算](lambda-calculus.md)足够小，可以来做形式化的证明
 - TODO Programming languages and lambda calculi #Reading
 - （原 Logseq 手绘图 `draws/2022-11-24-13-20-57.excalidraw` 未迁入）
 - 类似 $\beta$ reduction 的替换方式常用于编译器优化，本身效率不高

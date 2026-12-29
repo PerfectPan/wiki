@@ -277,7 +277,7 @@ Eric Evans 在蓝皮书中对仓储的核心定义是：**它在概念上模拟�
 
 ## 相关页面
 
-- [[wiki/syntheses/architecture/ddd-implementation-approaches|DDD 的实现方式与取舍]]：深入解析 Seedwork、框架、架构测试与 decider 等实现做法，以及仓储约定、CQRS 与 Effect 的边界定位。
-- [[wiki/topics/architecture/uber-dig|uber/dig]]：Go 语言中基于反射的依赖注入容器工作原理，类型匹配、`dig.As` 接口绑定及与 TypeScript / Effect 的机制对比。
-- [[wiki/topics/architecture/ddd|DDD]]：领域驱动设计的核心概念、统一语言与战略战术建模总览。
-- [[wiki/topics/architecture/dependency-injection|Dependency Injection]]：依赖注入的设计模式、实现方式与在应用组装根中的核心落地准则。
+- [DDD 的实现方式与取舍](ddd-implementation-approaches.md)：深入解析 Seedwork、框架、架构测试与 decider 等实现做法，以及仓储约定、CQRS 与 Effect 的边界定位。
+- [uber/dig](../../topics/architecture/uber-dig.md)：Go 语言中基于反射的依赖注入容器工作原理，类型匹配、`dig.As` 接口绑定及与 TypeScript / Effect 的机制对比。
+- [DDD](../../topics/architecture/ddd.md)：领域驱动设计的核心概念、统一语言与战略战术建模总览。
+- [Dependency Injection](../../topics/architecture/dependency-injection.md)：依赖注入的设计模式、实现方式与在应用组装根中的核心落地准则。

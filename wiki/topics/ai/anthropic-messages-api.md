@@ -44,7 +44,7 @@ Anthropic Messages 是 Claude 官方对话与工具协议。思想仍是「messa
 
 ## 相关页面
 
-- [[chat-completions]]
-- [[responses-api]]
-- [[chat-completions-vs-messages-vs-responses]]
-- [[code-agent]]
+- [chat-completions](chat-completions.md)
+- [responses-api](responses-api.md)
+- [chat-completions-vs-messages-vs-responses](../../comparisons/ai/chat-completions-vs-messages-vs-responses.md)
+- [code-agent](code-agent.md)

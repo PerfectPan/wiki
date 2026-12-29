@@ -63,8 +63,8 @@ source_refs:
 
 ## 相关页面
 
-- [[chat-completions]]
-- [[anthropic-messages-api]]
-- [[responses-api]]
-- [[code-agent]]
-- [[llm-101]]
+- [chat-completions](../../topics/ai/chat-completions.md)
+- [anthropic-messages-api](../../topics/ai/anthropic-messages-api.md)
+- [responses-api](../../topics/ai/responses-api.md)
+- [code-agent](../../topics/ai/code-agent.md)
+- [llm-101](../../syntheses/ai/llm-101.md)

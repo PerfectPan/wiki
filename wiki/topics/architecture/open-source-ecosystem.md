@@ -116,11 +116,11 @@ Rich Sutton（2019）在《The Bitter Lesson》中指出，可随算力扩展的
 ## 工程限制与适用边界
 
 - **开源不等于免责或零维护成本**：直接使用开源依赖意味着同时继承了上游的许可证约束、版本演进风险与供应链攻击面；对生产系统而言，依赖固定、发布校验与上游信任评估不可或缺。
-- **“快速重做”与“长期稳定”存在冲突**：Agent 降低了重写软件的成本，但对于多人协作或持续在线的系统，频繁重做会破坏既有用户的行为预期与数据兼容性，仍需遵循受控的发布与运维纪律（见 [[wiki/topics/architecture/software-release-and-ops|软件发布与运维]]）。
+- **“快速重做”与“长期稳定”存在冲突**：Agent 降低了重写软件的成本，但对于多人协作或持续在线的系统，频繁重做会破坏既有用户的行为预期与数据兼容性，仍需遵循受控的发布与运维纪律（见 [软件发布与运维](software-release-and-ops.md)）。
 
 ## 相关页面
 
-- [[wiki/topics/architecture/software-engineering|软件工程]]
-- [[wiki/topics/architecture/software-release-and-ops|软件发布与运维]]
-- [[wiki/topics/ai/ai-slop|AI Slop]]
-- [[wiki/topics/tooling/dependency-resolution|Dependency Resolution]]
+- [软件工程](software-engineering.md)
+- [软件发布与运维](software-release-and-ops.md)
+- [AI Slop](../ai/ai-slop.md)
+- [Dependency Resolution](../tooling/dependency-resolution.md)

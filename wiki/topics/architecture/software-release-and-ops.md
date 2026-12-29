@@ -83,6 +83,6 @@ flowchart LR
 
 ## 相关页面
 
-- [[wiki/topics/architecture/software-engineering|软件工程]]
-- [[wiki/topics/systems/https-and-tls|HTTPS、TLS 1.3 与 SSL 证书]]
-- [[wiki/topics/languages/formal-verification|形式化验证]]
+- [软件工程](software-engineering.md)
+- [HTTPS、TLS 1.3 与 SSL 证书](../systems/https-and-tls.md)
+- [形式化验证](../languages/formal-verification.md)

@@ -155,5 +155,5 @@ Level 2 引入 anchored container queries：
 
 ## 相关页面
 
-- [[wiki/topics/frontend/css|CSS]]
-- [[wiki/topics/frontend/polyfill|Polyfill]]
+- [CSS](css.md)
+- [Polyfill](polyfill.md)

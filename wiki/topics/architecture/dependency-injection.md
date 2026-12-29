@@ -20,8 +20,8 @@ source_refs:
 - https://inversify.io/
 - DI
 - https://www.amazon.com.br/Dependency-Injection-NET-Second-Seemann/dp/161729473X
-- [[opensumi-di|@opensumi/di]]
-- [[uber-dig|uber/dig]]：uber/dig 怎么按类型自动组装依赖，以及和 TS / Effect 的对照。
+- [@opensumi/di](opensumi-di.md)
+- [uber/dig](uber-dig.md)：uber/dig 怎么按类型自动组装依赖，以及和 TS / Effect 的对照。
 - 依赖注入发生在组装根和应用层，聚合不注入依赖。
 - https://blog.codeminer42.com/dependency-injection-in-js-ts-part-1/
 	- 剥离的依赖是服务，使用服务的是容器

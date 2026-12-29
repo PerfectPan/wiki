@@ -45,5 +45,5 @@ source_refs:
 
 ## 相关页面
 
-- [[wiki/topics/frontend/css|CSS]]
-- [[wiki/topics/frontend/svg|SVG]]
+- [CSS](../../topics/frontend/css.md)
+- [SVG](../../topics/frontend/svg.md)

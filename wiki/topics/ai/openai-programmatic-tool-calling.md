@@ -153,5 +153,5 @@ PTC 的 hosted runtime 是隔离层，不是业务授权层。即使请求允许
 
 ## 相关页面
 
-- [[agent]]
-- [[mcp]]
+- [agent](agent.md)
+- [mcp](mcp.md)

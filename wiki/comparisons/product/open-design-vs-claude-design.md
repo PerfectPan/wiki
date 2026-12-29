@@ -132,4 +132,4 @@ flowchart LR
 
 ## 相关页面
 
-- [[wiki/syntheses/product/open-design-implementation-investigation|OpenDesign 实现调研]]
+- [OpenDesign 实现调研](../../syntheses/product/open-design-implementation-investigation.md)

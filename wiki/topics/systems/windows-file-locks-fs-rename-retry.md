@@ -29,5 +29,5 @@ Windows 上的杀毒软件或其他进程可能会短时间锁住新创建文件
 
 ## 相关页面
 
-- [[node]]
-- [[filesystem-api]]
+- [node](node.md)
+- [filesystem-api](filesystem-api.md)

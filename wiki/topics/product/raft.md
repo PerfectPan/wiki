@@ -67,5 +67,5 @@ Raft 的本地执行不代表协作数据也只在本地。其隐私政策称，
 
 ## 相关页面
 
-- [[wiki/topics/product/orca|Orca]]
-- [[wiki/comparisons/product/raft-vs-orca|Raft vs Orca：多 Agent 协作与本地执行]]
+- [Orca](orca.md)
+- [Raft vs Orca：多 Agent 协作与本地执行](../../comparisons/product/raft-vs-orca.md)

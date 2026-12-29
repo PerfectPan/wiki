@@ -35,7 +35,7 @@ Chat Completions 是目前最通用的 LLM HTTP 协议形态：用 `messages` �
 
 ## 相关页面
 
-- [[responses-api]]
-- [[anthropic-messages-api]]
-- [[chat-completions-vs-messages-vs-responses]]
-- [[code-agent]]
+- [responses-api](responses-api.md)
+- [anthropic-messages-api](anthropic-messages-api.md)
+- [chat-completions-vs-messages-vs-responses](../../comparisons/ai/chat-completions-vs-messages-vs-responses.md)
+- [code-agent](code-agent.md)

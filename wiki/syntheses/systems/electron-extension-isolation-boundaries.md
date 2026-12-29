@@ -145,7 +145,7 @@ flowchart TB
 
 ## 相关页面
 
-- [[electron]]
-- [[same-origin-iframe-sandbox-design]]
-- [[thread-isolation-vs-process-isolation]]
-- [[secure-ecmascript]]
+- [electron](../../topics/systems/electron.md)
+- [same-origin-iframe-sandbox-design](../frontend/same-origin-iframe-sandbox-design.md)
+- [thread-isolation-vs-process-isolation](../../comparisons/systems/thread-isolation-vs-process-isolation.md)
+- [secure-ecmascript](../../topics/languages/secure-ecmascript.md)

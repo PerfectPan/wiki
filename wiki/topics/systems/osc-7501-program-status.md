@@ -28,7 +28,7 @@ OSC 7501（Program Status Protocol，程序状态协议）让**跑在终端里�
 
 这是 Ghostty 项目开创的**第一条净新增终端规范**（Mitchell Hashimoto）。`libghostty-vt` 按规范校验并交给宿主；Ghostty 应用侧在 1.4 仍可解析但不做 UI。Rex、phux 等是实现/采用方。[Ghostty PR #14560](https://github.com/ghostty-org/ghostty/pull/14560)、[Ghostty 1.4.0](https://ghostty.org/docs/install/release-notes/1-4-0)
 
-本页承接 [[wiki/topics/systems/terminal|Terminal：终端模拟器、PTY 与程序]] 中「程序经字节流驱动模拟器宿主能力」的视角。OSC 7501 与标题、OSC 52、CSI、DCS 一样，只是程序写进 **PTY slave** 的普通字节；**PTY 不认识、也不实现这些序列**——它只搬运字节（外加自己的行规范、信号等终端设备语义）。识别 `OSC 7501 … ST`、维护记录、回答探测，都是**终端模拟器**（或 libghostty-vt 一类解析库）的事。序列语义 ≠ PTY 功能；分层示意见 [[wiki/topics/systems/terminal#控制序列分层：CSI、OSC、DCS（含 DECRQPSR）|terminal 的 CSI/OSC/DCS 节]]。下文依据提案修订 **0.4** 的公开摘要；不是 Kitty OSC 5522 剪贴板协议。
+本页承接 [Terminal：终端模拟器、PTY 与程序](terminal.md) 中「程序经字节流驱动模拟器宿主能力」的视角。OSC 7501 与标题、OSC 52、CSI、DCS 一样，只是程序写进 **PTY slave** 的普通字节；**PTY 不认识、也不实现这些序列**——它只搬运字节（外加自己的行规范、信号等终端设备语义）。识别 `OSC 7501 … ST`、维护记录、回答探测，都是**终端模拟器**（或 libghostty-vt 一类解析库）的事。序列语义 ≠ PTY 功能；分层示意见 [terminal 的 CSI/OSC/DCS 节](terminal.md#控制序列分层：CSI、OSC、DCS（含%20DECRQPSR）)。下文依据提案修订 **0.4** 的公开摘要；不是 Kitty OSC 5522 剪贴板协议。
 
 ## 在控制面上的位置
 
@@ -39,7 +39,7 @@ OSC 7501（Program Status Protocol，程序状态协议）让**跑在终端里�
 | OSC 133 | shell 提示符与命令边界 | 来自 shell，不知程序内部卡点 |
 | OSC 9 / 99 / 777 | 一次性通知 | 不留下「现在仍为真」的记录 |
 | 窗口标题 OSC 0/2 | 一个自由字符串 | 常被塞进 spinner，语义模糊 |
-| CSI DECRQPSR / DCS DECRSPS | 保存并还原光标、制表等**呈现状态** | 问的是终端状态，不是程序业务状态；见 [[wiki/topics/systems/terminal#控制序列分层：CSI、OSC、DCS（含 DECRQPSR）|terminal 分层节]] |
+| CSI DECRQPSR / DCS DECRSPS | 保存并还原光标、制表等**呈现状态** | 问的是终端状态，不是程序业务状态；见 [terminal 分层节](terminal.md#控制序列分层：CSI、OSC、DCS（含%20DECRQPSR）) |
 
 程序可以同时发 OSC 9;4 与 7501；终端若曾把 9;4 映射到根记录，一旦见过 7501 应停止映射，以免抹掉 `kind`/`msg`，直到下次 RIS。[control-codes](https://control-codes.page/proposals/osc-7501/)
 
@@ -144,5 +144,5 @@ libghostty-vt：**仅当宿主设置了 program-status 回调**才回答 `?`，�
 
 ## 相关页面
 
-- [[wiki/topics/systems/terminal|Terminal：终端模拟器、PTY 与程序]]（含 DECRQPSR CSI 例子）
-- [[wiki/topics/systems/shell|Shell]]
+- [Terminal：终端模拟器、PTY 与程序](terminal.md)（含 DECRQPSR CSI 例子）
+- [Shell](shell.md)

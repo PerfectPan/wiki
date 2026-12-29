@@ -265,5 +265,5 @@ explainer 还直接点名了 Salesforce：
 
 ## 相关页面
 
-- [[wiki/comparisons/frontend/javascript-sandbox-approaches|JavaScript 沙箱方案对比]]
-- [[wiki/topics/systems/sandbox|Sandbox]]
+- [JavaScript 沙箱方案对比](../../comparisons/frontend/javascript-sandbox-approaches.md)
+- [Sandbox](../systems/sandbox.md)

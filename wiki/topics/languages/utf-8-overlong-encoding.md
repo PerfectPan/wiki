@@ -28,4 +28,4 @@ Overlong Encoding 指的是把本来可以用更短字节表示的字符，故�
 
 ## 相关页面
 
-- [[unicode]]
+- [unicode](unicode.md)

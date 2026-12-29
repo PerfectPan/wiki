@@ -110,5 +110,5 @@ Google 给的例子偏数据资产和运维知识，例如 `BigQuery Table`、`B
 
 ## 相关页面
 
-- [[wiki/syntheses/ai/agent-driven-wiki-maintenance|Agent 驱动 Wiki 的维护流程]]
-- [[SCHEMA]]
+- [Agent 驱动 Wiki 的维护流程](agent-driven-wiki-maintenance.md)
+- [SCHEMA](../../../SCHEMA.md)

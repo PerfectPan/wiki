@@ -31,7 +31,7 @@ source_refs:
 
 ## 当前结论
 
-几十个包以内、一个小团队维护的 TypeScript monorepo，直接用 pnpm workspace，发版用 [[wiki/topics/tooling/pnpm-versioning|pnpm 原生发版]] 或 changesets。Rush 比 pnpm 多出来的能力集中在构建缓存、cobuild、subspaces、依赖审批和治理，这些是为几百个项目、多个团队设计的。依据有三条：Rush 维护者自己说十几个包以内 pnpm workspace 更合适；几个大项目迁出 Rush 时给出的理由；pnpm 在 2026 年把发版、任务编排和缓存做进了自身。
+几十个包以内、一个小团队维护的 TypeScript monorepo，直接用 pnpm workspace，发版用 [pnpm 原生发版](../../topics/tooling/pnpm-versioning.md) 或 changesets。Rush 比 pnpm 多出来的能力集中在构建缓存、cobuild、subspaces、依赖审批和治理，这些是为几百个项目、多个团队设计的。依据有三条：Rush 维护者自己说十几个包以内 pnpm workspace 更合适；几个大项目迁出 Rush 时给出的理由；pnpm 在 2026 年把发版、任务编排和缓存做进了自身。
 
 ## 两条路线
 
@@ -70,7 +70,7 @@ source_refs:
 | --- | --- | --- | --- |
 | 几十个包以内，装依赖、按依赖顺序跑脚本、发 npm | pnpm workspace + pnpm 原生发版或 changesets | 这些 pnpm 都原生支持，发版有原生功能或 changesets | 版本一致性检查要靠 catalog 或 syncpack；没有 Rush 的增量构建 |
 | 依赖升级机器人自动改 lockfile | pnpm workspace | Dependabot 和 Renovate 都读根目录的 `pnpm-lock.yaml` | Dependabot 文档只写支持 pnpm v7–v10，维护者 2026-09-28 说"目前不正式支持 pnpm 11 或 12"（[#16397](https://github.com/dependabot/dependabot-core/issues/16397)），一次实测（pnpm 12.8.1）里 Dependabot 同时更新了 catalog 和根 lockfile，frozen install 通过，但 lockfile 夹带了无关的版本回退，合入前要看 lockfile 的 diff |
-| 版本 PR 自动附上 changelog | changesets/action，配 changesets 或 pnpm 原生发版 | Rush 没有官方 Action，要自己写脚本 | pnpm 原生发版必须设 `versioning.changelog.storage: repository`，原因见 [[wiki/topics/tooling/pnpm-versioning\|pnpm 原生发版]] |
+| 版本 PR 自动附上 changelog | changesets/action，配 changesets 或 pnpm 原生发版 | Rush 没有官方 Action，要自己写脚本 | pnpm 原生发版必须设 `versioning.changelog.storage: repository`，原因见 [pnpm 原生发版](../../topics/tooling/pnpm-versioning.md) |
 | 几百个项目，单机 CI 要跑几十分钟 | Rush（构建缓存 + cobuild）或 Nx | 能跨机器复用构建结果，把一次构建分给多台机器 | 要维护云端缓存和 Redis；Turborepo 和 pnpm 都没有 cobuild 对应 |
 | 多个团队各自升级依赖 | Rush subspaces | pnpm 一个 workspace 只有一份 lockfile | 只有 Rush 有 |
 | 新依赖必须由指定的人审批 | Rush 依赖审批 | pnpm 没有这项功能 | 只有 Rush 有；pnpm 仓库只能用 CODEOWNERS 加 CI 脚本近似 |
@@ -112,7 +112,7 @@ pnpm 正在从包管理器扩展成覆盖整个 workspace 的工具链（以 pnp
 
 ## 相关页面
 
-- [[wiki/topics/tooling/pnpm-versioning|pnpm 原生发版]]
-- [[wiki/topics/tooling/monorepo|Monorepo]]
-- [[wiki/topics/tooling/dependency-resolution|Dependency Resolution]]
-- [[wiki/topics/tooling/npm-trusted-publishers|npm Trusted Publishers]]
+- [pnpm 原生发版](../../topics/tooling/pnpm-versioning.md)
+- [Monorepo](../../topics/tooling/monorepo.md)
+- [Dependency Resolution](../../topics/tooling/dependency-resolution.md)
+- [npm Trusted Publishers](../../topics/tooling/npm-trusted-publishers.md)

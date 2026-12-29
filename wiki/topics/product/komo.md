@@ -167,6 +167,6 @@ CLI 用的是同一套凭据，区别只在怎么拿到：`komo login` 在本机
 
 ## 相关页面
 
-- [[wiki/topics/product/voila|Voila]]：不拥有源码的浏览器编辑扩展，产物是交接物而不是评论；两者都是「把界面上的意图交给下游 agent」。
-- [[wiki/topics/ai/code-agent|Code Agent]]
-- [[wiki/topics/architecture/oauth#回调地址登记在谁那里，决定谁去换 token|OAuth]]：回调地址的登记模型，说明托管版为什么只能把回调固定在自己的域上，以及那样做的代价。
+- [Voila](voila.md)：不拥有源码的浏览器编辑扩展，产物是交接物而不是评论；两者都是「把界面上的意图交给下游 agent」。
+- [Code Agent](../ai/code-agent.md)
+- [OAuth](../architecture/oauth.md#回调地址登记在谁那里，决定谁去换%20token)：回调地址的登记模型，说明托管版为什么只能把回调固定在自己的域上，以及那样做的代价。

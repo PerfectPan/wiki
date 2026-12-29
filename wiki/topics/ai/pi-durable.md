@@ -170,9 +170,9 @@ Extension 可以组合工具、提示章节、hooks、wrappers 与任务定义�
 
 ## 相关页面
 
-- [[wiki/topics/ai/agentscope-durable|AgentScope Durable]]：微信长文中的 Durable 数据模型与 Document/Task 分工；对照见 [[wiki/comparisons/ai/agentscope-durable-vs-pi-durable|对比页]]。
-- [[wiki/topics/ai/agent-harness|Agent Harness]]。
-- [[wiki/topics/ai/tetral|Tetral]]。
+- [AgentScope Durable](agentscope-durable.md)：微信长文中的 Durable 数据模型与 Document/Task 分工；对照见 [对比页](../../comparisons/ai/agentscope-durable-vs-pi-durable.md)。
+- [Agent Harness](agent-harness.md)。
+- [Tetral](tetral.md)。
 
 [readme]: https://github.com/earendil-works/pi/blob/9b3c19da5cffc4c5e8b6bd74c45abc1ab6bfcd16/packages/durable/README.md
 [changelog]: https://github.com/earendil-works/pi/blob/9b3c19da5cffc4c5e8b6bd74c45abc1ab6bfcd16/packages/durable/CHANGELOG.md

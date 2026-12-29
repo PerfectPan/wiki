@@ -31,5 +31,5 @@ MCP Client 是把模型输出接到工具执行链路上的一侧实现。它的
 
 ## 相关页面
 
-- [[mcp]]
-- [[mcp-remote]]
+- [mcp](mcp.md)
+- [mcp-remote](mcp-remote.md)

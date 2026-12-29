@@ -154,7 +154,7 @@ printf '\033[31mred\033[0m\n'
 | 家族 | 典型引入 | 作用面 | 本页相关例子 |
 | --- | --- | --- | --- |
 | CSI | `ESC [` | 光标、擦除、SGR 颜色、模式 | `ESC[31m`、`ESC[5;10H`、备用屏幕 `1049` |
-| OSC | `ESC ]` | 网格外的宿主协作 | 标题；[[wiki/topics/systems/osc-7501-program-status|OSC 7501]] 程序状态 |
+| OSC | `ESC ]` | 网格外的宿主协作 | 标题；[OSC 7501](osc-7501-program-status.md) 程序状态 |
 | DCS | `ESC P` | 设备控制串（常携带可回放状态） | DECCIR / DECTABSR 应答 |
 
 **DECRQPSR**（Request Presentation State Report，请求呈现状态报告）是 CSI 侧的经典「查询 → DCS 报告 → 日后还原」例子：主机发 `CSI Ps $ w`，终端用 DCS 答回一部分呈现状态，主机可稍后用 **DECRSPS**（`DCS Ps $ t … ST`）写回去。[control-codes：DECRQPSR](https://control-codes.page/csi/decrqpsr/)
@@ -190,7 +190,7 @@ printf '\033[31mred\033[0m\n'
 
 ## 相关页面
 
-- [[wiki/topics/systems/osc-7501-program-status|OSC 7501：Program Status Protocol]]
-- [[wiki/topics/systems/shell|Shell]]
-- [[wiki/topics/systems/syscalls-and-shell|系统调用和 Shell]]
-- [[wiki/topics/tooling/cmux|cmux]]
+- [OSC 7501：Program Status Protocol](osc-7501-program-status.md)
+- [Shell](shell.md)
+- [系统调用和 Shell](syscalls-and-shell.md)
+- [cmux](../tooling/cmux.md)

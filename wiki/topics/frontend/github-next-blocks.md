@@ -17,7 +17,7 @@ source_refs:
 - 本身有提供内置组件
 - 可以用 BlockComponent 嵌套
 - onUpdateContent 会直接渲染，然后向主页面发送内容改变的消息
-- 官方支持 [[react]] DSL 可能是为了让包大小能够减少，容器准备好 React 环境即可
+- 官方支持 [react](react.md) DSL 可能是为了让包大小能够减少，容器准备好 React 环境即可
 - dev 环境打包的路径是确定的，变相约束了代码的目录结构
 - BlockComponent 只在 React 环境才会生成，但其实自己也可以直接用 iframe 来搞，是一样的
 - setProps 的 bundle 为空，就走本地的加载

@@ -87,10 +87,10 @@ wangleineo 用 Spec、Defaults、Gap 区分三类信息。这套分类来自知�
 
 ## 相关页面
 
-- [[code-agent]]
-- [[agent-harness]]
-- [[coding-agent-edit-tools]]
-- [[agent-loop-control-boundaries]]
-- [[claude-5-context-engineering]]
-- [[ai-slop]]
-- [[prompt]]
+- [code-agent](../../topics/ai/code-agent.md)
+- [agent-harness](../../topics/ai/agent-harness.md)
+- [coding-agent-edit-tools](../../topics/ai/coding-agent-edit-tools.md)
+- [agent-loop-control-boundaries](agent-loop-control-boundaries.md)
+- [claude-5-context-engineering](claude-5-context-engineering.md)
+- [ai-slop](../../topics/ai/ai-slop.md)
+- [prompt](../../topics/ai/prompt.md)

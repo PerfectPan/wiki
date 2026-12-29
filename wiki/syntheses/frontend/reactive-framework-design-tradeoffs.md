@@ -75,5 +75,5 @@ Gannaway 转述了有人选择用 agent 改善现有 React 应用、而不迁移
 
 ## 相关页面
 
-- [[frontend-framework-four-eras]]
-- [[state-management]]
+- [frontend-framework-four-eras](frontend-framework-four-eras.md)
+- [state-management](../../topics/frontend/state-management.md)

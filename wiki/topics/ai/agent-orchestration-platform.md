@@ -176,7 +176,7 @@ MIT 开源的 local-first Agent 开发环境。围绕代码仓库、Git worktree
 
 ## 相关页面
 
-- [[agent-harness]]
-- [[agent]]
-- [[code-agent]]
-- [[wiki/comparisons/product/raft-vs-orca|Raft vs Orca]]
+- [agent-harness](agent-harness.md)
+- [agent](agent.md)
+- [code-agent](code-agent.md)
+- [Raft vs Orca](../../comparisons/product/raft-vs-orca.md)

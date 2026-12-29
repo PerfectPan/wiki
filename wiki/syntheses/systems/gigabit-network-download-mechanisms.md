@@ -102,4 +102,4 @@ Steam 在千兆网络下能够稳定跑出 100 MB/s 以上的下载速度，其�
 
 ## 相关页面
 
-- [[wiki/topics/systems/computer-network|Computer Network]]
+- [Computer Network](../../topics/systems/computer-network.md)

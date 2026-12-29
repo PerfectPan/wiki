@@ -116,6 +116,6 @@ sequenceDiagram
 
 ## 相关页面
 
-- [[agent-harness]]
-- [[agent-orchestration-platform]]
-- [[obelisk]]
+- [agent-harness](agent-harness.md)
+- [agent-orchestration-platform](agent-orchestration-platform.md)
+- [obelisk](obelisk.md)

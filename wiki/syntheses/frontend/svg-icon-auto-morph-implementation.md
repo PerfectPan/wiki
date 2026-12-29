@@ -132,6 +132,6 @@ pure core：parse → normalize → resample → match → align → interpolate
 
 ## 相关页面
 
-- [[wiki/topics/frontend/svg|SVG]]
-- [[wiki/syntheses/frontend/flip-layout-animation-mental-model|FLIP 布局动画的心智模型]]
-- [[wiki/syntheses/frontend/interactive-ui-accessibility-baseline|交互式 UI 的可访问性基线]]
+- [SVG](../../topics/frontend/svg.md)
+- [FLIP 布局动画的心智模型](flip-layout-animation-mental-model.md)
+- [交互式 UI 的可访问性基线](interactive-ui-accessibility-baseline.md)

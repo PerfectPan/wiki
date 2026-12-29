@@ -31,9 +31,9 @@ source_refs:
 
 ## 摘要
 
-coding agent 的编辑工具不是“写文件”这层薄封装。模型只会输出文本，文件系统只接受确定的读、写、删，两者之间必须有一层中间表示。这一层要同时回答三个问题：用**什么语言**描述修改，匹配失败时**退让到什么程度**，以及在真正落盘之前**验证到什么程度**。
+[coding agent](code-agent.md) 的编辑工具不是“写文件”这层薄封装。模型只会输出文本，文件系统只接受确定的读、写、删，两者之间必须有一层中间表示。这一层要同时回答三个问题：用**什么语言**描述修改，匹配失败时**退让到什么程度**，以及在真正落盘之前**验证到什么程度**。
 
-主流实现可以归成四类：整文件重写、精确字符串替换、patch 语言、省略片段加专用 apply 模型。同一个 harness 往往同时提供两类以上——比如 Claude Code 用 `Write` 兜底、`Edit` 做日常修改，Cline 现在是 `editor` 加 `apply_patch`。
+主流实现可以归成四类：整文件重写、精确字符串替换、patch 语言、省略片段加专用 apply 模型。同一个 [harness](agent-harness.md) 往往同时提供两类以上——比如 Claude Code 用 `Write` 兜底、`Edit` 做日常修改，Cline 现在是 `editor` 加 `apply_patch`。
 
 本页的取证来自各家源码与官方文档，逐条指针见 `raw/sources/2026-09-15-coding-agent-edit-tools.md`。
 
@@ -138,9 +138,3 @@ Morph 和 Relace 把这条路线做成了独立服务，工具形态也很像：
 - **行号基本被淘汰。** Aider 从提示词里删掉行号，Cursor 明确说行号既难用又是 tokenizer 的坑，Codex 的 `@@` 只带上下文。行号只剩“定位提示”的角色，比如 Roo 的 `:start_line:`、Cline 的 `insert_line`。
 - **格式和模型是共同演化的。** Aider 的文档说得直白：“Different models work better or worse with different edit formats.”，他们的榜单除了正确率还专门统计“使用正确编辑格式的比例”，同一个模型换格式表现会变（o1-mini、qwen2.5-coder、gemini-exp 走整文件反而更好）。
 - 判断：这层设计更像协议设计而不是字符串处理。做得好不好，取决于容错边界画在哪、失败信息能不能让模型自己恢复，以及有没有在动手前把范围算清楚。
-
-## 相关页面
-
-- [[code-agent]]
-- [[agent-harness]]
-- [[openai-programmatic-tool-calling]]

@@ -61,7 +61,7 @@ MV3 扩展，双层注入：
 | 脚本 | 世界 | 时机 | 职责 |
 | --- | --- | --- | --- |
 | `content.js`（880 KB） | 隔离世界 | `document_idle` | 面板 UI、选中、样式落地 |
-| `freeze.js`（889 B） | **MAIN** | **`document_start`** | 劫持时间原语，见 [[page-time-freeze]] |
+| `freeze.js`（889 B） | **MAIN** | **`document_start`** | 劫持时间原语，见 [page-time-freeze](../frontend/page-time-freeze.md) |
 
 权限极其克制：只有 `storage` / `activeTab` / `declarativeNetRequest`，**没有 `scripting`、`tabs`、`webRequest`**。`declarativeNetRequest` 是声明式改请求、不读请求内容。权限声明与「无追踪无分析」的说法自洽。
 
@@ -147,7 +147,7 @@ function apply() {
 
 ## 可借鉴与不可借鉴
 
-**值得借：[[page-time-freeze]]。** 对拥有预览容器的产品，注入同款成本很低，能解掉 hover 态、下拉菜单、动画中途改不了的问题，并顺带解锁逐帧动画编辑。
+**值得借：[page-time-freeze](../frontend/page-time-freeze.md)。** 对拥有预览容器的产品，注入同款成本很低，能解掉 hover 态、下拉菜单、动画中途改不了的问题，并顺带解锁逐帧动画编辑。
 
 **值得借：设计 token 单独成层。** 输出成 `:root { --x: v !important }` 而不是混在具体规则里，天然契合多主题需求。
 
@@ -156,8 +156,3 @@ function apply() {
 Voila 敢生成可能不唯一的 selector，前提是运行时它手里攥着元素对象缓存，selector 只用于交接。如果一个系统的 selector 是**下游在源码里定位的唯一依据**（例如把 selector 交给 LLM 让它在源文件里找到对应元素再改写），那么不唯一就意味着可能改错元素——这类系统需要的恰恰是**更强的唯一性保证**（例如补一个「同 selector 在文档中第几个匹配」的序号），而不是更短。
 
 同一段代码，在不同的消费前提下，是优点还是缺陷会完全反过来。
-
-## 相关
-
-- [[page-time-freeze]]
-- [[wiki/topics/tooling/chrome-devtools|Chrome DevTools]]

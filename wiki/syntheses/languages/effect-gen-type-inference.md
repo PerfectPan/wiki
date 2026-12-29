@@ -44,7 +44,7 @@ export const program = Effect.gen(function* () {
 1. TypeScript 里 `yield* x` 表达式的类型等于 x 的迭代器结束时（`done: true`）的 value 类型；而每个 Effect 的迭代器都声明为"先交出自己，结束时返回自己的 A"，所以每一行拿到各自的 A。
 2. 生成器交出的所有 Effect 汇成一个联合类型 Y。`Effect.gen` 的签名用条件类型从 Y 里抽出 E 和 R，把 `return` 的类型作为 A。
 
-普通的 `yield` 做不到第 1 条：`yield` 表达式的类型是生成器的 N，一个生成器只有一个 N，所有 `yield` 共用（见 [[wiki/topics/languages/javascript-generators|JavaScript 生成器与 yield 的类型]]）。
+普通的 `yield` 做不到第 1 条：`yield` 表达式的类型是生成器的 N，一个生成器只有一个 N，所有 `yield` 共用（见 [JavaScript 生成器与 yield 的类型](../../topics/languages/javascript-generators.md)）。
 
 ## 综合结论
 

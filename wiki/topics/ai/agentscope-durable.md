@@ -23,7 +23,7 @@ source_refs:
 
 本文依据刘军的微信长文 [Durable Agent 详解：如何让 Agent 在云端长期稳定运行](https://mp.weixin.qq.com/s/z8JHkCyOVVKrXpKH-vy6tw)（访问日期 2026-11-04，Asia/Shanghai）整理。长文以 **AgentScope** 的 HarnessAgent 与 Durable 执行内核说明「会话恢复」与「任务执行恢复」的差别，并介绍阿里云 **AgentCore** 的托管、Session Store 与 Brain–Hands 方向。
 
-本文只做概念与数据模型梳理，不是 AgentScope / AgentCore 的源码审计，实现细节以原文与 `raw/sources/agentscope-durable.md` 为准。概念上可与 [[wiki/topics/ai/pi-durable|Pi Durable]] 对照，见 [[wiki/comparisons/ai/agentscope-durable-vs-pi-durable|对比页]]；二者产品与宿主不同，不能据此断言同一代码库。
+本文只做概念与数据模型梳理，不是 AgentScope / AgentCore 的源码审计，实现细节以原文与 `raw/sources/agentscope-durable.md` 为准。概念上可与 [Pi Durable](pi-durable.md) 对照，见 [对比页](../../comparisons/ai/agentscope-durable-vs-pi-durable.md)；二者产品与宿主不同，不能据此断言同一代码库。
 
 ## 会话恢复无法覆盖任务恢复
 
@@ -111,7 +111,7 @@ Task 对应**一段有副作用、需要可恢复的业务工作**，并不遵�
 
 提交流程为：取得 Session 提交顺序 → 在事务草稿中准备关联变化 → 校验并冻结写集合 → Storage 原子保存 → 采纳已持久化的新状态 → 更新视图、通知等待者、调度后续任务。同一 Session 内提交串行执行；模型请求和工具执行在提交事务之外推进，长时间外部调用不会持续占用状态事务。
 
-Harness 只保证其管理的数据原子生效；发邮件、访问外部库、执行 shell 不会因此自动具备幂等性，外部动作仍需单独定义确认和恢复规则。
+[Harness](agent-harness.md) 只保证其管理的数据原子生效；发邮件、访问外部库、执行 shell 不会因此自动具备幂等性，外部动作仍需单独定义确认和恢复规则。
 
 ## Task：把调用栈变为显式阶段
 
@@ -151,13 +151,13 @@ Agent 循环由模型生成任务和工具任务组成。输入受理后先保�
 | 第 4 封 | 已保存操作身份，没有确认结果 | 进入查询阶段；确认后补记回执，不重发 |
 | 第 5 封 | 任务已存在，尚未开始外部动作 | 从其初始阶段执行 |
 
-如果服务既不幂等也无法查询，第 4 封只能保留不确定状态、交由业务方人工核实；状态机提供了处理这种情况的位置，但不会补造外部系统没有保存的事实。若需对照**可运行**的类似恢复行为，可参考 [[wiki/topics/ai/pi-durable|Pi Durable]] 中按 key 去重的副作用与恢复测试。
+如果服务既不幂等也无法查询，第 4 封只能保留不确定状态、交由业务方人工核实；状态机提供了处理这种情况的位置，但不会补造外部系统没有保存的事实。若需对照**可运行**的类似恢复行为，可参考 [Pi Durable](pi-durable.md) 中按 key 去重的副作用与恢复测试。
 
 ## 重新打开 Session 与宿主唤醒
 
 重新打开同一 Storage 后的顺序为：恢复 Conversation、Entry、Document、Task、Submission → 核对任务类型、版本与阶段处理器 → 启动调度器：pending 或中断的 running 从已保存阶段进入；waiting 重新检查依赖；sleeping 在到达唤醒时间后恢复；completing 检查子任务是否收敛；terminal 直接提供结果。取消操作先持久记录取消意图，再通知活动阶段停止，并等待所属子任务结束。
 
-调度器只判断任务是否可运行，宿主负责提供实际执行机会：常驻宿主可以使用本地定时器；云端宿主需要在进程回收后重新打开 Session、再次启动调度。该文没有给出 `requestId`、`resume()`、`onWake` 等具体 API 名称，同一请求重试如何返回原 Submission、宿主唤醒钩子的具体形式，均不应视为已核实的 AgentScope 调用约定（可对照 [[wiki/topics/ai/pi-durable|Pi Durable]] 的幂等与宿主约定，二者不是同一代码库）。
+调度器只判断任务是否可运行，宿主负责提供实际执行机会：常驻宿主可以使用本地定时器；云端宿主需要在进程回收后重新打开 Session、再次启动调度。该文没有给出 `requestId`、`resume()`、`onWake` 等具体 API 名称，同一请求重试如何返回原 Submission、宿主唤醒钩子的具体形式，均不应视为已核实的 AgentScope 调用约定（可对照 [Pi Durable](pi-durable.md) 的幂等与宿主约定，二者不是同一代码库）。
 
 ## AgentCore、Brain–Hands（高层面）
 
@@ -178,9 +178,3 @@ Agent 循环由模型生成任务和工具任务组成。输入受理后先保�
 4. 任务定义缺失或无法迁移时，原状态保留并报告阻塞，待兼容定义就绪后再调度。
 5. 同一阶段持续崩溃会受到重启次数限制，达到上限后记录失败原因并结束，避免每次启动重复触发同一错误；具体次数以实现为准。
 6. 多实例运行需要共享存储、执行权隔离与兼容环境；原文只强调宿主与平台的职责分工，细节需结合具体部署另行查证。
-
-## 相关页面
-
-- [[wiki/comparisons/ai/agentscope-durable-vs-pi-durable|AgentScope Durable vs Pi Durable]]
-- [[wiki/topics/ai/pi-durable|Pi Durable：可恢复的 Agent 执行库]]
-- [[wiki/topics/ai/agent-harness|Agent Harness]]

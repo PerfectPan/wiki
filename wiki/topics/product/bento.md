@@ -98,7 +98,7 @@ flowchart LR
 | **bento-slides** skill | 说明书：从零 curl 壳、只改 JSON、内容→chart/morph 映射、gotcha、目视验收 |
 | `window.bento` | 打开后的校验/量测/换文档把手 |
 
-Skill 评审与收录见 [[awesome-agent-skills]] 与 `raw/sources/2026-08-06-bento-slides-skill-review.md`。
+Skill 评审与收录见 [awesome-agent-skills](../ai/awesome-agent-skills.md) 与 `raw/sources/2026-08-06-bento-slides-skill-review.md`。
 
 ## 其它能力（产品侧）
 
@@ -107,8 +107,3 @@ Skill 评审与收录见 [[awesome-agent-skills]] 与 `raw/sources/2026-08-06-be
 - **图表：** 自研 charts-lite（非完整 ECharts）。
 - **签名自更新：** 更新写出新文件，旧文件可回滚。
 - **许可：** MIT。
-
-## 相关页面
-
-- [[awesome-agent-skills]]
-- [[code-agent]]

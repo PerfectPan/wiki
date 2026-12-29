@@ -35,7 +35,7 @@ Agent Memory 的核心是让事实可追溯、可纠正，并在需要时取回�
 
 在此基础上，再实现修订、撤回和自动提炼等维护操作。
 
-本文综合 gbrain、memU、agentmemory 的固定源码快照及 Letta MemFS 文档，资料日期为 2026-10-07。机制依据见文中链接与 raw 记录。下面的字段、接口和组合方式是设计建议，尚未实现或运行验证。2026-11-08 补入合同任务的并发写入案例，未重新验证原有源码。Agent Memory 的定义、知识选择与实验边界见 [[wiki/topics/ai/agent-memory|Agent Memory]]；产品取舍见 [[wiki/comparisons/ai/agent-memory-approaches|Agent 记忆方案对比]]。
+本文综合 gbrain、memU、agentmemory 的固定源码快照及 Letta MemFS 文档，资料日期为 2026-10-07。机制依据见文中链接与 raw 记录。下面的字段、接口和组合方式是设计建议，尚未实现或运行验证。2026-11-08 补入合同任务的并发写入案例，未重新验证原有源码。Agent Memory 的定义、知识选择与实验边界见 [Agent Memory](../../topics/ai/agent-memory.md)；产品取舍见 [Agent 记忆方案对比](../../comparisons/ai/agent-memory-approaches.md)。
 
 ## 1. 先确定保存的对象
 
@@ -82,7 +82,7 @@ flowchart TB
 
 图中增加了“返回前回查记录”一步。即使索引还没更新，也不返回已经撤回或被替代的记录。
 
-这个设计参考了 gbrain 的撤回流程：撤回一条事实时，也处理根据这条事实生成的内容。具体实现见 [[raw/sources/gbrain#撤回为何需要修改多个对象|gbrain 撤回链路]]。
+这个设计参考了 gbrain 的撤回流程：撤回一条事实时，也处理根据这条事实生成的内容。具体实现见 [gbrain 撤回链路](../../../raw/sources/gbrain.md#撤回为何需要修改多个对象)。
 
 ## 3. 让每条记忆可定位、可纠正
 
@@ -122,7 +122,7 @@ SQLite 方案可以按以下顺序保存记忆：
 
 这是对 gbrain 的持久请求与修订检查、agentmemory 的 capture inbox 的简化应用。先保存正文，可以让明确的事实写入不受 embedding 服务故障影响。memU 当前采用先 embedding 再写入的顺序，选择这种方式就需要接受模型服务失败时无法完成写入的限制。[gbrain 写入边界][g-record]、[capture inbox][a-capture]、[memU 提交][m-agentic]
 
-[Anthropic 记忆实验][anthropic-memory] 的合同任务中，多个智能体概括并修改共享条款表，发生遗漏和相互覆盖。调整指令后，每份合同由一个智能体负责独立页面并逐字摘录。这里同时改变了任务指令、并发写入和摘录方式，不能把结果单独归因于拆文件。对文件方案的建议是先拆开写入对象、再汇总索引；必须共享修改时，检查版本。实验设置见 [[raw/sources/anthropic-components-of-agent-memory#Dreaming can focus memory on a specific goal|合同任务记录]]。
+[Anthropic 记忆实验][anthropic-memory] 的合同任务中，多个智能体概括并修改共享条款表，发生遗漏和相互覆盖。调整指令后，每份合同由一个智能体负责独立页面并逐字摘录。这里同时改变了任务指令、并发写入和摘录方式，不能把结果单独归因于拆文件。对文件方案的建议是先拆开写入对象、再汇总索引；必须共享修改时，检查版本。实验设置见 [合同任务记录](../../../raw/sources/anthropic-components-of-agent-memory.md#Dreaming%20can%20focus%20memory%20on%20a%20specific%20goal)。
 
 “忘记”需要区分两种结果：
 
@@ -178,7 +178,7 @@ SQLite 方案可以按以下顺序保存记忆：
 
 先做几十条贴近实际工作的案例，再决定是否增加图关系、自动技能提炼或复杂重排。agentmemory 的评测也说明，单个 recall 数字不能代替整条流程的验证。[评测方法][a-eval]
 
-对当前文件优先 Wiki，可以沿用正文、frontmatter、来源指针和 PR，先补充按需检索与来源回查。已有结构已经覆盖内容维护，不必同时接入四套记忆系统。相关设计目标见 [[wiki/syntheses/ai/auditable-local-agent-memory-architecture|可审计的本地 Agent 记忆架构]]。
+对当前文件优先 Wiki，可以沿用正文、frontmatter、来源指针和 PR，先补充按需检索与来源回查。已有结构已经覆盖内容维护，不必同时接入四套记忆系统。相关设计目标见 [可审计的本地 Agent 记忆架构](auditable-local-agent-memory-architecture.md)。
 
 ## 数据边界：本地保存之后，内容还会去哪里
 
@@ -209,15 +209,8 @@ flowchart LR
 | --- | --- | --- |
 | 提炼与持久提交分开，成功后再推进处理状态 | memU `prepare/commit`；[源码][m-pipeline] | 可借鉴顺序，不能据此推断整批写入具有原子性 |
 | 事件去重、持久请求和修订检查分别处理 | agentmemory [capture][a-capture] 与 gbrain [存储说明][g-record] | 是跨系统综合建议，未验证统一实现 |
-| 撤回时同步处理正文状态与生成的搜索索引 | [[raw/sources/gbrain#撤回为何需要修改多个对象\|gbrain 撤回实现]] | 停止后续召回与物理擦除是不同结果 |
+| 撤回时同步处理正文状态与生成的搜索索引 | [gbrain 撤回实现](../../../raw/sources/gbrain.md#撤回为何需要修改多个对象) | 停止后续召回与物理擦除是不同结果 |
 | 常驻少量规则，其他内容按需读取并限制预算 | [Letta MemFS](https://docs.letta.com/concepts/memfs)、[agentmemory context][a-context] | 实际召回质量与 token 用量需在目标宿主测量 |
-
-## 相关页面
-
-- [[wiki/topics/ai/agent-memory|Agent Memory]]
-- [[wiki/comparisons/ai/agent-memory-approaches|Agent 记忆方案对比]]
-- [[wiki/syntheses/ai/auditable-local-agent-memory-architecture|可审计的本地 Agent 记忆架构]]
-- [[wiki/syntheses/ai/agent-proactive-context-management|Agent 主动上下文管理]]
 
 [g-search]: https://github.com/garrytan/gbrain/blob/5b5891069413b28b2fe3a50675116d67d5a1e145/src/core/search/hybrid.ts
 [g-record]: https://github.com/garrytan/gbrain/blob/5b5891069413b28b2fe3a50675116d67d5a1e145/docs/architecture/system-of-record.md
@@ -231,5 +224,4 @@ flowchart LR
 [a-search]: https://github.com/rohitg00/agentmemory/blob/007a1a7fe8646a03d8652eb0712400cc6f0fcca3/src/functions/search.ts
 [a-context]: https://github.com/rohitg00/agentmemory/blob/007a1a7fe8646a03d8652eb0712400cc6f0fcca3/src/functions/context.ts
 [a-eval]: https://github.com/rohitg00/agentmemory/blob/007a1a7fe8646a03d8652eb0712400cc6f0fcca3/benchmark/LONGMEMEVAL.md
-
 [anthropic-memory]: https://www.anthropic.com/research/components-of-agent-memory

@@ -20,11 +20,11 @@ source_refs:
 
 ## 问题
 
-页面首次渲染之后，用户点一次「+1」，服务端返回什么？客户端拿到新的 RSC payload 后怎么更新页面，客户端组件的 state 为什么不会丢？
+页面首次渲染之后，用户点一次「+1」，服务端返回什么？客户端拿到新的 [RSC](../../topics/frontend/rsc.md) payload 后怎么更新页面，客户端组件的 state 为什么不会丢？
 
 ## 简答
 
-React 只提供「把 payload 解码成一个 React 元素值，再 `setState` 换掉旧值并正常 reconcile」这一种机制，没有局部合并 payload 的 API。Next 和 TanStack Start 的差别在框架层：Next 的 Server Action 返回整条路由的 RSC，替换路由段；TanStack Start 只重跑受影响的 loader，替换一个 match 的 `loaderData` 里的值。
+React 只提供「把 payload 解码成一个 React 元素值，再 `setState` 换掉旧值并正常 reconcile」这一种机制，没有局部合并 payload 的 API。Next 和 [TanStack Start](../../topics/frontend/tanstack-start.md) 的差别在框架层：Next 的 Server Action 返回整条路由的 RSC，替换路由段；TanStack Start 只重跑受影响的 loader，替换一个 match 的 `loaderData` 里的值。
 
 ## 来源事实
 
@@ -107,9 +107,3 @@ TanStack Start 里路由组件默认是客户端组件，只有 server function 
 
 - TanStack Start 能否让 mutation 的 server function 直接返回新 RSC，省掉第二次请求。
 - Next 的 Server Action 在什么条件下只返回部分路由段。
-
-## 相关页面
-
-- [[wiki/topics/frontend/rsc|RSC]]
-- [[wiki/topics/frontend/tanstack-start|TanStack Start]]
-- [[wiki/syntheses/frontend/rsc-protocol-rendering-mental-model|RSC 的协议与渲染心智模型]]

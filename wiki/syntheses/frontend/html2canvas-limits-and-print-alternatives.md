@@ -22,7 +22,7 @@ source_refs:
 
 ## 简答
 
-`html2canvas` 更适合“近似还原”的导出或缩略图场景，不适合要求高保真排版、复杂样式一致性或大页面性能稳定性的打印场景。对打印类需求，更稳的路线通常是 iframe 克隆配合 print CSS，而不是让 canvas 去模拟浏览器排版。
+`html2canvas` 更适合“近似还原”的导出或缩略图场景，不适合要求高保真排版、复杂样式一致性或大页面性能稳定性的打印场景。对打印类需求，更稳的路线通常是 iframe 克隆配合 print [CSS](../../topics/frontend/css.md)，而不是让 canvas 去模拟浏览器排版。
 
 ## 综合结论
 
@@ -42,8 +42,3 @@ source_refs:
 
 - 这页目前总结的是工程边界，还没有覆盖 `html2canvas` 在不同浏览器上的差异表现。
 - 如果后续仓库里出现实际打印实现，可以再补一页更具体的“打印导出方案清单”。
-
-## 相关页面
-
-- [[wiki/topics/frontend/css|CSS]]
-- [[wiki/topics/frontend/svg|SVG]]

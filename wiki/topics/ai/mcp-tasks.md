@@ -24,7 +24,7 @@ source_refs:
 
 ## 摘要
 
-MCP Tasks 是 MCP（Model Context Protocol）的官方异步执行扩展（扩展标识符 `io.modelcontextprotocol/tasks`，对应 SEP-2663 Final）。它让 MCP 服务器在面对耗时的 `tools/call`（如 CI 流水线、批量数据导出、多步研究或人工审批）时，立即返回一个持久化任务句柄（`resultType: "task"` 与 `taskId`），而无需长时间阻塞 HTTP 连接或挂起对话。
+MCP Tasks 是 [MCP](mcp.md)（Model Context Protocol）的官方异步执行扩展（扩展标识符 `io.modelcontextprotocol/tasks`，对应 SEP-2663 Final）。它让 MCP 服务器在面对耗时的 `tools/call`（如 CI 流水线、批量数据导出、多步研究或人工审批）时，立即返回一个持久化任务句柄（`resultType: "task"` 与 `taskId`），而无需长时间阻塞 HTTP 连接或挂起对话。
 
 客户端拿到句柄后通过 `tasks/get` 轮询状态（或可选订阅 `notifications/tasks`），在任务中途需要输入时通过 `tasks/update` 提交响应，并在断线或重启后凭 `taskId` 继续获取最终结果。需要注意**产品落地状态与协议治理阶段的区别**：2026-11-24，Anthropic 已宣布 MCP Tasks 在 Claude 与 Claude Code 中进入 **GA（全面可用）**；而在 MCP 官方扩展生命周期（SEP-3392）中，该扩展当前仍标为 `Beta, to Core`（计划经后续 SEP 晋升进核心规范，其 `2026-07-28` schema 快照已标为 Stable）。
 
@@ -96,7 +96,7 @@ sequenceDiagram
 
 - **Streamable HTTP 路由头**：发送 `tasks/get`、`tasks/update`、`tasks/cancel` 时，客户端必须把请求头 `Mcp-Name` 设为 `taskId`（`Mcp-Method` 设为方法名），便于网关或负载均衡把后续请求路由到持有该任务状态的实例。
 - **可选推送通知**：轮询是默认路径；若服务端支持推送，客户端可通过 `subscriptions/listen` 订阅指定 `taskIds`，接收包含完整 `DetailedTask` 的 `notifications/tasks`。任务不支持 `notifications/progress` 和 `notifications/message`。
-- **与 MRTR 及 File Uploads 组合**：若工具在真正启动后台作业前需要同步收集输入（MRTR `input_required`）或带外上传文件（`upload_required`），服务端必须在返回 `CreateTaskResult` 之前先同步完成这两类交互。前期 MRTR 的 `inputRequests` 键空间与任务创建后的键空间相互独立。
+- **与 MRTR 及 [File Uploads](mcp-file-uploads.md) 组合**：若工具在真正启动后台作业前需要同步收集输入（MRTR `input_required`）或带外上传文件（`upload_required`），服务端必须在返回 `CreateTaskResult` 之前先同步完成这两类交互。前期 MRTR 的 `inputRequests` 键空间与任务创建后的键空间相互独立。
 
 ## 安全边界
 
@@ -138,10 +138,3 @@ sequenceDiagram
   - **`claude -p` 与 Agent SDK**：直接请求服务端取消任务，**不调用** `Elicitation` hook 或 `onElicitation` 回调。
   - **VS Code 扩展与 Desktop 本地会话**：不展示任务提问弹窗，除非配置了 `Elicitation` hook 接管并接受请求，否则直接请求取消任务。
 - **其他 `inputRequests` 方法**：`roots/list` 仅在非云端会话提供；客户端无法处理的方法会直接触发取消任务。
-
-## 相关页面
-
-- [[wiki/topics/ai/mcp|MCP]]
-- [[wiki/topics/ai/mcp-2026-07-28|MCP 2026-07-28 规范变更]]
-- [[wiki/topics/ai/skills-over-mcp|Skills over MCP]]
-- [[wiki/topics/ai/mcp-file-uploads|MCP 文件传输（File Uploads）]]

@@ -87,7 +87,7 @@ Agent hook 返回用词问题时，修正本任务涉及的文字并复查；不
 1. 旧 Logseq 仓库中的 `pages/` 是主要迁移来源。
 2. `journals/` 默认不迁移。只有当其中包含现有迁移页面未覆盖、且值得长期沉淀的内容时，才允许抽取。
 3. 不要把 daily notes 作为 daily notes 迁入新库。
-4. 尽量保留有价值的 `[[wikilinks]]`、代码块和图片引用。
+4. 尽量保留有价值的站内链接（迁移时转为相对路径 Markdown 链接）、代码块和图片引用。
 5. 如果一个迁移笔记本质上只是链接堆、摘录堆或半成品，应先放入 `raw/sources/`，或者重写成合格的 wiki 页面后再合并。
 
 ## 分类规则
@@ -152,7 +152,7 @@ Agent hook 返回用词问题时，修正本任务涉及的文字并复查；不
 4. 原始事实和综合结论要分开表达。
 5. 任何非平凡结论都应附带来源指针。
 6. 如果一个页面无法明确归入其他类型，默认放到 `wiki/topics/`。
-7. **Topic 不得链向 Synthesis**：`wiki/topics/` 下的页面不得链接到 `wiki/syntheses/` 下的页面（正文、文末 `## 相关页面` 和 frontmatter `source_refs` 均适用）；Synthesis 链向 Topic 正常保留。理由是 Topic 作为“这是什么”的基础层应可独立阅读，综合性理解集中在 Synthesis 并由其链向 Topic，由 `bin/wiki check-links` 检查。
+7. **Topic 不得链向 Synthesis**：`wiki/topics/` 下的页面不得链接到 `wiki/syntheses/` 下的页面（正文和 frontmatter `source_refs` 均适用）；Synthesis 链向 Topic 正常保留。理由是 Topic 作为“这是什么”的基础层应可独立阅读，综合性理解集中在 Synthesis 并由其链向 Topic，由 `bin/wiki check-links` 检查。
 8. 收录类 / awesome 索引页（把一批同类对象收进一页做 curated list）统一遵守 `SCHEMA.md` 的「收录页约定」：`tags` 带 `catalog`、判据与索引分离、分级三档、条目只写一句话价值 + 指针。
 9. 提示词原文存 `prompts/<id>.md`，格式、语言与新增流程见 `prompts/README.md`。维护提示词时先读该文件。
 

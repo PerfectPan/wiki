@@ -129,7 +129,3 @@ flowchart LR
 - Claude Design 仍处于 beta / research preview，官方文档更新很快，usage、sharing、export 和 admin 能力都可能继续变化。
 - OpenDesign 当前 repo 演进速度同样很快。本页对 OpenDesign 的判断绑定到 `20c61f7732fa65ff656d3636327d99d6f7560f2d`，不是永久状态。
 - 如果未来 Anthropic 开放 Claude Design 的 plugin/skill/runtime 或 self-host 形态，二者差异会缩小；如果 OpenDesign 的 plugin trust、adapter conformance 和 design-system quality 闭环不稳定，它的开放性也会变成用户负担。
-
-## 相关页面
-
-- [[wiki/syntheses/product/open-design-implementation-investigation|OpenDesign 实现调研]]

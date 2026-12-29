@@ -50,7 +50,7 @@ OKF 明确不做几件事：不定义固定 taxonomy，不替代 Avro / Protobuf
 
 OKF 证明了一件事：给 Agent 用的知识库，最稳的底座不一定是先上向量库或知识图谱，而是先把知识变成可读、可 diff、可链接、可审阅的文件。
 
-这和本仓库当前方向一致。`raw/sources/` 保留事实层，`wiki/` 保留整理后的知识层，`SCHEMA.md` 定义页面约束，`index.md` 做导航，Git/PR 承担审阅和变更记录。与 OKF 相比，本仓库多了一层治理：不是所有 Markdown 都直接等价为知识，只有经过判断的内容才进入 `wiki/`。
+这和本仓库当前方向一致。`raw/sources/` 保留事实层，`wiki/` 保留整理后的知识层，[SCHEMA.md](../../../SCHEMA.md) 定义页面约束，`index.md` 做导航，Git/PR 承担审阅和变更记录。与 OKF 相比，本仓库多了一层治理：不是所有 Markdown 都直接等价为知识，只有经过判断的内容才进入 `wiki/`。
 
 因此不应把 OKF 当作要全盘迁移的新格式。更准确的定位是：
 
@@ -107,8 +107,3 @@ Google 给的例子偏数据资产和运维知识，例如 `BigQuery Table`、`B
 - `type` 没有中心注册，长期可能出现语义碎片化。
 - `resource` 更适合描述具体资产；对抽象 synthesis 页面，它只能指向来源资料，而不是唯一底层资产。
 - 纯 OKF 不区分 raw fact layer 与 synthesized knowledge layer，这一点本仓库不应放弃。
-
-## 相关页面
-
-- [[wiki/syntheses/ai/agent-driven-wiki-maintenance|Agent 驱动 Wiki 的维护流程]]
-- [[SCHEMA]]

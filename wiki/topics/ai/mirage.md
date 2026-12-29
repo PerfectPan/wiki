@@ -29,7 +29,7 @@ source_refs:
 
 ## 它是什么
 
-Mirage 把 S3、Slack、GitHub 等服务里的数据表示成目录和文件。开发者先配置服务连接、凭据和路径，agent 再通过 `ls`、`cat`、`grep` 等命令列目录、读内容或搜索，不必为每个服务使用一套不同的工具。官方称它为统一虚拟文件系统（VFS）；这里的“虚拟”指路径背后可以是远端接口，而不一定是磁盘文件。[Introduction](https://docs.mirage.strukto.ai/home/introduction)
+Mirage 把 S3、Slack、GitHub 等服务里的数据表示成目录和文件。开发者先配置服务连接、凭据和路径，[agent](agent.md) 再通过 `ls`、`cat`、`grep` 等命令列目录、读内容或搜索，不必为每个服务使用一套不同的工具。官方称它为统一虚拟文件系统（VFS）；这里的“虚拟”指路径背后可以是远端接口，而不一定是磁盘文件。[Introduction](https://docs.mirage.strukto.ai/home/introduction)
 
 例如，把 S3 接到 `/s3` 后，`ls /s3/reports/` 可以列出报告；把 Slack 接到 `/slack` 后，agent 可以搜索频道消息。接入服务并授权仍由开发者完成，Mirage 统一的是 agent 使用这些服务的方式。[Introduction](https://docs.mirage.strukto.ai/home/introduction)
 
@@ -171,8 +171,3 @@ flowchart LR
 ```
 
 图中的 LocalRuntime 特指 Node 包调用宿主 Python 的实现，不代表所有执行环境。各图依据见前文相应的源码链接。
-
-## 相关页面
-
-- [[wiki/topics/ai/agent|Agent]]
-- [[wiki/topics/ai/mcp|MCP]]

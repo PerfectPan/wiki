@@ -12,5 +12,5 @@ source_refs:
 ---
 # EcmaScript
 
-- ESM 解析的时候必须要标明 extension，不会像 [[node]] cjs 模式下每个后缀都尝试一遍了
+- ESM 解析的时候必须要标明 extension，不会像 [node](../systems/node.md) cjs 模式下每个后缀都尝试一遍了
 -

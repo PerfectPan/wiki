@@ -14,14 +14,14 @@ source_refs:
 ---
 # 2022 南京大学「操作系统」
 
-- [[os-state-machine-model]]
-- [[processes-on-os]]
-- [[process-address-space]]
-- [[syscalls-and-shell]]
-- [[c-stdlib-implementation]]
-- [[a-fork-in-the-road]]
-- [[executable-file]]
-- [[device-drivers]]
-- [[filesystem-api]]
-- [[fat-and-unix-filesystem]]
-- [[concurrency-control-mutex]]
+- [os-state-machine-model](os-state-machine-model.md)
+- [processes-on-os](processes-on-os.md)
+- [process-address-space](process-address-space.md)
+- [syscalls-and-shell](syscalls-and-shell.md)
+- [c-stdlib-implementation](../languages/c-stdlib-implementation.md)
+- [a-fork-in-the-road](a-fork-in-the-road.md)
+- [executable-file](executable-file.md)
+- [device-drivers](device-drivers.md)
+- [filesystem-api](filesystem-api.md)
+- [fat-and-unix-filesystem](fat-and-unix-filesystem.md)
+- [concurrency-control-mutex](../languages/concurrency-control-mutex.md)

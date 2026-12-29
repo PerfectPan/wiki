@@ -43,7 +43,7 @@ source_refs:
 | | 引用型（Session ID、opaque token） | 自包含型（JWT） |
 | --- | --- | --- |
 | 身份信息在哪 | 服务端存储 | token 里 |
-| 每次请求 | 查一次存储（或调一次 [[oauth]] 内省接口） | 本地计算 |
+| 每次请求 | 查一次存储（或调一次 [oauth](../../topics/architecture/oauth.md) 内省接口） | 本地计算 |
 | 提前作废 | 更新记录；生效速度取决于缓存 | 需要额外的撤销机制；仅本地验证不能获知单个 token 已撤销 |
 | 续期 | 改记录的过期时间 | 只能签新 token |
 
@@ -62,7 +62,7 @@ source_refs:
 
 图以同源 Web 应用为例：AT 放页面内存，RT 放 HttpOnly Cookie，服务端保留 RT 摘要与会话状态。清除 RT Cookie 通过服务端的 Set-Cookie 完成；仅本地验证的旧 AT 不会因退出立即失效。
 
-Session、单 JWT 和双 Token 的完整接口，以及各自的续期、退出和并发处理，见 [[wiki/syntheses/architecture/authentication-api-design|登录态的服务端接口设计]]。
+Session、单 JWT 和双 Token 的完整接口，以及各自的续期、退出和并发处理，见 [登录态的服务端接口设计](../../syntheses/architecture/authentication-api-design.md)。
 
 ## 常见疑问
 
@@ -118,7 +118,7 @@ Session 可以原地续期，因为记录在服务端，key 不变，改 TTL 即
 
 ### 7. OAuth 和这些是什么关系？
 
-OAuth 规定怎么拿到 token，不规定 token 格式；它发出的 access_token 可以是随机字符串，也可以是 JWT。只做自己系统的登录不需要 OAuth。详见 [[oauth]] 和 [[wiki/topics/architecture/jwt|JWT]]。
+OAuth 规定怎么拿到 token，不规定 token 格式；它发出的 access_token 可以是随机字符串，也可以是 JWT。只做自己系统的登录不需要 OAuth。详见 [oauth](../../topics/architecture/oauth.md) 和 [JWT](../../topics/architecture/jwt.md)。
 
 ## 推荐理由
 
@@ -129,11 +129,3 @@ OAuth 规定怎么拿到 token，不规定 token 格式；它发出的 access_to
 - 仅本地验证的 JWT：明确有效期、权限范围与泄露后的处理方式。
 
 另外，用了 JWT 但每个请求仍去查存储（黑名单、会话记录），效果上和 Session / 内省接口相同，JWT 在这里主要起防伪造作用。这是合理的选择，但要清楚没有拿到"不查存储"的好处。
-
-## 相关页面
-
-- [[wiki/syntheses/architecture/authentication-api-design|登录态的服务端接口设计]]
-
-- [[wiki/topics/architecture/jwt|JWT]]
-- [[oauth]]
-- [[sso]]

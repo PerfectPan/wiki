@@ -18,6 +18,7 @@ export interface LinkCheckResult {
 interface VisibleLine {
   readonly line: number;
   readonly text: string;
+  readonly rawText: string;
 }
 
 interface FileScanResult {
@@ -27,8 +28,10 @@ interface FileScanResult {
 
 const toPosix = (p: string): string => p.replace(/\\/g, "/");
 const isMarkdownFile = (relPath: string): boolean => relPath.endsWith(".md");
+const isWikiFile = (relPath: string): boolean => relPath.startsWith("wiki/");
 const isTopicFile = (relPath: string): boolean => relPath.startsWith("wiki/topics/");
 const isSynthesisTarget = (relPath: string): boolean => relPath.startsWith("wiki/syntheses/");
+const FORBIDDEN_RELATED_HEADING_RE = /^ {0,3}#{2,6}\s+(?:相关页面|Related Pages|相关)(?:\s+#+)?\s*$/i;
 
 const walkMarkdown = (root: string, dir: string): readonly string[] =>
   readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -139,7 +142,7 @@ const extractVisibleLines = (content: string): readonly VisibleLine[] => {
     return {
       ...state,
       inComment,
-      visible: [...state.visible, { line: idx + 1, text: withoutInlineCode }],
+      visible: [...state.visible, { line: idx + 1, text: withoutInlineCode, rawText: visible }],
     };
   }, initialState).visible;
 };
@@ -186,21 +189,34 @@ type MarkdownDestResult =
   | { readonly kind: "resolved"; readonly target: string }
   | { readonly kind: "missing" };
 
+const decodeDestPath = (rawPath: string): string => {
+  try {
+    return decodeURIComponent(rawPath);
+  } catch {
+    return rawPath;
+  }
+};
+
 const resolveMarkdownDest = (
   root: string,
   fileDir: string,
   dest: string,
 ): MarkdownDestResult => {
-  const cleaned = dest.trim().split(/\s+/)[0].replace(/^<|>$/g, "");
+  const trimmed = dest.trim();
+  const cleaned =
+    trimmed.startsWith("<") && trimmed.includes(">")
+      ? trimmed.slice(1, trimmed.indexOf(">"))
+      : trimmed.split(/\s+/)[0];
   if (!cleaned || /^(https?:\/\/|mailto:|file:\/\/|#)/i.test(cleaned)) {
     return { kind: "external" };
   }
   const withoutAnchor = cleaned.split("#")[0];
   if (!withoutAnchor) return { kind: "external" };
-  const found = [
-    normalize(resolve(fileDir, withoutAnchor)),
-    normalize(resolve(root, withoutAnchor)),
-  ].find((candidate) => existsSync(candidate));
+  const decoded = decodeDestPath(withoutAnchor);
+  const pathsToTry = decoded === withoutAnchor ? [withoutAnchor] : [withoutAnchor, decoded];
+  const found = pathsToTry
+    .flatMap((p) => [normalize(resolve(fileDir, p)), normalize(resolve(root, p))])
+    .find((candidate) => existsSync(candidate));
   return found
     ? { kind: "resolved", target: toPosix(relative(root, found)) }
     : { kind: "missing" };
@@ -244,8 +260,20 @@ const scanVisibleLine = (
   relPath: string,
   fileDir: string,
   stemIndex: ReadonlyMap<string, readonly string[]>,
-  { line, text }: VisibleLine,
+  { line, text, rawText }: VisibleLine,
 ): FileScanResult => {
+  const relatedHeadingIssues: readonly LinkIssue[] =
+    isWikiFile(relPath) && FORBIDDEN_RELATED_HEADING_RE.test(rawText)
+      ? [
+          {
+            file: relPath,
+            line,
+            level: "error" as const,
+            message: `不得单设手写相关页面小节（请改为正文内嵌相对路径 Markdown 链接）: ${rawText.trim()}`,
+          },
+        ]
+      : [];
+
   const wikiMatches = [...text.matchAll(/(!?)\[\[([^\]\n]+)\]\]/g)];
   const wikiResults = wikiMatches.map((m) => {
     const isEmbed = m[1] === "!";
@@ -285,56 +313,82 @@ const scanVisibleLine = (
   });
 
   const withoutWiki = text.replace(/!?\[\[[^\]\n]+\]\]/g, "");
-  const mdIssues: readonly LinkIssue[] = [...withoutWiki.matchAll(/!?\[[^\]\n]*\]\(([^)\n]+)\)/g)]
-    .flatMap((m) => {
-      const dest = resolveMarkdownDest(root, fileDir, m[1]);
-      if (dest.kind === "missing") {
-        return [
-          {
-            file: relPath,
-            line,
-            level: "error" as const,
-            message: `断链 Markdown 链接: (${m[1]})`,
-          },
-        ];
-      }
-      if (dest.kind === "resolved" && isTopicFile(relPath) && isSynthesisTarget(dest.target)) {
-        return [
-          {
-            file: relPath,
-            line,
-            level: "error" as const,
-            message: `Topic 页面不得链向 Synthesis: (${m[1]}) -> ${dest.target}`,
-          },
-        ];
-      }
-      return [];
-    });
+  const mdResults = [...withoutWiki.matchAll(/(!?)\[[^\]\n]*\]\(([^)\n]+)\)/g)].map((m) => {
+    const isEmbed = m[1] === "!";
+    const dest = resolveMarkdownDest(root, fileDir, m[2]);
+    if (dest.kind === "missing") {
+      return {
+        issue: {
+          file: relPath,
+          line,
+          level: "error" as const,
+          message: `断链 Markdown 链接: (${m[2]})`,
+        },
+        indexTarget: null,
+      };
+    }
+    if (dest.kind === "resolved" && isTopicFile(relPath) && isSynthesisTarget(dest.target)) {
+      return {
+        issue: {
+          file: relPath,
+          line,
+          level: "error" as const,
+          message: `Topic 页面不得链向 Synthesis: (${m[2]}) -> ${dest.target}`,
+        },
+        indexTarget: null,
+      };
+    }
+    return {
+      issue: null,
+      indexTarget:
+        relPath === "index.md" && !isEmbed && dest.kind === "resolved" ? dest.target : null,
+    };
+  });
 
-  const refDefMatch = withoutWiki.match(/^\s*\[[^\]\n]+\]:\s*(\S+)/);
-  const refDefIssues: readonly LinkIssue[] = (() => {
-    if (!refDefMatch || !isTopicFile(relPath)) return [];
+  const refDefMatch = withoutWiki.match(/^\s*\[(?!\^)[^\]\n]+\]:\s*(<[^>\n]+>|\S+)/);
+  const refDefResult = (() => {
+    if (!refDefMatch) return { issue: null, indexTarget: null };
     const dest = resolveMarkdownDest(root, fileDir, refDefMatch[1]);
-    if (dest.kind === "resolved" && isSynthesisTarget(dest.target)) {
-      return [
-        {
+    if (dest.kind === "missing") {
+      return {
+        issue: {
+          file: relPath,
+          line,
+          level: "error" as const,
+          message: `断链引用式链接: ${refDefMatch[1]}`,
+        },
+        indexTarget: null,
+      };
+    }
+    if (dest.kind === "resolved" && isTopicFile(relPath) && isSynthesisTarget(dest.target)) {
+      return {
+        issue: {
           file: relPath,
           line,
           level: "error" as const,
           message: `Topic 页面不得链向 Synthesis: ${refDefMatch[1]} -> ${dest.target}`,
         },
-      ];
+        indexTarget: null,
+      };
     }
-    return [];
+    return {
+      issue: null,
+      indexTarget: relPath === "index.md" && dest.kind === "resolved" ? dest.target : null,
+    };
   })();
 
   return {
     issues: [
+      ...relatedHeadingIssues,
       ...wikiResults.flatMap((r) => (r.issue ? [r.issue] : [])),
-      ...mdIssues,
-      ...refDefIssues,
+      ...mdResults.flatMap((r) => (r.issue ? [r.issue] : [])),
+      ...(refDefResult.issue ? [refDefResult.issue] : []),
     ],
-    indexTargets: wikiResults.flatMap((r) => (r.indexTarget ? [r.indexTarget] : [])),
+    indexTargets: [
+      ...wikiResults.flatMap((r) => (r.indexTarget ? [r.indexTarget] : [])),
+      ...mdResults.flatMap((r) => (r.indexTarget ? [r.indexTarget] : [])),
+      ...(refDefResult.indexTarget ? [refDefResult.indexTarget] : []),
+    ],
   };
 };
 

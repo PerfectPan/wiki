@@ -21,7 +21,7 @@ source_refs:
 
 ## 问题
 
-如何让任意两个描边式 SVG 图标自动建立几何对应，并在不手工配置旋转关系的前提下平滑变形？
+如何让任意两个描边式 [SVG](../../topics/frontend/svg.md) 图标自动建立几何对应，并在不手工配置旋转关系的前提下平滑变形？
 
 ## 简答
 
@@ -129,9 +129,3 @@ pure core：parse → normalize → resample → match → align → interpolate
 - 尚未用真实业务图标集建立自动化视觉回归测试集。
 - 尚未验证大量图标同时运行时，逐帧重写 `d` 的 CPU 和主线程开销。
 - 本次完成了核心源码审阅，但本地环境缺少 Bun，没有重新执行仓库测试。
-
-## 相关页面
-
-- [[wiki/topics/frontend/svg|SVG]]
-- [[wiki/syntheses/frontend/flip-layout-animation-mental-model|FLIP 布局动画的心智模型]]
-- [[wiki/syntheses/frontend/interactive-ui-accessibility-baseline|交互式 UI 的可访问性基线]]

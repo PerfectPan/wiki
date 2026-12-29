@@ -24,7 +24,7 @@ source_refs:
 
 `@earendil-works/pi-durable` 把对话、输入接收、模型生成、工具调用和自定义任务保存到同一个 Session。进程重启后，调度器读取已提交检查点，决定继续请求、等待外部结果、重跑安全工具，或报告中断。它提供进程内执行库；进程启动、隔离、存储独占和外部服务幂等性由宿主负责。[README][readme]、[Session][session]、[Scheduler][scheduler]
 
-本文固定源码快照 **`9b3c19da5cffc4c5e8b6bd74c45abc1ab6bfcd16`**，包版本 **1.0.0**，CHANGELOG 发布日期 **2026-10-01**。README 仍将 API 标为 Experimental。同期 `pi-agent-core` 移除了实验 harness，保留 Agent、基础 loop 和代理流；durable 包依赖 `pi-ai` 与 Chord，不是套在旧 AgentHarness 外面的持久化适配器。[发布说明][changelog]、[agent-core 变更][agent-changelog]、[package.json][package]
+本文固定源码快照 **`9b3c19da5cffc4c5e8b6bd74c45abc1ab6bfcd16`**，包版本 **1.0.0**，CHANGELOG 发布日期 **2026-10-01**。README 仍将 API 标为 Experimental。同期 `pi-agent-core` 移除了实验 [harness](agent-harness.md)，保留 Agent、基础 loop 和代理流；durable 包依赖 `pi-ai` 与 Chord，不是套在旧 AgentHarness 外面的持久化适配器。[发布说明][changelog]、[agent-core 变更][agent-changelog]、[package.json][package]
 
 ## 系统架构与运行位置
 
@@ -167,12 +167,6 @@ Extension 可以组合工具、提示章节、hooks、wrappers 与任务定义�
 4. **外部副作用无法自动防重**：工具与模型请求被中断后重新发起，Harness 无法自动保证外部第三方接口不重复收费或不产生副作用；涉及写操作时必须由外部接口提供基于唯一 ID 的幂等去重。
 5. **无法强制终止正在执行的函数**：调用 `close()` 时，如果某个工具函数内部没有监听取消信号（例如陷入无限循环或未设超时的网络请求），进程会一直挂起等待。Pi Durable 运行在单个 JavaScript 进程内，无法像操作系统 `kill -9` 那样强杀某一段函数代码；需要硬超时的场景，必须由宿主将工具放入独立的 Worker 线程或子进程中执行。
 6. **未经过大规模多节点容灾验证**：官方源码和测试主要覆盖了单机单进程场景下的状态落盘与重启恢复逻辑；在云端复杂网络分区、存储脑裂或极端并发下的稳定性，仍需结合具体宿主架构进行验证。
-
-## 相关页面
-
-- [[wiki/topics/ai/agentscope-durable|AgentScope Durable]]：微信长文中的 Durable 数据模型与 Document/Task 分工；对照见 [[wiki/comparisons/ai/agentscope-durable-vs-pi-durable|对比页]]。
-- [[wiki/topics/ai/agent-harness|Agent Harness]]。
-- [[wiki/topics/ai/tetral|Tetral]]。
 
 [readme]: https://github.com/earendil-works/pi/blob/9b3c19da5cffc4c5e8b6bd74c45abc1ab6bfcd16/packages/durable/README.md
 [changelog]: https://github.com/earendil-works/pi/blob/9b3c19da5cffc4c5e8b6bd74c45abc1ab6bfcd16/packages/durable/CHANGELOG.md

@@ -21,7 +21,7 @@ source_refs:
 
 ## 问题
 
-Agent loop 不只是“让模型多跑几轮”。如果没有明确触发条件、停止条件、验收方式和成本边界，循环会把 agent 的不确定性放大成 token 消耗、权限风险和低质量重复劳动。
+[Agent](../../topics/ai/agent.md) loop 不只是“让模型多跑几轮”。如果没有明确触发条件、停止条件、验收方式和成本边界，循环会把 agent 的不确定性放大成 token 消耗、权限风险和低质量重复劳动。
 
 ## 简答
 
@@ -95,18 +95,8 @@ Agent loop 可以理解为一组逐步上升的自动化交接层：
 
 ## 风险与还需要确认什么
 
-- ClaudeDevs 的 loop 分类主要基于 Claude Code primitive；迁移到其他 coding agent 或个人助手系统时，需要重新映射对应的 goal、schedule、workflow 和 usage 能力。
+- ClaudeDevs 的 loop 分类主要基于 Claude Code primitive；迁移到其他 [coding agent](../../topics/ai/code-agent.md) 或个人助手系统时，需要重新映射对应的 goal、schedule、workflow 和 usage 能力。
 - `/goal` 的 evaluator 本身也可能误判，尤其是目标含糊或依赖主观质量时。
 - 定时 loop 如果没有持久状态，很容易重复处理同一批输入，或在外部系统异常时反复空耗。
 - Proactive loop 的权限风险高于普通 coding loop，尤其是涉及发消息、合并 PR、发布内容、交易或真实账户操作时。
 - 成本控制不能只靠“少跑几轮”，还要能观测每个 skill、subagent、MCP、workflow 的消耗来源。
-
-## 相关页面
-
-- [[wiki/topics/ai/agent|Agent]]
-- [[wiki/topics/ai/code-agent|Code Agent]]
-- [[wiki/comparisons/ai/workflow-vs-agent|Workflow vs Agent]]
-- [[wiki/syntheses/ai/skill-engineering-artifact-protocol|Skill 工程化的产物协议范式]]
-- [[wiki/syntheses/ai/agent-proactive-context-management|Agent 主动上下文管理]]
-- [[wiki/syntheses/ai/agent-native-system-interface-design|Agent Native 系统接口设计]]
-- [[wiki/syntheses/ai/agent-harness-runtime-architecture|Agent Harness 运行时架构与演进]]：工具调用、恢复和资源隔离的具体实现边界。

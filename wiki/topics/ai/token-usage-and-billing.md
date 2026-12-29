@@ -178,9 +178,3 @@ idle compaction 挂在自动压缩体系下面，开关和阈值分三层，不�
 
 - **total 很大 ≠ 按 input 全价付完**，按价格拆分后再判断花在哪里。
 - 订阅套餐（按 prompt / credits 封顶）与 API 按量是两套账；套餐文档里的「约 xxM tokens/周」是假设条件（模型、cache 率、高峰系数）下的估算，不能和本地 total 直接等同。官方没有公布 cache read、cache write 在订阅额度里的换算方式。
-
-## 相关页面
-
-- [[model-usage-and-gotchas]]
-- [[code-agent]]
-- [[chat-completions-vs-messages-vs-responses]]

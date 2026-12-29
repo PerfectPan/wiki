@@ -74,7 +74,7 @@ SSL 证书（技术标准为 **X.509 公钥证书**，RFC 5280）可以理解成
 
 答案在于**操作系统和浏览器出厂预装的不是「网站名单」，而是全球约 150 家权威根 CA（Root CA）的公钥**。这些根证书的有效期往往长达 20–25 年，作为整条信任链条最顶端的起点（**信任锚**）存在本机硬盘里。
 
-只要今天刚上线的新域名，拿着其中任何一家受信任的根 CA（或其逐级授权的中间 CA）签发的证书来见浏览器，旧电脑就能用本地早就存好的根公钥，通过数学验签顺着链条把这张新证书认出来。关于「私钥签名、公钥验签」为何不可伪造，见 [[wiki/topics/systems/asymmetric-cryptography|非对称加密与数字签名]]。
+只要今天刚上线的新域名，拿着其中任何一家受信任的根 CA（或其逐级授权的中间 CA）签发的证书来见浏览器，旧电脑就能用本地早就存好的根公钥，通过数学验签顺着链条把这张新证书认出来。关于「私钥签名、公钥验签」为何不可伪造，见 [非对称加密与数字签名](asymmetric-cryptography.md)。
 
 不过，超级老旧的设备或停止更新的系统依然会在两类情况下报错：
 
@@ -106,7 +106,7 @@ SSL 证书（技术标准为 **X.509 公钥证书**，RFC 5280）可以理解成
 
 ### 两个常见延伸问题
 
-- **Nginx 漏配中间证书链（缺少 fullchain）**：运维部署 HTTPS 时，如果把单独的网站证书（`cert.pem`）而不是拼接了中间证书的完整链文件（`fullchain.pem`）配给 Nginx 的 `ssl_certificate`，服务端握手时就只发网站证书、漏发中间证书。部分桌面浏览器会尝试顺着证书里的 AIA（Authority Information Access）地址临时补拉中间证，或者命中本地缓存而侥幸打开页面；但 `curl`、`wget`、Node.js、移动端 App 或精简容器不会自动兜底，直接报证书链不完整错误（另见 [[wiki/topics/architecture/software-release-and-ops|软件发布与运维]]）。
+- **Nginx 漏配中间证书链（缺少 fullchain）**：运维部署 HTTPS 时，如果把单独的网站证书（`cert.pem`）而不是拼接了中间证书的完整链文件（`fullchain.pem`）配给 Nginx 的 `ssl_certificate`，服务端握手时就只发网站证书、漏发中间证书。部分桌面浏览器会尝试顺着证书里的 AIA（Authority Information Access）地址临时补拉中间证，或者命中本地缓存而侥幸打开页面；但 `curl`、`wget`、Node.js、移动端 App 或精简容器不会自动兜底，直接报证书链不完整错误（另见 [软件发布与运维](../architecture/software-release-and-ops.md)）。
 - **证书提前被吊销怎么知道？（OCSP Stapling 与吊销清单）**：验链本身零联网，但如果某网站私钥泄露、证书在到期前就被 CA 吊销了怎么办？早期浏览器会在握手时临时向 CA 的 OCSP（Online Certificate Status Protocol）服务器发一次 HTTP 查询，结果既拖慢建连速度、容易因 CA 节点波动卡死页面，还会把「用户正在访问哪个网站」泄露给 CA。现代主流做法有两个：一是 **OCSP Stapling（服务端装订）**，由网站服务器定期提前向 CA 拉取带 CA 签名的有效回执，握手时夹带在消息里发给客户端，客户端照样零额外联网；二是 Chrome 的 **CRLSets** 与 Firefox 的 **CRLite**，由浏览器厂商定期汇总高危吊销名单并压缩推送到客户端本地离线比对。
 
 ## TLS 1.3 一次来回握手与两套密钥的分工
@@ -263,13 +263,6 @@ openssl s_client -connect app.example.com:443 -servername app.example.com -showc
 
 ## 工程限制与常见误区
 
-1. **HTTPS 只保传输链路，不替代应用层鉴权与防窃取**：TLS 保护的是数据包在网络传输过程中不被窃听和篡改，无法防止浏览器内的 XSS 窃取凭证、后端日志泄露 token，或木马把 token 复制到异地重放（后一类问题需要 [[wiki/topics/architecture/dpop|DPoP]] 或 mTLS 解决）。
+1. **HTTPS 只保传输链路，不替代应用层鉴权与防窃取**：TLS 保护的是数据包在网络传输过程中不被窃听和篡改，无法防止浏览器内的 XSS 窃取凭证、后端日志泄露 token，或木马把 token 复制到异地重放（后一类问题需要 [DPoP](../architecture/dpop.md) 或 mTLS 解决）。
 2. **证书有效期内仍可能大面积握手失败**：除了服务端漏配中间证书链（缺少 fullchain），老旧客户端缺失新根证书、系统时钟偏差、以及代理环境未注入根证书都会导致客户端拒连。
-3. **首次 TLS 建连耗时不可忽视**：虽然 TLS 1.3 已将握手从 TLS 1.2 的 2-RTT 压缩到 1-RTT（配合会话复用 0-RTT 更短，但 0-RTT 数据存在重放风险，RFC 8446 §8），新实例冷启动或新建长连接时仍要叠加 TCP 三次握手与 TLS 握手耗时，短超时 RPC 需区分建连超时与请求超时（另见 [[wiki/topics/architecture/software-release-and-ops|软件发布与运维]]）。
-
-## 相关页面
-
-- [[wiki/topics/systems/asymmetric-cryptography|非对称加密与数字签名]]
-- [[wiki/topics/systems/computer-network|Computer Network]]
-- [[wiki/topics/architecture/software-release-and-ops|软件发布与运维]]
-- [[wiki/topics/architecture/dpop|DPoP]]
+3. **首次 TLS 建连耗时不可忽视**：虽然 TLS 1.3 已将握手从 TLS 1.2 的 2-RTT 压缩到 1-RTT（配合会话复用 0-RTT 更短，但 0-RTT 数据存在重放风险，RFC 8446 §8），新实例冷启动或新建长连接时仍要叠加 TCP 三次握手与 TLS 握手耗时，短超时 RPC 需区分建连超时与请求超时（另见 [软件发布与运维](../architecture/software-release-and-ops.md)）。

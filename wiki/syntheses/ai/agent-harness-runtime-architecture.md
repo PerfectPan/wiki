@@ -35,7 +35,7 @@ source_refs:
 
 ## 问题与简答
 
-Agent Harness 是连接基础模型与外部运行环境的软件层（包含 Prompt 拼装、工具调用、Agent Loop 与协议转换，基础定义见 [[wiki/topics/ai/agent-harness|Agent Harness]]）。
+Agent Harness 是连接基础模型与外部运行环境的软件层（包含 Prompt 拼装、工具调用、Agent Loop 与协议转换，基础定义见 [Agent Harness](../../topics/ai/agent-harness.md)）。
 
 当 Agent 从单机命令行辅助工具走向长任务、多任务协同与云端托管服务时，“模型发请求、框架调工具、结果全塞回上下文”的单体循环遇到了哪些具体的工程限制？主流框架（Claude Code、OpenAI、Pi、Tetral）是如何演进架构来解决这些限制的？
 
@@ -58,7 +58,7 @@ Agent Harness 是连接基础模型与外部运行环境的软件层（包含 Pr
 
 ### 2. 解法：代码沙箱与程序化工具调用
 
-现代系统（如 Pi Codemode 与 OpenAI Programmatic Tool Calling，参见 [[wiki/topics/ai/openai-programmatic-tool-calling|OpenAI Programmatic Tool Calling]]）让模型编写一段轻量脚本（JavaScript 或 Python），交给内置沙箱运行。
+现代系统（如 Pi Codemode 与 OpenAI Programmatic Tool Calling，参见 [OpenAI Programmatic Tool Calling](../../topics/ai/openai-programmatic-tool-calling.md)）让模型编写一段轻量脚本（JavaScript 或 Python），交给内置沙箱运行。
 
 脚本在沙箱内部并发调用多个工具，完成循环、数据过滤与统计，仅将最终需要决策的简短结果返回给模型上下文。例如需要检查 100 个 issue 时，沙箱批量拉取并统计后，仅向上下文输入一行汇总结论，大幅降低上下文开销。
 
@@ -70,7 +70,7 @@ Agent Harness 是连接基础模型与外部运行环境的软件层（包含 Pr
 
 ### 4. 流式执行：代码边生成边运行
 
-前面 Pi Codemode 与 OpenAI PTC 的脚本都是**先写完再跑**：模型把整段程序生成完，harness 才开始执行。[[wiki/topics/ai/framer-harness-2|Framer Harness 2]] 改成**边写边跑**：模型还在逐行写后续代码，已经写完整的语句就被切出来送进 Web Worker 运行，写和跑同时进行。这解决了长程序的两个问题：用户要等整个程序生成完才看到首个进展（反馈延迟）；程序在几行后提前 return 或报错时，后续代码的生成时间和输出 token 已经浪费。
+前面 Pi Codemode 与 OpenAI PTC 的脚本都是**先写完再跑**：模型把整段程序生成完，harness 才开始执行。[Framer Harness 2](../../topics/ai/framer-harness-2.md) 改成**边写边跑**：模型还在逐行写后续代码，已经写完整的语句就被切出来送进 Web Worker 运行，写和跑同时进行。这解决了长程序的两个问题：用户要等整个程序生成完才看到首个进展（反馈延迟）；程序在几行后提前 return 或报错时，后续代码的生成时间和输出 token 已经浪费。
 
 具体机制：
 
@@ -95,7 +95,7 @@ Agent Harness 是连接基础模型与外部运行环境的软件层（包含 Pr
 
 ### 2. 库内状态的解法：检查点与原子提交
 
-以 [[wiki/topics/ai/pi-durable|Pi Durable]] 为例，系统将运行状态拆解为两部分：面向用户的对话记录（Entry）与面向恢复的状态机检查点（Task）。
+以 [Pi Durable](../../topics/ai/pi-durable.md) 为例，系统将运行状态拆解为两部分：面向用户的对话记录（Entry）与面向恢复的状态机检查点（Task）。
 
 - **单进程事务**：Session 的提交队列保证状态写入严格串行化，利用本地数据库（如 SQLite）的事务机制将 Entry 追加、Task 状态推进与文档更新原子提交。
 - **独占所有权约束**：存储后端必须由单个进程独占，包内部不提供跨节点分布式锁；若多个实例同时挂载同一存储，必须依赖外部宿主完成进程切换与交接。
@@ -123,7 +123,7 @@ Harness 自身的检查点机制只能保证本地存储一致，不能让外部
 
 ### 2. 解耦架构：运行时无状态化与按需沙箱
 
-以 [[wiki/topics/ai/tetral|Tetral]] 为代表的现代云端架构，将 Agent 运行时从沙箱虚拟机中彻底剥离：
+以 [Tetral](../../topics/ai/tetral.md) 为代表的现代云端架构，将 Agent 运行时从沙箱虚拟机中彻底剥离：
 
 核心设计原则：**沙箱应当是 Agent 调用的外部工具，而不是 Agent 运行时的常驻宿主。**
 
@@ -179,17 +179,3 @@ flowchart TB
 2. **区分内部检查点与外部业务幂等**：Harness 的崩溃恢复只能保障本地状态库的一致性；对于产生外部影响的写操作，必须显式结合业务端提供的唯一幂等 Key 或查询机制。
 3. **计算运行时保持无状态，沙箱作为按需调度的工具**：在云端构建服务时，将长程状态与计算逻辑抽离出虚拟机，降低常驻成本并阻断凭据泄露通道。
 4. **辅助机制随模型能力提升及时精简**：避免用静态框架逻辑过度约束新模型的推理能力，框架只提供底层执行与状态通道，把微观规划留给模型。
-
----
-
-## 相关页面
-
-- [[wiki/topics/ai/agent-harness|Agent Harness]]
-- [[wiki/topics/ai/framer-harness-2|Framer Harness 2]]
-- [[wiki/topics/ai/tetral|Tetral]]
-- [[wiki/topics/ai/pi-durable|Pi Durable]]
-- [[wiki/syntheses/ai/agent-harness-evolution-paradigm|Agent Harness 演进范式]]
-- [[wiki/topics/ai/openai-programmatic-tool-calling|OpenAI Programmatic Tool Calling]]
-- [[wiki/topics/ai/mcp|MCP]]
-- [[wiki/syntheses/ai/agent-team-roles-and-collaboration|Agent 团队的角色分工与协作模式]]
-- [[wiki/syntheses/ai/agent-loop-control-boundaries|Agent 循环工作流的控制边界]]

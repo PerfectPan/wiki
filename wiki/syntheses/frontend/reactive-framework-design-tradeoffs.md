@@ -72,8 +72,3 @@ Gannaway 认为，外部 store 允许状态独立于组件组织，因此组件�
 讨论中还出现了 GC、Rust 和 AI 编程工具的类比。它们可以帮助说明作者的立场，但不足以证明编译器路线必然演变成新语言，或新语言限制会让已有 React 经验失去价值。
 
 Gannaway 转述了有人选择用 agent 改善现有 React 应用、而不迁移框架的经历。这是一个案例，尚不能推出 AI 普遍降低或提高了框架迁移的收益。
-
-## 相关页面
-
-- [[frontend-framework-four-eras]]
-- [[state-management]]

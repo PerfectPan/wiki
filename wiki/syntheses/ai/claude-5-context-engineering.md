@@ -21,7 +21,7 @@ source_refs:
 
 ## 问题
 
-当模型已经能根据代码库、工具接口和用户意图做出较成熟的判断时，系统提示词、`CLAUDE.md`、Skills、memory 和任务参考物应该如何分工？过去依靠堆规则、堆示例和重复强调形成的约束，是否仍然有效？
+当模型已经能根据代码库、工具接口和用户意图做出较成熟的判断时，[系统提示词](../../topics/ai/prompt.md)、`CLAUDE.md`、Skills、memory 和任务参考物应该如何分工？过去依靠堆规则、堆示例和重复强调形成的约束，是否仍然有效？
 
 ## 简答
 
@@ -99,11 +99,3 @@ Claude Code 团队披露，面向 Claude Opus 5 和 Claude Fable 5 等新模型�
 - 自动记忆会引入错误写入、过期事实、隐私和召回污染问题，不能把治理责任全部交给自动机制。
 - 渐进式披露依赖可靠路由；如果 Skill description 或工具搜索不稳定，关键知识可能没有进入上下文。
 - 过度简化可能把“冲突”变成“缺失”。删除规则前必须用真实失败样本和回归评测验证。
-
-## 相关页面
-
-- [[agent-proactive-context-management]]
-- [[skill-engineering-artifact-protocol]]
-- [[agent-harness-evolution-paradigm]]
-- [[prompt]]
-- [[code-agent]]

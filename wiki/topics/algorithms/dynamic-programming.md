@@ -36,7 +36,7 @@ source_refs:
 	   \\f(l_j-1)+c_j && // 第 j 个人想买从 l_j 到 i 的所有房子，且出价 c_j
 	  \end{matrix}\right.$$
 	- 因此我们预处理 $n$ 个 `vector`，其中第 $i$ 个 `vector` 保存了所有满足 `r_j=i` 的交易 $(l_j, r_j=i,c_j)$，就能在 $O(n)$ 的复杂度内完成 DP。
-	- [[wiki/topics/algorithms/knapsack-dp|Knapsack DP]]
+	- [Knapsack DP](knapsack-dp.md)
 - https://leetcode.cn/problems/apply-operations-to-make-two-strings-equal/description/
 	- 无论是哪种操作，都不会改变 $s_1$​ 中的 $1$ 的个数的奇偶性。
 	- 那么只要 $s_1$ 和 $s_2$ 的 $1$ 的个数一个是奇数一个是偶数，就直接返回 $−1$。否则，哪怕只用第二种操作，都一定可以让 $s_1=s_2$

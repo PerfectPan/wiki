@@ -45,7 +45,7 @@ source_refs:
 
 直接在控制台为用户签发个人长效令牌（如 Personal Access Token, PAT）并拷贝到机器使用，虽然免去了输入密码，但依然未能解决身份归属的根本矛盾：
 
-| 维度 | 人类代持令牌 (Personal Access Token) | 独立的机器身份 (Machine / Workload Identity) |
+| 维度 | 人类代持令牌 (Personal Access Token) | 独立的机器身份 (Machine / [Workload Identity](workload-identity-and-secretless-auth.md)) |
 | :--- | :--- | :--- |
 | **主体归属** | 绑定在具体自然人账号下 | 独立于自然人，作为团队/组织的受控机器资产立项 |
 | **生命周期影响** | **强耦合**：人类员工离职、转岗或定期重置 SSO 密码，代持机器集体断网瘫痪 | **解耦**：人类仅作为引入该资产的“担保人”，机器持有自身令牌长驻运行，人员变动不波及业务 |
@@ -86,7 +86,7 @@ sequenceDiagram
 
 | 产品 / 场景 | 控制台派发的临时引导凭证 | 机器端执行的开户动作 | 最终落地的长效凭证形态 | 建立的底层长连接通道 |
 | :--- | :--- | :--- | :--- | :--- |
-| **Botmux 平台接入** | Base64 编码的绑定串（含一次性 `code`） | `botmux bind <blob>`（上报 `machineId`） | 本地保存 `machineToken` | 双向 WebSocket（`/tunnel/control` + `/tunnel/data`） |
+| **[Botmux 平台接入](../../topics/ai/botmux-team-federation.md)** | Base64 编码的绑定串（含一次性 `code`） | `botmux bind <blob>`（上报 `machineId`） | 本地保存 `machineToken` | 双向 WebSocket（`/tunnel/control` + `/tunnel/data`） |
 | **Cloudflare Tunnel** | 网页生成的 `Tunnel Token` | `cloudflared service install <token>` | 本地 credentials JSON 文件 | 4 条持久出站 QUIC / HTTP/2 隧道，将公网流量反向倒灌本地端口 |
 | **GitHub Actions Runner** | 网页生成的 1 小时有效 `Registration Token` | `./config.sh --token <token>` | 本地 `.runner` 持久化凭据文件 | 长轮询拉取专属作业，原注册码立即失效 |
 | **Kubernetes Worker 节点** | Master 节点生成的 24 小时 `Bootstrap Token` | `kubeadm join --token <token>` | 签署正式节点客户端证书并保存于 `kubelet.conf` | 与 API Server 维持持久管理流 |
@@ -102,10 +102,3 @@ sequenceDiagram
 2. **数据隧道（按需临时水管）**：当公网浏览器访问分配给该机器的专属子域名时，控制面沿控制隧道发出开流指令（`open-stream`），机器随即主动拨号第二条数据连接，控制面将浏览器端流量倒灌至该连接，再由机器本地桥接至内部回环服务（如 `127.0.0.1:3000`）。
 
 在该模式下，外部用户的身份认证由云端控制面统一承担（支持复杂的企业级 SSO / 2FA），机器本地完全无需运行复杂的账号密码系统，仅需消费云端反向代理注入的受信身份断言头（如角色、操作者与能力范围），实现系统复杂度的分层收敛。
-
-## 相关页面
-
-- [[wiki/topics/architecture/oauth|OAuth]]：授权码与设备码流程标准规范。
-- [[wiki/topics/ai/botmux-team-federation|Botmux 团队联邦与平台鉴权]]：单机本地密钥、内网联邦预共享密钥与中心平台模式的具体工程实现。
-- [[wiki/syntheses/architecture/authentication-api-design|登录态的服务端接口设计]]：浏览器会话、JWT 与双 Token 的设计对照。
-- [[wiki/syntheses/architecture/workload-identity-and-secretless-auth|工作负载身份联邦与无密钥客户端认证]]：已有可信编排底座的容器与 CI 任务如何免除静态密钥与本地私钥换取外部访问令牌。

@@ -25,7 +25,7 @@ source_refs:
 			- 虚拟磁盘的名称、检索和便利
 		- 数据管理
 			- std:vector<char>(随机读写/resize)
-- [[UNIX]]允许任意目录挂载一个设备代表的目录树
+- UNIX允许任意目录挂载一个设备代表的目录树
 	- 可以把设备挂载到任何想要的位置
 	- Linux 安装时的 mount point
 		- /，/home，/var 可以是独立的磁盘设备

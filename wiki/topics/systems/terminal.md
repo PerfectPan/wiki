@@ -45,7 +45,7 @@ source_refs:
 | PTY（伪终端） | 内核提供的一对 master / slave 端点 | 在没有物理串口时，让程序仍以为连着终端设备 |
 | 命令行程序 | bash、vim、htop 等独立进程 | 读写 PTY slave；解释命令、编辑文件或刷新界面 |
 
-常见误区是把 bash、vim 想成“跑在终端模拟器肚子里”。它们是独立进程：模拟器启动时通常会拉起默认 shell，再用 PTY 连上；若把默认启动命令改成 `/usr/bin/vim` 或 `python3`，打开窗口也可以直接进入这些程序，中间不必经过 shell。[Bash 对 shell 的定义](https://www.gnu.org/software/bash/manual/html_node/What-is-a-shell_003f.html)、[pty(7)](https://man7.org/linux/man-pages/man7/pty.7.html)
+常见误区是把 bash、vim 想成“跑在终端模拟器肚子里”。它们是独立进程：模拟器启动时通常会拉起默认 [shell](shell.md)，再用 PTY 连上；若把默认启动命令改成 `/usr/bin/vim` 或 `python3`，打开窗口也可以直接进入这些程序，中间不必经过 shell。[Bash 对 shell 的定义](https://www.gnu.org/software/bash/manual/html_node/What-is-a-shell_003f.html)、[pty(7)](https://man7.org/linux/man-pages/man7/pty.7.html)
 
 ![用户、终端模拟器、内核 PTY（主端/从端与行规范）以及 bash/vim 等程序之间的双向数据流](../../../raw/assets/terminal-emulator-pty-program.png)
 
@@ -154,7 +154,7 @@ printf '\033[31mred\033[0m\n'
 | 家族 | 典型引入 | 作用面 | 本页相关例子 |
 | --- | --- | --- | --- |
 | CSI | `ESC [` | 光标、擦除、SGR 颜色、模式 | `ESC[31m`、`ESC[5;10H`、备用屏幕 `1049` |
-| OSC | `ESC ]` | 网格外的宿主协作 | 标题；[[wiki/topics/systems/osc-7501-program-status|OSC 7501]] 程序状态 |
+| OSC | `ESC ]` | 网格外的宿主协作 | 标题；[OSC 7501](osc-7501-program-status.md) 程序状态 |
 | DCS | `ESC P` | 设备控制串（常携带可回放状态） | DECCIR / DECTABSR 应答 |
 
 **DECRQPSR**（Request Presentation State Report，请求呈现状态报告）是 CSI 侧的经典「查询 → DCS 报告 → 日后还原」例子：主机发 `CSI Ps $ w`，终端用 DCS 答回一部分呈现状态，主机可稍后用 **DECRSPS**（`DCS Ps $ t … ST`）写回去。[control-codes：DECRQPSR](https://control-codes.page/csi/decrqpsr/)
@@ -187,10 +187,3 @@ printf '\033[31mred\033[0m\n'
 
 **收到 `Ctrl+C` 一定退出吗？**  
 不一定。需 `ISIG` 且匹配 `VINTR` 才会向**前台进程组**发 `SIGINT`；进程可以捕获或忽略。
-
-## 相关页面
-
-- [[wiki/topics/systems/osc-7501-program-status|OSC 7501：Program Status Protocol]]
-- [[wiki/topics/systems/shell|Shell]]
-- [[wiki/topics/systems/syscalls-and-shell|系统调用和 Shell]]
-- [[wiki/topics/tooling/cmux|cmux]]

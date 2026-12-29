@@ -23,7 +23,7 @@ source_refs:
 
 SPACE（Sandboxed Platform for Agentic Code Execution，[perplexityai/SPACE](https://github.com/perplexityai/SPACE)，Rust，Apache-2.0，2026-10 初开源）是一套自己部署的沙箱服务。应用通过 HTTP API 创建 Linux 环境、执行命令、读输出、暂停、挂起、唤醒和删除；每个沙箱是一台独立的 [Firecracker](https://firecracker-microvm.github.io/) 微虚拟机（microVM），靠 KVM 硬件虚拟化隔离。它还带一个兼容 E2B 的接口层（ECW），可以直接用 E2B 的 Python SDK。可以理解为开源、自托管版的 E2B。
 
-它管的是「整台机器」这一层：给 agent 一台隔离的机器，负责这台机器的启动、暂停、挂起和恢复。它没有内容寻址存储，也没有文件级历史，持久化发生在挂起、停止、快照这些生命周期节点上。和 [[wiki/topics/ai/cloudflare-computer|Cloudflare Computer]]、[[wiki/topics/ai/layerfs|LayerFS]] 的分工见 [[wiki/comparisons/ai/cloudflare-computer-vs-layerfs-vs-space|三者对比]]。
+它管的是「整台机器」这一层：给 agent 一台隔离的机器，负责这台机器的启动、暂停、挂起和恢复。它没有内容寻址存储，也没有文件级历史，持久化发生在挂起、停止、快照这些生命周期节点上。和 [Cloudflare Computer](cloudflare-computer.md)、[LayerFS](layerfs.md) 的分工见 [三者对比](../../comparisons/ai/cloudflare-computer-vs-layerfs-vs-space.md)。
 
 ![手绘架构图：应用经 API 和 PostgreSQL 写期望状态，集群控制器调度到工作节点服务；节点服务用 jailer 启动 Firecracker microVM，根盘是 ext4 镜像；数据面单独转发命令流；挂起时内存和磁盘快照经 btrfs send 与 zstd 上传对象存储](../../../raw/assets/perplexity-space-architecture.png)
 
@@ -34,7 +34,7 @@ SPACE（Sandboxed Platform for Agentic Code Execution，[perplexityai/SPACE](htt
 | 概念 | 含义 |
 | --- | --- |
 | Template | 起始文件系统和运行配置，许多沙箱共用同一个模板 |
-| Sandbox | 一台有自己可写文件系统和生命周期的 microVM |
+| [Sandbox](../systems/sandbox.md) | 一台有自己可写文件系统和生命周期的 microVM |
 | Process | 沙箱里运行的程序，同一沙箱的进程共享环境和文件 |
 | Command session | 一条命令的连接信息和授权；创建时分配进程 ID，连接上才启动进程 |
 | Operation | 异步生命周期请求（创建、暂停、挂起、唤醒、删除）的记录，调用方轮询它 |
@@ -93,12 +93,3 @@ SPACE（Sandboxed Platform for Agentic Code Execution，[perplexityai/SPACE](htt
 - **没有文件级历史和跨沙箱去重**：快照和分叉都以整台沙箱为单位；去重只来自 btrfs 的写时复制和相对模板的增量发送。
 - **ECW 的生命周期名称不同**：ECW 的 pause 对应 SPACE 的 suspend，resume 对应 restore。
 - **刚开源**：文档里有大量滚动升级和兼容开关的说明，接口还在变化。
-
-## 相关页面
-
-- [[wiki/comparisons/ai/cloudflare-computer-vs-layerfs-vs-space|Cloudflare Computer vs LayerFS vs Perplexity SPACE]]
-- [[wiki/topics/ai/cloudflare-computer|Cloudflare Computer]]
-- [[wiki/topics/ai/layerfs|LayerFS]]
-- [[wiki/topics/systems/qemu|QEMU]]
-- [[wiki/comparisons/systems/thread-isolation-vs-process-isolation|线程级隔离 vs 进程级隔离]]
-- [[wiki/topics/systems/sandbox|Sandbox]]

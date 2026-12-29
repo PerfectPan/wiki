@@ -19,7 +19,7 @@ source_refs:
 
 ## 摘要
 
-cmux 是一个 macOS 上的 AI agent 终端编排器（内嵌 ghostty 终端）。它通过在 `PATH` 最前面插入同名 shim 来**拦截 agent 命令**（claude/codex/grok 等），由 wrapper 接管后，**用命令行动态注入各 agent 自带的 hooks 机制**（claude 用 `--settings`，codex 用 `--enable hooks` + `-c hooks.X=...`），让 SessionStart/Stop/PreToolUse 等事件回调 cmux。整个过程不修改用户的配置文件，与用户已有的 hooks 并存。原生 shell（zsh）不被改写。
+cmux 是一个 macOS 上的 AI [agent](../ai/agent.md) 终端编排器（内嵌 ghostty 终端）。它通过在 `PATH` 最前面插入同名 shim 来**拦截 agent 命令**（claude/codex/grok 等），由 wrapper 接管后，**用命令行动态注入各 agent 自带的 hooks 机制**（claude 用 `--settings`，codex 用 `--enable hooks` + `-c hooks.X=...`），让 SessionStart/Stop/PreToolUse 等事件回调 cmux。整个过程不修改用户的配置文件，与用户已有的 hooks 并存。原生 shell（zsh）不被改写。
 
 ## 关键点
 
@@ -44,8 +44,3 @@ cmux 是一个 macOS 上的 AI agent 终端编排器（内嵌 ghostty 终端）�
 - 编排依赖 `cmux.app` 在场 + socket 可达；非 cmux 启动的 shell（系统 Terminal、SSH）不受编排。
 - wrapper 的 hook 注入是 per-invocation 的，agent 自身的 settings/hooks 配置仍是事实来源之一，cmux 与之 merge 而非覆盖。
 - 本文机制基于 2026-08-08 对本机 `cmux.app` 的直接代码阅读（`cmux-claude-wrapper` ~1060 行、`cmux-codex-wrapper` ~290 行、`restore-node-options.cjs` 9 行），cmux 版本演进可能改变细节。
-
-## 相关页面
-
-- [[code-agent]]
-- [[agent]]

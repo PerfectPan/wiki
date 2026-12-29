@@ -93,7 +93,7 @@ const x = r.value;         // done: true 时的 value
 
 `next()` 的返回类型是 `IteratorResult<Y, R>`，即 `{ done?: false; value: Y } | { done: true; value: R }`。
 
-编译器的推导规则（TypeScript 5.9 实测）：
+编译器的推导规则（[TypeScript](typescript.md) 5.9 实测）：
 
 - 不写注解、不使用 `yield` 的结果：`function* count() { yield 1; yield 2; return "完" }` 推导为 `Generator<1 | 2, string, unknown>`。
 - 不写注解、使用了 `yield` 的结果：报 TS7057（`'yield' expression implicitly results in an 'any' type…`），因为送进来的值由驱动者决定，函数体里看不出来。
@@ -132,7 +132,7 @@ function* chat() {
 - 类型上的 A 来自注解 `Generator<Ask<A>, A, any>` 的第二个参数，不是编译器从运行时推出来的。删掉注解，`name` 变成 `any` 并报 TS7057；第三个参数改成 `unknown`，编译器报 `Type 'unknown' is not assignable to type 'A'`。
 - 外层生成器的 Y 是 `Ask<string> | Ask<number>`，从类型就能读出这段程序会提出哪些请求。
 
-把 `Ask<A>` 换成 `Effect<A, E, R>`、把驱动者换成 fiber，就是 [[wiki/topics/languages/effect-ts|Effect]] 的 `Effect.gen`。
+把 `Ask<A>` 换成 `Effect<A, E, R>`、把驱动者换成 fiber，就是 [Effect](effect-ts.md) 的 `Effect.gen`。
 
 ## 和 async/await 的关系
 
@@ -150,10 +150,3 @@ function* chat() {
 - **`next` 不做类型检查。** N 只有一个，常被放宽成 `any`。手动调用 `g.next(123)` 送错类型，编译器不报错，运行时才出错。类型能对上，要靠驱动者送回正确的值；业务代码不要自己驱动别人的生成器。
 - **只能恢复一次。** 生成器只能往前走，不能复制一份从同一个暂停点再跑，所以写不了"对同一个请求给出多个答案"这类逻辑。
 - **会传染。** 调用链上每一层都要写成 `function*` 并用 `yield*` 调用下一层，和 async 的传染是同一个问题。
-
-## 相关页面
-
-- [[wiki/topics/languages/effect-ts|Effect]]
-- [[wiki/topics/languages/algebraic-effects|Algebraic Effects]]
-- [[wiki/topics/languages/javascript|JavaScript]]
-- [[wiki/topics/languages/typescript|TypeScript]]

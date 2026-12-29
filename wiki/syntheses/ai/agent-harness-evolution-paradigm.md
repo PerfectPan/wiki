@@ -21,7 +21,7 @@ source_refs:
 
 ## 问题
 
-Agent 系统的能力提升，除了换更强模型，还能不能通过改进模型外层的运行时 harness 获得复利？
+[Agent](../../topics/ai/agent.md) 系统的能力提升，除了换更强模型，还能不能通过改进模型外层的运行时 harness 获得复利？
 
 ## 简答
 
@@ -53,7 +53,7 @@ HarnessX 论文把 agent harness 定义为模型与环境之间的运行时中�
 - control processor：何时继续、停止、重试、切换策略；
 - evaluation processor：如何判定一轮执行是否真的变好。
 
-这和 [[agent-native-system-interface-design]] 的 DSL / IR / validation 思路是同一类工程选择：模型外部需要一个低熵、可验证的操作面。
+这和 [agent-native-system-interface-design](agent-native-system-interface-design.md) 的 DSL / IR / validation 思路是同一类工程选择：模型外部需要一个低熵、可验证的操作面。
 
 ### 2. Trace 是 harness 演化的原材料，不只是日志
 
@@ -115,11 +115,3 @@ HarnessX 进一步提出 harness-model co-evolution：harness 改进产生 traje
 ## 保留判断
 
 这篇值得沉淀，但实验数字要保守引用。它没有 held-out evaluation，报告的是 adaptation set 上的 peak / end-of-run 表现，存在过拟合和选择偏差。长期价值在方法论：agent 的 runtime interface 可以像软件系统一样被组合、观测、演化和回放，而不是每次靠人工改 prompt。
-
-## 相关页面
-
-- [[agent]]
-- [[code-agent]]
-- [[agent-native-system-interface-design]]
-- [[agent-native-generative-cli-artifact-protocol]]
-- [[llm-structured-output-reliability]]

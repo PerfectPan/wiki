@@ -113,9 +113,3 @@ sequenceDiagram
   - 工具调用提案必须先经由预设规则初筛（Tool Gate）与平台级 Reviewer 线程进行审查。
   - 审查上下文与被审查内容严格分离（防御 Prompt 注入）。
   - 审查判定结果必须先提交至 PostgreSQL 落地，经由 Tool Gate 二次验证通过后，方可提交为正式的 `agent.tool_use`，任何不确定状态均不作为授权凭据。
-
-## 相关页面
-
-- [[agent-harness]]
-- [[agent-orchestration-platform]]
-- [[obelisk]]

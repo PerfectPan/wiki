@@ -22,7 +22,7 @@ source_refs:
 
 ## 摘要
 
-pnpm 原生发版是 pnpm 11.13.0（2026-07-13）加入的 workspace 发版功能：不装 changesets，也能完成"记录变更 → 升版本 → 写 changelog → 发布"。变更记录沿用 changesets 的 `.changeset/*.md` 格式，配置写在 `pnpm-workspace.yaml` 的 `versioning` 下。它解决的是 monorepo 里多个包一起升版本、按 `workspace:` 依赖传播升级、写 changelog 这几件事；开版本 PR、打 tag、检查 PR 是否漏写记录不在它的范围内。
+pnpm 原生发版是 pnpm 11.13.0（2026-07-13）加入的 workspace 发版功能：不装 changesets，也能完成"记录变更 → 升版本 → 写 changelog → 发布"。变更记录沿用 changesets 的 `.changeset/*.md` 格式，配置写在 `pnpm-workspace.yaml` 的 `versioning` 下。它解决的是 [monorepo](monorepo.md) 里多个包一起升版本、按 `workspace:` 依赖传播升级、写 changelog 这几件事；开版本 PR、打 tag、检查 PR 是否漏写记录不在它的范围内。
 
 ## 流程
 
@@ -88,9 +88,3 @@ versioning:
 - 按 PR 的 diff 找出改动的包、缺记录就失败的 `pnpm change check`，对应 `rush change --verify`。
 - `pnpm publish -r --snapshot [tag]` 预览发布。
 - RFC 里尚未决定的选择：是否提供官方 Action、`pnpm version -r` 是否自己提交和打 tag、changelog 格式是否可插拔、是否从 conventional commits 生成记录。
-
-## 相关页面
-
-- [[wiki/comparisons/tooling/rush-vs-pnpm-workspace|Rush vs pnpm workspace]]
-- [[wiki/topics/tooling/monorepo|Monorepo]]
-- [[wiki/topics/tooling/npm-trusted-publishers|npm Trusted Publishers]]

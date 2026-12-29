@@ -28,7 +28,7 @@ Web Components 能不能像普通 SSR 框架那样先在服务端产出 HTML？�
 
 - 一条可行的实现路径是：在服务端用 `happy-dom` 一类 DOM 仿真环境补齐 `document`、`customElements`、`HTMLElement` 等全局对象，然后先执行组件注册，再把 HTML 丢进去渲染并序列化输出。
 - 这说明 Web Components 的 SSR 并不是“不可能”，而是要先回答一个前提问题：你的组件实现是否足够依赖浏览器原生环境，还是能在受控的 DOM 仿真里运行。
-- 结合现有 `[[wiki/topics/frontend/lit|Lit]]` 和 `[[wiki/topics/frontend/ssr|SSR]]` 页面，可以得到一个更稳定的理解：
+- 结合现有 [Lit](../../topics/frontend/lit.md) 和 [SSR](../../topics/frontend/ssr.md) 页面，可以得到一个更稳定的理解：
   - SSR 的目标仍然是首屏先给出可显示内容；
   - Web Components 的难点在于它们默认围绕浏览器运行时和 custom elements 生命周期组织；
   - 因此服务端渲染这类组件，往往要额外提供一个“像浏览器但不是真浏览器”的执行环境。
@@ -44,8 +44,3 @@ Web Components 能不能像普通 SSR 框架那样先在服务端产出 HTML？�
 
 - 这页还没有覆盖 hydration、事件恢复以及不同 Web Components 实现库的差异。
 - 如果后续仓库里积累了更多例子，可以继续拆成 topic，例如专门记录 Lit 的 SSR 路线。
-
-## 相关页面
-
-- [[wiki/topics/frontend/lit|Lit]]
-- [[wiki/topics/frontend/ssr|SSR]]

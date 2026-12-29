@@ -102,7 +102,3 @@ AI slop 不是“用了 AI 就一定很差”，而是生成式默认选择在�
 - 某个复杂路径是受过 benchmark 约束的热点，或是项目长期一致的实现方式。
 
 判断顺序应是：它服务什么具体对象？有没有更简单、仍保留该对象的做法？若不能明确证明，就把它记录为待讨论项，而不是删除。
-
-## 相关页面
-
-- [[wiki/topics/ai/awesome-agent-skills|Awesome Agent Skills]] 收录了 hallmark。

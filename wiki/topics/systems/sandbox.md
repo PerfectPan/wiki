@@ -35,9 +35,3 @@ source_refs:
 | 进程级 | 中 | fork + namespace | 独立进程地址空间，崩溃半径小，适合承载可崩溃任务 |
 | 容器级 | 较强 | Docker、containerd、cgroups + namespace | 共享内核，资源隔离好，启动快 |
 | 虚拟机级 | 强 | KVM、QEMU | 独立内核，隔离最彻底，但启动慢、开销大 |
-
-## 相关页面
-
-- [[wiki/comparisons/systems/thread-isolation-vs-process-isolation|线程级隔离 vs 进程级隔离]]
-- [[wiki/comparisons/ai/cloudflare-computer-vs-layerfs-vs-space|Agent 工作区方案对比：Cloudflare Computer vs LayerFS vs Perplexity SPACE]]
-- [[wiki/comparisons/frontend/javascript-sandbox-approaches|JavaScript 沙箱方案对比]]

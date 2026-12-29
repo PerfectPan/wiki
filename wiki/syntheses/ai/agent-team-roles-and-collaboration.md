@@ -23,7 +23,7 @@ source_refs:
 
 ## 问题
 
-当项目规模大到单个 agent 的上下文窗口装不下、且需要不同层次的决策（架构、排期、实现、验证）时，多智能体团队应该怎么分工？角色之间靠什么同步状态，才能避免决策循环和理解偏差？
+当项目规模大到单个 [agent](../../topics/ai/agent.md) 的上下文窗口装不下、且需要不同层次的决策（架构、排期、实现、验证）时，多智能体团队应该怎么分工？角色之间靠什么同步状态，才能避免决策循环和理解偏差？
 
 ## 简答
 
@@ -160,11 +160,3 @@ Cursor 实验中，agent swarm 的输入是 835 页 SQLite 手册（即规格）
 - **规划者用强模型，执行者用便宜模型**：架构决策、需求分析用强模型；按 spec 实现、格式调整用便宜快的模型；校验用脚本。不是所有任务都要上最强模型。
 - **写好规格比写好代码更重要**：把需求说清楚（输入是什么、输出是什么、约束是什么），agent 产出质量更高。规格模糊时，agent 会反复试错，产生大量无效改动。
 - **警惕无效忙碌**：看 agent 的产出要看最终结果（测试通过、规范校验），不看中间改了多少次。如果 agent 在反复修改同一个文件，说明规格不清楚，应该回去补规格。
-
-## 相关页面
-
-- [[wiki/topics/ai/agent|Agent]]
-- [[wiki/topics/ai/code-agent|Code Agent]]
-- [[wiki/syntheses/ai/agent-harness-evolution-paradigm|Agent Harness 演进范式]]
-- [[wiki/syntheses/ai/agent-loop-control-boundaries|Agent 循环工作流的控制边界]]
-- [[wiki/syntheses/ai/agent-driven-wiki-maintenance|Agent 驱动 Wiki 的维护流程]]

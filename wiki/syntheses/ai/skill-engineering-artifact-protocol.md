@@ -98,7 +98,7 @@ Perplexity 这篇文章补上了另一层：不是只看一个高级 Skill 的�
 
 ## bento-slides 案例：强产物协议、无完整流水线仍值得学
 
-`nyblnet/bento` 的 `bento-slides` 落在 hatch-pet 与 ai-cli 之间，偏 **文档/产物协议型 Skill**：
+`nyblnet/bento` 的 `bento-slides` 落在 hatch-pet 与 [ai-cli](../../topics/tooling/ai-cli.md) 之间，偏 **文档/产物协议型 Skill**：
 
 - **产物协议硬。** 只编辑 `.bento.html` 里 `#bento-doc` 的 JSON；runtime 壳不动；`<` 必须 `\u003c`；从零 curl 拉最新 shell，且下载块为空——这些都是模型不读 skill 就会搞砸的边界。
 - **description 是场景路由。** 用户要 slide / presentation / 从无做 deck 时加载，而不是介绍 Bento 有多酷。
@@ -106,7 +106,7 @@ Perplexity 这篇文章补上了另一层：不是只看一个高级 Skill 的�
 - **gotcha 密度高。** bar/line 必须 plain numbers、morph 靠稳定 id、大视频勿 embed、勿改 `docId` 等，属于领域 know-how 而非 README 复述。
 - **未到 hatch-pet 流水线。** 无 job manifest、无确定性编译脚本、无 provenance/repair；验收依赖「打开看每一页」和 runtime `validate()`，skill 未强制脚本化。负例与 evals 仍弱。
 
-它说明：即使没有完整 control plane，**先把产物该长什么样、模型容易犯的默认错误写死**，Skill 已经从 prompt 包装升到可收录的工程组件。收录索引见 [[awesome-agent-skills]]；产品与 `window.bento` / 风格模型见 [[bento]]；评审事实见 `raw/sources/2026-08-06-bento-slides-skill-review.md`。
+它说明：即使没有完整 control plane，**先把产物该长什么样、模型容易犯的默认错误写死**，Skill 已经从 prompt 包装升到可收录的工程组件。收录索引见 [awesome-agent-skills](../../topics/ai/awesome-agent-skills.md)；产品与 `window.bento` / 风格模型见 [bento](../../topics/product/bento.md)；评审事实见 `raw/sources/2026-08-06-bento-slides-skill-review.md`。
 
 ## mono-color 案例：把审美判断变成可检查的规则
 
@@ -120,7 +120,7 @@ Perplexity 这篇文章补上了另一层：不是只看一个高级 Skill 的�
 - **evals 进 CI**：16 条 eval 带机器可查的断言（`ratio`、`mode`、`ink_hexes`、`plate_roles` 等），和设计系统目录的一致性校验一起跑 CI——取值范围本身有回归保护，是现有案例里评测最完整的。
 - **还没有完整流水线**：没有 job manifest、没有运行时确定性编译、没有局部 repair；毕竟是单次生成任务，降级路径存在但还没到 hatch-pet 那套流水线的程度。
 
-它说明：当 Skill 的难点是品味而非协议时，工程化的思路还是一样——把主观判断翻译成取值范围、变量规则和逐条验收清单。审美领域同样适用"模型出候选，规则说了算"。色板 hex、布局族这些是 skill 自己的内容，不镜像进 wiki。收录索引见 [[awesome-agent-skills]]；评审事实见 `raw/sources/2026-09-01-mono-color-skill-review.md`。
+它说明：当 Skill 的难点是品味而非协议时，工程化的思路还是一样——把主观判断翻译成取值范围、变量规则和逐条验收清单。审美领域同样适用"模型出候选，规则说了算"。色板 hex、布局族这些是 skill 自己的内容，不镜像进 wiki。收录索引见 [awesome-agent-skills](../../topics/ai/awesome-agent-skills.md)；评审事实见 `raw/sources/2026-09-01-mono-color-skill-review.md`。
 
 ## 手绘类案例：风格编号库与逐笔讲解视频
 
@@ -143,7 +143,7 @@ Perplexity 这篇文章补上了另一层：不是只看一个高级 Skill 的�
 - **失败恢复的类型分流**：预检失败只阻止依赖该能力的阶段，已通过的音频、插画、字幕不重做；上游快照固定 commit 且故意不含上游 SKILL.md，避免包内出现第二个可触发 Skill；
 - **分层验收与边界声明**：13 条含反例的 evals、四层验收、逐笔 10 条检查与「必须看边界帧」的规定；媒体检查工具同时声明自己不做语音识别、不判语义同步、不评美感，退出码 0 只代表本次自动检查无错误。
 
-两个案例合起来补上了判据里之前较弱的两块：**「审美判断 → 取值目录 + 隔离声明 + 兜底策略」的可执行链路**，以及**「自动检查证明结构、人看真实帧证明语义」的分工声明**。完整分析见 [[hand-drawn-style-explainer-video-constraints]]，事实与风险见两份 raw 评审。
+两个案例合起来补上了判据里之前较弱的两块：**「审美判断 → 取值目录 + 隔离声明 + 兜底策略」的可执行链路**，以及**「自动检查证明结构、人看真实帧证明语义」的分工声明**。完整分析见 [hand-drawn-style-explainer-video-constraints](hand-drawn-style-explainer-video-constraints.md)，事实与风险见两份 raw 评审。
 
 ## 和 workflow 的关系
 
@@ -180,12 +180,3 @@ intent
 - Skill description 的路由质量需要持续 eval；一旦 Skill 库变大，新增或修改 description 可能通过隐式匹配影响其他 Skill。
 - 自生成 Skill 不可靠。LLM 可以辅助整理材料，但真正的 Skill 需要人注入领域判断、gotchas、负例和维护经验。
 - 编号风格库把真实作者的名字写进提示词，署名与许可边界（软件 MIT、图像版权、像不像某人）没有统一答案；模型能力清单需要持续实测维护，但没有机制规定谁来重测、多久测一次。
-
-## 相关页面
-
-- [[awesome-agent-skills]] — 过线条目的薄索引（Awesome）
-- [[wiki/topics/ai/skills-over-mcp|Skills over MCP]] — 通过 MCP 扩展分发 Skill、清单摘要校验与宿主安全边界
-- [[hand-drawn-style-explainer-video-constraints]] — 手绘类两个案例的域内综合
-- [[bento]]
-- [[ai-cli]]
-- [[code-agent]]

@@ -21,7 +21,7 @@ source_refs:
 
 ## 摘要
 
-MCP 文件传输扩展（扩展标识符 `io.modelcontextprotocol/files`，仓库 `experimental-ext-file-uploads`）是 MCP File Uploads Working Group 维护的**实验性草案扩展**，尚未提交为 SEP，协议字段和流程仍可能发生破坏性变更。它建立在 MCP `2026-07-28` 协议之上，用来在客户端和工具之间收发 PDF、电子表格、图片等二进制文件，同时让文件内容和传输地址不进入模型上下文、也不占用 JSON-RPC 消息体。
+[MCP](mcp.md) 文件传输扩展（扩展标识符 `io.modelcontextprotocol/files`，仓库 `experimental-ext-file-uploads`）是 MCP File Uploads Working Group 维护的**实验性草案扩展**，尚未提交为 SEP，协议字段和流程仍可能发生破坏性变更。它建立在 [MCP 2026-07-28](mcp-2026-07-28.md) 协议之上，用来在客户端和工具之间收发 PDF、电子表格、图片等二进制文件，同时让文件内容和传输地址不进入模型上下文、也不占用 JSON-RPC 消息体。
 
 其核心机制是：上传支持小文件内联和大文件两步带外直传（复用 MRTR 重试模式，通过 `resultType: "upload_required"` 和 `requestState` 让客户端直接把字节 `PUT`/`POST` 到对象存储，再携带原参数重试工具调用）；下载由工具在结果的 `_meta` 中列出下载目标，客户端直接 HTTP `GET` 拉取。2026-11-24 Anthropic 宣布该能力正在 Claude 与 Claude Code 中逐步向符合条件的计划推出（连接器开发者文档将其标注为 Beta）。
 
@@ -89,7 +89,7 @@ sequenceDiagram
   3. 向存储端独立确认每个目标文件已到达（如 `HEAD`），重检字节数、内容类型与 SHA-256 摘要（若目标仍可被覆写，须先复制到目标不可写的暂存路径再验摘要，防止校验后被替换）。
   4. 若工具不可安全重复执行，须在所有实例共享存储中原子的标记该 `requestState` 为已消费（避免并发重放导致重复执行）。
   5. 将确认后的文件从暂存区提交到最终位置，执行工具（或创建 MCP Task）并返回结果。若某一步失败或上传未到达，返回 `isError: true` 且不得运行工具。
-- **与 Tasks 组合的顺序**：若工具耗时较长需返回 [[wiki/topics/ai/mcp-tasks|MCP Tasks]]，服务端必须在创建 Task 之前先完成 `upload_required` 上传流程。
+- **与 Tasks 组合的顺序**：若工具耗时较长需返回 [MCP Tasks](mcp-tasks.md)，服务端必须在创建 Task 之前先完成 `upload_required` 上传流程。
 - **失败与「结果未知」边界**：第 1 步传输中若有任一目标未返回 `2xx`，客户端不得发起第 2 次调用，并告知用户工具未执行（但不能断言远端没有残留字节，暂存区清理依赖服务端在 `requestState` 过期后回收）。第 2 次调用发出后若超时未获响应或收到 `-32602`，工具可能已经执行，客户端与网关**不得**自动重发或重启调用，必须向用户/模型明确报告结果未知；不可重复执行的工具应通过业务参数支持幂等键。
 
 ### 下载关键规则
@@ -132,11 +132,3 @@ sequenceDiagram
 3. **传输失败主动通知**：当前客户端传输失败后只通过「不发第 2 次调用」体现，服务端要等到 `requestState` 过期才清理暂存区，尚无主动释放配额信号。
 4. **下载格式与长耗时文件生成**：下载目前挂在 `_meta`，后续是否改用 `resource_link`，以及长时间导出文件如何与 Tasks 衔接尚未定论。
 5. **摘要是否强制**：强校验 `digest` 能防同大小字节替换，但会迫使客户端两遍读文件（浏览器难以原生对大文件做流式哈希），目前仍为工具按需在 schema 中声明。
-
-## 相关页面
-
-- [[wiki/topics/ai/mcp|MCP]]
-- [[wiki/topics/ai/mcp-2026-07-28|MCP 2026-07-28 规范变更]]
-- [[wiki/topics/ai/mcp-tasks|MCP Tasks]]
-- [[wiki/topics/ai/skills-over-mcp|Skills over MCP]]
-- [[wiki/topics/ai/mcp-authorization|MCP 授权流程]]

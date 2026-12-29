@@ -21,7 +21,7 @@ source_refs:
 
 ## 问题
 
-`moonbitlang/openseek` 到底是一个单点 CLI、一个 DeepSeek wrapper，还是一套 coding agent 基础设施？如果把它作为长期工程样本保存，应该保存什么层面的理解？
+`moonbitlang/openseek` 到底是一个单点 CLI、一个 DeepSeek wrapper，还是一套 [coding agent](../../topics/ai/code-agent.md) 基础设施？如果把它作为长期工程样本保存，应该保存什么层面的理解？
 
 ## 简答
 
@@ -122,11 +122,3 @@ OpenSeek 的关键是每个阶段都落入 session event，而不是只在内存
 - **runtime event 是有损队列**：这对 watcher 进度合理，但如果未来工具把关键事实误放进 runtime event，就可能丢信号。
 - **工具协议清楚，但行为可靠性仍要靠 eval 推进**：roadmap 已经指出 CLI contract、stdout/stderr、native binary 行为是主要短板。
 - **产品层仍在成形**：TUI、serve、review、best-of-N、eval 都在，但它们更像实验性控制面集合，还不是一个统一产品体验。
-
-## 相关页面
-
-- [[openseek-session-runtime-model]]
-- [[openseek-tool-protocol-and-evals]]
-- [[coding-agent-shell-git-permissions]]
-- [[code-agent]]
-- [[agent-native-generative-cli-artifact-protocol]]

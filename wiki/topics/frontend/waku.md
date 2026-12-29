@@ -12,7 +12,7 @@ source_refs:
 ---
 # Waku
 
-- [[rsc]] 框架
+- [rsc](rsc.md) 框架
 - Build 概览：
 	- analyzeEntries: 分析客户端组件 / 服务端组件 / server action
 		- 打包的时候会自动 inline client.js 文件，相当于是运行时的一段代码
@@ -47,7 +47,7 @@ source_refs:
 	- SSR 的时候 server 端会根据不同的路由，直接在 context 上注入路由信息，然后 client 端还是走 window.location 那一套，这样就能防止 server 端访问 window.location 失败的问题，同时只给用户暴露一个 useRouter，屏蔽两端的差异
 	- TODO 有一些 skip 的逻辑还没看懂
 - 然后生成 HTML 文件的时候都会直接把生成好的 RSC payload 放到文件中，这样就不用在客户端加载的时候重复去请求服务器获取服务器组件的 RSC payload（其实就是 RSC 场景 SSG 怎么做的问题）
-- [[ssr]] 降级 CSR
+- [ssr](ssr.md) 降级 CSR
 	- ```js
 	  if (document.body.dataset.hydrate) {
 	    hydrateRoot(document.body, rootElement);

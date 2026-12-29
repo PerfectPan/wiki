@@ -16,7 +16,7 @@ source_refs: []
 
 ## 摘要
 
-Chrome DevTools 里看到 `Provisional headers are shown` 时，不要只盯 headers 本身，更应该回到“请求到底有没有真正发出去、底层连接发生了什么”去排查。
+[Chrome DevTools](../tooling/chrome-devtools.md) 里看到 `Provisional headers are shown` 时，不要只盯 headers 本身，更应该回到“请求到底有没有真正发出去、底层连接发生了什么”去排查。
 
 ## 关键点
 
@@ -28,8 +28,3 @@ Chrome DevTools 里看到 `Provisional headers are shown` 时，不要只盯 hea
   - 请求在哪一层被拦住；
   - 底层连接是否已经建立。
 - 更稳的工程心智是：当 DevTools 给出的只是 provisional 信息时，单看请求面板可能不够，需要切到浏览器网络日志和操作系统层面的连接视角一起看。
-
-## 相关页面
-
-- [[chrome-devtools]]
-- [[computer-network]]

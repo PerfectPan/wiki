@@ -23,15 +23,15 @@ source_refs:
 
 Botmux 运行在开发机或服务器上，把飞书消息接入已有的 AI 编程命令行工具（Coding CLI），负责管理会话生命周期、输入调度和消息投递，并提供浏览器终端访问。以本地 Claude Code 与 Codex 为例，模型调用、工具循环和上下文维护完全由原生 CLI 处理，Botmux 在外侧提供飞书长连接路由、多会话隔离与外部编排，复用本地已有的 CLI 环境与配置。[项目定位][position]
 
-本文内容基于 **2026-10-08 源码快照 `a5bff44`**（比正式版本 `v3.36.0` 增加持久主入口协调器与优先私聊等提交）。完整证据与核查记录见 [[raw/sources/botmux|Botmux 证据底稿]]。
+本文内容基于 **2026-10-08 源码快照 `a5bff44`**（比正式版本 `v3.36.0` 增加持久主入口协调器与优先私聊等提交）。完整证据与核查记录见 [Botmux 证据底稿](../../../raw/sources/botmux.md)。
 
 ## 阅读路径
 
 | 想解决的问题 | 页面 |
 | --- | --- |
 | 值不值得装、怎么接入、相比直接开 CLI 方便在哪里 | 本页 |
-| 为什么有 worker，为什么用 tmux，session 怎样恢复，adapter 与 harness 做了什么 | [[wiki/topics/ai/botmux-session-runtime\|Botmux 会话运行时]] |
-| 两台电脑怎样组队，谁提供 HTTP 服务，邀请码与 token 谁签发，Platform 怎样解耦 | [[wiki/topics/ai/botmux-team-federation\|Botmux 团队联邦与身份鉴权]] |
+| 为什么有 worker，为什么用 tmux，session 怎样恢复，adapter 与 [harness](agent-harness.md) 做了什么 | [Botmux 会话运行时](botmux-session-runtime.md) |
+| 两台电脑怎样组队，谁提供 HTTP 服务，邀请码与 token 谁签发，Platform 怎样解耦 | [Botmux 团队联邦与身份鉴权](botmux-team-federation.md) |
 
 ## 产品边界与一次使用过程
 
@@ -45,9 +45,9 @@ Botmux 运行在开发机或服务器上，把飞书消息接入已有的 AI 编
 2. 新会话确定工作目录和 CLI；已有会话继续使用自己的运行身份。
 3. 会话 worker 准备输入，通过适配器与执行后端操作 CLI。
 4. 进度卡、终端画面和最终回答分别通过对应通道呈现。
-5. 用户在同一话题追问，必要时进入 Web Terminal 操作 CLI 的原生界面。
+5. 用户在同一话题追问，必要时进入 Web [Terminal](../systems/terminal.md) 操作 CLI 的原生界面。
 
-在第 4 步中，Botmux 支持两种独立的回复路径：一是 CLI 中的 agent 主动调用辅助命令 `botmux send` 发出消息；二是 Worker 从受支持 CLI 的原生会话记录（transcript）中提取最终回答统一发卡。这让终端画面的流式更新与最终结论的消息投递保持解耦。具体触发条件与去重机制见 [[wiki/topics/ai/botmux-session-runtime|输入、输出与最终回复链路]]。
+在第 4 步中，Botmux 支持两种独立的回复路径：一是 CLI 中的 agent 主动调用辅助命令 `botmux send` 发出消息；二是 Worker 从受支持 CLI 的原生会话记录（transcript）中提取最终回答统一发卡。这让终端画面的流式更新与最终结论的消息投递保持解耦。具体触发条件与去重机制见 [输入、输出与最终回复链路](botmux-session-runtime.md)。
 
 ## 为什么它可能比直接开 CLI 方便
 
@@ -61,7 +61,7 @@ Botmux 运行在开发机或服务器上，把飞书消息接入已有的 AI 编
 | 聊天不能处理原生交互 | 进入 Web Terminal 查看菜单、确认状态或接管输入 | 可写链接和接管权限相当于终端控制能力，不能随意分享 |
 | 多 bot / 多机协作 | 在共享群中发现机器人、分派任务和回复结果 | 不会自动共享模型上下文、同步文件或合并代码 |
 
-这些判断对应官方列出的流式卡片、多人话题、Web Terminal、adopt 与团队功能。[能力入口][scenarios] 历史调研还找到过手机使用和私有化部署的正面反馈，但样本有限，不能用来推断普遍稳定性或相对其他产品的胜率；反馈来源保留在 [[raw/sources/botmux#历史反馈来源|证据底稿]]。
+这些判断对应官方列出的流式卡片、多人话题、Web Terminal、adopt 与团队功能。[能力入口][scenarios] 历史调研还找到过手机使用和私有化部署的正面反馈，但样本有限，不能用来推断普遍稳定性或相对其他产品的胜率；反馈来源保留在 [证据底稿](../../../raw/sources/botmux.md#历史反馈来源)。
 
 如果主要在桌面独立工作，也不需要飞书中的协作与通知，直接使用 CLI 已经覆盖大部分核心能力。Botmux 增加的是入口、会话管理和消息投递，同时也增加了一套需要维护和授权的运行服务。
 
@@ -122,7 +122,7 @@ Dashboard 是 Botmux 的图形化管理界面，内置的 Agent Workbench 提供
 | Remote Runner | 可以把执行交给实现了规定协议的 provider，不表示传统团队联邦已变成共享执行集群 |
 | 持久协调基础设施 | 有接口与 shadow 实现，不代表可直接运行多副本主入口；此快照明确拒绝 `BOTMUX_COORDINATION_MODE=primary` |
 
-依据：[安装迁移][install]、[零注入说明][zero-injection]、[lane 语义][lanes]、[Remote Runner][remote]、[持久协调启动检查][coordination]。Codex adopt 的详细限制随具体接入方式而异，见 [[wiki/topics/ai/botmux-session-runtime|会话运行时]]。
+依据：[安装迁移][install]、[零注入说明][zero-injection]、[lane 语义][lanes]、[Remote Runner][remote]、[持久协调启动检查][coordination]。Codex adopt 的详细限制随具体接入方式而异，见 [会话运行时](botmux-session-runtime.md)。
 
 `v3.36.0` 之后该快照还包含“优先私聊回复提问人”和持久 Lark 主入口协调器两个提交，不能列为 `v3.36.0` 已发布能力。优先私聊失败会回到原群话题，因此即便启用，也不能当作保密模式。[快照比较][snapshot-diff]、[私聊回退行为][private-replies]
 
@@ -130,15 +130,7 @@ Dashboard 是 Botmux 的图形化管理界面，内置的 Agent Workbench 提供
 
 Botmux 让聊天消息获得了操作执行机的入口。部署时应把飞书身份、Botmux 授权、模型 / CLI 凭据和本机文件权限分别审查；加入团队、选择某个后端或开启 tmux，都不会自动形成安全沙盒。
 
-团队目录、平台登录和远端执行是三个独立问题：目录回答“有哪些机器人”，登录回答“谁能访问入口”，执行后端回答“任务在哪里运行”。具体部署与 token 校验见 [[wiki/topics/ai/botmux-team-federation|团队联邦与身份鉴权]]，本地恢复和进程所有权见 [[wiki/topics/ai/botmux-session-runtime|会话运行时]]。
-
-## 相关页面
-
-- [[wiki/topics/ai/botmux-session-runtime|Botmux 会话运行时]]
-- [[wiki/topics/ai/botmux-team-federation|Botmux 团队联邦与身份鉴权]]
-- [[wiki/topics/ai/agent-harness|Agent Harness]]
-- [[wiki/topics/systems/terminal|Terminal：终端、TTY 与 Shell]]
-- [[wiki/topics/tooling/cmux|cmux]]
+团队目录、平台登录和远端执行是三个独立问题：目录回答“有哪些机器人”，登录回答“谁能访问入口”，执行后端回答“任务在哪里运行”。具体部署与 token 校验见 [团队联邦与身份鉴权](botmux-team-federation.md)，本地恢复和进程所有权见 [会话运行时](botmux-session-runtime.md)。
 
 [position]: https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/README.md#L29-L35
 [scenarios]: https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/README.md#L70-L81

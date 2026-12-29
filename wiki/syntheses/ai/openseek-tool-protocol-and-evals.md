@@ -108,7 +108,7 @@ sequenceDiagram
 - OpenSeek 的工具层不是薄 wrapper，而是 agent loop 的安全和恢复边界。
 - `ToolOutput(is_error=true)` 仍然发送给模型，是正确方向。很多 agent 系统把工具错误当 host exception，反而丢失了模型自我修复机会。
 - `Control(Finish|Abort)` 和普通 tool response 分离，避免模型把“结束任务”混在普通文本里。
-- `moon_check` / `moon_cmd` 说明项目正在把 shell 中高频、可治理的命令抽成专用工具。这个方向和 [[coding-agent-shell-git-permissions]] 一致。
+- `moon_check` / `moon_cmd` 说明项目正在把 shell 中高频、可治理的命令抽成专用工具。这个方向和 [coding-agent-shell-git-permissions](coding-agent-shell-git-permissions.md) 一致。
 - eval 设计比项目产品化更成熟：它已经在度量 tool errors、shell uses、MoonBit command usage、edit/write successes、validation pass、finish marker 等行为指标。
 - 下一步最有价值的方向不是继续堆 prompt，而是 `agent-improvement-guide.md` 说的 semantic CLI validation：让 agent 证明外部命令行为，而不是只证明代码能编译。
 
@@ -132,11 +132,3 @@ sequenceDiagram
 - **工具错误可恢复，但也会污染上下文**：错误文本要足够短、足够结构化，否则会变成另一种上下文噪音。
 - **CLI contract 验证还在 roadmap**：当前 eval 已经记录很多指标，但 semantic validator 还不是完整工具闭环。
 - **Review mode 是强边界样本，但不是硬沙箱**：没有 edit/write 工具，shell read-only，但 build hook 仍可能产生副作用。
-
-## 相关页面
-
-- [[openseek-architecture-overview]]
-- [[openseek-session-runtime-model]]
-- [[coding-agent-shell-git-permissions]]
-- [[agent-native-generative-cli-artifact-protocol]]
-- [[skill-engineering-artifact-protocol]]

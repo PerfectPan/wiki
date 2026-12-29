@@ -20,7 +20,7 @@ source_refs:
 
 ## 问题
 
-Electron App 如何让第三方扩展同时拥有 Node、本地 CLI 和定制 UI，又不把主进程凭据、宿主 DOM 与全部系统权限直接交给扩展？
+[Electron](../../topics/systems/electron.md) App 如何让第三方扩展同时拥有 Node、本地 CLI 和定制 UI，又不把主进程凭据、宿主 DOM 与全部系统权限直接交给扩展？
 
 ## 简答
 
@@ -142,10 +142,3 @@ flowchart TB
 | 来源 port 适合作为扩展身份 capability | 主文实现与安全模型综合 | 文章“安全边界”“Wire Protocol” | 中高；仍依赖宿主正确保管 port |
 | 同源 shell 可能产生双向 DOM 访问 | Web 同源模型推断 | 主文“宿主样式注入” | 高；具体风险取决于 sandbox flags |
 | moveBefore 可保留 iframe 状态 | MDN | `Element.moveBefore()` | 高；旧 Electron 需降级 |
-
-## 相关页面
-
-- [[electron]]
-- [[same-origin-iframe-sandbox-design]]
-- [[thread-isolation-vs-process-isolation]]
-- [[secure-ecmascript]]

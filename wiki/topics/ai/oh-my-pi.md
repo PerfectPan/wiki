@@ -20,7 +20,7 @@ source_refs:
 
 ## 摘要
 
-omp 是一个终端 coding agent。本页主要记录它的 TTSR（Time-Traveling Stream Rule）：生成内容匹配预设条件后，停止当前生成，将规则中的修改建议提供给模型，再重新生成。
+omp 是一个终端 [coding agent](code-agent.md)。本页主要记录它的 TTSR（Time-Traveling Stream Rule）：生成内容匹配预设条件后，停止当前生成，将规则中的修改建议提供给模型，再重新生成。
 
 ## TTSR 如何工作
 
@@ -37,9 +37,3 @@ omp 是一个终端 coding agent。本页主要记录它的 TTSR（Time-Travelin
 窄而少见的条件适合按需提供指导；每个任务都需要遵守的约定，仍适合放在常驻上下文中。规则正文会发送给模型，因此不应包含 secrets。
 
 使用 `omp ttsr test` 验证正反例，`omp ttsr list` 检查实际生效规则，`omp ttsr scan` 检查现有代码可能命中的位置。性能与误报需要按自己的规则测试。
-
-## 相关页面
-
-- [[wiki/comparisons/ai/agent-output-checks|Agent 输出检查：TTSR、权限规则与 PreToolUse hooks]]
-- [[agent-harness]]
-- [[code-agent]]

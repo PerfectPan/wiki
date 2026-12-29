@@ -31,7 +31,7 @@ resource:
 
 ## 摘要
 
-DPoP（Demonstrating Proof of Possession，演示拥有证明，RFC 9449）是 [[wiki/topics/architecture/oauth|OAuth 2.0]] 的应用层**发送方绑定（Sender-Constrained）**机制。它把颁发的 `access_token`（以及公开客户端的 `refresh_token`）和客户端本地持有的一对非对称密钥绑定：每次请求接口时，客户端必须用本地私钥对本次请求现签一个 `DPoP` 请求头，服务端核对后才放行。即使攻击者偷走了 `access_token`，没有客户端本地私钥也无法在别的设备上使用（RFC 9449 §1）。
+DPoP（Demonstrating Proof of Possession，演示拥有证明，RFC 9449）是 [OAuth 2.0](oauth.md) 的应用层**发送方绑定（Sender-Constrained）**机制。它把颁发的 `access_token`（以及公开客户端的 `refresh_token`）和客户端本地持有的一对非对称密钥绑定：每次请求接口时，客户端必须用本地私钥对本次请求现签一个 `DPoP` 请求头，服务端核对后才放行。即使攻击者偷走了 `access_token`，没有客户端本地私钥也无法在别的设备上使用（RFC 9449 §1）。
 
 DPoP 解决的是「**凭证原样被复制后异地盗用**」的问题，而不替代用户登录或客户端身份认证（RFC 9449 §1）。
 
@@ -50,7 +50,7 @@ DPoP 的思路是把「只认凭证本身」改成「**凭证 + 每次请求现�
 
 ### 1. 签名/验签 vs 加密/解密
 
-普通 JWS 形式的 [[wiki/topics/architecture/jwt|JWT]] 和 DPoP 做的都是**签名 / 验签（私钥签名 → 公钥验签）**，而不是加密（公钥加密 → 私钥解密）：前两段只是 Base64URL 编码，谁都能解码看到原文，靠第三段签名保证原文未被改动且确实出自对应私钥。关于两种方向为何相反及常见工程实例，见 [[wiki/topics/systems/asymmetric-cryptography|非对称加密与数字签名]]。
+普通 JWS 形式的 [JWT](jwt.md) 和 DPoP 做的都是**签名 / 验签（私钥签名 → 公钥验签）**，而不是加密（公钥加密 → 私钥解密）：前两段只是 Base64URL 编码，谁都能解码看到原文，靠第三段签名保证原文未被改动且确实出自对应私钥。关于两种方向为何相反及常见工程实例，见 [非对称加密与数字签名](../systems/asymmetric-cryptography.md)。
 
 ### 2. JWT、JWK 与 jkt 的关系
 
@@ -83,7 +83,7 @@ sequenceDiagram
 
 **第一次交公钥为什么不怕黑客冒充？**
 
-- 首次领 `access_token` 时，请求必须同时携带有效的登录凭证或一次性授权码（外加 PKCE），并通过 HTTPS 传输。攻击者没有用户的登录态或授权码，无法通过第一步身份校验；传输层的 TLS 加密也防止中间人中途替换公钥。
+- 首次领 `access_token` 时，请求必须同时携带有效的登录凭证或一次性授权码（外加 PKCE），并通过 [HTTPS](../systems/https-and-tls.md) 传输。攻击者没有用户的登录态或授权码，无法通过第一步身份校验；传输层的 TLS 加密也防止中间人中途替换公钥。
 - 首次请求也必须带完整的、用私钥签过名的 `DPoP` Proof（只是此时还没有 `access_token`，不带 `ath` 字段），用来当场证明客户端确实持有该公钥对应的私钥（RFC 9449 §5）。
 
 ## DPoP Proof JWT 的格式与字段
@@ -245,11 +245,3 @@ const accessToken = await new SignJWT({ sub: userId, cnf: { jkt } })
 4. **网关性能与 Header 体积开销**：每次 API 请求都会增加一次非对称验签 CPU 开销与数百字节的 `DPoP` 请求头；`jti` 防重放需要短期共享缓存，或者依赖 `DPoP-Nonce` 带来额外的一次 401/400 协商往返（RFC 9449 §8、§9）。
 5. **反向代理下的 `htu` 对齐问题**：经过多层负载均衡、CDN 或反代后，后端收到的协议（`http`/`https`）、Host 或路径前缀可能与客户端看到的原始 URL 不一致，需要统一规范化 `htu` 比对规则。
 6. **原生 DOM 资源加载无法自定义 Header**：`<video src>`、`<img src>`、直接文件下载等浏览器原生请求无法附带 `Authorization` 和 `DPoP` 头，需要通过 `fetch` + Blob、短时签名 URL 或其他机制单独处理。
-
-## 相关页面
-
-- [[wiki/topics/architecture/oauth|OAuth]]
-- [[wiki/topics/architecture/jwt|JWT]]
-- [[wiki/topics/systems/asymmetric-cryptography|非对称加密与数字签名]]
-- [[wiki/topics/systems/https-and-tls|HTTPS、TLS 1.3 与 SSL 证书]]
-- [[wiki/comparisons/architecture/session-vs-jwt-vs-dual-token|Session vs JWT vs 双 Token]]

@@ -21,7 +21,7 @@ source_refs:
 
 ## 摘要
 
-Framer Harness 2 是 Framer 设计文档 Agent 的第二代运行环境，作者 Adam Seckel，2026-11-02 发布。Framer 的设计文档本身是一棵树，等价于一份 AST，代码和 CMS 内容都从这棵树确定性生成。第一代 harness 让模型用 DSL 命令描述对树的写入；Harness 2 改为让模型直接编写 JavaScript 程序，并且边写边跑：模型还在生成后续代码时，写完整的语句就被解析器切成可执行 cell，送入专用 Web Worker 按序运行，画布在模型写完剩余代码之前就能看到首批修改。
+Framer Harness 2 是 Framer 设计文档 Agent 的第二代运行环境，作者 Adam Seckel，2026-11-02 发布。Framer 的设计文档本身是一棵树，等价于一份 AST，代码和 CMS 内容都从这棵树确定性生成。第一代 [harness](agent-harness.md) 让模型用 DSL 命令描述对树的写入；Harness 2 改为让模型直接编写 JavaScript 程序，并且边写边跑：模型还在生成后续代码时，写完整的语句就被解析器切成可执行 cell，送入专用 Web Worker 按序运行，画布在模型写完剩余代码之前就能看到首批修改。
 
 ## 背景：第一代 DSL harness 的三个限制
 
@@ -146,7 +146,7 @@ tree.patch(node, { "boxShadow": [,, "0px 0px 10px #000",, "0px 0px 20px #000"] }
 
 2026 年 6 月首发的 Framer for Agents 中，站内 agent 与 ChatGPT Desktop、Claude Code、Cursor 等外部 agent 的接入方式不同：外部 agent 用自己的执行系统，通过 Framer 服务器发多次请求。
 
-Harness 2 把同一套工具开放给外部 agent：外部 agent 通过 MCP 提交一个程序，程序直接在 Framer 内运行，同步访问本地文档，单次读写不再需要绕 MCP 服务器往返。新特性也因此可以同时交付给站内和外部 agent。
+Harness 2 把同一套工具开放给外部 agent：外部 agent 通过 [MCP](mcp.md) 提交一个程序，程序直接在 Framer 内运行，同步访问本地文档，单次读写不再需要绕 MCP 服务器往返。新特性也因此可以同时交付给站内和外部 agent。
 
 ## 效果数据与证据边界
 
@@ -167,9 +167,3 @@ Framer 在文末说明，写作调研时发现新加坡管理大学和北航作�
 - 机制围绕 Framer 自有的文档树和 `tree.*` API 设计，cell 能调用的能力由这套 API 限定，不是通用 JavaScript 运行时。
 - 同步内存镜像意味着执行环境持有完整文档副本，文章没有讨论多用户并发编辑时副本如何与权威文档同步。
 - 外部 agent 统一走 MCP 单程序的能力依赖 Framer 服务端实现，文章未披露协议细节和权限模型。
-
-## 相关页面
-
-- [[wiki/topics/ai/agent-harness|Agent Harness]]
-- [[wiki/topics/ai/openai-programmatic-tool-calling|OpenAI Programmatic Tool Calling]]
-- [[wiki/topics/ai/mcp|MCP]]

@@ -36,7 +36,7 @@ source_refs:
 - Legacy BIOS 把第一个可引导设备（Boot Loader）的第一个扇区加载到物理内存的 7c00 位置
 	- 此时处理器仍处于 16-bit 的模式
 - 代码直接存在于硬件，CPU Reset 后 Firmware 执行，加载 512 字节到内存（Legacy Boot），然后功成身退，Boot Loader 再继续执行把操作系统加载到内存中
-- [[linux]]
+- [linux](linux.md)
 - https://consen.github.io/2018/01/17/debug-linux-kernel-with-qemu-and-gdb/
 - https://mgalgs.io/2015/05/16/how-to-build-a-custom-linux-kernel-for-qemu-2015-edition.html
 - https://wiki.gentoo.org/wiki/Custom_Initramfs

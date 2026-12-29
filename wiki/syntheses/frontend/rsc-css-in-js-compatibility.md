@@ -26,7 +26,7 @@ source_refs:
 
 ## 综合结论
 
-- 现有 `[[wiki/topics/frontend/rsc|RSC]]` 页已经说明了 RSC 的核心边界：服务端组件并不是普通的客户端 React 组件，它们经过协议化传输，再由客户端恢复和拼装。
+- 现有 [RSC](../../topics/frontend/rsc.md) 页已经说明了 RSC 的核心边界：服务端组件并不是普通的客户端 React 组件，它们经过协议化传输，再由客户端恢复和拼装。
 - 进一步的高价值结论是：RSC 不能自由使用 `useContext` 这类客户端运行时特性，这会直接影响依赖运行时上下文和样式注入的 CSS-in-JS 方案。
 - 这意味着两类样式路线的兼容性会明显分化：
   - 运行时 CSS-in-JS：典型问题是依赖组件执行期、context 或浏览器端注入样式，和 RSC 的执行边界天然有摩擦；
@@ -40,8 +40,3 @@ source_refs:
 
 - 这页目前总结的是方向性约束，还没有逐个梳理具体库在 RSC 下的支持差异。
 - 如果后续仓库里积累了更多案例，可以继续补成一页 comparison，例如“运行时 CSS-in-JS vs 编译时样式方案”。
-
-## 相关页面
-
-- [[wiki/topics/frontend/rsc|RSC]]
-- [[wiki/topics/frontend/css|CSS]]

@@ -22,13 +22,13 @@ source_refs:
 
 ## 摘要
 
-本页收录物理印刷与编辑设计（editorial print）的核心词汇，与已有的数字侧页面互补：[[color]]、[[color-and-perception]] 管 RGB/色彩空间，本页管**纸上印刷**的墨、版、网点与构图。词条主要从 `mono-color-skill` 对这套语言的系统化使用中整理（见 [[awesome-agent-skills]] 与 `raw/sources/2026-09-01-mono-color-skill-review.md`），但行业术语本身远早于该 skill。
+本页收录物理印刷与编辑设计（editorial print）的核心词汇，与已有的数字侧页面互补：[color](../frontend/color.md)、[color-and-perception](../frontend/color-and-perception.md) 管 RGB/色彩空间，本页管**纸上印刷**的墨、版、网点与构图。词条主要从 `mono-color-skill` 对这套语言的系统化使用中整理（见 [awesome-agent-skills](../ai/awesome-agent-skills.md) 与 `raw/sources/2026-09-01-mono-color-skill-review.md`），但行业术语本身远早于该 skill。
 
 **用途**：给图像模型下风格指令时的精确语言；与设计师协作的共同语言；评审 AI 生成图像时的验收词汇。
 
 ## 术语地位分层
 
-沿袭 [[ui-design-styles]] 的分层判断，写文档和 prompt 时越靠前越硬：
+沿袭 [ui-design-styles](../frontend/ui-design-styles.md) 的分层判断，写文档和 prompt 时越靠前越硬：
 
 1. **印刷工艺术语**——行业标准，语义最稳定：印版、叠印、套准、网点、专色
 2. **设计评论通用语**——设计写作常用，边界稍松：负空间、网格、双色调
@@ -89,12 +89,6 @@ source_refs:
 
 ## 怎么用
 
-- **给图像模型下指令时，写信号不写风格名**（同 [[ui-design-styles]] 的结论）：「两块专色版、副版只出现在日期与角标、高光处露出纸底」比「做成 riso 风」可执行、可验收
+- **给图像模型下指令时，写信号不写风格名**（同 [ui-design-styles](../frontend/ui-design-styles.md) 的结论）：「两块专色版、副版只出现在日期与角标、高光处露出纸底」比「做成 riso 风」可执行、可验收
 - **验收时用可判定术语**：墨数、留白占比、字号跳变倍数、缩略图可识别性——这套词表本身就是一份语义 QA 清单
 - 标 † 的自造术语在其他项目复用时先定义再使用；行业术语可直接使用
-
-## 相关页面
-
-- [[color]] / [[color-and-perception]] —— 数字侧的色彩：色彩空间、色域、感知均匀性
-- [[ui-design-styles]] —— 界面侧的风格模型与术语分层方法（本页分层法的出处）
-- [[awesome-agent-skills]] —— 术语来源 skill（mono-color）的收录条目

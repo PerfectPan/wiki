@@ -30,7 +30,7 @@ source_refs:
 
 ## 摘要
 
-`turn` 在 Agent 系统中有多种粒度：一方的发言阶段、用户的一轮完整交互，或循环里的一次模型响应及工具执行。讨论上下文保留、执行上限和生命周期事件时，应先说明边界，再使用术语。OpenAI 的会话记忆示例按用户消息划分 turn，而其 Runner 的 `max_turns` 按模型调用计数；同一生态内也不能直接互换。[会话记忆示例][openai-memory]、[Runner 接口][openai-runner]
+`turn` 在 [Agent](agent.md) 系统中有多种粒度：一方的发言阶段、用户的一轮完整交互，或循环里的一次模型响应及工具执行。讨论上下文保留、执行上限和生命周期事件时，应先说明边界，再使用术语。OpenAI 的[会话记忆](agent-memory.md)示例按用户消息划分 turn，而其 Runner 的 `max_turns` 按模型调用计数；同一生态内也不能直接互换。[会话记忆示例][openai-memory]、[Runner 接口][openai-runner]
 
 本页采用 **conversation turn（交互轮次）**、**run（一次运行）**、**step（执行步骤）** 区分这三层。这是本文的说明约定；描述具体框架时保留它自己的名称，并按下表解释。
 
@@ -75,7 +75,7 @@ Session：修改配置文件
 | **OpenAI 会话记忆示例** | turn 是一条用户消息及其后续内容，直到下一条用户消息之前；示例的 `max_turns` 用于保留历史。 | 按用户消息划分的交互轮次；不是 Runner 的执行次数上限。[会话记忆示例][openai-memory] |
 | **Claude Agent SDK** | turn 是循环的一次迭代，先生成输出，再执行其中的工具；最终无工具回答也计一个 turn。 | turn 接近 step。不要用输出的 AssistantMessage 对象数量代替 turn 数。[Turns and messages][claude-loop] |
 | **Vercel AI SDK** | step 收集本次生成的文本、工具调用和结果；拿结果发起下一次生成时进入下一步。 | step 与本文相同。[Tool Calling][ai-sdk] |
-| **ACP v1（Agent Client Protocol，agent 与客户端的交互协议）** | `session/prompt` 在整轮处理期间保持 pending，最终响应携带 `stopReason`。 | 协议层的完整 prompt 生命周期。[Prompt Turn][acp-turn] |
+| **ACP v1（[Agent Client Protocol](agent-client-protocol.md)，agent 与客户端的交互协议）** | `session/prompt` 在整轮处理期间保持 pending，最终响应携带 `stopReason`。 | 协议层的完整 prompt 生命周期。[Prompt Turn][acp-turn] |
 | **Weave Router** | round 包含用户和 agent 的交互；user turn / agent turn 区分双方，agent turn 内可有多个 step / action。 | 单方发言阶段也叫 turn，单次上游请求称 step / action。[术语与旧命名说明][weave] |
 
 这些关系只比较执行粒度，不表示不同框架的队列、取消、重试和恢复行为相同。
@@ -92,13 +92,6 @@ OpenTelemetry 的 [#332][otel-turn] 最初按完整用户交互描述 turn，作
 2. **区分运行结束和任务完成。** pi 的 `agent_end` 是最后一个循环事件，取消和错误也会结束运行；等待中的事件监听器处理完毕后才会空闲。业务成功仍需检查结果和验收条件。[pi 生命周期][pi-readme]
 3. **不强行把 run 和用户交互一一对应。** pi 的 steering 会在运行中注入输入，follow-up 可让同一次 run 继续处理下一项请求；DSH 的自动输入也可开启新的 turn。[pi 队列][pi-readme]、[DSH 交互段][dsh-glossary]
 4. **裁剪历史时说明分组方法。** “保留最近 N 个用户轮次”和“保留最近 N 个模型步骤”保留的内容不同；先确定分组，再遵守所用模型协议的消息与工具结果配对要求。[会话记忆示例][openai-memory]、[Claude 工具结果格式][claude-tool-results]
-
-## 相关页面
-
-- [[wiki/topics/ai/agent|Agent]]
-- [[wiki/topics/ai/agent-harness|Agent Harness]]
-- [[wiki/topics/ai/agent-client-protocol|Agent Client Protocol]]
-- [[wiki/topics/ai/agent-memory|Agent Memory]]
 
 [pi-readme]: https://github.com/earendil-works/pi/blob/e12dbfc9299049dc2e7a974612fec32001a7ba8a/packages/agent/README.md#event-flow
 [dsh-glossary]: https://github.com/deepseek-ai/deepseek-harness/blob/39163dd30f703a79079e2d2446545cff3c453738/docs/glossary.zh.md#循环层级

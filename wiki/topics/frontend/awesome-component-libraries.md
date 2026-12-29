@@ -50,26 +50,19 @@ source_refs:
 
 | 库 | 一句话 | 指针 |
 | --- | --- | --- |
-| **Anime.js** | 通用 JavaScript 动画编排，提供时间线、SVG 与布局动画，采用 MIT 许可；源码和 API 设计见主题页。 | [[wiki/topics/frontend/animejs\|topic]] · [官网](https://animejs.com/) |
-| **Transitions.dev** | product UI 微交互的 CSS 动效菜谱（modal / dropdown / badge / skeleton 等 20+）；`t-*` 命名 + `prefers-reduced-motion`，写微交互时的观感与 snippet 参考 | [[wiki/topics/frontend/transitions-dev|topic]] · `raw/sources/2026-07-26-transitions-dev.md` |
+| **Anime.js** | 通用 JavaScript 动画编排，提供时间线、SVG 与布局动画，采用 MIT 许可；源码和 API 设计见主题页。 | [topic](animejs.md) · [官网](https://animejs.com/) |
+| **Transitions.dev** | product UI 微交互的 CSS 动效菜谱（modal / dropdown / badge / skeleton 等 20+）；`t-*` 命名 + `prefers-reduced-motion`，写微交互时的观感与 snippet 参考 | [topic](transitions-dev.md) · `raw/sources/2026-07-26-transitions-dev.md` |
 
 ### 可参考
 
 | 库 | 一句话 | 指针 |
 | --- | --- | --- |
-| **Its Hover** | 基于 React + Motion、可经 shadcn CLI 复制的动效图标，抽查组件需补焦点触发与减少动态效果，并核对 Apache-2.0 / MIT 声明差异。 | [图标](https://www.itshover.com/icons) · [[raw/sources/its-hover\|源码核查]] |
+| **Its Hover** | 基于 React + Motion、可经 shadcn CLI 复制的动效图标，抽查组件需补焦点触发与减少动态效果，并核对 Apache-2.0 / MIT 声明差异。 | [图标](https://www.itshover.com/icons) · [源码核查](../../../raw/sources/its-hover.md) |
 | **Lisse（corne.rs）** | 为 React、Vue、Svelte 等界面提供平滑圆角、边框和阴影，适合卡片与按钮；需检查布局和超出圆角区域的内容，尚未实测。 | [官网](https://corne.rs/) · [文档](https://github.com/JaceThings/Lisse/wiki) · [使用限制](https://github.com/JaceThings/Lisse/wiki/Limitations) |
 | **Modern CSS** | 用新旧代码对照帮助查找更简短的 CSS 写法，采用前需核对目标浏览器、布局适用性与复用许可。 | [官网](https://modern-css.com/) · [居中示例](https://modern-css.com/centering-elements-without-the-transform-hack/) |
 | **Rare UI** | React + Motion「稀有动效」组件库约 19 个（fluid orb / gooey nav / OTP input / gravity letters 等）；shadcn CLI 单文件分发、MIT；短板：多数为网上作品的复刻，商用前需按站内 Credits 自查归属，WebGL 组件需实测 | [官网](https://www.rareui.com/) · [components](https://www.rareui.com/components) · [GitHub](https://github.com/swamimalode07/rare-ui) · `raw/sources/2026-09-09-rare-ui.md` |
-| **滚动条三件套** | OverlayScrollbars / SimpleBar / Perfect Scrollbar：横向选型已闭环，以 comparison 的取舍结论为准，本页只作召回入口 | [[wiki/comparisons/frontend/overlayscrollbars-vs-simplebar-vs-perfect-scrollbar|comparison]] · `raw/sources/2026-05-08-custom-scrollbar-library-source-review.md` |
+| **滚动条三件套** | OverlayScrollbars / SimpleBar / Perfect Scrollbar：横向选型已闭环，以 comparison 的取舍结论为准，本页只作召回入口 | [comparison](../../comparisons/frontend/overlayscrollbars-vs-simplebar-vs-perfect-scrollbar.md) · `raw/sources/2026-05-08-custom-scrollbar-library-source-review.md` |
 
 ### 偏薄
 
 （暂无挂名条目。）
-
-## 相关页面
-
-- [[wiki/topics/frontend/animejs|Anime.js]] —— 与 Motion 的接口关系及接入依据。
-- [[wiki/topics/frontend/transitions-dev|Transitions.dev]]
-- [[wiki/topics/design/interface-polish-details|界面质感细节]] —— 动效组的「可抄成品」入口
-- [[wiki/comparisons/frontend/overlayscrollbars-vs-simplebar-vs-perfect-scrollbar|自定义滚动条库选型]]

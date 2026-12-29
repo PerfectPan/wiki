@@ -27,7 +27,7 @@ source_refs:
 
 | 机制 | 检查什么 | 匹配后如何处理 |
 | --- | --- | --- |
-| omp TTSR | 生成中的文本、工具参数或 edit/write 引入的源码；scope 决定范围 | 默认停止当前生成，将规则正文提供给模型并重试；也可以配置成不中断，只补充提醒 |
+| [omp](../../topics/ai/oh-my-pi.md) TTSR | 生成中的文本、工具参数或 edit/write 引入的源码；scope 决定范围 | 默认停止当前生成，将规则正文提供给模型并重试；也可以配置成不中断，只补充提醒 |
 | Claude Code permissions.deny | 权限系统支持的工具与参数模式 | 拒绝匹配的调用；具体匹配方式取决于工具 |
 | Claude Code PreToolUse hooks | 工具名称与完整输入，也可由脚本补充检查 | 可拒绝调用并向模型返回原因，也可修改输入或补充上下文 |
 
@@ -47,7 +47,3 @@ PreToolUse 可以检查 edit/write 的输入内容，不一定需要解析 diff�
 - hook 的拒绝决定与 hook 自身执行失败是两回事。Claude Code 文档说明，普通错误及部分超时会让调用继续，因此不能把所有 hooks 都描述成“检查出错就拒绝”。见 [hook 退出码](https://code.claude.com/docs/en/hooks#exit-code-output)与[超时处理](https://code.claude.com/docs/en/hooks#timeouts)。
 - 权限规则的匹配范围取决于工具；不能仅凭一个文件读取规则，就声称所有可能的读取途径都被禁止。
 - 这些来源没有提供相同工作负载下的性能对比。本页不对 TTSR、权限匹配和 hooks 的成本排序。
-
-## 相关页面
-
-- [[wiki/topics/ai/oh-my-pi|omp（oh-my-pi）]]

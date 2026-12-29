@@ -21,7 +21,7 @@ source_refs:
 
 ## 摘要
 
-CSS Anchor Positioning 是一组新的 CSS 布局能力，用来把一个“目标元素”定位到另一个“锚点元素”附近。它把 tooltip、dropdown、popover 这类浮层组件里原本常见的 JavaScript 测量、滚动监听和视口边界判断，部分下沉到浏览器布局引擎。
+CSS Anchor Positioning 是一组新的 [CSS](css.md) 布局能力，用来把一个“目标元素”定位到另一个“锚点元素”附近。它把 tooltip、dropdown、popover 这类浮层组件里原本常见的 JavaScript 测量、滚动监听和视口边界判断，部分下沉到浏览器布局引擎。
 
 它不是浮层组件的完整替代品：显示/隐藏、焦点管理、键盘交互、无障碍语义仍要由 HTML Popover、组件状态或 JavaScript 处理。它解决的核心问题是“浮层应该放在哪儿，以及空间不够时怎么换位置”。
 
@@ -110,7 +110,7 @@ Level 2 引入 anchored container queries：
 - 基础能力可用于渐进增强，尤其是 tooltip、dropdown、轻量 popover、callout 这类锚定浮层。
 - Level 2 的 anchored container queries 仍应单独检测，不能把箭头翻转、复杂视觉状态完全押在它上面。
 - 需要用 `@supports` 分层：先给旧浏览器一个不坏的 fallback，再在支持 `position-area` 时启用锚定定位，最后在支持 `container-type: anchored` 时启用理想视觉状态。
-- Oddbird polyfill 可以作为过渡方案，但 polyfill 本身也有限制，不能假设等同原生实现。
+- Oddbird polyfill 可以作为过渡方案，但 [polyfill](polyfill.md) 本身也有限制，不能假设等同原生实现。
 - 复杂交互仍可能需要 Floating UI 这类 JavaScript 方案，例如多级嵌套菜单、虚拟列表、跨 shadow DOM 边界、动态内容测量、精细 collision 策略等。
 
 一个稳妥的 CSS 分层写法：
@@ -152,8 +152,3 @@ Level 2 引入 anchored container queries：
 - 对方向翻转，优先试 `flip-block` / `flip-inline` 这类 try-tactic；只有需要精确区域时再写具体 `position-area` 回退。
 - 对会随回退位置改变的视觉状态，把定位容器和视觉内层拆开，给内层留出 `@container anchored(fallback: ...)` 的样式入口。
 - 生产落地要把基础定位、回退视觉、旧浏览器兜底拆成三层，不要因为主流支持已经到来就删除 JS 兜底。
-
-## 相关页面
-
-- [[wiki/topics/frontend/css|CSS]]
-- [[wiki/topics/frontend/polyfill|Polyfill]]

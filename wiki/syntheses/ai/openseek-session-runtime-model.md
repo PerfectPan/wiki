@@ -21,7 +21,7 @@ source_refs:
 
 ## 问题
 
-一个 coding agent 如果要支持恢复、TUI、长任务、watcher 更新、中途用户 steering 和 context compaction，应该把状态放在哪里？OpenSeek 的答案是把对话事实做成 append-only session，把临时运行态放进 runtime，把 UI 控制通过 JSONL serve 协议接入。
+一个 [coding agent](../../topics/ai/code-agent.md) 如果要支持恢复、TUI、长任务、watcher 更新、中途用户 steering 和 context compaction，应该把状态放在哪里？OpenSeek 的答案是把对话事实做成 append-only session，把临时运行态放进 runtime，把 UI 控制通过 JSONL serve 协议接入。
 
 ## 简答
 
@@ -92,7 +92,7 @@ Runtime event 和 steering 不放在同一个队列里，这是 OpenSeek 的一�
 
 - runtime event 是有损队列，容量默认 32，适合 watcher 进度和状态更新；
 - steering 是无损队列，用户中途输入不能被 watcher 噪音挤掉；
-- agent loop 在 step boundary 先处理 steering，再处理 runtime update。
+- [agent](../../topics/ai/agent.md) loop 在 step boundary 先处理 steering，再处理 runtime update。
 
 ## Serve / TUI 生命周期
 
@@ -147,11 +147,3 @@ TUI 自己不跑 agent。它管理一个长生命周期 serve engine，向 stdin
 - **TUI/engine 协议需要严格排序**：prompt、steer、cancel、compact 如果不经同一个 ordered queue，用户中途输入很容易落到错误 turn。
 - **崩溃恢复不是零成本**：projection 能修复 dangling tool call，但无法恢复未落盘的工具副作用说明。
 - **serve 模式让状态更强，也让生命周期更复杂**：长生命周期工具 registry 能保留 watcher，但也需要处理 engine 重启、task group 关闭和 pending work。
-
-## 相关页面
-
-- [[openseek-architecture-overview]]
-- [[openseek-tool-protocol-and-evals]]
-- [[coding-agent-shell-git-permissions]]
-- [[agent]]
-- [[code-agent]]

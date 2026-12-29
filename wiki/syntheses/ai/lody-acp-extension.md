@@ -21,7 +21,7 @@ source_refs:
 
 ## 问题
 
-相较标准 Agent Client Protocol（ACP，由 Zed 提出的编辑器与 coding agent 间 JSON-RPC 通信标准），Lody 到底扩展了什么？在标准 ACP 消息集合无法覆盖的具体场景中，Lody 为何做出这些扩展以及背后的设计取舍是什么？
+相较标准 [Agent Client Protocol](../../topics/ai/agent-client-protocol.md)（ACP，由 Zed 提出的编辑器与 coding agent 间 JSON-RPC 通信标准），Lody 到底扩展了什么？在标准 ACP 消息集合无法覆盖的具体场景中，Lody 为何做出这些扩展以及背后的设计取舍是什么？
 
 ## 简答
 
@@ -114,7 +114,7 @@ Lody 将所有扩展集中在 `acp-extension-core` 纯类型库中，保持标�
 
 ## 对个人/项目的启发
 
-1. **协议扩展的层级纪律**：在已有通用协议（如 LSP、MCP、ACP）上构建垂直产品时，应严格划分“原生承载”、“在 `_meta` 中透传属性”与“独立命名空间”。优先利用已有生命周期，避免过早发明自定义 RPC。
+1. **协议扩展的层级纪律**：在已有通用协议（如 LSP、[MCP](../../topics/ai/mcp.md)、ACP）上构建垂直产品时，应严格划分“原生承载”、“在 `_meta` 中透传属性”与“独立命名空间”。优先利用已有生命周期，避免过早发明自定义 RPC。
 2. **多端协同必须考虑无对应 prompt 的会话约束**：设计 Agent 与客户端之间的控制调用约定，必须明确谁对长任务具有归属权。在任务控制不可达时，需要评估带外 RPC 与带内提示词流的协同方式。
 3. **真实网络下的状态呈现**：分布式或弱网环境下，不要在协议层做出难以兑现的绝对有序承诺。将“未知 / 缺失（unknown / incomplete）”作为一等状态显式建模，优于强行保证一致性导致的界面假死或误判。
 
@@ -124,9 +124,3 @@ Lody 将所有扩展集中在 `acp-extension-core` 纯类型库中，保持标�
 - **占位适配器的落地节奏**：LodyAI 组织内的 `devin` 与 `omp` 适配器仓库目前仍为纯空壳状态，其实际接入协议的形态尚未落地。
 - **闭源协同端的实现细节**：Lody 的移动端、Web 端与云端（Convex + Loro CRDT）属于闭源实现，当前对团队共享与权限中继机制的理解主要来自开源 CLI daemon 和桌面端实现。
 - **部分适配器分发渠道停更**：`acp-extension-claude` 与 `acp-extension-codex` 在公网 npm 上的发布停留在 2026-07（已转为 Lody 内部分发），外部开发者难以直接获取经过实战验证的最新适配器发布包。
-
-## 相关页面
-
-- [[wiki/topics/ai/agent-client-protocol|Agent Client Protocol]]
-- [[wiki/topics/ai/mcp|MCP]]
-- [[wiki/syntheses/ai/agent-harness-evolution-paradigm|Agent Harness 演进范式]]

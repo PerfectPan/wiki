@@ -30,7 +30,7 @@ source_refs:
 
 ## 四种做法
 
-在不同的技术生态和工程场景中，实现 DDD 主要有四种技术做法：
+在不同的技术生态和工程场景中，实现 [DDD](../../topics/architecture/ddd.md) 主要有四种技术做法：
 
 | 做法 | 代表方案 | 核心内容 | 适用场景 |
 |---|---|---|---|
@@ -55,7 +55,7 @@ source_refs:
 ### TypeScript 社区库现状
 
 在 TypeScript 生态中，评估开源 DDD 与 CQRS 相关工具库时应保持客观审慎（截至 2026-10）：
-- `@nestjs/cqrs`：设计深度绑定 NestJS 依赖注入体系与反射装饰器；
+- `@nestjs/cqrs`：设计深度绑定 NestJS [依赖注入](../../topics/architecture/dependency-injection.md)体系与反射装饰器；
 - `rich-domain` 与 `types-ddd`：依赖类继承体系，领域实体仍属于可变对象；
 - `@event-driven-io/emmett`、`@castore/core`：核心前提是全面拥抱事件溯源体系，对不需要事件溯源的常规应用过重；
 - `@fraktalio/fmodel-ts`：函数式 decider 理念优秀，但社区活跃度与维护状态基本处于停滞。
@@ -162,7 +162,7 @@ Eric Evans 在 DDD 战略设计中将系统的子域划分为三类：
 | 核心运行时 + 可插拔适配器（Adapter / Driver） | Vite 插件生态、unstorage 驱动机制、AI SDK 各类模型 provider | 针对各类外部系统的防腐层与适配器模式 |
 | 仅在具有明确生命周期与状态转换之处专门建模 | Node.js 原生的 `FileHandle`、MCP SDK 的 `Client`、Temporal 的 `WorkflowHandle` | 聚合与一致性状态机 |
 
-在基础库的设计中，真正值得保留的 DDD 核心要素包括：**统一语言（严谨精确的术语表）**、**防腐层思想（避免外部格式污染公开 API）**，以及**在关键有状态逻辑处建立清晰模型（不可变状态、CAS 并发校验、守卫不变式）**。至于完整的限界上下文切分、独立仓储及跨模块动态组装容器，应当留给具体的上层业务应用去决定。
+在基础库的设计中，真正值得保留的 DDD 核心要素包括：**统一语言（严谨精确的术语表）**、**防腐层思想（避免外部格式污染公开 API）**，以及**在关键有状态逻辑处建立清晰模型（不可变状态、CAS 并发校验、守卫不变式）**。至于完整的[限界上下文](ddd-bounded-context-and-aggregate.md)切分、独立仓储及跨模块动态组装容器，应当留给具体的上层业务应用去决定。
 
 ## 库对外暴露：函数 + 数据，还是聚合
 
@@ -220,10 +220,3 @@ Eric Evans 在 DDD 战略设计中将系统的子域划分为三类：
 1. **分布式留余地与单机开发体验的权衡**：强制推行单聚合写入与 CAS 乐观并发控制，避免了分布式事务，但业务开发中需要额外编写 Outbox 扫描中继与幂等重试处理，相较于直接在单机数据库开启本地事务包住多个表，初期样板代码较多。
 2. **纯函数 decider 与面向对象 ORM 的对象关系映射差异**：decider 模式在计算与测试上很纯粹，但主流企业级 ORM 框架通常依赖对象的引用跟踪和可变属性修改。在两者之间搭建物化器或持久化映射器需要额外编写适配代码。
 3. **前后端共用模型时的安全与体积边界**：将领域类型完全共享至前端，虽然提升了类型与接口定义的一致性，但若划分不慎容易导致敏感的业务判定逻辑提前泄漏到客户端，或者无意间将服务端的复杂计算逻辑打包进前端产物中导致体积膨胀。
-
-## 相关页面
-
-- [[wiki/syntheses/architecture/ddd-bounded-context-and-aggregate|限界上下文、聚合与仓储]]：系统解析限界上下文语义边界、聚合一致性边界、facade 暴露机制以及仓储解耦。
-- [[wiki/topics/architecture/uber-dig|uber/dig]]：Go 语言中基于反射的依赖注入容器工作原理，类型匹配、`dig.As` 接口绑定及与 TypeScript / Effect 的机制对比。
-- [[wiki/topics/architecture/ddd|DDD]]：领域驱动设计的核心概念、统一语言与战略战术建模总览。
-- [[wiki/topics/architecture/dependency-injection|Dependency Injection]]：依赖注入的核心概念、实现方式与在应用组装根中的核心落地准则。

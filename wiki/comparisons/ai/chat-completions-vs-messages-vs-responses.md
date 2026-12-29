@@ -19,7 +19,7 @@ source_refs:
 
 ## 决策问题
 
-接模型或写 agent 时，该用 OpenAI Chat Completions、Anthropic Messages，还是 OpenAI Responses？
+接模型或写 agent 时，该用 OpenAI [Chat Completions](../../topics/ai/chat-completions.md)、[Anthropic Messages](../../topics/ai/anthropic-messages-api.md)，还是 [OpenAI Responses](../../topics/ai/responses-api.md)？
 
 ## 简短结论
 
@@ -60,11 +60,3 @@ source_refs:
 - 换 Responses ≠ 工具改由云端改你的仓库。
 - 换 Responses ≠ 以前不能并行 tool call。
 - 协议新 ≠ 模型更强；模型能力与价格要单独比。
-
-## 相关页面
-
-- [[chat-completions]]
-- [[anthropic-messages-api]]
-- [[responses-api]]
-- [[code-agent]]
-- [[llm-101]]

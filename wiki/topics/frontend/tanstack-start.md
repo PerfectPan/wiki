@@ -18,7 +18,7 @@ source_refs:
 
 ## 摘要
 
-TanStack Start 是基于 TanStack Router 和 Vite 的全栈 React 框架。服务端逻辑通过 `createServerFn` 定义成 server function，客户端调用时发 HTTP 请求；路由组件默认在客户端渲染，RSC 是可选的实验性功能。以下内容基于 `@tanstack/react-start` 1.169.1、`@tanstack/router-core` 1.171.37、`@tanstack/react-router` 1.170.44。
+TanStack Start 是基于 TanStack Router 和 Vite 的全栈 React 框架。服务端逻辑通过 `createServerFn` 定义成 server function，客户端调用时发 HTTP 请求；路由组件默认在客户端渲染，[RSC](rsc.md) 是可选的实验性功能。以下内容基于 `@tanstack/react-start` 1.169.1、`@tanstack/router-core` 1.171.37、`@tanstack/react-router` 1.170.44。
 
 ## 关键点
 
@@ -46,7 +46,3 @@ TanStack Start 是基于 TanStack Router 和 Vite 的全栈 React 框架。服�
 
 - RSC 支持标为 experimental，API 和响应格式可能随版本变化。
 - 源码行号只对应上述版本。
-
-## 相关页面
-
-- [[wiki/topics/frontend/rsc|RSC]]

@@ -170,7 +170,3 @@ Pi 扩展负责工具调用和窗口管理，WebView 负责显示内容和执行
 - **窗口保存与数据持久化不同。** 此版本会在内存中管理窗口，Pi 退出时关闭它们；`svg.save` 通过系统保存对话框写文件。上述实现不提供跨会话恢复图表参数的存储机制。[关闭处理](https://github.com/Michaelliv/pi-generative-ui/blob/d1abf2cb38fbf54c4b91d06677c700193d495887/.pi/extensions/generative-ui/index.ts#L239-L245)、[SVG 写入](https://github.com/Michaelliv/pi-generative-ui/blob/d1abf2cb38fbf54c4b91d06677c700193d495887/.pi/extensions/generative-ui/features/svg-saver.ts#L26-L43)
 - **部署成本在本地运行环境。** 扩展依赖 Pi、Glimpse 和各平台 WebView/系统工具；不同系统有不同编译或运行依赖。跨平台声明不等于任意机器安装即用，也不等于所有平台原生窗口都经过同等程度的测试。[安装要求](https://github.com/Michaelliv/pi-generative-ui/blob/d1abf2cb38fbf54c4b91d06677c700193d495887/README.md#L26-L36)
 - **设计说明按需拼接，不等于浏览器代码按需下载。** 前者减少模型收到的无关文本；页面运行时和 `morphdom` 已由构建脚本打包进外壳。图表自己的外部依赖仍可能依靠网络。[构建入口](https://github.com/Michaelliv/pi-generative-ui/blob/d1abf2cb38fbf54c4b91d06677c700193d495887/.pi/extensions/generative-ui/build.mjs#L28-L54)
-
-## 相关页面
-
-- [[wiki/topics/ai/agent-harness|Agent Harness]]

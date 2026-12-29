@@ -93,7 +93,7 @@ source_refs:
 	- 高位的 10 比特的值（值的范围为 `0...0x3FF`）被加上 `0xD800` 得到第一个码元或称作高位代理（high surrogate），值的范围是 `0xD800...0xDBFF`。由于高位代理比低位代理的值要小，所以为了避免混淆使用，Unicode 标准现在称高位代理为**前导代理**（lead surrogates）
 	- 低位的 10 比特的值（值的范围也是 `0...0x3FF`）被加上 `0xDC00` 得到第二个码元或称作低位代理（low surrogate），现在值的范围是 `0xDC00...0xDFFF`。由于低位代理比高位代理的值要大，所以为了避免混淆使用，Unicode标准现在称低位代理为**后尾代理**（trail surrogates）
 	- ![CleanShot 2023-11-08 at 21.37.56@2x.png](../../../raw/assets/cleanshot-2023-11-08-at-21-37-56-2x-1699450686448-0.png)
-- [[JavaScript]] 在 ES6 以前是 UCS-2，之后是支持了 unicode
+- [JavaScript](javascript.md) 在 ES6 以前是 UCS-2，之后是支持了 unicode
 	- .length 仍然跟以前保持一致
 	- for of 可以准确遍历出 unicode，unicode 的 length 可以用 Array.from().length 来获取，但根据上面的知识我们仍然知道一个 unicode 不完全对应一个渲染的字符
 	- `String.fromCodePoint` 支持直接读取辅助平面的 code 来构建字符串

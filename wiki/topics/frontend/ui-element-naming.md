@@ -53,8 +53,3 @@ agent 把代价放大了：人还能靠截图和上下文补全歧义，agent �
 - 写 issue / prompt 前先查正式名，用"符号 + 角色"描述，不用口语
 - 易混淆词成对记：popover vs dropdown menu vs tooltip、switch vs checkbox vs radio
 - 命名冲突时以平台官方名为锚，列别名而不是发明新名
-
-## 相关页面
-
-- [[ui-design-styles]] —— 本页是元素层面的"叫什么"，风格是界面层面的"是什么风"
-- [[wiki/topics/frontend/transitions-dev|Transitions.dev]] —— 动效参考

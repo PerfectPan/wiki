@@ -282,6 +282,7 @@
   - [[wiki/syntheses/architecture/software-engineering-future|软件工程的未来]]
   - [[wiki/syntheses/architecture/software-engineering-human-factors|软件工程中的人类因素]]
   - [[wiki/syntheses/architecture/machine-identity-and-agent-provisioning|机器身份与 Agent 节点自举授权范式]]
+  - [[wiki/syntheses/architecture/workload-identity-and-secretless-auth|工作负载身份联邦与无密钥客户端认证]]
   - [[wiki/syntheses/architecture/authentication-api-design|登录态的服务端接口设计]]
   - [[wiki/syntheses/architecture/ddd-bounded-context-and-aggregate|限界上下文、聚合与仓储]]
   - [[wiki/syntheses/architecture/ddd-implementation-approaches|DDD 的实现方式与取舍]]

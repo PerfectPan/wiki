@@ -41,7 +41,7 @@ source_refs:
 
 ## 问题
 
-Zed 团队为什么要在 Zed 编辑器之外另做一个产品？Delta 不自己提供模型或 agent，而是把第三方 agent（含 Claude Code 这类 CLI [[wiki/topics/ai/agent-harness|harness]]）的对话与它改动的代码收进同一个可共享对象。相对「在终端里让 agent 改代码、再走 PR 交付」的现成工作流，它重新定义了什么？它的对象模型、数据流、扩展面和信任边界分别是什么，代价又是什么？
+Zed 团队为什么要在 Zed 编辑器之外另做一个产品？Delta 不自己提供模型或 agent，而是把第三方 agent（含 Claude Code 这类 CLI [harness](../../topics/ai/agent-harness.md)）的对话与它改动的代码收进同一个可共享对象。相对「在终端里让 agent 改代码、再走 PR 交付」的现成工作流，它重新定义了什么？它的对象模型、数据流、扩展面和信任边界分别是什么，代价又是什么？
 
 本页基于 2026-09-17 抓取的 delta.dev 站点与 26 个文档页、Zed 博客上的 Delta / DeltaDB 系列文章，以及一次对 `zed-industries` 公开仓库的核查。产品处于公开 beta、版本迭代极快（首版到 0.16.0 只用了三周多），任何具体行为都可能随后变化。
 
@@ -240,7 +240,7 @@ flowchart LR
 
 **1. 真正的变量是工作单元，不是 agent 能力。** 主流 CLI agent 的单位是“一次会话 + 一个工作目录”，会话结束后对话留在模型侧、改动留在 git 里，两者之间只有一条时间线能对齐。Delta 让 thread 同时持有对话与工作副本，于是三类此前很难做到的操作变成默认能力：整体回退、就地评论、实时共享。
 
-**2. DeltaDB 是在为“引用”找稳定锚点，而为找到这个锚点，它把文件拆成了 fragment。** 官方那句 “a reference anchors to a change rather than a line number and survives as the code moves” 说的是同一件在别处反复被讨论的事：行号是脆弱的标识。[[coding-agent-edit-tools]] 里各家 patch 格式去掉行号、改用上下文匹配，是同一个问题在编辑层的解法；Delta 把它下沉到版本控制层（文件在底层是有稳定身份的 fragment，见《Xanadu》一文），代价是要自己造一套存储与收敛机制。
+**2. DeltaDB 是在为“引用”找稳定锚点，而为找到这个锚点，它把文件拆成了 fragment。** 官方那句 “a reference anchors to a change rather than a line number and survives as the code moves” 说的是同一件在别处反复被讨论的事：行号是脆弱的标识。[coding-agent-edit-tools](../../topics/ai/coding-agent-edit-tools.md) 里各家 patch 格式去掉行号、改用上下文匹配，是同一个问题在编辑层的解法；Delta 把它下沉到版本控制层（文件在底层是有稳定身份的 fragment，见《Xanadu》一文），代价是要自己造一套存储与收敛机制。
 
 **3. 这是“替掉 GitHub”叙事的第一个交付物，不是又一个 agent 客户端。** 官方把 PR 称作“the first part of the GitHub workflow we're leaving behind”，并把 thread 立为软件开发的基本单位（“continuous engineering”）。但它同时明确了自己不能一步到位：thread 也是 git 分支、git 仓库照常用、团队可以只让部分人搬进来。这种“激进叙事 + 渐进落地”的组合是它在同类产品里比较少见的地方。
 

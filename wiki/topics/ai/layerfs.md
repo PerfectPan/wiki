@@ -28,7 +28,7 @@ LayerFS（[Ephemeral-AI-Lab/layerfs](https://github.com/Ephemeral-AI-Lab/layerfs
 
 一句话：逻辑上每条分支都是一整套目录，物理上只存改过的部分。
 
-当前可用版本是 `v0.1.6` 开发预览版（Developer Preview），README 明确说它用于本地评估、agent 运行时集成和性能研究，不是生产存储，不保证崩溃或断电后数据不丢。`main` 分支上的 `core/` 正在重写，拆成了 13 个 crate，本页的实现细节都按 `v0.1.6` 的源码写。它和 [[wiki/topics/ai/cloudflare-computer|Cloudflare Computer]]、[[wiki/topics/ai/perplexity-space|Perplexity SPACE]] 的分工见 [[wiki/comparisons/ai/cloudflare-computer-vs-layerfs-vs-space|三者对比]]。
+当前可用版本是 `v0.1.6` 开发预览版（Developer Preview），README 明确说它用于本地评估、agent 运行时集成和性能研究，不是生产存储，不保证崩溃或断电后数据不丢。`main` 分支上的 `core/` 正在重写，拆成了 13 个 crate，本页的实现细节都按 `v0.1.6` 的源码写。它和 [Cloudflare Computer](cloudflare-computer.md)、[Perplexity SPACE](perplexity-space.md) 的分工见 [三者对比](../../comparisons/ai/cloudflare-computer-vs-layerfs-vs-space.md)。
 
 ![手绘架构图：调度层通过 layerfs-sdk 调用控制面 layerfs-workspace，容器内 FUSE 接收工具的读写，commit 时冻结改动交给内容层分块哈希，新对象写入 store.sqlite](../../../raw/assets/layerfs-architecture.png)
 
@@ -97,7 +97,7 @@ LayerFS（[Ephemeral-AI-Lab/layerfs](https://github.com/Ephemeral-AI-Lab/layerfs
 ### 写路径（容器 FUSE）
 
 1. 工具调 `open` / `write`，内核把请求转给 `layerfs-fuse`（`filesystem.rs`）。
-2. 可变的目录树由 `live_owner.rs` 维护在[[wiki/topics/systems/sandbox|沙箱]]一侧。被改写的字节写进 `local_spool.rs` 管理的分段文件（`/snapshots/<workspace-id>/`），注释写明这份数据「按约定可丢」，从不调用 `fsync` / `fdatasync`。
+2. 可变的目录树由 `live_owner.rs` 维护在[沙箱](../systems/sandbox.md)一侧。被改写的字节写进 `local_spool.rs` 管理的分段文件（`/snapshots/<workspace-id>/`），注释写明这份数据「按约定可丢」，从不调用 `fsync` / `fdatasync`。
 3. 读没改过的内容时，从共享的不可变对象读，并经 `immutable_read_cache` 缓存。
 
 ### 提交与并发

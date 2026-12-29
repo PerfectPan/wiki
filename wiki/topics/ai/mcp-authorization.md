@@ -33,9 +33,9 @@ source_refs:
 
 ## 摘要
 
-[[wiki/topics/ai/mcp|MCP]] 的 HTTP 传输用的就是 OAuth 授权码 + PKCE：MCP 服务器是资源服务器，只校验 token；发 token 的是授权服务器（下称 AS）。和平时接 GitHub、Google 登录的区别在于，**MCP 客户端事先不认识要连的服务器**：用户随手填一个地址，客户端既不知道该去哪个 AS 登录，也没在那个 AS 注册过。所以 MCP 在普通流程前面加了「发现」和「自动注册」，并把几个在普通 OAuth 里可选的检查改成必须。
+[MCP](mcp.md) 的 HTTP 传输用的就是 OAuth 授权码 + PKCE：MCP 服务器是资源服务器，只校验 token；发 token 的是授权服务器（下称 AS）。和平时接 GitHub、Google 登录的区别在于，**MCP 客户端事先不认识要连的服务器**：用户随手填一个地址，客户端既不知道该去哪个 AS 登录，也没在那个 AS 注册过。所以 MCP 在普通流程前面加了「发现」和「自动注册」，并把几个在普通 OAuth 里可选的检查改成必须。
 
-本页只讲 MCP 和普通 OAuth 不一样的地方，外加一遍带完整 HTTP 示例的流程。各个 RFC 本身的原理（元数据怎么拼地址、DCR 和 CIMD 的区别、PKCE 防什么、mix-up 攻击过程等）见 [[wiki/topics/architecture/oauth|OAuth]]；协议其他变化见 [[wiki/topics/ai/mcp-2026-07-28|MCP 2026-07-28 规范变更]]。
+本页只讲 MCP 和普通 OAuth 不一样的地方，外加一遍带完整 HTTP 示例的流程。各个 RFC 本身的原理（元数据怎么拼地址、DCR 和 CIMD 的区别、PKCE 防什么、mix-up 攻击过程等）见 [OAuth](../architecture/oauth.md)；协议其他变化见 [MCP 2026-07-28 规范变更](mcp-2026-07-28.md)。
 
 ## 普通 OAuth vs MCP OAuth
 
@@ -156,7 +156,7 @@ Host: mcp.example.com
 }
 ```
 
-MCP 服务器必须实现 RFC 9728。`resource` 要和客户端实际请求的 URL 一致（RFC 9728 §3.3，见 [[wiki/topics/architecture/oauth#第一层：受保护资源元数据（RFC 9728）|OAuth：受保护资源元数据]]）。`authorization_servers` 列出多个 AS 时由客户端选；每个 AS 独立，注册信息和 token 都要分开存。
+MCP 服务器必须实现 RFC 9728。`resource` 要和客户端实际请求的 URL 一致（RFC 9728 §3.3，见 [OAuth：受保护资源元数据](../architecture/oauth.md#第一层：受保护资源元数据（RFC%209728）)）。`authorization_servers` 列出多个 AS 时由客户端选；每个 AS 独立，注册信息和 token 都要分开存。
 
 ### ③ 读 AS 元数据（MCP 新增：发现）
 
@@ -172,7 +172,7 @@ GET /.well-known/openid-configuration HTTP/1.1
 Host: auth.example.com
 ```
 
-issuer 带路径时（如 `https://auth.example.com/tenant1`），按规范列出的三种路径插入或追加方式依次尝试，拼法区别见 [[wiki/topics/architecture/oauth#第二层：授权服务器元数据（RFC 8414）|OAuth：授权服务器元数据]]。拿到的元数据：
+issuer 带路径时（如 `https://auth.example.com/tenant1`），按规范列出的三种路径插入或追加方式依次尝试，拼法区别见 [OAuth：授权服务器元数据](../architecture/oauth.md#第二层：授权服务器元数据（RFC%208414）)。拿到的元数据：
 
 ```json
 {
@@ -243,7 +243,7 @@ Content-Type: application/json
 }
 ```
 
-MCP 要求 DCR 请求带 `application_type`，用 `localhost` 回调的桌面、移动和 CLI 客户端声明 `native`，远程 Web 应用声明 `web`。DCR 拿到的凭据按 issuer 保存。三种方式各自的原理和风险见 [[wiki/topics/architecture/oauth#客户端注册：预注册、DCR、CIMD|OAuth：客户端注册]]。
+MCP 要求 DCR 请求带 `application_type`，用 `localhost` 回调的桌面、移动和 CLI 客户端声明 `native`，远程 Web 应用声明 `web`。DCR 拿到的凭据按 issuer 保存。三种方式各自的原理和风险见 [OAuth：客户端注册](../architecture/oauth.md#客户端注册：预注册、DCR、CIMD)。
 
 ### ⑤ 打开浏览器发起授权
 
@@ -321,7 +321,7 @@ Content-Type: application/json
 
 ## state 与 iss 分别防什么
 
-两者都是「跳转前记下，回调时核对」：`state` 回答「这个回调是不是我自己发起的那次登录」（防伪造回调），`iss` 回答「这个 code 是不是我要找的那个 AS 签发的」（防 mix-up）。攻击步骤、为什么 `state` 和 PKCE 都拦不住 mix-up，见 [[wiki/topics/architecture/oauth#mix-up 攻击与 RFC 9207 iss|OAuth：mix-up 攻击与 RFC 9207 iss]]。
+两者都是「跳转前记下，回调时核对」：`state` 回答「这个回调是不是我自己发起的那次登录」（防伪造回调），`iss` 回答「这个 code 是不是我要找的那个 AS 签发的」（防 mix-up）。攻击步骤、为什么 `state` 和 PKCE 都拦不住 mix-up，见 [OAuth：mix-up 攻击与 RFC 9207 iss](../architecture/oauth.md#mix-up%20攻击与%20RFC%209207%20iss)。
 
 MCP 特殊在 mix-up 的前提很容易满足：任何人都可以搭一台 MCP 服务器，在受保护资源元数据里指向自己的 AS，而一个客户端通常连很多台服务器、所有 AS 共用一个回调地址。
 
@@ -338,7 +338,7 @@ MCP 安全章节要求丢弃不含 `state` 或 `state` 不一致的结果。2026
 
 ## 并行登录不需要串行
 
-2026-07-28 规范要求把 issuer 和 PKCE `code_verifier`、`state` 存在同一条按请求区分的记录里，所以可以每次登录各存一条、用 `state` 当键，同时连几个 MCP 服务器、去几个 AS 登录也不会混用。记录结构和实现建议（共享存储或签名编进 `state`、只用一次、设过期时间）见 [[wiki/topics/architecture/oauth#一次登录一条记录|OAuth：一次登录一条记录]]。
+2026-07-28 规范要求把 issuer 和 PKCE `code_verifier`、`state` 存在同一条按请求区分的记录里，所以可以每次登录各存一条、用 `state` 当键，同时连几个 MCP 服务器、去几个 AS 登录也不会混用。记录结构和实现建议（共享存储或签名编进 `state`、只用一次、设过期时间）见 [OAuth：一次登录一条记录](../architecture/oauth.md#一次登录一条记录)。
 
 ## 2026-07-28 的授权加固
 

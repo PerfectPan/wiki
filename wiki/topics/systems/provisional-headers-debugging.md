@@ -16,7 +16,7 @@ source_refs: []
 
 ## 摘要
 
-[[wiki/topics/tooling/chrome-devtools|Chrome DevTools]] 里看到 `Provisional headers are shown` 时，不要只盯 headers 本身，更应该回到“请求到底有没有真正发出去、底层连接发生了什么”去排查。
+[Chrome DevTools](../tooling/chrome-devtools.md) 里看到 `Provisional headers are shown` 时，不要只盯 headers 本身，更应该回到“请求到底有没有真正发出去、底层连接发生了什么”去排查。
 
 ## 关键点
 

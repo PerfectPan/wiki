@@ -26,7 +26,7 @@ timestamp: 2026-10-25
 
 ## 1. TypeScript 如何暴露能力
 
-能力本身在 TypeScript 主题页：[[wiki/topics/languages/typescript#Content Mapper（7.1）|Content Mapper（7.1）]]。
+能力本身在 TypeScript 主题页：[Content Mapper（7.1）](../../topics/languages/typescript.md#Content%20Mapper（7.1）)。
 
 这里只记和 Reylo 相关的接点：
 

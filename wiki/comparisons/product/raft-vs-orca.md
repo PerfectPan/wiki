@@ -29,10 +29,10 @@ source_refs:
 
 ## 当前结论
 
-[[wiki/topics/product/raft|Raft]] 与 [[wiki/topics/product/orca|Orca]] 都能让 Claude Code、Codex 等现有 CLI [[wiki/topics/ai/agent|Agent]] 并行工作，但它们解决的问题不同：
+[Raft](../../topics/product/raft.md) 与 [Orca](../../topics/product/orca.md) 都能让 Claude Code、Codex 等现有 CLI [Agent](../../topics/ai/agent.md) 并行工作，但它们解决的问题不同：
 
 - **Raft** 是人和 Agent 的托管协作控制面。它把频道、私信、线程、任务、提醒和 Agent 身份放进一个共享 Server；Agent 实际运行在连接的本地 Computer 或外部 runtime 上。
-- **Orca** 是 MIT 开源、local-first 的 Agent Development Environment（ADE）。它围绕代码仓库、[[wiki/topics/tooling/git|Git]] worktree、终端、diff 审查和浏览器组织多个 coding agent；执行面可留在桌面或自管的 `orca serve` 远程主机。
+- **Orca** 是 MIT 开源、local-first 的 Agent Development Environment（ADE）。它围绕代码仓库、[Git](../../topics/tooling/git.md) worktree、终端、diff 审查和浏览器组织多个 coding agent；执行面可留在桌面或自管的 `orca serve` 远程主机。
 
 因此，核心选择不是“哪个 Agent 更聪明”，而是团队希望把协作上下文放在哪里、谁控制执行机器、以及谁承担权限与治理责任。
 

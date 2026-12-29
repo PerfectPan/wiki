@@ -27,7 +27,7 @@ Programmatic Tool Calling（PTC）是 Responses API 的 hosted tool：模型可�
 
 PTC 不让应用执行模型生成的 JavaScript。模型生成的程序在 OpenAI 托管的隔离 V8 runtime 中运行；程序只能通过本次请求显式启用且允许 programmatic 调用的工具与外部系统交互。若程序调用的是 client-owned function，应用仍要执行该函数，再把结果作为 `function_call_output` 返回，服务据此恢复正确的 program。
 
-它解决的是“模型不必逐个阅读大量中间结果”的问题。例如对多个库存/需求来源做并发查询、字段校验、去重和差额计算，程序可只输出最终所需的 JSON。它不是通用 [[wiki/topics/ai/agent|agent]] runtime，也不是把任意副作用放进自动循环的授权。
+它解决的是“模型不必逐个阅读大量中间结果”的问题。例如对多个库存/需求来源做并发查询、字段校验、去重和差额计算，程序可只输出最终所需的 JSON。它不是通用 [agent](agent.md) runtime，也不是把任意副作用放进自动循环的授权。
 
 ## 系统架构
 
@@ -101,7 +101,7 @@ Response 仍是标准 Responses API object，而不是新的 response envelope�
 | `["programmatic"]` | 只能由 `program` item 调用 |
 | `["direct", "programmatic"]` | 两条路径都可用 |
 
-当前文档列出的可 programmatic 调用类型为 `function`、`custom`、`mcp`、`apply_patch`、local/hosted `shell` 和 `code_interpreter`。[[wiki/topics/ai/mcp|MCP]] tool 的 `require_approval` 可以暂停 program 等待批准。若 function 回传的是可预测结构化数据，应同时定义输入 `parameters` 和返回 `output_schema`；如果返回形态不确定，更适合保持 direct，让模型检查原始结果。
+当前文档列出的可 programmatic 调用类型为 `function`、`custom`、`mcp`、`apply_patch`、local/hosted `shell` 和 `code_interpreter`。[MCP](mcp.md) tool 的 `require_approval` 可以暂停 program 等待批准。若 function 回传的是可预测结构化数据，应同时定义输入 `parameters` 和返回 `output_schema`；如果返回形态不确定，更适合保持 direct，让模型检查原始结果。
 
 Tool search 是顶层 Responses API tool，不能由正在执行的 program 调用。设置 `defer_loading: true` 的 function/custom/MCP 必须先被模型加载，后续 program 才能通过 `tools.*` 使用它。
 

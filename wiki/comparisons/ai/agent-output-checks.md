@@ -27,7 +27,7 @@ source_refs:
 
 | 机制 | 检查什么 | 匹配后如何处理 |
 | --- | --- | --- |
-| [[wiki/topics/ai/oh-my-pi\|omp]] TTSR | 生成中的文本、工具参数或 edit/write 引入的源码；scope 决定范围 | 默认停止当前生成，将规则正文提供给模型并重试；也可以配置成不中断，只补充提醒 |
+| [omp](../../topics/ai/oh-my-pi.md) TTSR | 生成中的文本、工具参数或 edit/write 引入的源码；scope 决定范围 | 默认停止当前生成，将规则正文提供给模型并重试；也可以配置成不中断，只补充提醒 |
 | Claude Code permissions.deny | 权限系统支持的工具与参数模式 | 拒绝匹配的调用；具体匹配方式取决于工具 |
 | Claude Code PreToolUse hooks | 工具名称与完整输入，也可由脚本补充检查 | 可拒绝调用并向模型返回原因，也可修改输入或补充上下文 |
 

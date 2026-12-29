@@ -12,5 +12,5 @@ source_refs:
 ---
 # Terminology
 
-- [[interprocess communication]]: 进程间通信
+- interprocess communication: 进程间通信
 -

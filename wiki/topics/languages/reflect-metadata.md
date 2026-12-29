@@ -17,7 +17,7 @@ source_refs:
 
 ## 摘要
 
-`reflect-metadata` 是 [[wiki/topics/languages/typescript|TypeScript]] 生态里一套历史悠久的 metadata 方案。它的重要性不在于“现在是不是官方未来”，而在于大量依赖注入与装饰器生态都曾建立在这套运行时类型信息之上。
+`reflect-metadata` 是 [TypeScript](typescript.md) 生态里一套历史悠久的 metadata 方案。它的重要性不在于“现在是不是官方未来”，而在于大量依赖注入与装饰器生态都曾建立在这套运行时类型信息之上。
 
 ## 关键点
 

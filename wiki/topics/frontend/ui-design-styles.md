@@ -89,4 +89,4 @@ UI 设计风格不是审美偏好，而是界面在四个基本问题上的一�
 
 - 给 agent 下风格类指令时，写**信号**不写风格名："`backdrop-filter: blur(16px)` + 半透明白 12% + 1px 亮边"比"做成玻璃拟态"可执行、可验收。
 - 评审时先定位坐标系（它在材质/深度/装饰轴上的哪里），再谈好不好看。
-- 参考图鉴：[Name That Vibe](https://namethatui.com/styles)（14 种风格的 signals、style DNA、agent brief）是目前最系统的实例库；元素层面的命名见 [[ui-element-naming]]。
+- 参考图鉴：[Name That Vibe](https://namethatui.com/styles)（14 种风格的 signals、style DNA、agent brief）是目前最系统的实例库；元素层面的命名见 [ui-element-naming](ui-element-naming.md)。

@@ -22,7 +22,7 @@ source_refs:
 
 ## 摘要
 
-Jakub Krehel（design engineer）的界面打磨清单，核心论点：**好界面很少来自单一决策，而是小细节的复利（compound）**。11 个细节可归为四组——文本、形状与边界、[[wiki/topics/design/web-motion-vocabulary|动效]]、对齐。每个细节都给了可直接执行的 CSS/Motion 值，把主观审美拆成可逐条检查的规则；作者后来也把它做成了 agent skill，见下文。
+Jakub Krehel（design engineer）的界面打磨清单，核心论点：**好界面很少来自单一决策，而是小细节的复利（compound）**。11 个细节可归为四组——文本、形状与边界、[动效](web-motion-vocabulary.md)、对齐。每个细节都给了可直接执行的 CSS/Motion 值，把主观审美拆成可逐条检查的规则；作者后来也把它做成了 agent skill，见下文。
 
 ## 文本
 
@@ -52,7 +52,7 @@ Jakub Krehel（design engineer）的界面打磨清单，核心论点：**好界
 - **动画必须可中断**：用户经常中途改变意图（菜单展开到一半想做别的）——不可中断的动画让界面「感觉坏了」，iOS 对此执行得非常普遍。经验法则：**CSS transition 朝最新状态重定向，适合交互；keyframes 时间线固定，适合一次性序列**
 - **入场拆分 stagger**：入场动画通常是 `opacity + blur + translateY(8px)` 的组合；与其整块动画，不如拆成小块错峰——标题/描述/按钮逐块延迟 100ms，大标题可拆到逐词 80ms；参考时长 800ms `cubic-bezier(0.25, 0.46, 0.45, 0.94)`
 - **退场要克制**：退场不应复制入场的注意力——要么滑出整屏（`calc(-100% - 4px)`，宽 + padding），要么只动 `opacity + blur(4px)` 不动位移；spring `duration: 0.45, bounce: 0`
-- **组件级动效可抄成品**：需要“少见且有质感”的完整动效组件时，查 [[awesome-component-libraries|组件库收录索引]]（Rare UI 等；分级、素材与注意点在索引页，本文不重复）
+- **组件级动效可抄成品**：需要“少见且有质感”的完整动效组件时，查 [组件库收录索引](../frontend/awesome-component-libraries.md)（Rare UI 等；分级、素材与注意点在索引页，本文不重复）
 
 ## 对齐
 
@@ -60,4 +60,4 @@ Jakub Krehel（design engineer）的界面打磨清单，核心论点：**好界
 
 ## 与 Skill 工程化的联系
 
-作者把这篇文章转成了可安装的 agent skill：`npx skills add jakubkrehel/make-interfaces-feel-better`（支持 Claude Code、Codex、Cursor Agent、Gemini CLI，项目内 `/make-interfaces-feel-better` 触发），做法是**先把品味拆成可逐条检查的规则（本文 11 条即是），再封装为 skill**。该 skill 本身未做对照判据评审，暂不进 [[awesome-agent-skills]] 索引；后续如评审，本文可作为其领域事实层。
+作者把这篇文章转成了可安装的 agent skill：`npx skills add jakubkrehel/make-interfaces-feel-better`（支持 Claude Code、Codex、Cursor Agent、Gemini CLI，项目内 `/make-interfaces-feel-better` 触发），做法是**先把品味拆成可逐条检查的规则（本文 11 条即是），再封装为 skill**。该 skill 本身未做对照判据评审，暂不进 [awesome-agent-skills](../ai/awesome-agent-skills.md) 索引；后续如评审，本文可作为其领域事实层。

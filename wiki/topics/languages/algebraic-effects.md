@@ -68,7 +68,7 @@ Plotkin 与 Pretnar 在 2009 年把异常处理推广到所有能用"一组操�
 
 ## 和 Effect、React 的关系
 
-- [[wiki/topics/languages/effect-ts|Effect]]：`yield* TodoApi` 相当于 perform，Layer 放进 `fiber.context` 的实现相当于立刻 resume 的 handler；R 列出尚未处理的服务，provide 一个就去掉一个。它用"副作用写成值"加生成器模拟出代数效应最常用的部分，不能自定义 handler，也不能多次 resume，调用链上到处要写 `Effect.gen`。
+- [Effect](effect-ts.md)：`yield* TodoApi` 相当于 perform，Layer 放进 `fiber.context` 的实现相当于立刻 resume 的 handler；R 列出尚未处理的服务，provide 一个就去掉一个。它用"副作用写成值"加生成器模拟出代数效应最常用的部分，不能自定义 handler，也不能多次 resume，调用链上到处要写 `Effect.gen`。
 - React：Suspense 中组件 throw 一个 Promise，由最近的边界接管，形状上是"下层发起、上层处理"。Dan Abramov 在文中说明 Suspense 并不是真正的代数效应：Promise 完成后 React 重新渲染组件，而不是恢复调用栈。
 
 ## 笔记
@@ -78,7 +78,7 @@ Plotkin 与 Pretnar 在 2009 年把异常处理推广到所有能用"一组操�
 - 可以替换当前 Continuation 内 Effect 的实现
 - 实验性质的库：
 	- https://github.com/koka-ts/koka?tab=readme-ov-file
-- 之所以说 [[react]] 也是一种 Algebraic Effects 是因为 React 内置 hook 是对 React 组件里副作用的抽象, 注册的 callback 则是该组件副作用的实现.
+- 之所以说 [react](../frontend/react.md) 也是一种 Algebraic Effects 是因为 React 内置 hook 是对 React 组件里副作用的抽象, 注册的 callback 则是该组件副作用的实现.
 -
 - https://overreacted.io/algebraic-effects-for-the-rest-of-us/
 	- 当我们抛出一个异常的时候，执行引擎会摧毁所有上层调用栈以及其中的局部变量（「回卷（unwind）」）；但是当我们执行一个效应时，虚构的引擎会创建一个回调函数，这个回调函数的函数体是正在执行的函数体的剩余部分，并且在我们执行`resume with`时执行这个回调函数。

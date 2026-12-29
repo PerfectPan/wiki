@@ -15,8 +15,8 @@ source_refs:
 ---
 # A fork() in the road
 
-- [[fork]] 状态机复制包括持有的所有操作系统对象
-- [[execve]] 重制状态机，但继承持有的所有操作系统对象
+- fork 状态机复制包括持有的所有操作系统对象
+- execve 重制状态机，但继承持有的所有操作系统对象
 - 文件描述符指一个指向操作系统内对象的指针
 	- 0，1，2 分别是 stdin，stdout，stderr
 	- 通过 open 取得，close 释放，dup 复制

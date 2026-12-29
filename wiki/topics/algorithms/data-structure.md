@@ -13,7 +13,7 @@ source_refs:
 ---
 # Data Structure
 
-- [[sqrt-tree]]
-- [[monotonic-stack]]
-- [[wiki/topics/algorithms/segment-tree.md|Segment Tree]]
+- [sqrt-tree](sqrt-tree.md)
+- [monotonic-stack](monotonic-stack.md)
+- [Segment Tree](segment-tree.md)
 -

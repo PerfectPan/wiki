@@ -12,17 +12,17 @@ source_refs:
 ---
 # Algorithm
 
-- [[dynamic-programming]]
-- [[greedy]]
-- [[graph-theory]]
-- [[Constructive Algorithm]]
-- [[problem-solving]]
-- [[two-pointer]]
-- [[data-structure]]
-- [[string]]
-- [[adhoc]]
-- [[dependency-resolution]]
+- [dynamic-programming](dynamic-programming.md)
+- [greedy](greedy.md)
+- [graph-theory](graph-theory.md)
+- Constructive Algorithm
+- [problem-solving](problem-solving.md)
+- [two-pointer](two-pointer.md)
+- [data-structure](data-structure.md)
+- [string](string.md)
+- [adhoc](../systems/adhoc.md)
+- [dependency-resolution](../tooling/dependency-resolution.md)
 - Is my problem new? https://codeforces.com/blog/entry/122385
 	- https://github.com/fjzzq2002/is-my-problem-new
-- [[binary-search]]
+- [binary-search](binary-search.md)
 - https://github.com/yosupo06/library-checker-problems/tree/master

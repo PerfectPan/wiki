@@ -22,7 +22,7 @@ source_refs:
 
 ## 摘要
 
-企业级多人 Agent 编排平台（Agent Orchestration Platform）运行在单一 [[wiki/topics/ai/agent-harness|Agent Harness]] 之上。它的核心不是提供 [[wiki/topics/ai/agent|Agent]] 的运行循环，而是解决**多 Agent 与人的协同**问题：多个 Agent 和人如何在同一个工作空间里分工、通信、共享上下文、协调任务。
+企业级多人 Agent 编排平台（Agent Orchestration Platform）运行在单一 [Agent Harness](agent-harness.md) 之上。它的核心不是提供 [Agent](agent.md) 的运行循环，而是解决**多 Agent 与人的协同**问题：多个 Agent 和人如何在同一个工作空间里分工、通信、共享上下文、协调任务。
 
 ## 与 Agent Harness 的边界
 
@@ -172,4 +172,4 @@ Botiverse 的多 Agent 协作平台。核心是托管的协作控制面（频道
 
 ### Orca
 
-MIT 开源的 local-first Agent 开发环境。围绕代码仓库、Git worktree、终端、diff 审查组织多个 [[wiki/topics/ai/code-agent|coding agent]]。
+MIT 开源的 local-first Agent 开发环境。围绕代码仓库、Git worktree、终端、diff 审查组织多个 [coding agent](code-agent.md)。

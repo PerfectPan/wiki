@@ -25,7 +25,7 @@ source_refs:
 
 Effect 是一个 TypeScript 库（npm 包 `effect`，本页按 4.0.5 的源码核对）。它的核心类型 `Effect<A, E, R>` 是一段**还没运行的程序的描述**：成功时得到 A，可能以 E 失败，运行前必须提供 R 里列出的服务。创建 Effect 只是在拼一棵普通 JS 对象树；运行时，fiber 用一个 `while` 循环加一个栈逐个执行这些对象。
 
-从 [[wiki/topics/languages/javascript-generators|生成器]] 的角度看：async/await 是驱动者固定为 Promise 的生成器，Effect 是驱动者换成 fiber 的生成器。`yield*` 和 `await` 写起来差不多，多出来的能力（失败类型、依赖、取消、资源释放、并发子任务、可替换的时钟）都在 fiber 上。
+从 [生成器](javascript-generators.md) 的角度看：async/await 是驱动者固定为 Promise 的生成器，Effect 是驱动者换成 fiber 的生成器。`yield*` 和 `await` 写起来差不多，多出来的能力（失败类型、依赖、取消、资源释放、并发子任务、可替换的时钟）都在 fiber 上。
 
 ## 类型：Effect<A, E, R>
 
@@ -85,7 +85,7 @@ A、E、R 在运行时只是三个恒等函数（`dist/internal/core.js:14` 的 
 
 ## 和 DDD 的配合
 
-两者解决的问题不同：[[wiki/topics/architecture/ddd|DDD]] 管领域怎么建模、边界怎么划，Effect 管副作用怎么表达，可以一起用。agent-kit 的做法：
+两者解决的问题不同：[DDD](../architecture/ddd.md) 管领域怎么建模、边界怎么划，Effect 管副作用怎么表达，可以一起用。agent-kit 的做法：
 
 - 领域层（值对象、聚合、领域规则）保持纯 TS，不 import `effect`，失败用 `Result` 返回；
 - 端口写成类形式的 `Context.Service`，实现写成 infra 里的 Layer，同一端口的多个实现跑同一套测试；
@@ -98,4 +98,4 @@ A、E、R 在运行时只是三个恒等函数（`dist/internal/core.js:14` 的 
 
 Effect-TS 由 Michael Arnaldi 于 2020 年前后开始写，早期仓库自称 "functional effect system for TypeScript"，以 Scala 的 ZIO 和 ZIO-Prelude 为主要灵感和移植参照；2023 年 fp-ts 并入 Effect；npm 上 3.0.0 发布于 2024-04-16，4.0.0 发布于 2026-10-01。
 
-编程语言研究里，函数除了根据输入算出返回值以外做的事（请求、读写文件、抛错、读时间）都叫 effect。把 effect 描述成一个值、交给运行时执行，叫 functional effect，核心类型和库都因此叫 Effect。它和 [[wiki/topics/languages/algebraic-effects|代数效应]]、效应系统的关系见那一页。
+编程语言研究里，函数除了根据输入算出返回值以外做的事（请求、读写文件、抛错、读时间）都叫 effect。把 effect 描述成一个值、交给运行时执行，叫 functional effect，核心类型和库都因此叫 Effect。它和 [代数效应](algebraic-effects.md)、效应系统的关系见那一页。

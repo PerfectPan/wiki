@@ -24,7 +24,7 @@ source_refs:
 
 ## 问题
 
-当 [[wiki/topics/ai/personal-agent|Personal Agent 与 Super-agent]] 从“人盯着终端一问一答”演进为“7×24 监听 IM、邮件、代码仓库与定时任务，跨渠道保持上下文连续，并在后台并行推进多项任务”时，单纯靠底层的 ReAct 工具循环会遇到哪些阻塞？外围运行时需要哪些核心模块来同时保证**跨渠道上下文连续性**、**多任务并发吞吐**、**低噪音人机协作**与**长程运行自愈**？
+当 [Personal Agent 与 Super-agent](../../topics/ai/personal-agent.md) 从“人盯着终端一问一答”演进为“7×24 监听 IM、邮件、代码仓库与定时任务，跨渠道保持上下文连续，并在后台并行推进多项任务”时，单纯靠底层的 ReAct 工具循环会遇到哪些阻塞？外围运行时需要哪些核心模块来同时保证**跨渠道上下文连续性**、**多任务并发吞吐**、**低噪音人机协作**与**长程运行自愈**？
 
 ## 简答
 
@@ -35,7 +35,7 @@ source_refs:
 
 ## 来源事实：三份一手材料的定位对照
 
-本文综合以下三份材料（核查细节见 [[raw/sources/building-always-on-agents|Anthropic 来源记录]] 与 [[raw/sources/deepseek-superagent|DeepSeek 来源记录]]）：
+本文综合以下三份材料（核查细节见 [Anthropic 来源记录](../../../raw/sources/building-always-on-agents.md) 与 [DeepSeek 来源记录](../../../raw/sources/deepseek-superagent.md)）：
 
 | 架构环节 | Anthropic《Building always-on agents》（2026-11-13） | DeepSeek《Exploring Super-agent Design》（2026-11-01） | `dsh-superagent-prototype`（`8c32a9dc`）开源实现 |
 | --- | --- | --- | --- |
@@ -144,10 +144,10 @@ flowchart LR
 
 ![计算、状态与执行环境的两级解耦：无状态计算容器只跑 Agent Loop，第一级解耦将 Sessions/Tickets/Inbox/Memory 持久化到数据库，第二级解耦按需远程调用云端沙箱、企业 VPC 或个人电脑 BYOM 守护进程](../../../raw/assets/super-agent-compute-state-env-decoupling.png)
 
-1. **第一级解耦（计算与状态分离）**：运行 Agent Loop 的进程保持无状态，随时可扩缩容、重启或替换；所有会话历史、事件收件箱、工单状态与待执行副作用全部持久化到数据库（这与 [[wiki/syntheses/ai/agent-harness-runtime-architecture|Agent Harness 运行时架构与演进]] 中 [[wiki/topics/ai/tetral|Tetral]]、[[wiki/topics/ai/pi-durable|Pi Durable]] 的路线一致）。[Anthropic 指南][always-on]、[DeepSeek Super-agent §5.1][dsh-article]
+1. **第一级解耦（计算与状态分离）**：运行 Agent Loop 的进程保持无状态，随时可扩缩容、重启或替换；所有会话历史、事件收件箱、工单状态与待执行副作用全部持久化到数据库（这与 [Agent Harness 运行时架构与演进](agent-harness-runtime-architecture.md) 中 [Tetral](../../topics/ai/tetral.md)、[Pi Durable](../../topics/ai/pi-durable.md) 的路线一致）。[Anthropic 指南][always-on]、[DeepSeek Super-agent §5.1][dsh-article]
 2. **第二级解耦（云端 Agent Loop 与重状态执行环境分离，支持 BYOM）**：
    - 真实工作环境往往包含未提交的本地代码改动、私有凭据、内网服务依赖或特定硬件工具链，强行同步到云端沙箱成本极高且容易遗漏。[DeepSeek Super-agent §5.2][dsh-article]
-   - 因此可以让 Agent Loop 留在云端，而把重状态执行环境留在原地：无论是云端按需沙箱、企业 VPC，还是用户日常使用的个人电脑/开发机（**BYOM，Bring Your Own Machine**），都只需运行一个**不保存任何会话状态的轻量守护进程（daemon）**，仅负责接收命令、执行并返回结果。当用户的个人电脑睡眠离线再重连时，云端 Agent 会自动唤醒并继续执行挂在该设备上的待办任务（节点接入与隧道机制可对照 [[wiki/syntheses/architecture/machine-identity-and-agent-provisioning|机器身份与 Agent 节点自举授权范式]]）。[DeepSeek Super-agent §5.2][dsh-article]
+   - 因此可以让 Agent Loop 留在云端，而把重状态执行环境留在原地：无论是云端按需沙箱、企业 VPC，还是用户日常使用的个人电脑/开发机（**BYOM，Bring Your Own Machine**），都只需运行一个**不保存任何会话状态的轻量守护进程（daemon）**，仅负责接收命令、执行并返回结果。当用户的个人电脑睡眠离线再重连时，云端 Agent 会自动唤醒并继续执行挂在该设备上的待办任务（节点接入与隧道机制可对照 [机器身份与 Agent 节点自举授权范式](../architecture/machine-identity-and-agent-provisioning.md)）。[DeepSeek Super-agent §5.2][dsh-article]
 3. **两层可靠性保障：事务内持久化副作用队列 + 外部独立 Watchdog**：
    - **进程内状态与外部动作对齐**：在 `dsh-superagent-prototype` 中，所有领域状态变更在单个 SQLite 事务中完成，而需要发往外部的动作（如唤醒主会话评估 `assessment`、启动执行器 `launch`、投递输入 `delivery`、外发渠道回复 `reply`）在事务内写入持久化队列 `Effects`，等事务 `afterCommit` 成功后才由后台处理器按指数退避重试执行，重启后未完成项自动续跑并向 Worker 注入恢复提示（提醒先检查工作目录、`git` 历史与 GitHub 状态再重做外部写操作）。[dsh-superagent Execution][dsh-exec]、[dsh-superagent Architecture][dsh-arch]
    - **外部独立控制循环（Watchdog Session）**：传统进程存活探针只能发现崩溃，无法发现“进程还活着，但模型在原地死循环或偏离任务目标”。DeepSeek 在主系统之外独立运行一个由定时消息驱动的 **Watchdog Session**（自身也是带完整工具的 Agent），既处理 API 报错和状态恢复失败，也用模型判断各 Worker 是否有实质进展；维护者还可以直接用自然语言向 Watchdog 询问故障原因，或让它在系统运行期间在线增删提示词、调整触发规则。[DeepSeek Super-agent §6][dsh-article]
@@ -162,7 +162,7 @@ flowchart LR
    - Agent 运行环境内不存放明文密码或长效访问令牌；Agent 发起不带凭据的请求，由运行环境之外的代理（Proxy）在转发前注入真实凭据，或者通过受控包装命令（如绑定专用 bot 账号的 CLI）访问服务，防止模型上下文泄露密钥。[Anthropic 指南][always-on]、[DeepSeek Super-agent §8.4][dsh-article]、[dsh-superagent Execution][dsh-exec]
 2. **风险分级、不可变授权凭据（Mandate）与延后工具调用（Deferred Tool Calls）**：
    - **Auto mode 分类器拦截**：对中高风险动作先过安全分类器，拦截危险操作并让模型寻找替代做法。[Anthropic 指南][always-on]
-   - **Deferred tool calls（挂起会话等人工确认）**：当遇到必须由人类拍板或补充信息的工具调用时，Agent 保存当前处于调用中途的 Session 状态并**立即结束本次 Run**；向用户推送一张交互式审批卡片（如基于 MCP Apps 或外部企业 [[wiki/topics/ai/personal-agent-protocol|Poppy `operations` 扩展]] 的条款确认单）。在等待用户回复期间，Worker 槽位立即释放去处理其他事件，不会空转阻塞；等用户点击批准或回复后，该回复作为新事件进入 Inbox，启动一次新 Run 并恢复此前保存的 Session 继续执行。[Anthropic 指南][always-on]、[dsh-superagent Execution][dsh-exec]
+   - **Deferred tool calls（挂起会话等人工确认）**：当遇到必须由人类拍板或补充信息的工具调用时，Agent 保存当前处于调用中途的 Session 状态并**立即结束本次 Run**；向用户推送一张交互式审批卡片（如基于 MCP Apps 或外部企业 [Poppy `operations` 扩展](../../topics/ai/personal-agent-protocol.md) 的条款确认单）。在等待用户回复期间，Worker 槽位立即释放去处理其他事件，不会空转阻塞；等用户点击批准或回复后，该回复作为新事件进入 Inbox，启动一次新 Run 并恢复此前保存的 Session 继续执行。[Anthropic 指南][always-on]、[dsh-superagent Execution][dsh-exec]
    - **Mandate（授权范围与版本重校验）**：在团队协作场景下，`dsh-superagent` 为每个获批工单生成不可变的 `Mandate`，记录批准时的策略版本（Policy version）、触发强度（`explicit` 或 `inferred`）及允许的操作范围。当已结束的工单因后续消息准备恢复时，必须先对照当前最新策略重新校验（`revalidate`）——若发起人已被移出白名单或主动接单模式已关闭，则撤销恢复。[dsh-superagent Authorization][dsh-auth]
 3. **发件箱（Outbox）与分渠道注意力保护**：
    - 每次后台运行结束只有三种出口：向 Outbox 写入结果消息、判断无需通知而静默结束、或发起 Deferred tool call 请求人工介入。[Anthropic 指南][always-on]
@@ -178,7 +178,7 @@ flowchart LR
 
 1. **单 Router Session 的吞吐上限与分片代价**：在团队规模适中时，依靠 Prefill 自动批处理与 Thread 订阅直通，单个长生命周期 Router Session 即可应对（压测至 40 Triggers/分钟未见瓶颈）。但当并发任务规模继续扩大且跨任务强耦合时，何时需要对 Router 做多级过滤或水平分片（Sharding）、以及分片后如何弥补全局共享记忆的割裂，目前尚无定论。[DeepSeek Super-agent §2.1, §8.1][dsh-article]
 2. **无 Session 界面下的半途人工接管交互**：隐藏底层多 Session 后，用户在任务启动和最终验收时体验自然，但在复杂任务执行中途如何优雅地实时介入、接管或与后台 Worker 协同修改细节，仍需按具体业务领域定制交互形态。[DeepSeek Super-agent §8.2][dsh-article]
-3. **跨实例与跨组织的 Agent-to-Agent（A2A）权限边界**：单个 Super-agent 实例内部共享全局上下文；当每个成员拥有自己的 Personal Agent、各团队拥有独立 Super-agent，甚至需要与外部商业公司的 Company Agent 协同（参见 [[wiki/topics/ai/personal-agent-protocol|Personal Agent Protocol（Poppy）]]）时，如何在不共享底层上下文且代表不同权限主体的前提下安全协作，是下一阶段的核心工程问题。[DeepSeek Super-agent §8.3][dsh-article]
+3. **跨实例与跨组织的 Agent-to-Agent（A2A）权限边界**：单个 Super-agent 实例内部共享全局上下文；当每个成员拥有自己的 Personal Agent、各团队拥有独立 Super-agent，甚至需要与外部商业公司的 Company Agent 协同（参见 [Personal Agent Protocol（Poppy）](../../topics/ai/personal-agent-protocol.md)）时，如何在不共享底层上下文且代表不同权限主体的前提下安全协作，是下一阶段的核心工程问题。[DeepSeek Super-agent §8.3][dsh-article]
 4. **实验数据的适用前提**：文中所引 DeepSeek 消融实验（p50 12.4 分钟、37% cache-read token 差异）与 Router 批处理数据均基于合成消息流与模拟耗时工具测得（运行 5 次取均值），尚未在真实复杂代码生成任务上公布大规模对照基准，实际节省比例取决于单个 Thread 的平均跟进轮数与上下文体积。[DeepSeek Super-agent §7][dsh-article]
 
 [always-on]: https://claude.com/resources/articles/building-always-on-agents

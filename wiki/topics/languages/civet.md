@@ -15,7 +15,7 @@ source_refs: []
 
 ## 摘要
 
-Civet 是一门面向 JavaScript / [[wiki/topics/languages/typescript|TypeScript]] 生态的语言层尝试，定位是以更高层、更顺手的语法来书写代码，再编译回 TypeScript 或 JavaScript。
+Civet 是一门面向 JavaScript / [TypeScript](typescript.md) 生态的语言层尝试，定位是以更高层、更顺手的语法来书写代码，再编译回 TypeScript 或 JavaScript。
 
 ## 关键点
 

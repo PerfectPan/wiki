@@ -18,7 +18,7 @@ source_refs:
 
 ## 当前结论
 
-如果只是简单美化滚动条，优先使用原生 [[wiki/topics/frontend/css|CSS]] scrollbar。只有当产品需要统一跨浏览器视觉、稳定处理复杂滚动容器，才值得引入自定义滚动条库。
+如果只是简单美化滚动条，优先使用原生 [CSS](../../topics/frontend/css.md) scrollbar。只有当产品需要统一跨浏览器视觉、稳定处理复杂滚动容器，才值得引入自定义滚动条库。
 
 在三个库里：
 
@@ -125,4 +125,4 @@ Perfect Scrollbar 底层仍操作宿主元素的 `scrollTop / scrollLeft`，但�
 - 优先只在 1 到 3 个高价值局部容器使用。
 - body 级滚动谨慎使用，尤其要测试路由切换、锚点跳转、滚动恢复和移动端软键盘。
 - 虚拟列表场景必须确认 ref 挂载、滚动监听目标、高度测量和 DOM wrapper 是否冲突。
-- [[wiki/syntheses/frontend/interactive-ui-accessibility-baseline|可访问性]]不能只看文档承诺，至少测试 Tab、PageUp/PageDown、Home/End、focus ring 和屏幕阅读器区域识别。
+- [可访问性](../../syntheses/frontend/interactive-ui-accessibility-baseline.md)不能只看文档承诺，至少测试 Tab、PageUp/PageDown、Home/End、focus ring 和屏幕阅读器区域识别。

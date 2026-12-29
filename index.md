@@ -2,8 +2,8 @@
 
 ## 基础文档
 
-- [[deep-research-report]]
-- [[SCHEMA]]
+- [deep-research-report](deep-research-report.md)
+- [SCHEMA](SCHEMA.md)
 
 ## 提示词
 
@@ -13,369 +13,369 @@
 ## 主题页
 
 - `frontend`
-  - [[wiki/topics/frontend/reactive-programming|响应式]]
-  - [[wiki/topics/frontend/page-time-freeze|页面时间冻结]]
-  - [[wiki/topics/frontend/color|颜色]]
-  - [[wiki/topics/frontend/color-and-perception|Color and Perception]]
-  - [[wiki/topics/frontend/antd-async-default-value-rendering|Ant Design 异步默认值渲染]]
-  - [[wiki/topics/frontend/awesome-component-libraries|Awesome Component Libraries]]
-  - [[wiki/topics/frontend/animejs|Anime.js]]
-  - [[wiki/topics/frontend/cva|CVA]]
-  - [[wiki/topics/frontend/css|CSS]]
-  - [[wiki/topics/frontend/css-anchor-positioning|CSS Anchor Positioning]]
-  - [[wiki/topics/frontend/github-next-blocks|GithubNext-Blocks]]
-  - [[wiki/topics/frontend/jsbridge-auth-vulnerability|JSBridge 鉴权漏洞]]
-  - [[wiki/topics/frontend/lit|Lit]]
-  - [[wiki/topics/frontend/nextjs-middleware-auth-bypass|Next.js Middleware Auth Bypass]]
-  - [[wiki/topics/frontend/polyfill|Polyfill]]
-  - [[wiki/topics/frontend/mini-program-architecture-evolution|小程序架构演进]]
-  - [[wiki/topics/frontend/near-membrane|near-membrane：Salesforce 的 JS 沙箱库]]
-  - [[wiki/topics/frontend/react-devtools|React Devtools]]
-  - [[wiki/topics/frontend/react|React]]
-  - [[wiki/topics/frontend/react-render-optimization|React Render Optimization]]
-  - [[wiki/topics/frontend/ref|Ref]]
-  - [[wiki/topics/frontend/rsc|RSC]]
-  - [[wiki/topics/frontend/rxjs|RxJS]]
-  - [[wiki/topics/frontend/ssg|SSG]]
-  - [[wiki/topics/frontend/ssr|SSR]]
-  - [[wiki/topics/frontend/state-management|State Management]]
-  - [[wiki/topics/frontend/suspense|Suspense]]
-  - [[wiki/topics/frontend/svg|SVG]]
-  - [[wiki/topics/frontend/tanstack-start|TanStack Start]]
-  - [[wiki/topics/frontend/transitions-dev|Transitions.dev]]
-  - [[wiki/topics/frontend/ui-element-naming|UI 元素命名]]
-  - [[wiki/topics/frontend/ui-design-styles|UI 设计风格]]
-  - [[wiki/topics/frontend/use-effect|useEffect]]
-  - [[wiki/topics/frontend/use-memo|useMemo]]
-  - [[wiki/topics/frontend/use-ref|useRef]]
-  - [[wiki/topics/frontend/waku|Waku]]
-  - [[wiki/topics/frontend/whyframe|whyframe]]
-  - [[wiki/topics/frontend/zustand|zustand]]
+  - [响应式](wiki/topics/frontend/reactive-programming.md)
+  - [页面时间冻结](wiki/topics/frontend/page-time-freeze.md)
+  - [颜色](wiki/topics/frontend/color.md)
+  - [Color and Perception](wiki/topics/frontend/color-and-perception.md)
+  - [Ant Design 异步默认值渲染](wiki/topics/frontend/antd-async-default-value-rendering.md)
+  - [Awesome Component Libraries](wiki/topics/frontend/awesome-component-libraries.md)
+  - [Anime.js](wiki/topics/frontend/animejs.md)
+  - [CVA](wiki/topics/frontend/cva.md)
+  - [CSS](wiki/topics/frontend/css.md)
+  - [CSS Anchor Positioning](wiki/topics/frontend/css-anchor-positioning.md)
+  - [GithubNext-Blocks](wiki/topics/frontend/github-next-blocks.md)
+  - [JSBridge 鉴权漏洞](wiki/topics/frontend/jsbridge-auth-vulnerability.md)
+  - [Lit](wiki/topics/frontend/lit.md)
+  - [Next.js Middleware Auth Bypass](wiki/topics/frontend/nextjs-middleware-auth-bypass.md)
+  - [Polyfill](wiki/topics/frontend/polyfill.md)
+  - [小程序架构演进](wiki/topics/frontend/mini-program-architecture-evolution.md)
+  - [near-membrane：Salesforce 的 JS 沙箱库](wiki/topics/frontend/near-membrane.md)
+  - [React Devtools](wiki/topics/frontend/react-devtools.md)
+  - [React](wiki/topics/frontend/react.md)
+  - [React Render Optimization](wiki/topics/frontend/react-render-optimization.md)
+  - [Ref](wiki/topics/frontend/ref.md)
+  - [RSC](wiki/topics/frontend/rsc.md)
+  - [RxJS](wiki/topics/frontend/rxjs.md)
+  - [SSG](wiki/topics/frontend/ssg.md)
+  - [SSR](wiki/topics/frontend/ssr.md)
+  - [State Management](wiki/topics/frontend/state-management.md)
+  - [Suspense](wiki/topics/frontend/suspense.md)
+  - [SVG](wiki/topics/frontend/svg.md)
+  - [TanStack Start](wiki/topics/frontend/tanstack-start.md)
+  - [Transitions.dev](wiki/topics/frontend/transitions-dev.md)
+  - [UI 元素命名](wiki/topics/frontend/ui-element-naming.md)
+  - [UI 设计风格](wiki/topics/frontend/ui-design-styles.md)
+  - [useEffect](wiki/topics/frontend/use-effect.md)
+  - [useMemo](wiki/topics/frontend/use-memo.md)
+  - [useRef](wiki/topics/frontend/use-ref.md)
+  - [Waku](wiki/topics/frontend/waku.md)
+  - [whyframe](wiki/topics/frontend/whyframe.md)
+  - [zustand](wiki/topics/frontend/zustand.md)
 - `design`
-  - [[wiki/topics/design/interface-polish-details|界面质感细节]]
-  - [[wiki/topics/design/print-editorial-design-terms|印刷与编辑设计术语]]
-  - [[wiki/topics/design/web-motion-vocabulary|网页动效词汇与描述方法]]
+  - [界面质感细节](wiki/topics/design/interface-polish-details.md)
+  - [印刷与编辑设计术语](wiki/topics/design/print-editorial-design-terms.md)
+  - [网页动效词汇与描述方法](wiki/topics/design/web-motion-vocabulary.md)
 - `architecture`
-  - [[wiki/topics/architecture/opensumi-di|@opensumi/di]]
-  - [[wiki/topics/architecture/technical-design|技术方案]]
-  - [[wiki/topics/architecture/ddd|DDD]]
-  - [[wiki/topics/architecture/dependency-injection|Dependency Injection]]
-  - [[wiki/topics/architecture/uber-dig|uber/dig]]
-  - [[wiki/topics/architecture/jwt|JWT]]
-  - [[wiki/topics/architecture/oauth|OAuth]]
-  - [[wiki/topics/architecture/dpop|DPoP]]
-  - [[wiki/topics/architecture/otp|OTP]]
-  - [[wiki/topics/architecture/software-design|Software Design]]
-  - [[wiki/topics/architecture/software-engineering|软件工程]]
-  - [[wiki/topics/architecture/software-release-and-ops|软件发布与运维]]
-  - [[wiki/topics/architecture/open-source-ecosystem|开源软件生态]]
-  - [[wiki/topics/architecture/sso|SSO]]
+  - [@opensumi/di](wiki/topics/architecture/opensumi-di.md)
+  - [技术方案](wiki/topics/architecture/technical-design.md)
+  - [DDD](wiki/topics/architecture/ddd.md)
+  - [Dependency Injection](wiki/topics/architecture/dependency-injection.md)
+  - [uber/dig](wiki/topics/architecture/uber-dig.md)
+  - [JWT](wiki/topics/architecture/jwt.md)
+  - [OAuth](wiki/topics/architecture/oauth.md)
+  - [DPoP](wiki/topics/architecture/dpop.md)
+  - [OTP](wiki/topics/architecture/otp.md)
+  - [Software Design](wiki/topics/architecture/software-design.md)
+  - [软件工程](wiki/topics/architecture/software-engineering.md)
+  - [软件发布与运维](wiki/topics/architecture/software-release-and-ops.md)
+  - [开源软件生态](wiki/topics/architecture/open-source-ecosystem.md)
+  - [SSO](wiki/topics/architecture/sso.md)
 - `ai`
-  - [[wiki/topics/ai/model-usage-and-gotchas|模型使用与常见问题]]
-  - [[wiki/topics/ai/botmux|Botmux：在飞书中使用本地 Coding CLI]]
-  - [[wiki/topics/ai/botmux-session-runtime|Botmux 会话运行时]]
-  - [[wiki/topics/ai/botmux-team-federation|Botmux 团队联邦与身份鉴权]]
-  - [[wiki/topics/ai/pi-generative-ui|pi-generative-ui：read_me 与 show_widget 工具设计]]
-  - [[wiki/topics/ai/agent|Agent]]
-  - [[wiki/topics/ai/personal-agent|Personal Agent 与 Super-agent]]
-  - [[wiki/topics/ai/personal-agent-protocol|Personal Agent Protocol（Poppy）]]
-  - [[wiki/topics/ai/agent-execution-terms|Agent 执行术语：session、turn、run 与 step]]
-  - [[wiki/topics/ai/agent-memory|Agent Memory]]
-  - [[wiki/topics/ai/mirage|Mirage：用文件路径访问不同服务]]
-  - [[wiki/topics/ai/ai-slop|AI Slop]]
-  - [[wiki/topics/ai/awesome-agent-skills|Awesome Agent Skills]]
-  - [[wiki/topics/ai/agent-client-protocol|Agent Client Protocol]]
-  - [[wiki/topics/ai/agent-harness|Agent Harness]]
-  - [[wiki/topics/ai/agent-orchestration-platform|Agent Orchestration Platform]]
-  - [[wiki/topics/ai/framer-harness-2|Framer Harness 2]]
-  - [[wiki/topics/ai/rivet-agentos|Rivet agentOS：执行环境与持久会话]]
-  - [[wiki/topics/ai/cloudflare-computer|Cloudflare Computer：Durable Object 上的 Agent 工作区]]
-  - [[wiki/topics/ai/layerfs|LayerFS：给 Agent 用的分层文件系统]]
-  - [[wiki/topics/ai/perplexity-space|Perplexity SPACE：Firecracker 沙箱平台]]
-  - [[wiki/topics/ai/tetral|Tetral]]
-  - [[wiki/topics/ai/pi-durable|Pi Durable]]
-  - [[wiki/topics/ai/agentscope-durable|AgentScope Durable]]
-  - [[wiki/topics/ai/anthropic-messages-api|Anthropic Messages API]]
-  - [[wiki/topics/ai/chat-completions|Chat Completions]]
-  - [[wiki/topics/ai/gpu-time|gpu-time]]
-  - [[wiki/topics/ai/openai-programmatic-tool-calling|OpenAI Programmatic Tool Calling]]
-  - [[wiki/topics/ai/oh-my-pi|omp（oh-my-pi）]]
-  - [[wiki/topics/ai/obelisk|Obelisk]]
-  - [[wiki/topics/ai/code-agent|Code Agent]]
-  - [[wiki/topics/ai/coding-agent-edit-tools|Coding Agent 编辑工具]]
-  - [[wiki/topics/ai/mcp|MCP]]
-  - [[wiki/topics/ai/mcp-2026-07-28|MCP 2026-07-28 规范变更]]
-  - [[wiki/topics/ai/mcp-authorization|MCP 授权流程]]
-  - [[wiki/topics/ai/mcp-client|MCP Client]]
-  - [[wiki/topics/ai/mcp-file-uploads|MCP 文件传输（File Uploads）]]
-  - [[wiki/topics/ai/mcp-remote|mcp-remote]]
-  - [[wiki/topics/ai/mcp-tasks|MCP Tasks]]
-  - [[wiki/topics/ai/skills-over-mcp|Skills over MCP]]
-  - [[wiki/topics/ai/prompt|Prompt]]
-  - [[wiki/topics/ai/responses-api|Responses API]]
-  - [[wiki/topics/ai/token-usage-and-billing|Token 与计费统计标准]]
+  - [模型使用与常见问题](wiki/topics/ai/model-usage-and-gotchas.md)
+  - [Botmux：在飞书中使用本地 Coding CLI](wiki/topics/ai/botmux.md)
+  - [Botmux 会话运行时](wiki/topics/ai/botmux-session-runtime.md)
+  - [Botmux 团队联邦与身份鉴权](wiki/topics/ai/botmux-team-federation.md)
+  - [pi-generative-ui：read_me 与 show_widget 工具设计](wiki/topics/ai/pi-generative-ui.md)
+  - [Agent](wiki/topics/ai/agent.md)
+  - [Personal Agent 与 Super-agent](wiki/topics/ai/personal-agent.md)
+  - [Personal Agent Protocol（Poppy）](wiki/topics/ai/personal-agent-protocol.md)
+  - [Agent 执行术语：session、turn、run 与 step](wiki/topics/ai/agent-execution-terms.md)
+  - [Agent Memory](wiki/topics/ai/agent-memory.md)
+  - [Mirage：用文件路径访问不同服务](wiki/topics/ai/mirage.md)
+  - [AI Slop](wiki/topics/ai/ai-slop.md)
+  - [Awesome Agent Skills](wiki/topics/ai/awesome-agent-skills.md)
+  - [Agent Client Protocol](wiki/topics/ai/agent-client-protocol.md)
+  - [Agent Harness](wiki/topics/ai/agent-harness.md)
+  - [Agent Orchestration Platform](wiki/topics/ai/agent-orchestration-platform.md)
+  - [Framer Harness 2](wiki/topics/ai/framer-harness-2.md)
+  - [Rivet agentOS：执行环境与持久会话](wiki/topics/ai/rivet-agentos.md)
+  - [Cloudflare Computer：Durable Object 上的 Agent 工作区](wiki/topics/ai/cloudflare-computer.md)
+  - [LayerFS：给 Agent 用的分层文件系统](wiki/topics/ai/layerfs.md)
+  - [Perplexity SPACE：Firecracker 沙箱平台](wiki/topics/ai/perplexity-space.md)
+  - [Tetral](wiki/topics/ai/tetral.md)
+  - [Pi Durable](wiki/topics/ai/pi-durable.md)
+  - [AgentScope Durable](wiki/topics/ai/agentscope-durable.md)
+  - [Anthropic Messages API](wiki/topics/ai/anthropic-messages-api.md)
+  - [Chat Completions](wiki/topics/ai/chat-completions.md)
+  - [gpu-time](wiki/topics/ai/gpu-time.md)
+  - [OpenAI Programmatic Tool Calling](wiki/topics/ai/openai-programmatic-tool-calling.md)
+  - [omp（oh-my-pi）](wiki/topics/ai/oh-my-pi.md)
+  - [Obelisk](wiki/topics/ai/obelisk.md)
+  - [Code Agent](wiki/topics/ai/code-agent.md)
+  - [Coding Agent 编辑工具](wiki/topics/ai/coding-agent-edit-tools.md)
+  - [MCP](wiki/topics/ai/mcp.md)
+  - [MCP 2026-07-28 规范变更](wiki/topics/ai/mcp-2026-07-28.md)
+  - [MCP 授权流程](wiki/topics/ai/mcp-authorization.md)
+  - [MCP Client](wiki/topics/ai/mcp-client.md)
+  - [MCP 文件传输（File Uploads）](wiki/topics/ai/mcp-file-uploads.md)
+  - [mcp-remote](wiki/topics/ai/mcp-remote.md)
+  - [MCP Tasks](wiki/topics/ai/mcp-tasks.md)
+  - [Skills over MCP](wiki/topics/ai/skills-over-mcp.md)
+  - [Prompt](wiki/topics/ai/prompt.md)
+  - [Responses API](wiki/topics/ai/responses-api.md)
+  - [Token 与计费统计标准](wiki/topics/ai/token-usage-and-billing.md)
 - `product`
-  - [[wiki/topics/product/ai-cover|AI Cover]]
-  - [[wiki/topics/product/bento|Bento]]
-  - [[wiki/topics/product/komo|komo]]
-  - [[wiki/topics/product/logseq|Logseq]]
-  - [[wiki/topics/product/orca|Orca]]
-  - [[wiki/topics/product/quotio|Quotio：AI 额度监控与统计实现]]
-  - [[wiki/topics/product/raft|Raft]]
-  - [[wiki/topics/product/status-page|Status Page]]
-  - [[wiki/topics/product/teable|Teable]]
-  - [[wiki/topics/product/voila|Voila]]
+  - [AI Cover](wiki/topics/product/ai-cover.md)
+  - [Bento](wiki/topics/product/bento.md)
+  - [komo](wiki/topics/product/komo.md)
+  - [Logseq](wiki/topics/product/logseq.md)
+  - [Orca](wiki/topics/product/orca.md)
+  - [Quotio：AI 额度监控与统计实现](wiki/topics/product/quotio.md)
+  - [Raft](wiki/topics/product/raft.md)
+  - [Status Page](wiki/topics/product/status-page.md)
+  - [Teable](wiki/topics/product/teable.md)
+  - [Voila](wiki/topics/product/voila.md)
 - `tooling`
-  - [[wiki/topics/tooling/ai-cli|ai-cli]]
-  - [[wiki/topics/tooling/bundle|Bundle]]
-  - [[wiki/topics/tooling/chrome-devtools|Chrome DevTools]]
-  - [[wiki/topics/tooling/cmux|cmux]]
-  - [[wiki/topics/tooling/ctf|CTF]]
-  - [[wiki/topics/tooling/dependency-resolution|Dependency Resolution]]
-  - [[wiki/topics/tooling/gcc|GCC]]
-  - [[wiki/topics/tooling/gdb|GDB]]
-  - [[wiki/topics/tooling/git|Git]]
-  - [[wiki/topics/tooling/linter|Linter]]
-  - [[wiki/topics/tooling/makefile|Makefile]]
-  - [[wiki/topics/tooling/markdown|Markdown]]
-  - [[wiki/topics/tooling/monorepo|Monorepo]]
-  - [[wiki/topics/tooling/opensumi|opensumi]]
-  - [[wiki/topics/tooling/pnpm-versioning|pnpm 原生发版]]
-  - [[wiki/topics/tooling/raycast|Raycast]]
-  - [[wiki/topics/tooling/rolldown|Rolldown]]
-  - [[wiki/topics/tooling/sourcemap|SourceMap]]
-  - [[wiki/topics/tooling/stl|STL]]
-  - [[wiki/topics/tooling/tapable|tapable]]
-  - [[wiki/topics/tooling/npm-trusted-publishers|npm Trusted Publishers]]
-  - [[wiki/topics/tooling/vscode|VSCode]]
-  - [[wiki/topics/tooling/webpack|Webpack]]
-  - [[wiki/topics/tooling/yarn|Yarn]]
-  - [[wiki/topics/tooling/rich-text-editor|富文本编辑器]]
+  - [ai-cli](wiki/topics/tooling/ai-cli.md)
+  - [Bundle](wiki/topics/tooling/bundle.md)
+  - [Chrome DevTools](wiki/topics/tooling/chrome-devtools.md)
+  - [cmux](wiki/topics/tooling/cmux.md)
+  - [CTF](wiki/topics/tooling/ctf.md)
+  - [Dependency Resolution](wiki/topics/tooling/dependency-resolution.md)
+  - [GCC](wiki/topics/tooling/gcc.md)
+  - [GDB](wiki/topics/tooling/gdb.md)
+  - [Git](wiki/topics/tooling/git.md)
+  - [Linter](wiki/topics/tooling/linter.md)
+  - [Makefile](wiki/topics/tooling/makefile.md)
+  - [Markdown](wiki/topics/tooling/markdown.md)
+  - [Monorepo](wiki/topics/tooling/monorepo.md)
+  - [opensumi](wiki/topics/tooling/opensumi.md)
+  - [pnpm 原生发版](wiki/topics/tooling/pnpm-versioning.md)
+  - [Raycast](wiki/topics/tooling/raycast.md)
+  - [Rolldown](wiki/topics/tooling/rolldown.md)
+  - [SourceMap](wiki/topics/tooling/sourcemap.md)
+  - [STL](wiki/topics/tooling/stl.md)
+  - [tapable](wiki/topics/tooling/tapable.md)
+  - [npm Trusted Publishers](wiki/topics/tooling/npm-trusted-publishers.md)
+  - [VSCode](wiki/topics/tooling/vscode.md)
+  - [Webpack](wiki/topics/tooling/webpack.md)
+  - [Yarn](wiki/topics/tooling/yarn.md)
+  - [富文本编辑器](wiki/topics/tooling/rich-text-editor.md)
 - `languages`
-  - [[wiki/topics/languages/formal-verification|形式化验证]]
-  - [[wiki/topics/languages/concurrency-control-mutex|并发控制：互斥]]
-  - [[wiki/topics/languages/pl-theory-implementation-course|程序语言理论与实现公开课]]
-  - [[wiki/topics/languages/algebraic-effects|Algebraic Effects]]
-  - [[wiki/topics/languages/c-stdlib-implementation|C 标准库的实现]]
-  - [[wiki/topics/languages/cpp|C++]]
-  - [[wiki/topics/languages/civet|Civet]]
-  - [[wiki/topics/languages/clojure|Clojure]]
-  - [[wiki/topics/languages/ecmascript|EcmaScript]]
-  - [[wiki/topics/languages/effect-ts|Effect（Effect-TS）]]
-  - [[wiki/topics/languages/functional-programming|Functional Programming]]
-  - [[wiki/topics/languages/javascript-runtime|JavaScript Runtime]]
-  - [[wiki/topics/languages/javascript|JavaScript]]
-  - [[wiki/topics/languages/javascript-generators|JavaScript 生成器与 yield 的类型]]
-  - [[wiki/topics/languages/lambda-calculus|Lambda 演算]]
-  - [[wiki/topics/languages/pkl|Pkl]]
-  - [[wiki/topics/languages/prettier|Prettier]]
-  - [[wiki/topics/languages/rescript|ReScript]]
-  - [[wiki/topics/languages/reflect-metadata|reflect-metadata]]
-  - [[wiki/topics/languages/rust|Rust]]
-  - [[wiki/topics/languages/secure-ecmascript|Secure ECMAScript]]
-  - [[wiki/topics/languages/starknet-workshop|StarkNet Workshop]]
-  - [[wiki/topics/languages/typescript|TypeScript]]
-  - [[wiki/topics/languages/utf-8-overlong-encoding|UTF-8 Overlong Encoding]]
-  - [[wiki/topics/languages/unicode|Unicode]]
-  - [[wiki/topics/languages/zig|Zig]]
+  - [形式化验证](wiki/topics/languages/formal-verification.md)
+  - [并发控制：互斥](wiki/topics/languages/concurrency-control-mutex.md)
+  - [程序语言理论与实现公开课](wiki/topics/languages/pl-theory-implementation-course.md)
+  - [Algebraic Effects](wiki/topics/languages/algebraic-effects.md)
+  - [C 标准库的实现](wiki/topics/languages/c-stdlib-implementation.md)
+  - [C++](wiki/topics/languages/cpp.md)
+  - [Civet](wiki/topics/languages/civet.md)
+  - [Clojure](wiki/topics/languages/clojure.md)
+  - [EcmaScript](wiki/topics/languages/ecmascript.md)
+  - [Effect（Effect-TS）](wiki/topics/languages/effect-ts.md)
+  - [Functional Programming](wiki/topics/languages/functional-programming.md)
+  - [JavaScript Runtime](wiki/topics/languages/javascript-runtime.md)
+  - [JavaScript](wiki/topics/languages/javascript.md)
+  - [JavaScript 生成器与 yield 的类型](wiki/topics/languages/javascript-generators.md)
+  - [Lambda 演算](wiki/topics/languages/lambda-calculus.md)
+  - [Pkl](wiki/topics/languages/pkl.md)
+  - [Prettier](wiki/topics/languages/prettier.md)
+  - [ReScript](wiki/topics/languages/rescript.md)
+  - [reflect-metadata](wiki/topics/languages/reflect-metadata.md)
+  - [Rust](wiki/topics/languages/rust.md)
+  - [Secure ECMAScript](wiki/topics/languages/secure-ecmascript.md)
+  - [StarkNet Workshop](wiki/topics/languages/starknet-workshop.md)
+  - [TypeScript](wiki/topics/languages/typescript.md)
+  - [UTF-8 Overlong Encoding](wiki/topics/languages/utf-8-overlong-encoding.md)
+  - [Unicode](wiki/topics/languages/unicode.md)
+  - [Zig](wiki/topics/languages/zig.md)
 - `systems`
-  - [[wiki/topics/systems/nju-os-2022|2022 南京大学「操作系统」]]
-  - [[wiki/topics/systems/os-state-machine-model|操作系统的状态机模型]]
-  - [[wiki/topics/systems/processes-on-os|操作系统上的进程]]
-  - [[wiki/topics/systems/electron-deep-link|Electron Deep Link]]
-  - [[wiki/topics/systems/get-request-body-semantics|GET 请求的 body 语义]]
-  - [[wiki/topics/systems/provisional-headers-debugging|Provisional headers 调试路径]]
-  - [[wiki/topics/systems/windows-file-locks-fs-rename-retry|Windows 文件锁与 fs.rename 重试]]
-  - [[wiki/topics/systems/process-address-space|进程的地址空间]]
-  - [[wiki/topics/systems/executable-file|可执行文件]]
-  - [[wiki/topics/systems/device-drivers|设备驱动程序]]
-  - [[wiki/topics/systems/filesystem-api|文件系统 API]]
-  - [[wiki/topics/systems/syscalls-and-shell|系统调用和 Shell]]
-  - [[wiki/topics/systems/a-fork-in-the-road|A fork() in the road]]
-  - [[wiki/topics/systems/adhoc|AdHoc]]
-  - [[wiki/topics/systems/asymmetric-cryptography|非对称加密与数字签名]]
-  - [[wiki/topics/systems/base64|Base64]]
-  - [[wiki/topics/systems/c|C]]
-  - [[wiki/topics/systems/computer-network|Computer Network]]
-  - [[wiki/topics/systems/csp|CSP]]
-  - [[wiki/topics/systems/electron|Electron]]
-  - [[wiki/topics/systems/fat-and-unix-filesystem|FAT 和 UNIX 文件系统]]
-  - [[wiki/topics/systems/https-and-tls|HTTPS、TLS 1.3 与 SSL 证书]]
-  - [[wiki/topics/systems/linux|Linux]]
-  - [[wiki/topics/systems/node|Node]]
-  - [[wiki/topics/systems/open-container-initiative|Open Container Initiative]]
-  - [[wiki/topics/systems/qemu|QEMU]]
-  - [[wiki/topics/systems/redis|Redis]]
-  - [[wiki/topics/systems/sandbox|Sandbox]]
-  - [[wiki/topics/systems/shell|Shell]]
-  - [[wiki/topics/systems/terminal|Terminal：终端模拟器、PTY 与程序]]
-  - [[wiki/topics/systems/osc-7501-program-status|OSC 7501：Program Status Protocol]]
-  - [[wiki/topics/systems/ssh|SSH]]
-  - [[wiki/topics/systems/terminology|Terminology]]
-  - [[wiki/topics/systems/websocket|WebSocket]]
-  - [[wiki/topics/systems/x11|X11]]
-  - [[wiki/topics/systems/xv6|xv6]]
+  - [2022 南京大学「操作系统」](wiki/topics/systems/nju-os-2022.md)
+  - [操作系统的状态机模型](wiki/topics/systems/os-state-machine-model.md)
+  - [操作系统上的进程](wiki/topics/systems/processes-on-os.md)
+  - [Electron Deep Link](wiki/topics/systems/electron-deep-link.md)
+  - [GET 请求的 body 语义](wiki/topics/systems/get-request-body-semantics.md)
+  - [Provisional headers 调试路径](wiki/topics/systems/provisional-headers-debugging.md)
+  - [Windows 文件锁与 fs.rename 重试](wiki/topics/systems/windows-file-locks-fs-rename-retry.md)
+  - [进程的地址空间](wiki/topics/systems/process-address-space.md)
+  - [可执行文件](wiki/topics/systems/executable-file.md)
+  - [设备驱动程序](wiki/topics/systems/device-drivers.md)
+  - [文件系统 API](wiki/topics/systems/filesystem-api.md)
+  - [系统调用和 Shell](wiki/topics/systems/syscalls-and-shell.md)
+  - [A fork() in the road](wiki/topics/systems/a-fork-in-the-road.md)
+  - [AdHoc](wiki/topics/systems/adhoc.md)
+  - [非对称加密与数字签名](wiki/topics/systems/asymmetric-cryptography.md)
+  - [Base64](wiki/topics/systems/base64.md)
+  - [C](wiki/topics/systems/c.md)
+  - [Computer Network](wiki/topics/systems/computer-network.md)
+  - [CSP](wiki/topics/systems/csp.md)
+  - [Electron](wiki/topics/systems/electron.md)
+  - [FAT 和 UNIX 文件系统](wiki/topics/systems/fat-and-unix-filesystem.md)
+  - [HTTPS、TLS 1.3 与 SSL 证书](wiki/topics/systems/https-and-tls.md)
+  - [Linux](wiki/topics/systems/linux.md)
+  - [Node](wiki/topics/systems/node.md)
+  - [Open Container Initiative](wiki/topics/systems/open-container-initiative.md)
+  - [QEMU](wiki/topics/systems/qemu.md)
+  - [Redis](wiki/topics/systems/redis.md)
+  - [Sandbox](wiki/topics/systems/sandbox.md)
+  - [Shell](wiki/topics/systems/shell.md)
+  - [Terminal：终端模拟器、PTY 与程序](wiki/topics/systems/terminal.md)
+  - [OSC 7501：Program Status Protocol](wiki/topics/systems/osc-7501-program-status.md)
+  - [SSH](wiki/topics/systems/ssh.md)
+  - [Terminology](wiki/topics/systems/terminology.md)
+  - [WebSocket](wiki/topics/systems/websocket.md)
+  - [X11](wiki/topics/systems/x11.md)
+  - [xv6](wiki/topics/systems/xv6.md)
 - `algorithms`
-  - [[wiki/topics/algorithms/pseudotree|基环树]]
-  - [[wiki/topics/algorithms/problem-solving|解题思路]]
-  - [[wiki/topics/algorithms/segment-tree|线段树]]
-  - [[wiki/topics/algorithms/subset-enumeration|子集枚举]]
-  - [[wiki/topics/algorithms/algorithm|Algorithm]]
-  - [[wiki/topics/algorithms/binary-search|Binary Search]]
-  - [[wiki/topics/algorithms/border-tree|Border Tree]]
-  - [[wiki/topics/algorithms/data-structure|Data Structure]]
-  - [[wiki/topics/algorithms/dynamic-programming|Dynamic Programming]]
-  - [[wiki/topics/algorithms/graph-theory|Graph Theory]]
-  - [[wiki/topics/algorithms/greedy|Greedy]]
-  - [[wiki/topics/algorithms/hash|Hash]]
-  - [[wiki/topics/algorithms/kmp|KMP]]
-  - [[wiki/topics/algorithms/knapsack-dp|Knapsack DP]]
-  - [[wiki/topics/algorithms/monotonic-stack|Monotonic Stack]]
-  - [[wiki/topics/algorithms/probability|Probability]]
-  - [[wiki/topics/algorithms/shortest-path|Shortest Path]]
-  - [[wiki/topics/algorithms/sqrt-tree|Sqrt Tree]]
-  - [[wiki/topics/algorithms/string|String]]
-  - [[wiki/topics/algorithms/trie|Trie]]
-  - [[wiki/topics/algorithms/two-pointer|Two Pointer]]
+  - [基环树](wiki/topics/algorithms/pseudotree.md)
+  - [解题思路](wiki/topics/algorithms/problem-solving.md)
+  - [线段树](wiki/topics/algorithms/segment-tree.md)
+  - [子集枚举](wiki/topics/algorithms/subset-enumeration.md)
+  - [Algorithm](wiki/topics/algorithms/algorithm.md)
+  - [Binary Search](wiki/topics/algorithms/binary-search.md)
+  - [Border Tree](wiki/topics/algorithms/border-tree.md)
+  - [Data Structure](wiki/topics/algorithms/data-structure.md)
+  - [Dynamic Programming](wiki/topics/algorithms/dynamic-programming.md)
+  - [Graph Theory](wiki/topics/algorithms/graph-theory.md)
+  - [Greedy](wiki/topics/algorithms/greedy.md)
+  - [Hash](wiki/topics/algorithms/hash.md)
+  - [KMP](wiki/topics/algorithms/kmp.md)
+  - [Knapsack DP](wiki/topics/algorithms/knapsack-dp.md)
+  - [Monotonic Stack](wiki/topics/algorithms/monotonic-stack.md)
+  - [Probability](wiki/topics/algorithms/probability.md)
+  - [Shortest Path](wiki/topics/algorithms/shortest-path.md)
+  - [Sqrt Tree](wiki/topics/algorithms/sqrt-tree.md)
+  - [String](wiki/topics/algorithms/string.md)
+  - [Trie](wiki/topics/algorithms/trie.md)
+  - [Two Pointer](wiki/topics/algorithms/two-pointer.md)
 - `life`
-  - [[wiki/topics/life/rule-of-law-details|法治的细节]]
-  - [[wiki/topics/life/personal-finance|理财]]
-  - [[wiki/topics/life/stablecoin|稳定币]]
+  - [法治的细节](wiki/topics/life/rule-of-law-details.md)
+  - [理财](wiki/topics/life/personal-finance.md)
+  - [稳定币](wiki/topics/life/stablecoin.md)
 
 ## 综合页
 
 - 综合理解页放在 `wiki/syntheses/`
 - `ai`
-  - [[wiki/syntheses/ai/generative-ui-evolution|生成式 UI 的社区演进与工程边界]]
-  - [[wiki/syntheses/ai/agent-driven-wiki-maintenance|Agent 驱动 Wiki 的维护流程]]
-  - [[wiki/syntheses/ai/agent-loop-control-boundaries|Agent 循环工作流的控制边界]]
-  - [[wiki/syntheses/ai/always-on-and-super-agent-architecture|常驻型 Agent（Always-on / Super-agent）的系统架构]]
-  - [[wiki/syntheses/ai/agent-team-roles-and-collaboration|Agent 团队的角色分工与协作模式]]
-  - [[wiki/syntheses/ai/agent-proactive-context-management|Agent 主动上下文管理]]
-  - [[wiki/syntheses/ai/agent-harness-evolution-paradigm|Agent Harness 演进范式]]
-  - [[wiki/syntheses/ai/agent-harness-runtime-architecture|Agent Harness 运行时架构与演进]]
-  - [[wiki/syntheses/ai/sandboxed-agent-workflows|动态工作流：用沙箱脚本编排多 Agent]]
-  - [[wiki/syntheses/ai/agent-native-system-interface-design|Agent Native 系统接口设计]]
-  - [[wiki/syntheses/ai/claude-code-quality-regression-lessons|Claude Code 质量退化事故的产品与工程教训]]
-  - [[wiki/syntheses/ai/claude-5-context-engineering|Claude 5 时代的上下文工程]]
-  - [[wiki/syntheses/ai/coding-agent-shell-git-permissions|Coding Agent Shell 与 Git 权限边界]]
-  - [[wiki/syntheses/ai/llm-101|大模型 101]]
-  - [[wiki/syntheses/ai/mcp-sse-multi-instance-routing|MCP SSE 多实例路由策略]]
-  - [[wiki/syntheses/ai/auditable-local-agent-memory-architecture|可审计的本地 Agent 记忆架构]]
-  - [[wiki/syntheses/ai/agent-memory-implementation|如何实现 Agent Memory]]
-  - [[wiki/syntheses/ai/openseek-session-runtime-model|OpenSeek 会话与运行时模型]]
-  - [[wiki/syntheses/ai/openseek-tool-protocol-and-evals|OpenSeek 工具协议与评测体系]]
-  - [[wiki/syntheses/ai/openseek-architecture-overview|OpenSeek 项目架构总览]]
-  - [[wiki/syntheses/ai/rag-qa-pipeline|RAG 问答管线]]
-  - [[wiki/syntheses/ai/skill-engineering-artifact-protocol|Skill 工程化的产物协议范式]]
-  - [[wiki/syntheses/ai/hand-drawn-style-explainer-video-constraints|手绘风格与讲解视频的工程约束]]
-  - [[wiki/syntheses/ai/git-agent-collaboration-friction|Git 与 Agent 协作的摩擦点和演进方向]]
-  - [[wiki/syntheses/ai/agent-native-generative-cli-artifact-protocol|Agent-native 生成型 CLI 的产物协议]]
-  - [[wiki/syntheses/ai/code-agent-structural-conventions|Code Agent 结构约定的可验证边界]]
-  - [[wiki/syntheses/ai/llm-structured-output-reliability|LLM 结构化输出的可靠性边界]]
-  - [[wiki/syntheses/ai/kv-cache-vs-request-cache|KV Cache 与请求缓存的边界]]
-  - [[wiki/syntheses/ai/okf-agent-readable-knowledge-base|Open Knowledge Format 与 Agent 可读知识库]]
-  - [[wiki/syntheses/ai/plan-mode-and-human-understanding|Plan Mode：如何规划，以及哪些决定需要人参与]]
-  - [[wiki/syntheses/ai/lody-acp-extension|Lody 在 ACP 之上的协议扩展]]
-  - [[wiki/syntheses/ai/post-ai-human-value-and-distribution|后 AI 时代人的价值与分配问题]]
+  - [生成式 UI 的社区演进与工程边界](wiki/syntheses/ai/generative-ui-evolution.md)
+  - [Agent 驱动 Wiki 的维护流程](wiki/syntheses/ai/agent-driven-wiki-maintenance.md)
+  - [Agent 循环工作流的控制边界](wiki/syntheses/ai/agent-loop-control-boundaries.md)
+  - [常驻型 Agent（Always-on / Super-agent）的系统架构](wiki/syntheses/ai/always-on-and-super-agent-architecture.md)
+  - [Agent 团队的角色分工与协作模式](wiki/syntheses/ai/agent-team-roles-and-collaboration.md)
+  - [Agent 主动上下文管理](wiki/syntheses/ai/agent-proactive-context-management.md)
+  - [Agent Harness 演进范式](wiki/syntheses/ai/agent-harness-evolution-paradigm.md)
+  - [Agent Harness 运行时架构与演进](wiki/syntheses/ai/agent-harness-runtime-architecture.md)
+  - [动态工作流：用沙箱脚本编排多 Agent](wiki/syntheses/ai/sandboxed-agent-workflows.md)
+  - [Agent Native 系统接口设计](wiki/syntheses/ai/agent-native-system-interface-design.md)
+  - [Claude Code 质量退化事故的产品与工程教训](wiki/syntheses/ai/claude-code-quality-regression-lessons.md)
+  - [Claude 5 时代的上下文工程](wiki/syntheses/ai/claude-5-context-engineering.md)
+  - [Coding Agent Shell 与 Git 权限边界](wiki/syntheses/ai/coding-agent-shell-git-permissions.md)
+  - [大模型 101](wiki/syntheses/ai/llm-101.md)
+  - [MCP SSE 多实例路由策略](wiki/syntheses/ai/mcp-sse-multi-instance-routing.md)
+  - [可审计的本地 Agent 记忆架构](wiki/syntheses/ai/auditable-local-agent-memory-architecture.md)
+  - [如何实现 Agent Memory](wiki/syntheses/ai/agent-memory-implementation.md)
+  - [OpenSeek 会话与运行时模型](wiki/syntheses/ai/openseek-session-runtime-model.md)
+  - [OpenSeek 工具协议与评测体系](wiki/syntheses/ai/openseek-tool-protocol-and-evals.md)
+  - [OpenSeek 项目架构总览](wiki/syntheses/ai/openseek-architecture-overview.md)
+  - [RAG 问答管线](wiki/syntheses/ai/rag-qa-pipeline.md)
+  - [Skill 工程化的产物协议范式](wiki/syntheses/ai/skill-engineering-artifact-protocol.md)
+  - [手绘风格与讲解视频的工程约束](wiki/syntheses/ai/hand-drawn-style-explainer-video-constraints.md)
+  - [Git 与 Agent 协作的摩擦点和演进方向](wiki/syntheses/ai/git-agent-collaboration-friction.md)
+  - [Agent-native 生成型 CLI 的产物协议](wiki/syntheses/ai/agent-native-generative-cli-artifact-protocol.md)
+  - [Code Agent 结构约定的可验证边界](wiki/syntheses/ai/code-agent-structural-conventions.md)
+  - [LLM 结构化输出的可靠性边界](wiki/syntheses/ai/llm-structured-output-reliability.md)
+  - [KV Cache 与请求缓存的边界](wiki/syntheses/ai/kv-cache-vs-request-cache.md)
+  - [Open Knowledge Format 与 Agent 可读知识库](wiki/syntheses/ai/okf-agent-readable-knowledge-base.md)
+  - [Plan Mode：如何规划，以及哪些决定需要人参与](wiki/syntheses/ai/plan-mode-and-human-understanding.md)
+  - [Lody 在 ACP 之上的协议扩展](wiki/syntheses/ai/lody-acp-extension.md)
+  - [后 AI 时代人的价值与分配问题](wiki/syntheses/ai/post-ai-human-value-and-distribution.md)
 - `architecture`
-  - [[wiki/syntheses/architecture/software-engineering-future|软件工程的未来]]
-  - [[wiki/syntheses/architecture/software-engineering-human-factors|软件工程中的人类因素]]
-  - [[wiki/syntheses/architecture/machine-identity-and-agent-provisioning|机器身份与 Agent 节点自举授权范式]]
-  - [[wiki/syntheses/architecture/workload-identity-and-secretless-auth|工作负载身份联邦与无密钥客户端认证]]
-  - [[wiki/syntheses/architecture/authentication-api-design|登录态的服务端接口设计]]
-  - [[wiki/syntheses/architecture/ddd-bounded-context-and-aggregate|限界上下文、聚合与仓储]]
-  - [[wiki/syntheses/architecture/ddd-implementation-approaches|DDD 的实现方式与取舍]]
-  - [[wiki/syntheses/architecture/ddd-mental-models-and-anti-patterns|DDD 实践中的五大认知误区与全景分型范式]]
+  - [软件工程的未来](wiki/syntheses/architecture/software-engineering-future.md)
+  - [软件工程中的人类因素](wiki/syntheses/architecture/software-engineering-human-factors.md)
+  - [机器身份与 Agent 节点自举授权范式](wiki/syntheses/architecture/machine-identity-and-agent-provisioning.md)
+  - [工作负载身份联邦与无密钥客户端认证](wiki/syntheses/architecture/workload-identity-and-secretless-auth.md)
+  - [登录态的服务端接口设计](wiki/syntheses/architecture/authentication-api-design.md)
+  - [限界上下文、聚合与仓储](wiki/syntheses/architecture/ddd-bounded-context-and-aggregate.md)
+  - [DDD 的实现方式与取舍](wiki/syntheses/architecture/ddd-implementation-approaches.md)
+  - [DDD 实践中的五大认知误区与全景分型范式](wiki/syntheses/architecture/ddd-mental-models-and-anti-patterns.md)
 - `career`
-  - [[wiki/syntheses/career/hiring-search-and-standards|招聘中的搜索问题与用人标准]]
-  - [[wiki/syntheses/career/structured-interview-and-behavioral-probing|结构化面试与行为追问]]
+  - [招聘中的搜索问题与用人标准](wiki/syntheses/career/hiring-search-and-standards.md)
+  - [结构化面试与行为追问](wiki/syntheses/career/structured-interview-and-behavioral-probing.md)
 - `design`
-  - [[wiki/syntheses/design/ai-assisted-design-techniques|用 AI 做设计的几个技巧]]
+  - [用 AI 做设计的几个技巧](wiki/syntheses/design/ai-assisted-design-techniques.md)
 - `frontend`
-  - [[wiki/syntheses/frontend/pure-css-hand-drawn-annotations|纯 CSS 手绘标注的实现与布局边界]]
-  - [[wiki/syntheses/frontend/svg-icon-auto-morph-implementation|SVG 图标自动 Morph 的实现路径]]
-  - [[wiki/syntheses/frontend/event-loop-microtask-checkpoint|事件循环与 Microtask 检查点]]
-  - [[wiki/syntheses/frontend/esm-loading-and-import-maps|ES Module 加载与 Import Maps]]
-  - [[wiki/syntheses/frontend/flip-layout-animation-mental-model|FLIP 布局动画的心智模型]]
-  - [[wiki/syntheses/frontend/interactive-ui-accessibility-baseline|交互式 UI 的可访问性基线]]
-  - [[wiki/syntheses/frontend/javascript-optimization-heuristics|JavaScript 优化启发]]
-  - [[wiki/syntheses/frontend/rsc-css-in-js-compatibility|RSC 与 CSS-in-JS 的兼容性约束]]
-  - [[wiki/syntheses/frontend/app-layer-communication-reliability|应用层通信的可靠性边界]]
-  - [[wiki/syntheses/frontend/fetch-streaming-read-boundaries|浏览器 Fetch Streaming 的读取边界]]
-  - [[wiki/syntheses/frontend/same-origin-iframe-sandbox-design|同源 iframe 沙箱设计]]
-  - [[wiki/syntheses/frontend/frontend-framework-four-eras|前端框架的四个时代]]
-  - [[wiki/syntheses/frontend/reactive-framework-design-tradeoffs|Reactive Framework 的设计取舍：Solid 2 与 Octane]]
-  - [[wiki/syntheses/frontend/mini-program-runtime-architecture|小程序运行时架构思路]]
-  - [[wiki/syntheses/frontend/react-18-streaming-ssr-progressive-hydration|React 18 流式 SSR 与渐进式 hydration]]
-  - [[wiki/syntheses/frontend/react-hooks-api-simulation|React Hooks API 模拟实现]]
-  - [[wiki/syntheses/frontend/rsc-protocol-rendering-mental-model|RSC 的协议与渲染心智模型]]
-  - [[wiki/syntheses/frontend/rsc-update-path-next-vs-tanstack|RSC 交互后的更新链路：Next 与 TanStack Start]]
-  - [[wiki/syntheses/frontend/server-client-view-consistency|服务端与客户端视图一致性]]
-  - [[wiki/syntheses/frontend/web-components-ssr|Web Components 的服务端渲染路径]]
-  - [[wiki/syntheses/frontend/template-cloning-dom-rendering|模板克隆与 DOM 渲染路径]]
-  - [[wiki/syntheses/frontend/html2canvas-limits-and-print-alternatives|html2canvas 的渲染局限与打印替代方案]]
-  - [[wiki/syntheses/frontend/shadcn-registry-component-distribution|shadcn Registry 组件分发模式]]
-  - [[wiki/syntheses/frontend/state-management-selection-dimensions|状态管理的技术选型维度]]
+  - [纯 CSS 手绘标注的实现与布局边界](wiki/syntheses/frontend/pure-css-hand-drawn-annotations.md)
+  - [SVG 图标自动 Morph 的实现路径](wiki/syntheses/frontend/svg-icon-auto-morph-implementation.md)
+  - [事件循环与 Microtask 检查点](wiki/syntheses/frontend/event-loop-microtask-checkpoint.md)
+  - [ES Module 加载与 Import Maps](wiki/syntheses/frontend/esm-loading-and-import-maps.md)
+  - [FLIP 布局动画的心智模型](wiki/syntheses/frontend/flip-layout-animation-mental-model.md)
+  - [交互式 UI 的可访问性基线](wiki/syntheses/frontend/interactive-ui-accessibility-baseline.md)
+  - [JavaScript 优化启发](wiki/syntheses/frontend/javascript-optimization-heuristics.md)
+  - [RSC 与 CSS-in-JS 的兼容性约束](wiki/syntheses/frontend/rsc-css-in-js-compatibility.md)
+  - [应用层通信的可靠性边界](wiki/syntheses/frontend/app-layer-communication-reliability.md)
+  - [浏览器 Fetch Streaming 的读取边界](wiki/syntheses/frontend/fetch-streaming-read-boundaries.md)
+  - [同源 iframe 沙箱设计](wiki/syntheses/frontend/same-origin-iframe-sandbox-design.md)
+  - [前端框架的四个时代](wiki/syntheses/frontend/frontend-framework-four-eras.md)
+  - [Reactive Framework 的设计取舍：Solid 2 与 Octane](wiki/syntheses/frontend/reactive-framework-design-tradeoffs.md)
+  - [小程序运行时架构思路](wiki/syntheses/frontend/mini-program-runtime-architecture.md)
+  - [React 18 流式 SSR 与渐进式 hydration](wiki/syntheses/frontend/react-18-streaming-ssr-progressive-hydration.md)
+  - [React Hooks API 模拟实现](wiki/syntheses/frontend/react-hooks-api-simulation.md)
+  - [RSC 的协议与渲染心智模型](wiki/syntheses/frontend/rsc-protocol-rendering-mental-model.md)
+  - [RSC 交互后的更新链路：Next 与 TanStack Start](wiki/syntheses/frontend/rsc-update-path-next-vs-tanstack.md)
+  - [服务端与客户端视图一致性](wiki/syntheses/frontend/server-client-view-consistency.md)
+  - [Web Components 的服务端渲染路径](wiki/syntheses/frontend/web-components-ssr.md)
+  - [模板克隆与 DOM 渲染路径](wiki/syntheses/frontend/template-cloning-dom-rendering.md)
+  - [html2canvas 的渲染局限与打印替代方案](wiki/syntheses/frontend/html2canvas-limits-and-print-alternatives.md)
+  - [shadcn Registry 组件分发模式](wiki/syntheses/frontend/shadcn-registry-component-distribution.md)
+  - [状态管理的技术选型维度](wiki/syntheses/frontend/state-management-selection-dimensions.md)
 - `tooling`
-  - [[wiki/syntheses/tooling/mini-shai-hulud-npm-supply-chain|Mini Shai-Hulud npm 供应链攻击]]
-  - [[wiki/syntheses/tooling/npm-package-publishing-practices|npm 包发布与发布链路实践]]
-  - [[wiki/syntheses/tooling/frontend-dependency-management-strategy|前端依赖管理策略]]
-  - [[wiki/syntheses/tooling/aggregator-agent-cli-architecture-observations|聚合型 Agent CLI 的架构设计观察]]
+  - [Mini Shai-Hulud npm 供应链攻击](wiki/syntheses/tooling/mini-shai-hulud-npm-supply-chain.md)
+  - [npm 包发布与发布链路实践](wiki/syntheses/tooling/npm-package-publishing-practices.md)
+  - [前端依赖管理策略](wiki/syntheses/tooling/frontend-dependency-management-strategy.md)
+  - [聚合型 Agent CLI 的架构设计观察](wiki/syntheses/tooling/aggregator-agent-cli-architecture-observations.md)
 - `languages`
-  - [[wiki/syntheses/languages/effect-gen-type-inference|Effect.gen 的类型推导]]
-  - [[wiki/syntheses/languages/reylo-sql-import-typescript|Reylo：SQL import 进 TypeScript 的实现原理]]
-  - [[wiki/syntheses/languages/typescript-narrowing-and-iimt|TypeScript 类型收窄与 IIMT]]
-  - [[wiki/syntheses/languages/typescript-phantom-type-carriers|TypeScript Phantom Type Carriers]]
+  - [Effect.gen 的类型推导](wiki/syntheses/languages/effect-gen-type-inference.md)
+  - [Reylo：SQL import 进 TypeScript 的实现原理](wiki/syntheses/languages/reylo-sql-import-typescript.md)
+  - [TypeScript 类型收窄与 IIMT](wiki/syntheses/languages/typescript-narrowing-and-iimt.md)
+  - [TypeScript Phantom Type Carriers](wiki/syntheses/languages/typescript-phantom-type-carriers.md)
 - `product`
-  - [[wiki/syntheses/product/logseq-architecture-evolution|Logseq 架构演进脉络]]
-  - [[wiki/syntheses/product/ai-assisted-design-quality-boundary|AI 辅助设计的质量边界]]
-  - [[wiki/syntheses/product/gloomberb-financial-data-sources|Gloomberb 金融数据源]]
+  - [Logseq 架构演进脉络](wiki/syntheses/product/logseq-architecture-evolution.md)
+  - [AI 辅助设计的质量边界](wiki/syntheses/product/ai-assisted-design-quality-boundary.md)
+  - [Gloomberb 金融数据源](wiki/syntheses/product/gloomberb-financial-data-sources.md)
 - `systems`
-  - [[wiki/syntheses/systems/container-resource-isolation-oversubscription|容器资源隔离与超卖机制]]
-  - [[wiki/syntheses/systems/electron-extension-isolation-boundaries|Electron 扩展系统的隔离与通信边界]]
-  - [[wiki/syntheses/systems/serverless-app-layering-isolation|Serverless 应用分层与隔离]]
-  - [[wiki/syntheses/systems/rpc-codegen-runtime-boundary|RPC 代码生成与运行时的边界]]
-  - [[wiki/syntheses/systems/crdt-data-compression|CRDT 数据压缩策略]]
-  - [[wiki/syntheses/systems/local-first-sync-engine-gaps|Local-first 同步引擎还缺什么]]
-  - [[wiki/syntheses/systems/gigabit-network-download-mechanisms|千兆宽带下载机制与带宽经济学]]
+  - [容器资源隔离与超卖机制](wiki/syntheses/systems/container-resource-isolation-oversubscription.md)
+  - [Electron 扩展系统的隔离与通信边界](wiki/syntheses/systems/electron-extension-isolation-boundaries.md)
+  - [Serverless 应用分层与隔离](wiki/syntheses/systems/serverless-app-layering-isolation.md)
+  - [RPC 代码生成与运行时的边界](wiki/syntheses/systems/rpc-codegen-runtime-boundary.md)
+  - [CRDT 数据压缩策略](wiki/syntheses/systems/crdt-data-compression.md)
+  - [Local-first 同步引擎还缺什么](wiki/syntheses/systems/local-first-sync-engine-gaps.md)
+  - [千兆宽带下载机制与带宽经济学](wiki/syntheses/systems/gigabit-network-download-mechanisms.md)
 - `product`
-  - [[wiki/syntheses/product/logseq-architecture-evolution|Logseq 架构演进脉络]]
-  - [[wiki/syntheses/product/open-design-implementation-investigation|OpenDesign 实现调研]]
-  - [[wiki/syntheses/product/delta-product-architecture-investigation|Delta 产品与架构调研]]
-  - [[wiki/syntheses/product/short-link-product-value|短链服务的产品价值]]
+  - [Logseq 架构演进脉络](wiki/syntheses/product/logseq-architecture-evolution.md)
+  - [OpenDesign 实现调研](wiki/syntheses/product/open-design-implementation-investigation.md)
+  - [Delta 产品与架构调研](wiki/syntheses/product/delta-product-architecture-investigation.md)
+  - [短链服务的产品价值](wiki/syntheses/product/short-link-product-value.md)
 
 ## 对比页
 
 - 对比与取舍页放在 `wiki/comparisons/`
 - `ai`
-  - [[wiki/comparisons/ai/chat-completions-vs-messages-vs-responses|LLM API 协议选型]]
-  - [[wiki/comparisons/ai/workflow-vs-agent|Workflow vs Agent]]
-  - [[wiki/comparisons/ai/agent-memory-approaches|Agent 记忆方案对比：gbrain、memU、agentmemory 与 Letta]]
-  - [[wiki/comparisons/ai/agent-output-checks|Agent 输出检查：TTSR、权限规则与 PreToolUse hooks]]
-  - [[wiki/comparisons/ai/cloudflare-computer-vs-layerfs-vs-space|Agent 工作区方案对比：Cloudflare Computer vs LayerFS vs Perplexity SPACE]]
-  - [[wiki/comparisons/ai/agentscope-durable-vs-pi-durable|AgentScope Durable vs Pi Durable]]
+  - [LLM API 协议选型](wiki/comparisons/ai/chat-completions-vs-messages-vs-responses.md)
+  - [Workflow vs Agent](wiki/comparisons/ai/workflow-vs-agent.md)
+  - [Agent 记忆方案对比：gbrain、memU、agentmemory 与 Letta](wiki/comparisons/ai/agent-memory-approaches.md)
+  - [Agent 输出检查：TTSR、权限规则与 PreToolUse hooks](wiki/comparisons/ai/agent-output-checks.md)
+  - [Agent 工作区方案对比：Cloudflare Computer vs LayerFS vs Perplexity SPACE](wiki/comparisons/ai/cloudflare-computer-vs-layerfs-vs-space.md)
+  - [AgentScope Durable vs Pi Durable](wiki/comparisons/ai/agentscope-durable-vs-pi-durable.md)
 - `architecture`
-  - [[wiki/comparisons/architecture/session-vs-jwt-vs-dual-token|Session vs JWT vs 双 Token]]
+  - [Session vs JWT vs 双 Token](wiki/comparisons/architecture/session-vs-jwt-vs-dual-token.md)
 - `career`
-  - [[wiki/comparisons/career/resume-latex-vs-typst-vs-html-css|简历排版引擎选择]]
+  - [简历排版引擎选择](wiki/comparisons/career/resume-latex-vs-typst-vs-html-css.md)
 - `frontend`
-  - [[wiki/comparisons/frontend/ssr-vs-ssg-vs-rsc|SSR vs SSG vs RSC]]
-  - [[wiki/comparisons/frontend/zod-vs-valibot|Zod vs Valibot]]
-  - [[wiki/comparisons/frontend/javascript-sandbox-approaches|JavaScript 沙箱方案对比]]
-  - [[wiki/comparisons/frontend/overlayscrollbars-vs-simplebar-vs-perfect-scrollbar|自定义滚动条库选型：OverlayScrollbars vs SimpleBar vs Perfect Scrollbar]]
+  - [SSR vs SSG vs RSC](wiki/comparisons/frontend/ssr-vs-ssg-vs-rsc.md)
+  - [Zod vs Valibot](wiki/comparisons/frontend/zod-vs-valibot.md)
+  - [JavaScript 沙箱方案对比](wiki/comparisons/frontend/javascript-sandbox-approaches.md)
+  - [自定义滚动条库选型：OverlayScrollbars vs SimpleBar vs Perfect Scrollbar](wiki/comparisons/frontend/overlayscrollbars-vs-simplebar-vs-perfect-scrollbar.md)
 - `product`
-  - [[wiki/comparisons/product/obsidian-vs-logseq|Obsidian vs Logseq]]
-  - [[wiki/comparisons/product/open-design-vs-claude-design|OpenDesign vs Claude Design]]
-  - [[wiki/comparisons/product/raft-vs-orca|Raft vs Orca：多 Agent 协作与本地执行]]
+  - [Obsidian vs Logseq](wiki/comparisons/product/obsidian-vs-logseq.md)
+  - [OpenDesign vs Claude Design](wiki/comparisons/product/open-design-vs-claude-design.md)
+  - [Raft vs Orca：多 Agent 协作与本地执行](wiki/comparisons/product/raft-vs-orca.md)
 - `systems`
-  - [[wiki/comparisons/systems/thread-isolation-vs-process-isolation|线程级隔离 vs 进程级隔离]]
+  - [线程级隔离 vs 进程级隔离](wiki/comparisons/systems/thread-isolation-vs-process-isolation.md)
 - `tooling`
-  - [[wiki/comparisons/tooling/html-css-vs-latex-vs-typst-vs-react-pdf|文档排版引擎选型：HTML & CSS vs LaTeX vs Typst vs React-pdf]]
-  - [[wiki/comparisons/tooling/rush-vs-pnpm-workspace|Rush vs pnpm workspace]]
+  - [文档排版引擎选型：HTML & CSS vs LaTeX vs Typst vs React-pdf](wiki/comparisons/tooling/html-css-vs-latex-vs-typst-vs-react-pdf.md)
+  - [Rush vs pnpm workspace](wiki/comparisons/tooling/rush-vs-pnpm-workspace.md)
 
 ## 原始资料
 
 - 所有旧 Logseq `pages/` 原始副本保留在 `raw/sources/`
 - 所有引用附件保留在 `raw/assets/`
-- [[raw/sources/voila-extension-teardown-2026-08|Voila 扩展拆解实录（2026-08）]]：manifest / freeze.js / content.js 一手读取记录
+- [Voila 扩展拆解实录（2026-08）](raw/sources/voila-extension-teardown-2026-08.md)：manifest / freeze.js / content.js 一手读取记录

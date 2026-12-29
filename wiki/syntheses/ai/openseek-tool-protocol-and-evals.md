@@ -108,7 +108,7 @@ sequenceDiagram
 - OpenSeek 的工具层不是薄 wrapper，而是 agent loop 的安全和恢复边界。
 - `ToolOutput(is_error=true)` 仍然发送给模型，是正确方向。很多 agent 系统把工具错误当 host exception，反而丢失了模型自我修复机会。
 - `Control(Finish|Abort)` 和普通 tool response 分离，避免模型把“结束任务”混在普通文本里。
-- `moon_check` / `moon_cmd` 说明项目正在把 shell 中高频、可治理的命令抽成专用工具。这个方向和 [[coding-agent-shell-git-permissions]] 一致。
+- `moon_check` / `moon_cmd` 说明项目正在把 shell 中高频、可治理的命令抽成专用工具。这个方向和 [coding-agent-shell-git-permissions](coding-agent-shell-git-permissions.md) 一致。
 - eval 设计比项目产品化更成熟：它已经在度量 tool errors、shell uses、MoonBit command usage、edit/write successes、validation pass、finish marker 等行为指标。
 - 下一步最有价值的方向不是继续堆 prompt，而是 `agent-improvement-guide.md` 说的 semantic CLI validation：让 agent 证明外部命令行为，而不是只证明代码能编译。
 

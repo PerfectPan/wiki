@@ -26,4 +26,4 @@ Electron Deep Link 的核心不是“如何解析一个 URL”，而是如何让
   - 运行时还要能检查当前协议是否仍归本应用所有，并在必要时重新注册。
 - 这说明 deep link 不是纯前端逻辑，而是“应用 + 安装器 + 操作系统协议表”协同的问题。
 - `NSIS` 片段很实用：Windows 下的核心就是往注册表写协议头、shell 行为和启动命令。
-- 这也解释了为什么跨平台 deep link 往往不能只靠 [[wiki/topics/systems/electron|Electron]] 应用本身，还要分别处理 macOS 和 Windows 的安装与协议注册细节。
+- 这也解释了为什么跨平台 deep link 往往不能只靠 [Electron](electron.md) 应用本身，还要分别处理 macOS 和 Windows 的安装与协议注册细节。

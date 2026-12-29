@@ -28,7 +28,7 @@ Cloudflare Computer（仓库 [cloudflare/computer](https://github.com/cloudflare
 - **Worker shell 后端**：在 Dynamic Worker 里跑 [just-bash](https://github.com/vercel-labs/just-bash)（一个用 JavaScript 实现的 bash）。
 - **Worker JavaScript 后端**：在新开的 Dynamic Worker 里执行一个 ECMAScript 模块。
 
-官方介绍文章是 [Your agent needs a computer, not a container](https://blog.cloudflare.com/cloudflare-computer/)（2026-08-03）。它解决的问题是「agent 有一个一直存在的工作区，可以按需换运行时」，不是「大量分叉文件历史」，仓库里没有 fork 或快照接口。和 [[wiki/topics/ai/layerfs|LayerFS]]、[[wiki/topics/ai/perplexity-space|Perplexity SPACE]] 的分工见 [[wiki/comparisons/ai/cloudflare-computer-vs-layerfs-vs-space|三者对比]]。
+官方介绍文章是 [Your agent needs a computer, not a container](https://blog.cloudflare.com/cloudflare-computer/)（2026-08-03）。它解决的问题是「agent 有一个一直存在的工作区，可以按需换运行时」，不是「大量分叉文件历史」，仓库里没有 fork 或快照接口。和 [LayerFS](layerfs.md)、[Perplexity SPACE](perplexity-space.md) 的分工见 [三者对比](../../comparisons/ai/cloudflare-computer-vs-layerfs-vs-space.md)。
 
 ![手绘架构图：Worker 代码通过 Workspace 访问 Durable Object 里的 SQLite；隔离 Worker 后端经 Workers RPC 直接读写 DO；容器后端由 DO 调度，computerd 经 capnweb 与 packages/rpc 同步引擎交换变更包](../../../raw/assets/cloudflare-computer-architecture.png)
 

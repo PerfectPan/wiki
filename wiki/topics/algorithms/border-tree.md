@@ -18,5 +18,5 @@ source_refs:
 - 性质：
 	- 每个前缀 $$Prefix[i]$$ 的所有 Border：节点 $i$ 到根的链
 	- 哪些前缀有长度为 $x$ 的 Border：$x$ 的子树
-	- 求两个前缀的公共 Border 等价于求 [[LCA]]
+	- 求两个前缀的公共 Border 等价于求 LCA
 -

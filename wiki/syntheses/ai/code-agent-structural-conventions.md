@@ -22,7 +22,7 @@ source_refs:
 
 ## 问题
 
-大仓里的 [[wiki/topics/ai/code-agent|code agent]] 怎样稳定遵守那些 TypeScript、ESLint 和测试都不直接表达的项目级结构约定？
+大仓里的 [code agent](../../topics/ai/code-agent.md) 怎样稳定遵守那些 TypeScript、ESLint 和测试都不直接表达的项目级结构约定？
 
 ## 简答
 
@@ -30,7 +30,7 @@ source_refs:
 
 ## 来源事实
 
-- Vercel Labs 在 2026-07-01 宣布 `konsistent` 开源；它是面向 TypeScript codebase 的结构约定 [[wiki/topics/tooling/linter|linter]]。
+- Vercel Labs 在 2026-07-01 宣布 `konsistent` 开源；它是面向 TypeScript codebase 的结构约定 [linter](../../topics/tooling/linter.md)。
 - `konsistent` 通过项目根目录的 `konsistent.json` 声明规则，检查路径模式、文件存在、导出、导入、声明、函数签名、class/interface 继承、barrel file 等结构。
 - 它不是替代 ESLint、Biome 或 oxlint，而是覆盖这些工具不直接建模的项目级结构约束。
 - Vercel 称它已用于 AI SDK 和 Chat SDK。
@@ -59,7 +59,7 @@ code agent 常见失败不是完全不知道该做什么，而是从几个样例
 
 传统测试验证行为，TypeScript 验证类型，ESLint 验证文件内代码风格。`konsistent` 验证的是另一层：仓库结构与模块接口是否保持可预测。
 
-这和 [[agent-native-generative-cli-artifact-protocol]]、[[agent-native-system-interface-design]] 是同一类思路：不要指望模型记住所有隐性规则，而是给它一个低熵、可检查、可修复的操作面。结构 linter 不是让 agent 更聪明，而是让 agent 犯错后能被确定性系统尽早拦住。
+这和 [agent-native-generative-cli-artifact-protocol](agent-native-generative-cli-artifact-protocol.md)、[agent-native-system-interface-design](agent-native-system-interface-design.md) 是同一类思路：不要指望模型记住所有隐性规则，而是给它一个低熵、可检查、可修复的操作面。结构 linter 不是让 agent 更聪明，而是让 agent 犯错后能被确定性系统尽早拦住。
 
 ### 4. 供应链边界必须收紧
 

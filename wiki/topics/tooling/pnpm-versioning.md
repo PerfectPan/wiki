@@ -22,7 +22,7 @@ source_refs:
 
 ## 摘要
 
-pnpm 原生发版是 pnpm 11.13.0（2026-07-13）加入的 workspace 发版功能：不装 changesets，也能完成"记录变更 → 升版本 → 写 changelog → 发布"。变更记录沿用 changesets 的 `.changeset/*.md` 格式，配置写在 `pnpm-workspace.yaml` 的 `versioning` 下。它解决的是 [[wiki/topics/tooling/monorepo|monorepo]] 里多个包一起升版本、按 `workspace:` 依赖传播升级、写 changelog 这几件事；开版本 PR、打 tag、检查 PR 是否漏写记录不在它的范围内。
+pnpm 原生发版是 pnpm 11.13.0（2026-07-13）加入的 workspace 发版功能：不装 changesets，也能完成"记录变更 → 升版本 → 写 changelog → 发布"。变更记录沿用 changesets 的 `.changeset/*.md` 格式，配置写在 `pnpm-workspace.yaml` 的 `versioning` 下。它解决的是 [monorepo](monorepo.md) 里多个包一起升版本、按 `workspace:` 依赖传播升级、写 changelog 这几件事；开版本 PR、打 tag、检查 PR 是否漏写记录不在它的范围内。
 
 ## 流程
 

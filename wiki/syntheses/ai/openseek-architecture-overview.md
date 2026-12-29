@@ -21,7 +21,7 @@ source_refs:
 
 ## 问题
 
-`moonbitlang/openseek` 到底是一个单点 CLI、一个 DeepSeek wrapper，还是一套 [[wiki/topics/ai/code-agent|coding agent]] 基础设施？如果把它作为长期工程样本保存，应该保存什么层面的理解？
+`moonbitlang/openseek` 到底是一个单点 CLI、一个 DeepSeek wrapper，还是一套 [coding agent](../../topics/ai/code-agent.md) 基础设施？如果把它作为长期工程样本保存，应该保存什么层面的理解？
 
 ## 简答
 

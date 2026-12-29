@@ -22,11 +22,11 @@ source_refs:
 
 ## 问题
 
-[[wiki/topics/ai/code-agent|Coding agent]] 必须能运行 [[wiki/topics/systems/shell|shell]] 和 Git，否则它很难像真实工程师一样验证、回滚、切分和修复代码。但 shell 又是最大的副作用入口：一旦允许 [[wiki/topics/ai/agent|agent]] 用脚本、重定向、`sed`、`git apply` 或 Git plumbing 改源文件，审阅边界就会从“可解释的工具调用”退回到“模型在终端里想办法绕”。这里的问题是：怎样让 agent 正常使用 Git，同时不把源文件修改权交给不透明 shell？
+[Coding agent](../../topics/ai/code-agent.md) 必须能运行 [shell](../../topics/systems/shell.md) 和 Git，否则它很难像真实工程师一样验证、回滚、切分和修复代码。但 shell 又是最大的副作用入口：一旦允许 [agent](../../topics/ai/agent.md) 用脚本、重定向、`sed`、`git apply` 或 Git plumbing 改源文件，审阅边界就会从“可解释的工具调用”退回到“模型在终端里想办法绕”。这里的问题是：怎样让 agent 正常使用 Git，同时不把源文件修改权交给不透明 shell？
 
 ## 简答
 
-更稳的设计不是简单禁掉 shell，也不是完全相信 [[wiki/topics/systems/sandbox|sandbox]]，而是把源文件修改权收敛到专用工具，把 shell 定位为分析和验证通道。对 Git 这类介于“验证”和“写源文件”之间的工具，应按写入来源分类：来自 Git object store、可恢复、可审阅的写入可以放宽；来自外部 patch、stdin、工作区任意字节、重配置仓库或不可恢复删除的写入要阻断。
+更稳的设计不是简单禁掉 shell，也不是完全相信 [sandbox](../../topics/systems/sandbox.md)，而是把源文件修改权收敛到专用工具，把 shell 定位为分析和验证通道。对 Git 这类介于“验证”和“写源文件”之间的工具，应按写入来源分类：来自 Git object store、可恢复、可审阅的写入可以放宽；来自外部 patch、stdin、工作区任意字节、重配置仓库或不可恢复删除的写入要阻断。
 
 ## 源码事实
 

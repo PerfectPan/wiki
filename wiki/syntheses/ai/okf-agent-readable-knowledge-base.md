@@ -50,7 +50,7 @@ OKF 明确不做几件事：不定义固定 taxonomy，不替代 Avro / Protobuf
 
 OKF 证明了一件事：给 Agent 用的知识库，最稳的底座不一定是先上向量库或知识图谱，而是先把知识变成可读、可 diff、可链接、可审阅的文件。
 
-这和本仓库当前方向一致。`raw/sources/` 保留事实层，`wiki/` 保留整理后的知识层，[[SCHEMA|SCHEMA.md]] 定义页面约束，`index.md` 做导航，Git/PR 承担审阅和变更记录。与 OKF 相比，本仓库多了一层治理：不是所有 Markdown 都直接等价为知识，只有经过判断的内容才进入 `wiki/`。
+这和本仓库当前方向一致。`raw/sources/` 保留事实层，`wiki/` 保留整理后的知识层，[SCHEMA.md](../../../SCHEMA.md) 定义页面约束，`index.md` 做导航，Git/PR 承担审阅和变更记录。与 OKF 相比，本仓库多了一层治理：不是所有 Markdown 都直接等价为知识，只有经过判断的内容才进入 `wiki/`。
 
 因此不应把 OKF 当作要全盘迁移的新格式。更准确的定位是：
 

@@ -18,5 +18,5 @@ source_refs:
 	- **Prism 适用于访问可能不存在的字段，比如 `Optional` 或 `Union` 类型的数据**。
 	- **Iso（同构）是一种双向变换，可以在等价的两种表示之间转换**。
 	- **Traversal 允许同时访问和更新多个字段**。
-- [[algebraic-effects]]
+- [algebraic-effects](algebraic-effects.md)
 -

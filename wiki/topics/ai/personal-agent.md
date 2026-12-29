@@ -26,14 +26,14 @@ source_refs:
 
 ## 摘要
 
-**Personal Agent（个人智能体）** 与 **Super-agent（超级智能体）** 指脱离单次手动会话（Session）、在后台长期存续并跨渠道响应外部事件的常驻型（Always-on）自主 Agent 系统。两者底层共享同一套基础模型与工具调用循环（[[wiki/topics/ai/agent|Agent Loop]]），区别在于外围架构接管了唤醒调度、跨运行状态管理、多任务并发路由以及对外服务协议：当系统面向个人跨设备处理邮件、日程、即时通讯与外部商业服务时，通常称为 **Personal Agent**；当系统作为连续实体同时横跨 IM 群聊、代码仓库与 CI 推进多项复杂任务时，DeepSeek Harness 将这一形态及其系统架构统称为 **Super-agent**。[Anthropic 指南][always-on]、[DeepSeek Super-agent §1][dsh-article]
+**Personal Agent（个人智能体）** 与 **Super-agent（超级智能体）** 指脱离单次手动会话（Session）、在后台长期存续并跨渠道响应外部事件的常驻型（Always-on）自主 Agent 系统。两者底层共享同一套基础模型与工具调用循环（[Agent Loop](agent.md)），区别在于外围架构接管了唤醒调度、跨运行状态管理、多任务并发路由以及对外服务协议：当系统面向个人跨设备处理邮件、日程、即时通讯与外部商业服务时，通常称为 **Personal Agent**；当系统作为连续实体同时横跨 IM 群聊、代码仓库与 CI 推进多项复杂任务时，DeepSeek Harness 将这一形态及其系统架构统称为 **Super-agent**。[Anthropic 指南][always-on]、[DeepSeek Super-agent §1][dsh-article]
 
 ## 为什么需要脱离单会话模型
 
-在传统的单会话 Agent（如命令行或 IDE 内的单窗口 [[wiki/topics/ai/code-agent|Code Agent]]）中，一个 Session 同时承担两项职责：**管理模型的上下文窗口**，以及充当**人类管理项目的最小工作单元**。当模型单次执行能力提升后，继续以手动单 Session 为中心会遇到三个工程瓶颈：[DeepSeek Super-agent §1–§2][dsh-article]
+在传统的单会话 Agent（如命令行或 IDE 内的单窗口 [Code Agent](code-agent.md)）中，一个 Session 同时承担两项职责：**管理模型的上下文窗口**，以及充当**人类管理项目的最小工作单元**。当模型单次执行能力提升后，继续以手动单 Session 为中心会遇到三个工程瓶颈：[DeepSeek Super-agent §1–§2][dsh-article]
 
 1. **人的注意力成为多任务并发上限**：经验上一个人同时只能手动切换和跟踪 3 到 5 个活跃 Session，跨窗口同步背景信息的负担随并发数线性增加。
-2. **单步同步循环阻塞交互**：即便给单 Session Agent 接上外部消息通道或 [[wiki/topics/ai/mcp|MCP]]，只要底层仍是单会话同步 ReAct 循环，长耗时命令就会阻塞后续消息响应，不同任务的中间推理也会交错污染同一个上下文窗口。
+2. **单步同步循环阻塞交互**：即便给单 Session Agent 接上外部消息通道或 [MCP](mcp.md)，只要底层仍是单会话同步 ReAct 循环，长耗时命令就会阻塞后续消息响应，不同任务的中间推理也会交错污染同一个上下文窗口。
 3. **设备生命周期与外部服务边界受限**：绑定单台开发机的 Agent 在机器休眠或断网时即停摆；而在访问外部商业公司（电商、航司、SaaS）时，要么被反爬机制拦截，要么需要交出用户主密码伪装成真人在网页上点击。[DeepSeek Super-agent §1][dsh-article]、[Poppy Introduction][poppy-intro]
 
 | 维度 | 单会话交互式 Agent | 常驻型 Personal Agent / Super-agent |
@@ -42,7 +42,7 @@ source_refs:
 | **基本工作单元** | 单个手动管理的 Session | 后台按事件唤醒的短运行周期（Run），或由全局路由层派发的隔离工单（Ticket / Worker Session） |
 | **物理运行态** | 对话期间进程常驻，关闭终端或睡眠即停止 | 绝大部分时间处于休眠态，事件到达时由计算容器唤醒执行、落盘状态后再次休眠 |
 | **人机交互时机** | 全程流式展示每一步推理与工具输出 | 后台静默执行；仅在需要澄清/授权、遇到阻塞或产出可交付结果时按渠道规范通知人 |
-| **外部服务接入** | 本地环境变量凭据或面向工具的 [[wiki/topics/ai/mcp\|MCP]] | 外部代理注入凭据、延后工具调用审批，以及面向外部企业的 [[wiki/topics/ai/personal-agent-protocol\|Personal Agent Protocol（Poppy）]] |
+| **外部服务接入** | 本地环境变量凭据或面向工具的 [MCP](mcp.md) | 外部代理注入凭据、延后工具调用审批，以及面向外部企业的 [Personal Agent Protocol（Poppy）](personal-agent-protocol.md) |
 
 ## 四个核心特征
 
@@ -64,7 +64,7 @@ DeepSeek Harness 将常驻型 Super-agent / Personal Agent 的目标体验归纳
 1. **触发与定时唤醒**：IM 消息、邮件、GitHub Webhook 与独立轮询的定时器（`follow-up` 截止时间 / `schedule` 周期任务）统一写入持久化收件箱。
 2. **两级降噪过滤**：先由确定性代码（Fast Path / Gate）核对发送者白名单与接收范围筛除噪音，再将候选事件交由模型语义策略（Slow Path / Assessment）研判。
 3. **两层路由与记忆召回**：长生命周期的 **Router 主会话**负责全渠道人机交互、Prefill 自动批处理与全局协调，通过引用图（Chain of Recall）按需多跳召回历史；具体任务派发给上下文隔离的 **Worker 会话**并发执行，已订阅同一话题（`Thread`）的后续事件直接由代码直通 Worker。
-4. **权限隔离、执行环境与外部协议**：凭据由外部代理注入或经延后工具调用（Deferred Tool Calls）挂起等待人工批准；代码执行下发至按需云端沙箱或用户个人设备上的轻量守护进程（BYOM Daemon）；跨出个人环境访问外部商业公司时，通过 [[wiki/topics/ai/personal-agent-protocol|Personal Agent Protocol（Poppy）]] 或 [[wiki/topics/ai/mcp|MCP]] 交互。
+4. **权限隔离、执行环境与外部协议**：凭据由外部代理注入或经延后工具调用（Deferred Tool Calls）挂起等待人工批准；代码执行下发至按需云端沙箱或用户个人设备上的轻量守护进程（BYOM Daemon）；跨出个人环境访问外部商业公司时，通过 [Personal Agent Protocol（Poppy）](personal-agent-protocol.md) 或 [MCP](mcp.md) 交互。
 5. **发件箱控频投递与外部巡检**：结果经持久发件箱（Outbox + Dispatcher）按渠道规范（IM 简短结论、GitHub/邮件结构化长文）送达用户；主系统之外由独立的 **Watchdog 会话**定时巡检死循环、目标偏离与基础设施故障。
 
 ## 主题版图与页面导航
@@ -73,15 +73,15 @@ DeepSeek Harness 将常驻型 Super-agent / Personal Agent 的目标体验归纳
 
 ### 1. 外部服务与商业交互协议（如何代表用户对外办事）
 
-- [[wiki/topics/ai/personal-agent-protocol|Personal Agent Protocol（Poppy）]]：个人 Agent 代表用户与外部企业（Company）交互的开放协议（v1.0），定义 `/.well-known/poppy.json` 发现、按企业隔离的伪匿名 `Poppy-Session` JWT、标准 OAuth Direct/Device Sign-In、跨 OpenAPI / MCP / 网页 Browser Join / 企业客服 Agent 对话的统一会话，以及 `operations` 精确条款审批与幂等扩展。
-- [[wiki/topics/ai/mcp|MCP]] 与 [[wiki/topics/ai/mcp-authorization|MCP 授权流程]]：连接宿主与外部工具/数据源的标准协议及其基于 RFC 9728 / RFC 8414 的运行时 OAuth 授权流程。
-- [[wiki/topics/ai/agent-client-protocol|Agent Client Protocol]]：编辑器/客户端与 Coding Agent 之间的会话、流式更新与权限确认协议（特别是 v2 Draft 面向后台长任务与多观察者拆解 `session/prompt` 生命周期的设计）。
+- [Personal Agent Protocol（Poppy）](personal-agent-protocol.md)：个人 Agent 代表用户与外部企业（Company）交互的开放协议（v1.0），定义 `/.well-known/poppy.json` 发现、按企业隔离的伪匿名 `Poppy-Session` JWT、标准 OAuth Direct/Device Sign-In、跨 OpenAPI / MCP / 网页 Browser Join / 企业客服 Agent 对话的统一会话，以及 `operations` 精确条款审批与幂等扩展。
+- [MCP](mcp.md) 与 [MCP 授权流程](mcp-authorization.md)：连接宿主与外部工具/数据源的标准协议及其基于 RFC 9728 / RFC 8414 的运行时 OAuth 授权流程。
+- [Agent Client Protocol](agent-client-protocol.md)：编辑器/客户端与 Coding Agent 之间的会话、流式更新与权限确认协议（特别是 v2 Draft 面向后台长任务与多观察者拆解 `session/prompt` 生命周期的设计）。
 
 ### 2. 底层持久运行时、工作区与记忆组件
 
-- **可恢复执行与 [[wiki/topics/ai/agent-harness|Harness]]**：[[wiki/topics/ai/pi-durable|Pi Durable]]、[[wiki/topics/ai/agentscope-durable|AgentScope Durable]]、[[wiki/topics/ai/tetral|Tetral]]。
-- **持久工作区与多端接入**：[[wiki/topics/ai/rivet-agentos|Rivet agentOS：执行环境与持久会话]]、[[wiki/topics/ai/cloudflare-computer|Cloudflare Computer]]、[[wiki/topics/ai/botmux|Botmux：在飞书中使用本地 Coding CLI]]。
-- **跨会话记忆与本地证据索引**：[[wiki/topics/ai/agent-memory|Agent Memory]]、[[wiki/topics/ai/obelisk|Obelisk]]、[[wiki/comparisons/ai/agent-memory-approaches|Agent 记忆方案对比：gbrain、memU、agentmemory 与 Letta]]。
+- **可恢复执行与 [Harness](agent-harness.md)**：[Pi Durable](pi-durable.md)、[AgentScope Durable](agentscope-durable.md)、[Tetral](tetral.md)。
+- **持久工作区与多端接入**：[Rivet agentOS：执行环境与持久会话](rivet-agentos.md)、[Cloudflare Computer](cloudflare-computer.md)、[Botmux：在飞书中使用本地 Coding CLI](botmux.md)。
+- **跨会话记忆与本地证据索引**：[Agent Memory](agent-memory.md)、[Obelisk](obelisk.md)、[Agent 记忆方案对比：gbrain、memU、agentmemory 与 Letta](../../comparisons/ai/agent-memory-approaches.md)。
 
 ## 工程限制与风险边界
 

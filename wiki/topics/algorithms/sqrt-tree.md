@@ -17,7 +17,7 @@ source_refs:
 - https://oi-wiki.org/ds/sqrt-tree/
 - O(1) 查询，O(nloglogn) 预处理，不支持修改（可以支持，暂时不会）
 	- 感觉 ST 表已经够了？
-- [[Sqrt Tree Diagram]]
+- Sqrt Tree Diagram
 - https://www.codechef.com/problems/SEGPROD
 - https://github.com/PerfectPan/Algorithm-Competition/commit/217474dab5515520496f25bee021d724c69c675e
 - 主要思想就是在分块的基础上，继续对每个块递归分块，然后基于位运算直接确认是出于第几层

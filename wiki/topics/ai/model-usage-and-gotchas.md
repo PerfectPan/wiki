@@ -179,7 +179,7 @@ Promptfoo 的 [自定义脚本接口](https://www.promptfoo.dev/docs/providers/c
 
 ### Claude 5 这类强模型不需要那么多约束
 
-**适用范围：Anthropic 面向 Claude 5 系列强模型（Opus 5 / 5.5、Fable 5 / 5.2）总结的提示词与 [[wiki/topics/ai/agent-harness|harness]]（包裹在模型外层的运行环境，负责提示词、工具和执行流程）实践。状态：外部经验整理（依据 Lance Martin 2026-12-08 文章 [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) 及 [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5)），本仓库尚未自行复现。**
+**适用范围：Anthropic 面向 Claude 5 系列强模型（Opus 5 / 5.5、Fable 5 / 5.2）总结的提示词与 [harness](agent-harness.md)（包裹在模型外层的运行环境，负责提示词、工具和执行流程）实践。状态：外部经验整理（依据 Lance Martin 2026-12-08 文章 [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) 及 [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5)），本仓库尚未自行复现。**
 
 早期模型容易出错，往往要靠大量写死的步骤规则、功能单一的专用工具和中途审查来防错。模型能力提高后，保留这些旧约束通常只会增加成本，却不提升准确率；原文把这套做法概括为「去掉多余的限制，给模型留出判断空间」（*getting out of Claude's way*）。其中少在执行中途插手、改在任务结束时验收、尽量给通用工具的思路对其他强模型也有参考价值，但原文的全部实验数据、API 参数和多项行为规则均只针对 Claude 5 系列，未经跨厂商验证，不能当成跨模型通则。
 
@@ -216,7 +216,7 @@ Promptfoo 的 [自定义脚本接口](https://www.promptfoo.dev/docs/providers/c
 
 协调者让写代码的 subagent 交付后等 review，再用 SendMessage 叫回它修问题或 rebase。subagent 的缓存只保留 5 分钟（主会话在订阅额度内是 1 小时），等 review 往往超过 5 分钟，被叫回后的第一次请求要按写入价把整个上下文重写一遍，之后每次请求还要重读这份已经很大的上下文。1M 上下文的模型接近 1M 才自动压缩，subagent 的上下文常涨到 700k～900k，这个问题更明显。
 
-这次任务里，被叫回的后续轮次输入侧花费 $298，比各自第一轮的 $203 还多；缓存过期后的整段重写约占总额 20%。计价方式和统计方法见 [[token-usage-and-billing]]。
+这次任务里，被叫回的后续轮次输入侧花费 $298，比各自第一轮的 $203 还多；缓存过期后的整段重写约占总额 20%。计价方式和统计方法见 [token-usage-and-billing](token-usage-and-billing.md)。
 
 处理办法：
 

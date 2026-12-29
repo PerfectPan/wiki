@@ -30,7 +30,7 @@ source_refs:
 
 ## 四种做法
 
-在不同的技术生态和工程场景中，实现 [[wiki/topics/architecture/ddd|DDD]] 主要有四种技术做法：
+在不同的技术生态和工程场景中，实现 [DDD](../../topics/architecture/ddd.md) 主要有四种技术做法：
 
 | 做法 | 代表方案 | 核心内容 | 适用场景 |
 |---|---|---|---|
@@ -55,7 +55,7 @@ source_refs:
 ### TypeScript 社区库现状
 
 在 TypeScript 生态中，评估开源 DDD 与 CQRS 相关工具库时应保持客观审慎（截至 2026-10）：
-- `@nestjs/cqrs`：设计深度绑定 NestJS [[wiki/topics/architecture/dependency-injection|依赖注入]]体系与反射装饰器；
+- `@nestjs/cqrs`：设计深度绑定 NestJS [依赖注入](../../topics/architecture/dependency-injection.md)体系与反射装饰器；
 - `rich-domain` 与 `types-ddd`：依赖类继承体系，领域实体仍属于可变对象；
 - `@event-driven-io/emmett`、`@castore/core`：核心前提是全面拥抱事件溯源体系，对不需要事件溯源的常规应用过重；
 - `@fraktalio/fmodel-ts`：函数式 decider 理念优秀，但社区活跃度与维护状态基本处于停滞。
@@ -162,7 +162,7 @@ Eric Evans 在 DDD 战略设计中将系统的子域划分为三类：
 | 核心运行时 + 可插拔适配器（Adapter / Driver） | Vite 插件生态、unstorage 驱动机制、AI SDK 各类模型 provider | 针对各类外部系统的防腐层与适配器模式 |
 | 仅在具有明确生命周期与状态转换之处专门建模 | Node.js 原生的 `FileHandle`、MCP SDK 的 `Client`、Temporal 的 `WorkflowHandle` | 聚合与一致性状态机 |
 
-在基础库的设计中，真正值得保留的 DDD 核心要素包括：**统一语言（严谨精确的术语表）**、**防腐层思想（避免外部格式污染公开 API）**，以及**在关键有状态逻辑处建立清晰模型（不可变状态、CAS 并发校验、守卫不变式）**。至于完整的[[wiki/syntheses/architecture/ddd-bounded-context-and-aggregate|限界上下文]]切分、独立仓储及跨模块动态组装容器，应当留给具体的上层业务应用去决定。
+在基础库的设计中，真正值得保留的 DDD 核心要素包括：**统一语言（严谨精确的术语表）**、**防腐层思想（避免外部格式污染公开 API）**，以及**在关键有状态逻辑处建立清晰模型（不可变状态、CAS 并发校验、守卫不变式）**。至于完整的[限界上下文](ddd-bounded-context-and-aggregate.md)切分、独立仓储及跨模块动态组装容器，应当留给具体的上层业务应用去决定。
 
 ## 库对外暴露：函数 + 数据，还是聚合
 

@@ -28,9 +28,9 @@ source_refs:
 
 ## 摘要
 
-Agent Client Protocol（ACP）标准化 **code editor / IDE（Client）** 与 **coding agent（Agent）** 之间的通信，角色类似 LSP：[[wiki/topics/ai/agent|Agent]] 实现一次 ACP 即可接入兼容 Client；Client 支持 ACP 即可接入生态中的 Agent。
+Agent Client Protocol（ACP）标准化 **code editor / IDE（Client）** 与 **coding agent（Agent）** 之间的通信，角色类似 LSP：[Agent](agent.md) 实现一次 ACP 即可接入兼容 Client；Client 支持 ACP 即可接入生态中的 Agent。
 
-协议基于 **JSON-RPC 2.0**（Methods + Notifications）。本地场景下 Client 按需拉起 Agent 子进程，经 **stdio** 通信。内容类型尽量复用 [[mcp]] 的 JSON 表示，并增加 coding UX 所需的 diff、plan、permission 等类型。默认面向用户的文本是 Markdown。
+协议基于 **JSON-RPC 2.0**（Methods + Notifications）。本地场景下 Client 按需拉起 Agent 子进程，经 **stdio** 通信。内容类型尽量复用 [mcp](mcp.md) 的 JSON 表示，并增加 coding UX 所需的 diff、plan、permission 等类型。默认面向用户的文本是 Markdown。
 
 | 版本 | 状态 | 心智模型 |
 | --- | --- | --- |
@@ -42,7 +42,7 @@ Agent Client Protocol（ACP）标准化 **code editor / IDE（Client）** 与 **
 ## ACP 不是什么
 
 - **不是** Agent 框架（规划、记忆、多 Agent 编排不在协议范围）。
-- **不是** [[mcp]]：MCP 连接工具与数据；ACP 连接 editor 与 coding agent。二者常同时出现——Client 经 `mcpServers` 把 MCP 配置交给 Agent。
+- **不是** [mcp](mcp.md)：MCP 连接工具与数据；ACP 连接 editor 与 coding agent。二者常同时出现——Client 经 `mcpServers` 把 MCP 配置交给 Agent。
 - **不是** 模型 API（Chat Completions / Responses / Messages）。
 - **默认不是零信任沙箱**：官方信任模型是“在 editor 里使用可信 agent”；仍有 permission，但会暴露本地文件与 MCP 访问。
 
@@ -340,9 +340,9 @@ stdio 仍是主路径；v2 明确 JSON-RPC **batch**，但不要 batch `initiali
 
 | 层 | 连接 | 解决 |
 | --- | --- | --- |
-| [[mcp]] | Host ↔ 外部工具/数据 | 发现、调用、授权 |
+| [mcp](mcp.md) | Host ↔ 外部工具/数据 | 发现、调用、授权 |
 | **ACP** | Editor ↔ Coding Agent | 会话、流式 UX、permission、diff/plan、能力协商 |
-| [[code-agent]] / `AGENTS.md` | 仓库 ↔ agent 行为 | 权限、流程、输出约定 |
+| [code-agent](code-agent.md) / `AGENTS.md` | 仓库 ↔ agent 行为 | 权限、流程、输出约定 |
 
 ## 实现要点
 

@@ -4,8 +4,8 @@ description: 脱离单次手动会话、在后台跨渠道响应事件并代表�
 type: topic
 category: ai
 created: 2026-11-16
-updated: 2026-12-23
-timestamp: 2026-12-23
+updated: 2026-12-29
+timestamp: 2026-12-29
 tags:
   - agent
   - personal-agent
@@ -59,29 +59,29 @@ DeepSeek Harness 将常驻型 Super-agent / Personal Agent 的目标体验归纳
 
 ## 产品视角：以人为中心的 Personal Agent
 
-上面按系统形态定义 Personal Agent，重点是脱离单次会话、跨渠道长期运行。做产品的人给出的用法更窄：系统足够了解一个人，并主动替这个人把生活和工作里的事办成。Today AI 创始人齐俊元在 2026 年 10 月的访谈里把它叫作“个性化的 AI”，“它服务每一个人的方式都是截然不同的，都是由那个人本身出发的”。他的做法是让 Agent 调用手机、电脑、手表等操作系统的能力，先得到对一个人的了解，再主动识别这个人最急需帮助、最麻烦的事情（齐俊元访谈 01:35）。
+上面按系统形态定义 Personal Agent，重点是脱离单次会话、跨渠道长期运行。从产品视角看，定义往往更窄：系统足够了解一个人，并主动替他处理生活与工作中的事务。Today AI 创始人齐俊元将其称为“个性化的 AI”——通过调用手机、电脑、手表等操作系统的能力持续了解个体，再主动识别并处理这个人最急需帮助和最麻烦的事情，服务方式因人而异。
 
 这类产品和任务型 Agent 的分界在于以谁为中心：
 
 | | 以人为中心的 Personal Agent | 以任务为中心的 Agent（如 Manus、编程类 Agent） |
 | --- | --- | --- |
 | 优化目标 | 适应每一个人，跨场景、长期使用 | 把一件任务完成好 |
-| 使用形态 | “我不管了，全交给你，中间你别来找我” | 人参与过程，对交付结果负责 |
+| 使用形态 | 高度委托，减少过程打扰 | 人参与过程，对交付结果负责 |
 | 上下文 | 关于同一个人的连续信息 | 多任务，各任务的上下文互相隔离 |
 | 对时间的敏感度 | 高，事情有先后和截止时间 | 低 |
 
-齐俊元用一个提问区分两者：“你想解决的是一群人把 AI 用得很深入的问题，还是更多人可以把 AI 用得无处不在的问题。”（齐俊元访谈 03:24）表中后两行是他对任务型 Agent 的描述：多任务、上下文天然隔离、对时间节奏不敏感（03:24、03:46）。
+两类产品分别面向不同目标：一类帮更广泛的人群把 AI 用在日常各处，一类帮专业用户把单件任务做深；任务型 Agent 天然按任务隔离上下文，对时间节奏的敏感度也更低。
 
-这类产品到这一代模型才做得出来，需要两个条件同时成立：模型能深度了解一个人，并且能在执行任务时用上这份了解。了解不只来自用户说过的内容，还来自 Agent 替用户在系统里做连接和执行的过程。齐俊元对现状的描述是“勉强在一些人身上是个能用的产品”，很多用户留存很高，同时出错的概率仍然很多（齐俊元访谈 03:15–03:17）。
+这类产品到这一代模型才具备初步可行性，需要两个条件同时成立：模型能深度了解一个人，并且能在执行任务时用上这份了解。了解不只来自用户主动输入，还来自 Agent 替用户在系统里做连接和执行的过程。按齐俊元对这类产品现状的判断，目前仅在部分用户身上达到勉强可用的状态；就 Today AI 自身而言，他口述部分用户留存很高，但出错概率依然不低。
 
-从输入能力的构成看，戴雨森（`@yusen`）在 2026 年 12 月的[《Super Input：下一代 AI 超级应用的机会》][yusen-super-input]中进一步把“了解用户”拆成两层，用来区分常规的事件触发助理和更完整的 Personal Agent：
+从输入能力的构成看，戴雨森（`@yusen`）在[《Super Input：下一代 AI 超级应用的机会》][yusen-super-input]中进一步把“了解用户”拆成两层，用来区分常规的事件触发助理和更完整的 Personal Agent：
 
 - **第三人称外在观察（持续实时智能注意力，Persistent Real-Time Intelligent Attention）**：不只接入邮件、日程、代码库等离散上下文，还借助全双工实时视频理解等多模态能力持续在场观察外部变化，补齐过去大模型“高智能但低持续注意力”的短板。
 - **第一人称内在理解（心智理论，Theory of Mind）**：不只记录外部发生了什么客观事件，还基于持续上下文推断用户的目标、预期、担忧、验证中的判断以及想做却未做的事。缺少这一层时，纯事件驱动的 Personal Agent 容易停留在“带智能的 IFTTT”，漏掉长程多因素变化和“本该发生却没发生”的信号。
 
-在这个视角下，理想的 Personal Agent 往往呈现 **Super Input，Minimal Output（大输入、小输出）** 形态：每天持续消化海量外部与个人信号，但只在关键时刻给出一次准确提示或帮用户做出关键决定，而不是以对话轮数或生成长度刷存在感（[戴雨森《Super Input》][yusen-super-input]）。
+在这个视角下，理想的 Personal Agent 往往呈现 **Super Input，Minimal Output（大输入、小输出）** 形态：每天持续消化海量外部与个人信号，但只在关键时刻给出一次准确提示或帮用户做出关键决定，而不是以对话轮数或生成长度刷存在感。
 
-本页后文讲的唤醒、路由、记忆和权限是这类产品的工程基础。产品层面的具体做法见 [[wiki/syntheses/product/personal-agent-product-design|Personal Agent 产品设计的判断与做法]]，机会和创业路线见 [[wiki/syntheses/product/personal-agent-opportunities-and-startup|Personal Agent 的机会与创业路线]]。另有一类侧重跨机器终端多路复用与结构化 Block 协作的开发者工作台（不属于 Personal Agent 范畴），见 [[wiki/topics/tooling/rex|Rex]]。
+本页后文讲的唤醒、路由、记忆和权限是这类产品的工程基础。另有一类侧重跨机器终端多路复用与结构化 Block 协作的开发者工作台（不属于 Personal Agent 范畴），见 [[wiki/topics/tooling/rex|Rex]]。
 
 ## 核心数据流与系统全貌
 
@@ -135,8 +135,6 @@ DeepSeek Harness 将常驻型 Super-agent / Personal Agent 的目标体验归纳
 - [[wiki/syntheses/ai/agent-harness-runtime-architecture|Agent Harness 运行时架构与演进]]
 - [[wiki/topics/ai/botmux|Botmux：在飞书中使用本地 Coding CLI]]
 - [[wiki/topics/tooling/rex|Rex]]
-- [[wiki/syntheses/product/personal-agent-product-design|Personal Agent 产品设计的判断与做法]]
-- [[wiki/syntheses/product/personal-agent-opportunities-and-startup|Personal Agent 的机会与创业路线]]
 
 [always-on]: https://claude.com/resources/articles/building-always-on-agents
 [dsh-article]: https://x.com/DeepSeekHarness/status/2116857257245987236

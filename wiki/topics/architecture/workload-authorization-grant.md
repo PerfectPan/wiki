@@ -4,8 +4,8 @@ description: 拆解 WAG（IETF draft-carleton-workload-authz-grant）如何解�
 type: topic
 category: architecture
 created: 2026-12-13
-updated: 2026-12-13
-timestamp: 2026-12-13
+updated: 2026-12-29
+timestamp: 2026-12-29
 tags:
   - wag
   - oauth
@@ -31,11 +31,11 @@ WAG（Workload Authorization Grant，工作负载授权许可，IETF 草案 `dra
 
 它解决一个非常具体的工程问题：**当后台自主运行的 AI Agent（或其他无人值守工作负载）要调用外部 API 或 MCP（Model Context Protocol）服务器时，怎么在既没有真人在场点「同意授权」、也不给成百上千个 Agent 逐个手工开账号或发静态密钥的前提下，让每个 Agent 拿到自己独立、短期、权限受限的 `access_token`。**
 
-核心做法只有一句话：管理员不再逐个登记 Agent，而是**在目标系统的授权服务器（AS）上只登记一次 Agent 所在的承载平台（备案它的 `issuer` 和公钥 URL）**；之后每创建一个新 Agent，都由平台用私钥给它现签一张短期 [[wiki/topics/architecture/jwt|JWT]]，拿着这张 JWT 去 AS 换取短期 `access_token` 再调业务 API。
+核心做法只有一句话：管理员不再逐个登记 Agent，而是**在目标系统的授权服务器（AS）上只登记一次 Agent 所在的承载平台（备案它的 `issuer`、公钥 URL，多租户平台一并配置租户匹配规则）**；之后每创建一个新 Agent，都由平台用私钥给它现签一张短期 [[wiki/topics/architecture/jwt|JWT]]，拿着这张 JWT 去 AS 换取短期 `access_token` 再调业务 API。
 
 ## 为什么共享 API Key 不行：三大痛点
 
-当一个团队同时在 Slack 频道、代码仓库、监控告警、定时巡检里跑起几十个无人值守的 AI Agent 时，最省事的做法通常是申请一把共享 API Key 或建一个共享 Service Account，把同一把密钥塞进所有 Agent 的环境变量里。Anthropic 在 2026-12-08 发布的 WAG 说明文章与 IETF 草案（`draft-carleton-workload-authz-grant-02` §1）指出了这种做法的三个硬伤：
+当一个团队同时在 Slack 频道、代码仓库、监控告警、定时巡检里跑起几十个无人值守的 AI Agent 时，最省事的做法通常是申请一把共享 API Key 或建一个共享 Service Account，把同一把密钥塞进所有 Agent 的环境变量里。Anthropic 的 WAG 说明文章与 IETF 草案指出了这种做法的三个硬伤：
 
 1. **分不清是哪个 Agent 干的（审计归因缺失）**：十几个不同业务里的 Agent 共用同一个凭证调用下游 API，日志里只看到同一个账号名，一旦出现异常删改或越权读取，无法追查是哪一个 Agent 触发的。
 2. **权限越滚越大（权限过宽）**：为了省去给每个新 Agent 单独申请账号的运维成本，大家往往给这把共享密钥授予「覆盖所有团队需求」的合集权限。结果只需要查工单的 Agent 也顺带拥有了改配置或查生产日志的能力，单点被 Prompt 注入就会波及其他系统。
@@ -47,15 +47,17 @@ WAG（Workload Authorization Grant，工作负载授权许可，IETF 草案 `dra
 
 ## 先把五个角色彻底分清
 
-初次读 WAG 规范时，最容易混淆的是两件事：把 **Platform** 误当成某个具体的 Agent 业务，以及把 **AS（授权服务器）** 误当成任意一个业务系统接口。把五个角色各自干什么拆开，整套协议就立刻清晰了（对照 `draft-carleton-workload-authz-grant-02` §2、§4）：
+初次读 WAG 规范时，最容易混淆的是两件事：把 **Platform** 误当成某个具体的 Agent 业务，以及把 **AS（授权服务器）** 误当成任意一个业务系统接口。把五个角色各自干什么拆开，整套协议就立刻清晰了：
 
-![手绘架构图：展示 WAG 五大角色与信任边界。左侧为承载平台 Platform（内部包含多个带唯一 sub 标识的 Workload / Agent 实例，以及持有私钥并公开 issuer 与 JWKS 公钥的平台签发组件）；中间用虚线标明 Platform 与 AS 相互独立且可同组织也可跨组织，包含一次性的平台备案与运行时 POST /token 换票两条连线；右侧清晰拆分目标系统侧的 AS（授权服务器，负责验签、查本地策略、发短期 access_token）与 RS（资源服务器，只认标准 access_token，不接触 WAG 与平台公钥）](../../../raw/assets/wag-roles-and-trust-boundary.jpg)
+![手绘架构图：展示 WAG 五大角色与信任边界。左侧为承载平台 Platform（内部包含多个带唯一 sub 标识的 Workload / Agent 实例，以及持有私钥并公开 issuer 与 JWKS 公钥的平台签发组件）；中间用虚线标明 Platform 与 AS 相互独立且可同组织也可跨组织，包含一次性的平台备案（多租户共享 issuer 时一并登记租户匹配条件）与运行时 POST /token 换票两条连线；右侧清晰拆分目标系统侧的 AS（授权服务器，负责验签、查本地策略、发短期 access_token）与 RS（资源服务器，只认标准 access_token，不接触 WAG 与平台公钥）](../../../raw/assets/wag-roles-and-trust-boundary.jpg)
+
+> 注：图中步骤 ① 为独立 `issuer` 平台的简化画法；如果多个租户共享同一个 `issuer`，一次性备案时还必须同时配置租户匹配规则（如 `tenant` 声明或 `sub` 前缀）。
 
 | 角色 | 准确职责 | 常见误区澄清 | 现实对应例子 |
 | --- | --- | --- | --- |
 | **Platform（承载平台）** 与 **Workload Identity Provider（平台签发组件）** | 负责创建、运行、销毁 Agent 的底层托管平台；其中的签发组件持有平台私钥、公开 `issuer` 与 JWKS 公钥，为旗下 Agent 签发短期 WAG JWT | **不是 Agent 业务本身**。它相当于「托管宿舍并给住户发临时身份证明的园区管理处」，不管目标业务系统的权限判定 | Claude Managed Agents、Claude Tag、GitHub Actions 基础设施、Kubernetes 控制面 |
 | **Workload / Agent（工作负载 / Agent 实例）** | 真正跑起来干活的单个运行实例（或由平台侧代理代表该实例发请求） | 一个 Platform 上同时跑着成百上千个不同的 Agent 实例，它们互不共享同一个 `sub` | 某个 Slack 频道里的 `@Claude`、某个代码仓库里的迁移助手、某条 CI Job |
-| **Agent Identifier（Agent 标识符）** | 承载在 JWT `sub` 字段里的唯一字符串：不透明、不可变、同一平台内**永不复用**给其他 Agent | 它不是可读昵称（昵称另有 `nickname` 字段）。AS 必须按「`(Platform/Issuer, sub)` 组合」识别 Agent，绝不能只按裸 `sub` 识别（§4） | `agent/7f3d9as3`、`wimse://identity.anthropic.com/org/org_xxx/agent/cagt_yyy` |
+| **Agent Identifier（Agent 标识符）** | 承载在 JWT `sub` 字段里的唯一字符串：不透明、不可变、同一平台内**永不复用**给其他 Agent | 它不是可读昵称（昵称另有 `nickname` 字段）。AS 必须按「**(匹配的平台注册记录, `sub`)**」识别 Agent，不能只按裸 `sub` 识别；当多个租户共享同一 `iss`、仅靠 `iss` 无法唯一确定注册记录时，若只按 `(iss, sub)` 存储，可能把不同租户的审计与封禁记录混在一起 | `agent/7f3d9as3`、`wimse://identity.anthropic.com/org/<orgId>/agent/<agentId>` |
 | **AS（Authorization Server，授权服务器）** | 保护目标系统的「办证前台」：校验 WAG 签名与租户归属，按**自己本地的授权策略**决定给多少权限，签发短期 `access_token` | **不是任意一个业务 API**。小系统可以把 AS 和 RS 部署在同一服务进程里，但在协议职责上 AS 只管验签和发票，不管具体业务逻辑 | 企业自建 OAuth 2.0 AS、Okta、Defakto、AWS STS |
 | **RS（Resource Server，资源服务器 / 目标 API）** | 真正存数据、提供接口或工具调用的业务后端（包括 MCP Server） | **RS 完全不需要认识 WAG，也不需要保存 Platform 公钥**——它照旧只校验 AS 签发的标准 `access_token`（及其受众 `aud` 是否是自己） | 内部工单 API、Datadog MCP Server、PostHog MCP Server、AWS S3 API |
 
@@ -65,11 +67,11 @@ WAG（Workload Authorization Grant，工作负载授权许可，IETF 草案 `dra
 
 - **跨组织直连**：外部 SaaS 托管平台（如 Anthropic 的 Claude Tag / Claude Managed Agents，或 GitHub Actions）作为 Platform，直接对接客户企业自建的 OAuth AS，或对接第三方服务（如 AWS STS、Datadog / PostHog 的 MCP 授权服务）。
 - **同组织内部对接**：企业自己搭建内部 Agent 托管平台（Platform），对接本公司统一身份与授权服务（AS），用来给内部各类业务 API 和内部 MCP 服务器统一发票。
-- **通过企业 IdP 中转收敛**：当企业同时使用多个外部 Agent 平台、内部又有几十个 MCP 服务器时，可以让企业统一身份提供方（如 Defakto、Okta）充当中间 AS，下游每个 MCP 服务器只需信任自家 IdP，而不必逐个对接每一家外部 Agent 平台（Anthropic 2026-12-08 文章）。
+- **通过企业 IdP 中转收敛**：当企业同时使用多个外部 Agent 平台、内部又有几十个 MCP 服务器时，可以让企业统一身份提供方（如 Defakto、Okta）充当中间 AS，下游每个 MCP 服务器只需信任自家 IdP，而不必逐个对接每一家外部 Agent 平台。
 
 ## 完整换票流程与 JWT 字段拆解
 
-WAG 整个生命周期只有三个阶段：**一次性备案平台 → 平台按需签发短期 JWT → Agent 换短期 `access_token` 并调用 API**（`draft-carleton-workload-authz-grant-02` §3、§5、§6）。
+WAG 整个生命周期只有三个阶段：**一次性备案平台 → 平台按需签发短期 JWT → Agent 换短期 `access_token` 并调用 API**。
 
 ```mermaid
 sequenceDiagram
@@ -93,7 +95,7 @@ sequenceDiagram
     rect rgba(212, 160, 23, 0.12)
     Note over Ag,RS: 阶段 3：RFC 7523 换票并调用（首次见到陌生 sub 也不拒绝）
     Ag->>AS: POST /token（grant_type=jwt-bearer + assertion=JWT + resource=RS，无 client_id）
-    AS->>AS: 1. 核对 typ 与 iss/tenant 匹配唯一平台注册<br/>2. 用备案 JWKS 公钥验签，检查 aud/exp/jti<br/>3. 即使首次见到该 sub 也不拒绝，按本地策略算权限
+    AS->>AS: 1. 核对 typ 与 iss/租户规则匹配唯一平台注册记录<br/>2. 用备案 JWKS 公钥验签，检查 aud/exp 并在该记录内解释 jti<br/>3. 即使首次见到该 (注册记录, sub) 也不拒绝，按本地策略算权限
     AS-->>Ag: 返回短期 access_token（受众绑定 resource，严禁签发 refresh_token）
     Ag->>RS: 请求业务接口（Authorization: Bearer access_token）
     RS->>RS: 按常规校验 access_token 与 aud
@@ -103,18 +105,18 @@ sequenceDiagram
 
 ### 阶段 1：一次性 Platform Registration（为什么不是客户端注册）
 
-管理员只在 AS 里配置一次该平台（§6、§6.1）：
+管理员只在 AS 里配置一次该平台：
 
 - 填入平台的 **`issuer` URL**（HTTPS 地址，不带查询参数和 fragment）。
 - 配置获取平台公钥的方式：可以直接录入 JWK Set，但规范推荐使用 **JWKS URL** 或通过 `issuer` 发布的元数据（RFC 8414 / OIDC Discovery 的 `jwks_uri`）动态拉取，这样平台轮换签名密钥时管理员无需手工更新配置。
-- 如果该平台的多家客户共享同一个 `issuer`（多租户 SaaS 平台），还必须登记区分本组织的字段（例如 `tenant` 或 `sub` 前缀，§6.3）。
-- 设定本地授权策略：例如允许该平台下带某些声明（如 `roles`）的 Agent 获得哪些 scope，以及单平台可接纳的新 Agent 上限（§6.2、§10）。
+- 如果该平台的多家客户共享同一个 `issuer`（多租户 SaaS 平台），还必须登记区分本组织的字段（例如 `tenant` 或 `sub` 前缀），使同一条注册记录唯一对应本租户。
+- 设定本地授权策略：例如允许该平台下带某些声明（如 `roles`）的 Agent 获得哪些 scope，以及单平台可接纳的新 Agent 上限。
 
-规范明确强调：**这一步不是 OAuth 动态客户端注册（RFC 7591），不产出 `client_id` 或 `client_secret`，也完全不交换任何单个 Agent 的信息**（§2、§6）。
+规范明确强调：**这一步不是 OAuth 动态客户端注册（RFC 7591），不产出 `client_id` 或 `client_secret`，也完全不交换任何单个 Agent 的信息**。
 
 ### 阶段 2 与阶段 3：真实 HTTP 换票报文
 
-当 Agent 需要调用目标 API（例如 `https://api.example.com`）时，先从平台签发组件拿到一张刚签好的短期 WAG JWT，然后直接向 AS 的 token 端点发送标准的 **RFC 7523 `jwt-bearer`** 请求（`draft-carleton-workload-authz-grant-02` §5、MCP `ext-auth`）：
+当 Agent 需要调用目标 API（例如 `https://api.example.com`）时，先从平台签发组件拿到一张刚签好的短期 WAG JWT，然后直接向 AS 的 token 端点发送标准的 **RFC 7523 `jwt-bearer`** 请求：
 
 ```http
 POST /token HTTP/1.1
@@ -126,18 +128,18 @@ grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer
 &resource=https%3A%2F%2Fapi.example.com
 ```
 
-这里有四条关键规则决定了 WAG 的安全特性（§5、§6.1）：
+这里有四条关键规则决定了 WAG 的安全特性：
 
 1. **不需要 `client_id` / `client_secret`**：AS 禁止要求为每个 Agent 单独注册 OAuth 客户端；信任来自平台私钥签名与平台备案记录。
 2. **首次见面不拒绝（Just-in-Time 接纳）**：哪怕 AS 数据库里从来没见过这个 `sub`，只要签名来自已备案的平台、通过租户检查且符合本地策略，AS 就直接颁发 `access_token`。
 3. **`resource` 参数把 token 锁死到目标 RS（RFC 8707）**：建议（MCP 扩展中为强制）在换票时带上 `resource`，AS 据此限制颁发的 `access_token` 受众（`aud`），防止一个接口的 token 被拿去调用另一个接口（详见 [[wiki/topics/architecture/oauth#Resource Indicators：把 token 绑到一个 API（RFC 8707）|OAuth：RFC 8707]]）。
-4. **必须不发 `refresh_token`（`MUST NOT`），且 `access_token` 保持短期**：AS 严禁为 WAG 签发 `refresh_token`，且颁发的 `access_token` 有效期不应显著超过断言本身（§5）。票过期后由 Agent 重新向平台申请一张新 JWT 再换票即可——这样一旦平台停掉某个 Agent，或 AS 在策略里封禁单个 `sub`，旧票很快自然过期且无法悄悄续期。
+4. **必须不发 `refresh_token`（`MUST NOT`），且 `access_token` 保持短期**：AS 严禁为 WAG 签发 `refresh_token`，且颁发的 `access_token` 有效期不应显著超过断言本身。票过期后由 Agent 重新向平台申请一张新 JWT 再换票即可——这样一旦平台停掉某个 Agent，或 AS 在策略里封禁单个 `sub`，旧票很快自然过期且无法悄悄续期。
 
-此外，支持 WAG 的 AS 应在 RFC 8414 发现元数据中同时声明 `grant_types_supported` 包含 `urn:ietf:params:oauth:grant-type:jwt-bearer` 与 `authorization_grant_profiles_supported` 包含 `urn:ietf:params:oauth:grant-profile:wag`（`-02` §8），以便客户端区分 WAG 与其他 RFC 7523 断言用法。
+此外，支持 WAG 的 AS 应在 RFC 8414 发现元数据中同时声明 `grant_types_supported` 包含 `urn:ietf:params:oauth:grant-type:jwt-bearer` 与 `authorization_grant_profiles_supported` 包含 `urn:ietf:params:oauth:grant-profile:wag`，以便客户端区分 WAG 与其他 RFC 7523 断言用法。
 
 ### WAG JWT 结构与核心字段详解
 
-把上面请求里的 `assertion` 解码，是一张标准非对称签名的 [[wiki/topics/architecture/jwt|JWT]]（示例改自 `draft-carleton-workload-authz-grant-02` §5.1）：
+把上面请求里的 `assertion` 解码，是一张标准非对称签名的 [[wiki/topics/architecture/jwt|JWT]]：
 
 ```json
 // Header
@@ -164,16 +166,16 @@ grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer
 
 | 位置 | 字段 | 必填 | 含义与安全约束 |
 | --- | --- | --- | --- |
-| Header | `typ` | 必填（`-02`） | 必须为 `oauth-wag+jwt`，遵循 RFC 8725 §3.11 防止同一签发方签出的其他类型 JWT 被冒充为 WAG |
-| Header | `alg` / `kid` | 必填 | 非对称签名算法（如 `ES256`）与密钥编号；AS 只能用已备案 JWKS 中对应的公钥验签，**绝不能信任 JWT 自带的公钥或密钥 URL**（RFC 8725 §3.8、§3.10） |
-| Payload | **`iss`** | 必填 | 平台签发方标识（HTTPS URL）。AS 用精确字符串匹配（RFC 7523 §3）查找对应的平台备案记录 |
-| Payload | **`sub`** | 必填 | **Agent Identifier**，该 Agent 在平台内唯一、不可变、永不复用的不透明 ID；区分大小写，用于审计日志与单 Agent 封禁 |
+| Header | `typ` | 必填 | 必须为 `oauth-wag+jwt`，遵循 RFC 8725 防止同一签发方签出的其他类型 JWT 被冒充为 WAG |
+| Header | `alg` / `kid` | 必填 | 非对称签名算法（如 `ES256`）与密钥编号；AS 只能用已备案 JWKS 中对应的公钥验签，**绝不能信任 JWT 自带的公钥或密钥 URL**（RFC 8725） |
+| Payload | **`iss`** | 必填 | 平台签发方标识（HTTPS URL）。AS 用精确字符串匹配查找对应的平台备案记录 |
+| Payload | **`sub`** | 必填 | **Agent Identifier**，该 Agent 在平台内唯一、不可变、永不复用的不透明 ID；区分大小写，与匹配的平台注册记录组合后用于审计日志与单 Agent 封禁 |
 | Payload | **`aud`** | 必填 | 目标 **AS** 的标识（AS 的 `issuer` URL，规范允许 AS 也兼容接受自己的 token endpoint URL）。防止给 A 授权服务器签的断言被截获后重放给 B 授权服务器 |
 | Payload | **`exp`** | 必填 | 过期时间戳（Unix 秒），应设得很短（例如几分钟到 10 分钟），把断言万一泄露后的可用窗口压到最小 |
-| Payload | `iat` / `jti` | 必填 | 签发时间（`iat`）与断言唯一编号（`jti`）；AS 可按 `(Platform, jti)` 做短期去重以实现单次使用防重放 |
-| Payload | `tenant` | 多租户推荐 | 当多个客户组织共用同一 `iss` 时用来唯一区分租户（§6.3）；AS 必须把 `iss` 与租户校验绑定在一起 |
-| Payload | `scope` / 自定义声明（如 `roles`） | 可选 | 平台声明的请求范围或角色属性；**最终给什么权限完全由 AS 本地策略决定**，AS 可以只授予其中子集（§5.1、§6.2） |
-| Payload | `nickname` | 可选（`-02`） | 给人看的友好显示名（建议 ≤64 字符）。**严禁用于鉴权判定或作为唯一标识**，因为平台可随时改名、重名甚至模仿他人（§5.1、§10） |
+| Payload | `iat` / `jti` | 必填 | 签发时间（`iat`）与断言唯一编号（`jti`）；AS 可在匹配的平台注册记录内按 `(注册记录, jti)` 做短期去重以实现单次使用防重放 |
+| Payload | `tenant` | 多租户推荐 | 当多个客户组织共用同一 `iss` 时用来唯一区分租户；AS 必须把 `iss` 与租户校验绑定在一起 |
+| Payload | `scope` / 自定义声明（如 `roles`） | 可选 | 平台声明的请求范围或角色属性；**最终给什么权限完全由 AS 本地策略决定**，AS 可以只授予其中子集 |
+| Payload | `nickname` | 可选 | 给人看的友好显示名（建议 ≤64 字符）。**严禁用于鉴权判定或作为唯一标识**，因为平台可随时改名、重名甚至模仿他人 |
 
 > 容易搞错的一点：`aud` 写的是 **AS（换票前台）**，而 `POST /token` 表单里的 `resource`（RFC 8707）写的是 **RS（目标业务 API / MCP 服务器）**。前者限定「这张 WAG JWT 能拿去哪家 AS 换票」，后者限定「AS 换出来的 `access_token` 能拿去调哪个业务 API」。
 
@@ -183,15 +185,15 @@ WAG 不是停留在纸面上的设想，既有 AI Agent 平台的官方 beta 落
 
 ### 案例 1：Claude Tag / Claude Managed Agents 接企业 OAuth AS 与 MCP 服务器
 
-2026-12-08，Anthropic 公开宣布在 **Claude Tag（公测）** 和 **Claude Managed Agents（私测，覆盖托管与自托管部署）** 中落地 WAG 支持，并联合生态伙伴推进实践（Anthropic WAG 文章与 Claude Tag `Federated agent access` 官方文档）：
+Anthropic 已在 **Claude Tag（公测）** 和 **Claude Managed Agents（私测，覆盖托管与自托管部署）** 中支持 WAG，并联合生态伙伴推进落地：
 
-- **Claude Tag 接企业自建 OAuth AS（官方配置实录）**：
+- **Claude Tag 接企业自建 OAuth AS**：
   - 在 Slack 频道中，`@Claude` 以**频道级独立 Agent 身份**运行（而不是借用某个员工的个人账号；一对一私聊仍走个人账号，不适用联邦连接）。
-  - 企业管理员在后台 **Federated agent access → Authorization servers** 填入企业 AS 的 Token endpoint 与 Issuer URL，并在自己 AS 侧完成一次性配置：
+  - 企业管理员在管理后台填写企业 AS 的 Token endpoint 与 Issuer URL，并在自己 AS 侧完成一次性配置：
     - `iss`：`https://identity.anthropic.com/agents`
     - OIDC 发现文档：`https://identity.anthropic.com/agents/.well-known/openid-configuration`
     - `jwks_uri`：`https://identity.anthropic.com/agents/jwks.json`（仅允许 `ES256`）
-    - `sub` 格式（遵循 IETF WIMSE 标识符格式）：`wimse://identity.anthropic.com/org/<orgId>/agent/<agentId>`（其中组织 ID 以 `org_` 开头，Agent ID 以 `cagt_` 开头）
+    - `sub` 格式（遵循 IETF WIMSE 标识符格式）：`wimse://identity.anthropic.com/org/<orgId>/agent/<agentId>`
     - `tenant`：当前企业组织 ID，与 `sub` 前缀对应
     - 断言有效期：10 分钟（允许最多 60 秒时钟偏差）
   - 运行时，真正发起 `POST /token` 换票和附带 `Authorization: Bearer` 头的是沙箱外部的 **Agent Proxy**——Claude 沙箱内部既拿不到企业长期密钥，也不直接执行换票流程。
@@ -242,7 +244,7 @@ WAG 不是停留在纸面上的设想，既有 AI Agent 平台的官方 beta 落
 
 1. **第一代：真人委派 OAuth（以人的身份授权）**
    - **怎么做**：用户真人在场通过浏览器登录并点击「同意授权」（OAuth 授权码 + PKCE 或设备码 RFC 8628），拿到代表该自然人的 token。飞书开放平台的 **`user_access_token`**、以及目前面向个人助手的 [[wiki/topics/ai/mcp-authorization|MCP 授权流程]] 都属于这一代。
-   - **为什么还不够**：个人场景完全合理（Agent 帮张三读张三自己的云文档，理应用张三权限）。但一旦变成**团队共享频道里的 Agent**、**凌晨三点的无人值守巡检**或 **CI/CD 流水线**，没有具体自然人在场点授权；如果硬借某个员工的个人 token 顶替，还会出现「员工离职整个服务集体中断」「Agent 顺带继承了该员工全部私人数据权限」的经典反模式（另见 [[wiki/syntheses/architecture/machine-identity-and-agent-provisioning|机器身份与 Agent 节点自举授权范式]]）。
+   - **为什么还不够**：个人场景完全合理（Agent 帮张三读张三自己的云文档，理应用张三权限）。但一旦变成**团队共享频道里的 Agent**、**凌晨三点的无人值守巡检**或 **CI/CD 流水线**，没有具体自然人在场点授权；如果硬借某个员工的个人 token 顶替，还会出现「员工离职整个服务集体中断」「Agent 顺带继承了该员工全部私人数据权限」的经典反模式。
 2. **第二代：服务账号 / 应用静态密钥（应用级共享身份）**
    - **怎么做**：在开放平台或云控制台预先建一个应用 / Service Account，发一对长期静态凭据（API Key、OAuth Client Credentials 的 `client_id` + `client_secret`，或飞书开放平台用 `app_id` + `app_secret` 换取的 **`tenant_access_token`** / **`app_access_token`**），后台程序无需用户登录即可直接调接口。
    - **飞书是不是这样？** 是的。飞书公开体系里，代表具体个人操作走第一代 `user_access_token`，不需要用户登录、代表应用或机器人自身在租户内操作走第二代 `tenant_access_token`（`app_access_token` 用于应用级平台操作及换票）。
@@ -255,7 +257,7 @@ WAG 不是停留在纸面上的设想，既有 AI Agent 平台的官方 beta 落
 
 | 对比维度 | 第一代：真人委派 OAuth | 第二代：服务账号 / 静态密钥 | 第三代：WAG / 工作负载联邦 |
 | --- | --- | --- | --- |
-| **身份主体** | 具体自然人（User） | 整个应用 / 共享服务账号（App / Service Account） | 单个独立工作负载 / Agent（`Platform + sub`） |
+| **身份主体** | 具体自然人（User） | 整个应用 / 共享服务账号（App / Service Account） | 单个独立工作负载 / Agent（匹配的平台注册记录 + `sub`） |
 | **凭据形态** | 短期 `access_token` + `refresh_token`（经人工登录或扫码换得） | 长期静态 API Key 或 `client_id`/`app_id` + `secret`（再换应用 token） | 平台短期非对称 JWT（无长期静态密钥）→ 换短期 `access_token`（**无 `refresh_token`**） |
 | **授权方** | 自然人用户本人在场点击同意 | 管理员在控制台预注册应用并配置静态权限 | AS 管理员一次性备案平台信任 + 本地策略自动按声明判定 |
 | **能否区分单个 Agent** | 只能区分到自然人，无法区分同一人名下或团队内多个后台 Agent | **不能**（共用同一密钥的 Agent 在日志里完全混在一起；除非逐个手工建应用） | **能**（每个 Agent 有不可变、永不复用的 `sub`，天然可审计） |
@@ -267,14 +269,14 @@ WAG 不是停留在纸面上的设想，既有 AI Agent 平台的官方 beta 落
 
 ## 工程限制与安全边界
 
-在评估或自建支持 WAG 的授权服务器时，需要注意六个来自 IETF 草案（`draft-carleton-workload-authz-grant-02` §9、§10）和 Claude Tag 文档的具体工程边界：
+在评估或自建支持 WAG 的授权服务器时，需要注意六个具体工程边界：
 
-1. **只覆盖「工作负载代表自己行事」，不解决「代表人类用户委派（On-Behalf-Of）」**：草案 Abstract 明确限定 WAG 只处理 Agent 以自身身份访问资源；如果业务需要同时表达「张三授权 Agent A 仅以张三名义执行某动作」，需与 OAuth Token Exchange（RFC 8693）等委派机制组合使用。
-2. **多租户共享 `iss` 时漏校验租户字段是致命漏洞**：若多家客户共用同一个 `issuer`（例如 Claude Tag 的 `https://identity.anthropic.com/agents` 或 GitHub Actions 的 `https://token.actions.githubusercontent.com`），AS 只验签名和 `iss` 而不校验 `tenant` 或 `sub` 前缀，会导致**任何其他组织的 Agent 都能合法换到本组织的 `access_token`**（`-02` §6.3、§10）。
-3. **当前草案的 WAG JWT 仍是 Bearer 断言，且 `jti` 防重放尚未强制**：如果 WAG JWT 在网络日志或代理中被截获，在短有效期内仍可能被第三方拿去换票。草案 §9 将发送方绑定（如结合 [[wiki/topics/architecture/dpop|DPoP]] 或 mTLS）以及是否强制要求 AS 按 `jti` 拒绝重放仍列为 Open Issues。
-4. **首次见面即接纳可能引发 AS 状态膨胀**：因为新 Agent 无需在 AS 预注册，失控的 Platform 若批量创建成千上万个 `sub`，会在 AS 侧产生大量记录；AS 应按平台备案维度设置新 Agent 数量上限与速率限制（`-02` §10）。
-5. **严禁拿 `nickname` 做鉴权或身份主键**：`nickname` 是平台可自由填写的展示名，不唯一、可随时修改，甚至可用相似字符仿冒他人，只能用于日志或界面展示（`-02` §5.1、§10）。
-6. **标准与生态仍在早期演进期**：`draft-carleton-workload-authz-grant-02`（2026-11-02 发布，2027-05-06 到期）仍属于 IETF 个人探索性草案，尚未成为工作组正式 RFC；MCP `ext-auth` 中的 `workload-identity-federation` 也处于 `experimental` 阶段。部分产品实现与最新草案之间可能存在过渡差异（例如是否携带 `typ: "oauth-wag+jwt"`、`aud` 是单字符串还是单元素数组），对接时须以目标平台当前版本的 token 参考文档为准。
+1. **只覆盖「工作负载代表自己行事」，不解决「代表人类用户委派（On-Behalf-Of）」**：草案明确限定 WAG 只处理 Agent 以自身身份访问资源；如果业务需要同时表达「张三授权 Agent A 仅以张三名义执行某动作」，需与 OAuth Token Exchange（RFC 8693）等委派机制组合使用。
+2. **多租户共享 `iss` 时漏校验租户字段或混用存储作用域是致命漏洞**：若多家客户共用同一个 `issuer`（例如 Claude Tag 的 `https://identity.anthropic.com/agents` 或 GitHub Actions 的 `https://token.actions.githubusercontent.com`），AS 只验签名和 `iss` 而不校验 `tenant` 或 `sub` 前缀，会导致**任何其他组织的 Agent 都能合法换到本组织的 `access_token`**；即使换票时验过租户，后续存储审计、封禁和 `jti` 去重记录时也必须绑定到**匹配的平台注册记录**，不能只按 `(iss, sub)` 或 `(iss, jti)` 落库。
+3. **当前草案的 WAG JWT 仍是 Bearer 断言，且 `jti` 防重放尚未强制**：如果 WAG JWT 在网络日志或代理中被截获，在短有效期内仍可能被第三方拿去换票。当前草案将发送方绑定（如结合 [[wiki/topics/architecture/dpop|DPoP]] 或 mTLS）以及是否强制要求 AS 按 `jti` 拒绝重放仍列为未定事项。
+4. **首次见面即接纳可能引发 AS 状态膨胀**：因为新 Agent 无需在 AS 预注册，失控的 Platform 若批量创建成千上万个 `sub`，会在 AS 侧产生大量记录；AS 应按平台备案维度设置新 Agent 数量上限与速率限制。
+5. **严禁拿 `nickname` 做鉴权或身份主键**：`nickname` 是平台可自由填写的展示名，不唯一、可随时修改，甚至可用相似字符仿冒他人，只能用于日志或界面展示。
+6. **标准与生态仍在早期演进期**：当前 WAG 仍属于 IETF 个人探索性草案（`draft-carleton-workload-authz-grant`），尚未成为工作组正式 RFC；MCP `ext-auth` 中的 `workload-identity-federation` 也处于 `experimental` 阶段。部分产品实现与最新草案之间可能存在过渡差异（例如是否携带 `typ: "oauth-wag+jwt"`、`aud` 是单字符串还是单元素数组），对接时须以目标平台当前版本的 token 参考文档为准。
 
 ## 相关页面
 
@@ -283,5 +285,4 @@ WAG 不是停留在纸面上的设想，既有 AI Agent 平台的官方 beta 落
 - [[wiki/topics/architecture/dpop|DPoP]]：与 WAG 互补的应用层发送方绑定机制（RFC 9449），解决 Bearer 令牌被复制盗用的问题
 - [[wiki/topics/systems/asymmetric-cryptography|非对称加密与数字签名]]：平台私钥签名与 AS 用 JWKS 公钥验签的密码学原理
 - [[wiki/topics/ai/mcp-authorization|MCP 授权流程]]：面向人类用户的 MCP OAuth 授权码 + PKCE 流程，与 WAG 的无人值守模式互补
-- [[wiki/syntheses/architecture/machine-identity-and-agent-provisioning|机器身份与 Agent 节点自举授权范式]]：无头节点与机器身份如何脱离自然人生命周期
 - [[wiki/topics/tooling/npm-trusted-publishers|npm Trusted Publishers]]：基于 CI OIDC 短期 JWT 替代长期静态 npm Token 的同类工作负载联邦实践

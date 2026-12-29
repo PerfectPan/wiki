@@ -61,11 +61,3 @@ Jakub Krehel（design engineer）的界面打磨清单，核心论点：**好界
 ## 与 Skill 工程化的联系
 
 作者把这篇文章转成了可安装的 agent skill：`npx skills add jakubkrehel/make-interfaces-feel-better`（支持 Claude Code、Codex、Cursor Agent、Gemini CLI，项目内 `/make-interfaces-feel-better` 触发），做法是**先把品味拆成可逐条检查的规则（本文 11 条即是），再封装为 skill**。该 skill 本身未做对照判据评审，暂不进 [[awesome-agent-skills]] 索引；后续如评审，本文可作为其领域事实层。
-
-## 相关页面
-
-- [[wiki/topics/design/web-motion-vocabulary|网页动效词汇与描述方法]] —— 查找悬停、滚动和组件动效词汇，把状态变化、时序和中断写成明确需求
-- [[transitions-dev]] —— 动效参考库，与本文的动效组互补
-- [[ui-design-styles]] —— 风格坐标系；本文是跨风格的质感基线
-- [[ui-element-naming]] —— 元素层面的语言
-- [[print-editorial-design-terms]] —— 印刷侧的同类「精确词汇表」

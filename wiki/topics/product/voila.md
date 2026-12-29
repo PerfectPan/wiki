@@ -156,8 +156,3 @@ function apply() {
 Voila 敢生成可能不唯一的 selector，前提是运行时它手里攥着元素对象缓存，selector 只用于交接。如果一个系统的 selector 是**下游在源码里定位的唯一依据**（例如把 selector 交给 LLM 让它在源文件里找到对应元素再改写），那么不唯一就意味着可能改错元素——这类系统需要的恰恰是**更强的唯一性保证**（例如补一个「同 selector 在文档中第几个匹配」的序号），而不是更短。
 
 同一段代码，在不同的消费前提下，是优点还是缺陷会完全反过来。
-
-## 相关
-
-- [[page-time-freeze]]
-- [[wiki/topics/tooling/chrome-devtools|Chrome DevTools]]

@@ -69,8 +69,3 @@ Orca 有 Enterprise 页面、团队 rollout、已批准的 Agent/集成和组织
 ## 适用场景
 
 适合以 Git 仓库为核心、希望并行运行多个 coding agent，同时坚持 worktree 隔离、diff/PR 审查和自管执行机器的开发者或工程团队。推荐从无生产凭据的专用 VM 或低权限开发机开始：关闭遥测、将 Agent Permissions 设为人工确认、限制网络和 token，并通过私网连接远端 runtime。
-
-## 相关页面
-
-- [[wiki/topics/product/raft|Raft]]
-- [[wiki/comparisons/product/raft-vs-orca|Raft vs Orca：多 Agent 协作与本地执行]]

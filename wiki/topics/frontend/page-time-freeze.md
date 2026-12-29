@@ -153,8 +153,3 @@ observer.observe(container);
 | 额外收益 | 解锁逐帧动画编辑 | 无 |
 
 对拥有预览容器的产品（自己的 iframe 里跑用户产物），注入成本很低，两者可以叠加：冻结解决"动着改不了"，重绑解决"组件重建后丢引用"。
-
-## 相关
-
-- [[voila]]
-- [[wiki/topics/tooling/chrome-devtools|Chrome DevTools]]

@@ -27,8 +27,3 @@ source_refs:
   - 但 TypeScript 生态里很多库仍沿用它来读取运行时 metadata。
 - 对使用者来说，最关键的工程事实是：TypeScript 只会帮你把设计时类型信息按约定写进 metadata；真正的读取、注册和消费逻辑仍靠库本身完成。
 - 所以它更像一个历史上非常关键的桥梁层，而不是“现代装饰器的终局答案”。
-
-## 相关页面
-
-- [[typescript]]
-- [[wiki/topics/architecture/opensumi-di|@opensumi/di]]

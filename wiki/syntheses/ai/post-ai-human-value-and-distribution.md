@@ -118,11 +118,3 @@ source_refs:
 1. **新稀缺工种的就业吸纳规模**：线下照护、最终担责与真人在场服务虽然难以被纯算力替代，但能否在人数和收入体量上接住被挤压的屏幕脑力从业者，尚无实证数据。
 2. **开源与端侧算力的对冲幅度**：如果前沿训练的规模经济持续强化，开源模型与本地端侧推理究竟能在多大程度上防止生产工具高度垄断，仍取决于未来几年的算法与硬件演进。
 3. **跨国税制协调的上限**：类似 OECD 双支柱协议的多边妥协耗时多年且摩擦不断，能否在 AI 算力竞赛白热化的背景下扩展为跨国 AI 利润征税与再分配机制，目前没有现成先例。
-
-## 相关页面
-
-- [[wiki/topics/ai/ai-slop|AI Slop]]
-- [[wiki/syntheses/ai/plan-mode-and-human-understanding|Plan Mode：如何规划，以及哪些决定需要人参与]]
-- [[wiki/syntheses/product/ai-assisted-design-quality-boundary|AI 辅助设计的质量边界]]
-- [[wiki/topics/architecture/open-source-ecosystem|开源软件生态]]
-- [[wiki/syntheses/architecture/software-engineering-future|软件工程的未来]]（工程视角下的瓶颈转移、验证方式与程序员定位；本页聚焦宏观劳动与分配，不混用软件工程课程讲座作主源）

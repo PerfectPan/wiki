@@ -18,6 +18,7 @@ export interface LinkCheckResult {
 interface VisibleLine {
   readonly line: number;
   readonly text: string;
+  readonly rawText: string;
 }
 
 interface FileScanResult {
@@ -27,8 +28,10 @@ interface FileScanResult {
 
 const toPosix = (p: string): string => p.replace(/\\/g, "/");
 const isMarkdownFile = (relPath: string): boolean => relPath.endsWith(".md");
+const isWikiFile = (relPath: string): boolean => relPath.startsWith("wiki/");
 const isTopicFile = (relPath: string): boolean => relPath.startsWith("wiki/topics/");
 const isSynthesisTarget = (relPath: string): boolean => relPath.startsWith("wiki/syntheses/");
+const FORBIDDEN_RELATED_HEADING_RE = /^ {0,3}#{2,6}\s+(?:相关页面|Related Pages|相关)(?:\s+#+)?\s*$/i;
 
 const walkMarkdown = (root: string, dir: string): readonly string[] =>
   readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -139,7 +142,7 @@ const extractVisibleLines = (content: string): readonly VisibleLine[] => {
     return {
       ...state,
       inComment,
-      visible: [...state.visible, { line: idx + 1, text: withoutInlineCode }],
+      visible: [...state.visible, { line: idx + 1, text: withoutInlineCode, rawText: visible }],
     };
   }, initialState).visible;
 };
@@ -244,8 +247,20 @@ const scanVisibleLine = (
   relPath: string,
   fileDir: string,
   stemIndex: ReadonlyMap<string, readonly string[]>,
-  { line, text }: VisibleLine,
+  { line, text, rawText }: VisibleLine,
 ): FileScanResult => {
+  const relatedHeadingIssues: readonly LinkIssue[] =
+    isWikiFile(relPath) && FORBIDDEN_RELATED_HEADING_RE.test(rawText)
+      ? [
+          {
+            file: relPath,
+            line,
+            level: "error" as const,
+            message: `不得单设手写相关页面小节（请改为正文内嵌 wikilink）: ${rawText.trim()}`,
+          },
+        ]
+      : [];
+
   const wikiMatches = [...text.matchAll(/(!?)\[\[([^\]\n]+)\]\]/g)];
   const wikiResults = wikiMatches.map((m) => {
     const isEmbed = m[1] === "!";
@@ -330,6 +345,7 @@ const scanVisibleLine = (
 
   return {
     issues: [
+      ...relatedHeadingIssues,
       ...wikiResults.flatMap((r) => (r.issue ? [r.issue] : [])),
       ...mdIssues,
       ...refDefIssues,

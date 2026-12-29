@@ -142,10 +142,3 @@ flowchart TB
 | 来源 port 适合作为扩展身份 capability | 主文实现与安全模型综合 | 文章“安全边界”“Wire Protocol” | 中高；仍依赖宿主正确保管 port |
 | 同源 shell 可能产生双向 DOM 访问 | Web 同源模型推断 | 主文“宿主样式注入” | 高；具体风险取决于 sandbox flags |
 | moveBefore 可保留 iframe 状态 | MDN | `Element.moveBefore()` | 高；旧 Electron 需降级 |
-
-## 相关页面
-
-- [[electron]]
-- [[same-origin-iframe-sandbox-design]]
-- [[thread-isolation-vs-process-isolation]]
-- [[secure-ecmascript]]

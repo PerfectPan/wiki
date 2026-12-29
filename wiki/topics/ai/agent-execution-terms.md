@@ -93,13 +93,6 @@ OpenTelemetry 的 [#332][otel-turn] 最初按完整用户交互描述 turn，作
 3. **不强行把 run 和用户交互一一对应。** pi 的 steering 会在运行中注入输入，follow-up 可让同一次 run 继续处理下一项请求；DSH 的自动输入也可开启新的 turn。[pi 队列][pi-readme]、[DSH 交互段][dsh-glossary]
 4. **裁剪历史时说明分组方法。** “保留最近 N 个用户轮次”和“保留最近 N 个模型步骤”保留的内容不同；先确定分组，再遵守所用模型协议的消息与工具结果配对要求。[会话记忆示例][openai-memory]、[Claude 工具结果格式][claude-tool-results]
 
-## 相关页面
-
-- [[wiki/topics/ai/agent|Agent]]
-- [[wiki/topics/ai/agent-harness|Agent Harness]]
-- [[wiki/topics/ai/agent-client-protocol|Agent Client Protocol]]
-- [[wiki/topics/ai/agent-memory|Agent Memory]]
-
 [pi-readme]: https://github.com/earendil-works/pi/blob/e12dbfc9299049dc2e7a974612fec32001a7ba8a/packages/agent/README.md#event-flow
 [dsh-glossary]: https://github.com/deepseek-ai/deepseek-harness/blob/39163dd30f703a79079e2d2446545cff3c453738/docs/glossary.zh.md#循环层级
 [openai-runner]: https://openai.github.io/openai-agents-python/ref/run/

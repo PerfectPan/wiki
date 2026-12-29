@@ -122,9 +122,3 @@ return agent({ task: "汇总技术评估", input: analyses });
 可以先用模拟子任务验证调用链，不急着接真实模型：让任务乱序完成，确认结果仍能匹配正确请求；注入单任务失败与超时，确认其他任务按约定继续或取消；终止脚本，确认后台任务和等待项得到处理。
 
 再接入少量真实任务，检查并行是否缩短总耗时、排队和内存是否可控，以及部分失败能否被主 Agent 明确识别。只有需要跨重启继续执行时，再设计持久状态、幂等调用与恢复规则。
-
-## 相关页面
-
-- [[wiki/topics/ai/agent-harness|Agent Harness]]
-- [[wiki/syntheses/ai/agent-harness-runtime-architecture|Agent Harness 运行时架构与演进]]
-- [[wiki/syntheses/ai/agent-team-roles-and-collaboration|Agent 团队的角色分工与协作模式]]

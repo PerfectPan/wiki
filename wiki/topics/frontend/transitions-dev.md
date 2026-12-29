@@ -43,7 +43,3 @@ source_refs:
 - 站点 snippet 使用 `t-*` 与自有 CSS 变量，接入项目时通常要改成现有 design token / Tailwind 语义，不要整包硬贴。
 - 复制时保留 `prefers-reduced-motion` 分支。
 - 不要把「有过渡」当成默认目标；没有信息价值的动效应省略。
-
-## Related Pages
-
-- [[wiki/topics/frontend/css|CSS]]

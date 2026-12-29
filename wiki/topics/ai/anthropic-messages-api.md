@@ -41,10 +41,3 @@ Anthropic Messages 是 Claude 官方对话与工具协议。思想仍是「messa
 | 你返回结果 | `role: tool` | `role: user` + `tool_result` |
 | 系统提示 | 常在 messages 内 | 顶层 `system` |
 | 停因字段 | `finish_reason` | `stop_reason` |
-
-## 相关页面
-
-- [[chat-completions]]
-- [[responses-api]]
-- [[chat-completions-vs-messages-vs-responses]]
-- [[code-agent]]

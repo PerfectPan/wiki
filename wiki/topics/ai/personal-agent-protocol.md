@@ -180,15 +180,6 @@ Poppy 没有要求个人 Agent 事先去每家企业后台手动注册 OAuth 客
 3. **域名校验不能替代防钓鱼识别**：`/.well-known/poppy.json` 与 OAuth 元数据的双向校验只能证明“当前域名控制者认可该配置”，不能证明高仿域名（如 `manzanita-supply-support.example`）真的是用户想找的品牌。识别正确域名并在授权时向用户清晰展示真实域名，仍是个人 Agent 宿主软件的责任。[Spec §10.3][spec]
 4. **跨设备登录的诱导授权（Consent Phishing）风险**：当 Direct Sign-In 的授权链接被发到用户另一台设备打开，或使用 Device Sign-In 时，攻击者可能自己发起登录请求再把链接/设备码骗受害者批准，从而拿到受害者账户的令牌。因此非本机闭环回调的场景必须遵循 RFC 10027（BCP 247），每次强制携带 `prompt=consent` 并在企业授权页完整列出所有将授予的 scopes。[Spec §4.2, §4.3, §10.8][spec]
 
-## 相关页面
-
-- [[wiki/topics/ai/personal-agent|Personal Agent 与 Super-agent]]
-- [[wiki/topics/ai/mcp|MCP]]
-- [[wiki/topics/ai/mcp-authorization|MCP 授权流程]]
-- [[wiki/topics/ai/agent-client-protocol|Agent Client Protocol]]
-- [[wiki/topics/architecture/oauth|OAuth]]
-- [[wiki/topics/architecture/jwt|JWT]]
-
 [intro]: https://personalagentprotocol.org/docs/introduction.md
 [spec]: https://personalagentprotocol.org/docs/1.0/spec.md
 [ext]: https://personalagentprotocol.org/docs/1.0/extensions.md

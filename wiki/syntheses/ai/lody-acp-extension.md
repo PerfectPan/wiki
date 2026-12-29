@@ -124,9 +124,3 @@ Lody 将所有扩展集中在 `acp-extension-core` 纯类型库中，保持标�
 - **占位适配器的落地节奏**：LodyAI 组织内的 `devin` 与 `omp` 适配器仓库目前仍为纯空壳状态，其实际接入协议的形态尚未落地。
 - **闭源协同端的实现细节**：Lody 的移动端、Web 端与云端（Convex + Loro CRDT）属于闭源实现，当前对团队共享与权限中继机制的理解主要来自开源 CLI daemon 和桌面端实现。
 - **部分适配器分发渠道停更**：`acp-extension-claude` 与 `acp-extension-codex` 在公网 npm 上的发布停留在 2026-07（已转为 Lody 内部分发），外部开发者难以直接获取经过实战验证的最新适配器发布包。
-
-## 相关页面
-
-- [[wiki/topics/ai/agent-client-protocol|Agent Client Protocol]]
-- [[wiki/topics/ai/mcp|MCP]]
-- [[wiki/syntheses/ai/agent-harness-evolution-paradigm|Agent Harness 演进范式]]

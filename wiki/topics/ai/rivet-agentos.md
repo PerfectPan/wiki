@@ -155,9 +155,3 @@ flowchart LR
 | 宿主函数扩展会引入宿主权限 | Host Functions / Security | 官方明确；业务授权属于应用职责 |
 
 完整来源链接与核对记录见 [[raw/sources/rivet-agentos]]。
-
-## 相关页面
-
-- [[wiki/topics/ai/agent-harness|Agent Harness]]
-- [[wiki/topics/ai/agent-client-protocol|Agent Client Protocol]]
-- [[wiki/topics/ai/pi-durable|Pi Durable]]

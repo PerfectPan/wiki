@@ -115,11 +115,3 @@ HarnessX 进一步提出 harness-model co-evolution：harness 改进产生 traje
 ## 保留判断
 
 这篇值得沉淀，但实验数字要保守引用。它没有 held-out evaluation，报告的是 adaptation set 上的 peak / end-of-run 表现，存在过拟合和选择偏差。长期价值在方法论：agent 的 runtime interface 可以像软件系统一样被组合、观测、演化和回放，而不是每次靠人工改 prompt。
-
-## 相关页面
-
-- [[agent]]
-- [[code-agent]]
-- [[agent-native-system-interface-design]]
-- [[agent-native-generative-cli-artifact-protocol]]
-- [[llm-structured-output-reliability]]

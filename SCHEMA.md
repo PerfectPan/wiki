@@ -8,7 +8,7 @@
 2. 新的知识页面只能放在 `wiki/topics/`、`wiki/syntheses/` 或 `wiki/comparisons/` 下。
 3. 每个页面都应当在 Obsidian 中单独打开时仍然容易理解。
 4. 优先通过页面链接建立关系，而不是在不同页面中重复解释同一件事。
-   - **Topic 不得链向 Synthesis**：`wiki/topics/` 下的页面（正文、文末 `## 相关页面` 以及 frontmatter `source_refs`）不得链接或指向 `wiki/syntheses/` 下的页面；Synthesis 链向 Topic 是正常的，应保留。Topic 是回答“这是什么”的基础层，应当保持独立可读；多来源综合判断与通用做法放在 Synthesis，由 Synthesis 指向底层 Topic，不让基础层反向依赖综合层。
+   - **Topic 不得链向 Synthesis**：`wiki/topics/` 下的页面（正文和 frontmatter `source_refs`）不得链接或指向 `wiki/syntheses/` 下的页面；Synthesis 链向 Topic 是正常的，应保留。Topic 是回答“这是什么”的基础层，应当保持独立可读；多来源综合判断与通用做法放在 Synthesis，由 Synthesis 指向底层 Topic，不让基础层反向依赖综合层。
    - 该规则通过 `bin/wiki check-links` 强制校验。
 5. 任何包含结论、建议或判断的页面，都应附带来源指针。
 6. 新页面应带一个英文 `category` 字段，并按分类子目录存放。
@@ -70,7 +70,7 @@ timestamp: 2026-04-12
 ## 正文尾节
 
 - 所有来源统一写入 frontmatter 的 `source_refs`，不再在文末单设 `## 来源指针` / `## Source Pointers` 小节。
-- 文末尾节只保留 `## 相关页面`，用于汇集站内页面双链。同一目标出现多次时合并为一条，保留有用的关系说明；若无相关页面则省略该节。Topic 页面的 `## 相关页面` 同样不得链向 `wiki/syntheses/`。
+- 正文提到已有主题时自然内嵌 `[[wikilink]]`，不再在文末单设 `## 相关页面`。
 - 正文仍在使用的 Markdown 引用式链接定义（`[id]: url`）继续保留在文件末尾，不另加来源小节标题。
 
 ## OKF 兼容约定
@@ -166,7 +166,7 @@ source_refs:
 
 用于稳定主题页，既包括概念，也包括具体对象。主题页回答“这是什么？”，并且应该可以长期持续演化。
 
-链接约束：主题页是基础层，必须能独立阅读，不得链接到 `wiki/syntheses/` 下的综合页面（包括正文、文末 `## 相关页面` 和 frontmatter `source_refs`）。综合性的理解放在 Synthesis 中，由 Synthesis 链向相关主题页。
+链接约束：主题页是基础层，必须能独立阅读，不得链接到 `wiki/syntheses/` 下的综合页面（包括正文和 frontmatter `source_refs`）。综合性的理解放在 Synthesis 中，由 Synthesis 链向相关主题页。
 
 建议结构：
 
@@ -181,10 +181,6 @@ source_refs:
 
 - 要点 1
 - 要点 2
-
-## 相关页面
-
-- [[相关页面]]
 ```
 
 示例：
@@ -224,10 +220,6 @@ source_refs:
 ## 还需要确认什么
 
 写出尚未验证的具体行为，或谁需要决定哪项选择；没有此类内容时省略。
-
-## 相关页面
-
-- [[相关页面]]
 ```
 
 示例：
@@ -264,10 +256,6 @@ source_refs:
 ## 推荐理由
 
 写清楚当前选择及原因。
-
-## 相关页面
-
-- [[相关页面]]
 ```
 
 示例：
@@ -315,7 +303,6 @@ source_refs:          # 对象来源 URL、相关领域知识，以及实际保�
 ## 摘要        # 说明收录哪些资源
 ## 分级        # 简要解释三档含义
 ## 索引        # 按档分组表格：| 对象 | 一句话价值 | 指针 |；指针必须可点，可直接链来源；有独立素材时再链 raw
-## 相关页面
 ```
 
 ### 召回与更新约定

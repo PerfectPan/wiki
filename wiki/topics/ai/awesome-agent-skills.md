@@ -64,10 +64,3 @@ source_refs:
 ### 偏薄
 
 （暂无单独挂名条目。如果某个 skill 只有零散经验、缺少产物格式与检查要求，可下沉到本级。）
-
-## 相关页面
-
-- [[ai-slop]] — hallmark 反模式的语义层归纳
-- [[bento]] — bento-slides 背后的单文件 slides 产品
-- [[code-agent]]
-- [[ai-cli]]

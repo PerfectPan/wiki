@@ -76,9 +76,3 @@ flowchart LR
 1. **公钥本身不自带身份证明**：任何人都可以自行生成一对公钥和私钥。如果校验方盲信对方随请求附带的公钥而不核对其来源，攻击者就能用自己的假钥匙自签自验。工程上必须通过第三方信任锚绑定公钥与身份，例如 CA 证书链、可信的 `jwks_uri`、或者像 DPoP 那样由服务端签名的 `access_token` 中的 `cnf.jkt` 指纹背书。
 2. **私钥泄露即身份沦陷**：私钥一旦被导出，攻击者即可伪造合法签名或解密历史密文（若未启用前向保密）。浏览器端可通过 Web Crypto API 的 `extractable: false` 降低明文导出风险，原生客户端可借助 Keychain、Keystore 或硬件安全区（TEE / Secure Enclave）保管私钥。
 3. **计算开销高于对称算法**：每次非对称签名或验签的 CPU 成本明显高于 HMAC/AES，高频链路需要评估网关验签开销与请求头体积。
-
-## 相关页面
-
-- [[wiki/topics/systems/https-and-tls|HTTPS、TLS 1.3 与 SSL 证书]]
-- [[wiki/topics/architecture/jwt|JWT]]
-- [[wiki/topics/architecture/dpop|DPoP]]

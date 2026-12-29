@@ -109,10 +109,3 @@ pnpm 正在从包管理器扩展成覆盖整个 workspace 的工具链（以 pnp
 - 自家 registry：pnpr，Rust 实现，`0.1.0-alpha.15`，同时支持 npm、Cargo、Python 和 OCI 镜像，许可证是 PolyForm Shield（不是 OSI 开源协议）。
 
 要考虑的风险：2026-07 以来 pnpm 主仓库的提交和 RFC 高度集中在一位维护者身上；新功能多数标为实验，行为还在变；周边工具（例如 Dependabot 对 pnpm 11/12 的支持）跟不上 pnpm 的发布速度。
-
-## 相关页面
-
-- [[wiki/topics/tooling/pnpm-versioning|pnpm 原生发版]]
-- [[wiki/topics/tooling/monorepo|Monorepo]]
-- [[wiki/topics/tooling/dependency-resolution|Dependency Resolution]]
-- [[wiki/topics/tooling/npm-trusted-publishers|npm Trusted Publishers]]

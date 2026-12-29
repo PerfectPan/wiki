@@ -150,8 +150,3 @@ PTC 的 hosted runtime 是隔离层，不是业务授权层。即使请求允许
 - **schema 质量决定可靠性**：过宽或未定义的 output 迫使模型解析文本，削弱 PTC 的优势；错误形态和重试语义不清会导致重复调用或不可解释的 incomplete 状态。
 - **存储与回放复杂度**：无状态 continuation 需要完整保留 output/reasoning 序列；丢失任一关键 item 会破坏恢复。存储、ZDR 与第三方工具的数据治理必须分别确认。
 - **模型与工具支持会变动**：本页没有替代 model page、各 hosted tool 的 retention/security 文档或 API reference；上线配置前必须复核它们。
-
-## 相关页面
-
-- [[agent]]
-- [[mcp]]

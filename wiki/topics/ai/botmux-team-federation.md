@@ -259,13 +259,6 @@ sequenceDiagram
 
 从以上固定版本实现推断，传统联邦适合已确认身份的成员及受保护网络，不能直接当作“不可信公网多租户服务已安全验收”。采用时应可信交付邀请码、保护凭据文件、限制 Hub 出站回调地址，并对 CLI 账号、工作目录和执行权限做独立限制。
 
-## 相关页面
-
-- [[wiki/topics/ai/botmux|Botmux]]
-- [[wiki/topics/ai/botmux-session-runtime|Botmux 会话与运行时]]
-- [[wiki/topics/architecture/oauth|OAuth]]
-- [[wiki/topics/architecture/jwt|JWT]]
-
 [multi-bot]: https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/docs-site/docs/zh/multi-bot.mdx#L13-L50
 [dashboard-token]: https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/docs-site/docs/zh/dashboard.md#L13-L29
 [host-team]: https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/src/dashboard/federation-spoke-api.ts#L522-L603

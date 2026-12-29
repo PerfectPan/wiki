@@ -126,9 +126,3 @@ Perfect Scrollbar 底层仍操作宿主元素的 `scrollTop / scrollLeft`，但�
 - body 级滚动谨慎使用，尤其要测试路由切换、锚点跳转、滚动恢复和移动端软键盘。
 - 虚拟列表场景必须确认 ref 挂载、滚动监听目标、高度测量和 DOM wrapper 是否冲突。
 - 可访问性不能只看文档承诺，至少测试 Tab、PageUp/PageDown、Home/End、focus ring 和屏幕阅读器区域识别。
-
-## 相关页面
-
-- [[wiki/topics/frontend/css|CSS]]
-- [[wiki/syntheses/frontend/interactive-ui-accessibility-baseline|交互式 UI 的可访问性基线]]
-- [[wiki/topics/frontend/react-render-optimization|React Render Optimization]]

@@ -47,7 +47,3 @@ PreToolUse 可以检查 edit/write 的输入内容，不一定需要解析 diff�
 - hook 的拒绝决定与 hook 自身执行失败是两回事。Claude Code 文档说明，普通错误及部分超时会让调用继续，因此不能把所有 hooks 都描述成“检查出错就拒绝”。见 [hook 退出码](https://code.claude.com/docs/en/hooks#exit-code-output)与[超时处理](https://code.claude.com/docs/en/hooks#timeouts)。
 - 权限规则的匹配范围取决于工具；不能仅凭一个文件读取规则，就声称所有可能的读取途径都被禁止。
 - 这些来源没有提供相同工作负载下的性能对比。本页不对 TTSR、权限匹配和 hooks 的成本排序。
-
-## 相关页面
-
-- [[wiki/topics/ai/oh-my-pi|omp（oh-my-pi）]]

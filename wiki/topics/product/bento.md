@@ -107,8 +107,3 @@ Skill 评审与收录见 [[awesome-agent-skills]] 与 `raw/sources/2026-08-06-be
 - **图表：** 自研 charts-lite（非完整 ECharts）。
 - **签名自更新：** 更新写出新文件，旧文件可回滚。
 - **许可：** MIT。
-
-## 相关页面
-
-- [[awesome-agent-skills]]
-- [[code-agent]]

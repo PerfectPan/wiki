@@ -51,13 +51,3 @@ Agent 引入模型后，同一任务可能得到不同方案，因此需要对�
 这里需要区分两类保证：结构化输出可以约束格式，但不能保证业务判断正确或操作已获授权。哪些步骤应由程序编排、哪些需要模型持续决策，见 [[wiki/comparisons/ai/workflow-vs-agent|Workflow vs Agent]]。
 
 原回答把模型与提示词工作估为约三成，其余工程工作估为约七成，但没有列出样本和统计方法，只能作为作者的经验提醒。也不宜把传统软件等同于绝对确定、Agent 等同于完全不可复现；具体任务仍需分别判断效果、执行规则和环境依赖。
-
-## 相关页面
-
-- [[wiki/topics/ai/personal-agent|Personal Agent 与 Super-agent]]
-- [[wiki/topics/ai/personal-agent-protocol|Personal Agent Protocol（Poppy）]]
-- [[wiki/topics/ai/agent-execution-terms|Agent 执行术语：session、turn、run 与 step]]
-- [[code-agent]]
-- [[wiki/comparisons/ai/workflow-vs-agent|Workflow vs Agent]]
-- [[agent-client-protocol]]
-- [[wiki/topics/ai/agent-harness|Agent Harness]]

@@ -138,9 +138,3 @@ Morph 和 Relace 把这条路线做成了独立服务，工具形态也很像：
 - **行号基本被淘汰。** Aider 从提示词里删掉行号，Cursor 明确说行号既难用又是 tokenizer 的坑，Codex 的 `@@` 只带上下文。行号只剩“定位提示”的角色，比如 Roo 的 `:start_line:`、Cline 的 `insert_line`。
 - **格式和模型是共同演化的。** Aider 的文档说得直白：“Different models work better or worse with different edit formats.”，他们的榜单除了正确率还专门统计“使用正确编辑格式的比例”，同一个模型换格式表现会变（o1-mini、qwen2.5-coder、gemini-exp 走整文件反而更好）。
 - 判断：这层设计更像协议设计而不是字符串处理。做得好不好，取决于容错边界画在哪、失败信息能不能让模型自己恢复，以及有没有在动手前把范围算清楚。
-
-## 相关页面
-
-- [[code-agent]]
-- [[agent-harness]]
-- [[openai-programmatic-tool-calling]]

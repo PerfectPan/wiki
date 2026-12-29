@@ -112,9 +112,3 @@ flowchart TB
   linkStyle 4,16 stroke:#6f9468,stroke-width:2px
   linkStyle 13,14,15,17,18 stroke:#a67c5d,stroke-width:2px
 ```
-
-## 相关页面
-
-- [[wiki/topics/languages/typescript#Content Mapper（7.1）|TypeScript · Content Mapper（7.1）]]
-- [[wiki/topics/languages/typescript|TypeScript]]
-- [[wiki/syntheses/languages/typescript-phantom-type-carriers|TypeScript Phantom Type Carriers]]（另一类让类型信息跨边界的手法，和 Content Mapper 不是同一件事）

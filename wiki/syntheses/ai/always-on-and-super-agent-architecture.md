@@ -181,18 +181,6 @@ flowchart LR
 3. **跨实例与跨组织的 Agent-to-Agent（A2A）权限边界**：单个 Super-agent 实例内部共享全局上下文；当每个成员拥有自己的 Personal Agent、各团队拥有独立 Super-agent，甚至需要与外部商业公司的 Company Agent 协同（参见 [[wiki/topics/ai/personal-agent-protocol|Personal Agent Protocol（Poppy）]]）时，如何在不共享底层上下文且代表不同权限主体的前提下安全协作，是下一阶段的核心工程问题。[DeepSeek Super-agent §8.3][dsh-article]
 4. **实验数据的适用前提**：文中所引 DeepSeek 消融实验（p50 12.4 分钟、37% cache-read token 差异）与 Router 批处理数据均基于合成消息流与模拟耗时工具测得（运行 5 次取均值），尚未在真实复杂代码生成任务上公布大规模对照基准，实际节省比例取决于单个 Thread 的平均跟进轮数与上下文体积。[DeepSeek Super-agent §7][dsh-article]
 
-## 相关页面
-
-- [[wiki/topics/ai/personal-agent|Personal Agent 与 Super-agent]]
-- [[wiki/topics/ai/personal-agent-protocol|Personal Agent Protocol（Poppy）]]
-- [[wiki/syntheses/ai/agent-loop-control-boundaries|Agent 循环工作流的控制边界]]
-- [[wiki/syntheses/ai/agent-harness-runtime-architecture|Agent Harness 运行时架构与演进]]
-- [[wiki/topics/ai/pi-durable|Pi Durable：可恢复的 Agent 执行库]]
-- [[wiki/topics/ai/tetral|Tetral]]
-- [[wiki/topics/ai/rivet-agentos|Rivet agentOS：执行环境与持久会话]]
-- [[wiki/topics/ai/botmux|Botmux：在飞书中使用本地 Coding CLI]]
-- [[wiki/syntheses/architecture/machine-identity-and-agent-provisioning|机器身份与 Agent 节点自举授权范式]]
-
 [always-on]: https://claude.com/resources/articles/building-always-on-agents
 [dsh-article]: https://x.com/DeepSeekHarness/status/2116857257245987236
 [dsh-readme]: https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/README.md

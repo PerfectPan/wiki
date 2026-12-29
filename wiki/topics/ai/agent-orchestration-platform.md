@@ -173,10 +173,3 @@ Botiverse 的多 Agent 协作平台。核心是托管的协作控制面（频道
 ### Orca
 
 MIT 开源的 local-first Agent 开发环境。围绕代码仓库、Git worktree、终端、diff 审查组织多个 coding agent。
-
-## 相关页面
-
-- [[agent-harness]]
-- [[agent]]
-- [[code-agent]]
-- [[wiki/comparisons/product/raft-vs-orca|Raft vs Orca]]

@@ -64,11 +64,3 @@ Harness 是用户自主权的载体：
 ### 6. 与上层编排平台的边界
 
 Harness 负责**单个 Agent** 的运行循环。像 QM、Raft、Orca 这类产品属于更上层的 **Agent Orchestration Platform**，提供多租户、Scope 隔离、权限审批、多端接入、沙箱执行和多 Harness 路由等能力。详见 [[agent-orchestration-platform]]。
-
-## 相关页面
-
-- [[agent]]
-- [[code-agent]]
-- [[wiki/topics/ai/framer-harness-2|Framer Harness 2]]
-- [[wiki/topics/ai/tetral|Tetral]]
-- [[wiki/topics/ai/pi-durable|Pi Durable]]

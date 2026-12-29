@@ -66,10 +66,3 @@ source_refs:
 2. AgentCore 的节点恢复与细粒度 Task 阶段不是同一层次：前者是已有的托管节点恢复，后者深入执行内核的阶段 / 工具交接，不能直接等同。
 3. 不应将「可安全重放」理解为端到端 exactly-once；二者均将外部动作确认交由业务系统负责。
 4. Pi Durable 页中的存储刷盘、`close` 时挂起等限制来自其源码审计；AgentScope 侧没有对等审计，不能将 Pi 的限制直接套用到 AgentScope。
-
-## 相关页面
-
-- [[wiki/topics/ai/agentscope-durable|AgentScope Durable]]
-- [[wiki/topics/ai/pi-durable|Pi Durable]]
-- [[wiki/topics/ai/agent-harness|Agent Harness]]
-- [[wiki/syntheses/ai/agent-harness-runtime-architecture|Agent Harness 运行时架构与演进]]

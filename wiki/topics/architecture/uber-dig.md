@@ -158,7 +158,3 @@ Go 语言在编译为可执行文件后，其二进制运行时中依然完整�
 | **实现与接口绑定** | 使用 `dig.As(new(I))` 将实现转换为接口类型登记 | 使用 `Layer.effect(Tag, make)` 将具体实现绑定至 `Context.Service` 标签 |
 | **模块间可见性控制** | 通过 Scope 作用域与 `Export` 控制跨模块实例可见性 | 模块对外入口严格仅导出代表 facade 的 Service 标签 |
 | **依赖缺失报错时机** | **运行时（应用启动装配时报 missing type）** | **静态编译期（TypeScript 编译器直接报错阻断）** |
-
-## 相关页面
-
-- [[wiki/topics/architecture/dependency-injection|Dependency Injection]]：依赖注入的核心概念、实现方式与在应用组装根中的核心落地准则。

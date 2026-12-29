@@ -116,9 +116,3 @@ RFC 8725（JWT Best Current Practices）列出了主要问题：
 4. 校验 `iss`、`aud` 是否符合预期。
 5. 有撤销需求时，查 `jti` 黑名单或会话记录。
 6. 校验通过后再读取业务字段。
-
-## 相关页面
-
-- [[oauth]]
-- [[wiki/comparisons/architecture/session-vs-jwt-vs-dual-token|Session vs JWT vs 双 Token]]
-- [[sso]]

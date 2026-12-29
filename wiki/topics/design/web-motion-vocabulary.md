@@ -325,12 +325,6 @@ Escape 和关闭按钮均可关闭，焦点返回原卡片；若卡片已被筛�
 
 这页按概念维护，不沿用某篇文章的固定编号。来源的原始编号和范围保留在 [[raw/sources/2026-10-02-adrianpunk-web-motion-dictionary|来源材料]]，实现细节可链接到对应技术页面。后续增加来源时，同时补充来源指针。
 
-## 相关页面
-
-- [[wiki/topics/frontend/ui-element-naming|UI 元素命名]]：先说明哪个组件和状态发生变化。
-- [[wiki/topics/design/interface-polish-details|界面质感细节]]：进一步调整可中断动画、入场顺序与退场节奏。
-- [[wiki/topics/frontend/transitions-dev|Transitions.dev]]：查阅微交互参考。
-
 [part1]: https://x.com/AdrianPunk115/status/2099485951701721585
 [part2]: https://x.com/AdrianPunk115/status/2099772129478869309
 [part3]: https://x.com/AdrianPunk115/status/2100209733567430964

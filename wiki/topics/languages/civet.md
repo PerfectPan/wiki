@@ -23,8 +23,3 @@ Civet 是一门面向 JavaScript / TypeScript 生态的语言层尝试，定位�
   - 它不是独立运行时，而是编译到 TypeScript / JavaScript；
   - 它试图通过语法层吸收一些实用表达能力。
 - 因此它更像“语言前端层”的实验，而不是要替换整个 JS 生态栈。
-
-## 相关页面
-
-- [[typescript]]
-- [[programming-language]]

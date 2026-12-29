@@ -64,8 +64,3 @@ Raft 的本地执行不代表协作数据也只在本地。其隐私政策称，
 适合已有多个 coding、research 或运营 Agent，并希望把任务归属、交接、审阅和长期共享上下文放在统一协作空间的小团队。生产采用应从私有频道、隔离执行机、无生产凭据的低风险任务开始。
 
 当前公开材料中的限制包括：External Agents 为 Experimental，Enterprise 的私有部署、SSO 与高级访问控制仍标为未来能力；数据驻留、保留/删除和企业治理要求应在签约前书面确认。[Raft pricing](https://raft.build/zh-cn/#pricing)
-
-## 相关页面
-
-- [[wiki/topics/product/orca|Orca]]
-- [[wiki/comparisons/product/raft-vs-orca|Raft vs Orca：多 Agent 协作与本地执行]]

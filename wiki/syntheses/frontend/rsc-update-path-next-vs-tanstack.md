@@ -107,9 +107,3 @@ TanStack Start 里路由组件默认是客户端组件，只有 server function 
 
 - TanStack Start 能否让 mutation 的 server function 直接返回新 RSC，省掉第二次请求。
 - Next 的 Server Action 在什么条件下只返回部分路由段。
-
-## 相关页面
-
-- [[wiki/topics/frontend/rsc|RSC]]
-- [[wiki/topics/frontend/tanstack-start|TanStack Start]]
-- [[wiki/syntheses/frontend/rsc-protocol-rendering-mental-model|RSC 的协议与渲染心智模型]]

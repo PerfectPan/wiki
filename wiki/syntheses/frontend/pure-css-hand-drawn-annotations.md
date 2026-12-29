@@ -162,10 +162,3 @@ flowchart LR
 | 暗色 mark 依赖 color-scheme | 源码与 MDN | `light-dark()` | 高 |
 | 当前发布治理较弱 | GitHub 仓库 | 无 tag/release/package/CI/tests | 高；项目很新 |
 | 更适合静态短文本而非动态批注 | 实现边界综合判断 | 源码、浏览器实测、Rough Notation 对照 | 中高 |
-
-## 相关页面
-
-- [[css]]
-- [[svg]]
-- [[interactive-ui-accessibility-baseline]]
-- [[reactive-programming]]

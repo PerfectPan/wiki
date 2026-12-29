@@ -46,7 +46,3 @@ TanStack Start 是基于 TanStack Router 和 Vite 的全栈 React 框架。服�
 
 - RSC 支持标为 experimental，API 和响应格式可能随版本变化。
 - 源码行号只对应上述版本。
-
-## 相关页面
-
-- [[wiki/topics/frontend/rsc|RSC]]

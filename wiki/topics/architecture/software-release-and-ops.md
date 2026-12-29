@@ -80,9 +80,3 @@ flowchart LR
 
 - **早期产品不宜过早引入重型 SRE**：用户规模在数百至上万阶段，留存用户通常是认可核心功能价值的早期支持者，对偶发故障有一定容忍度。此时优先保证核心价值不退化，并依靠快速反馈与高频迭代修复问题；待用户规模与业务体量增长到故障代价高于运维成本时，再投入专职可靠性工程。
 - **单次发布复杂度随目标环境呈乘法增长**：平台、架构、打包格式与发行区域每多一个维度，需要测试和维护的组合数都会成倍扩大，应结合实际用户分布裁剪支持列表并明确终止支持策略。
-
-## 相关页面
-
-- [[wiki/topics/architecture/software-engineering|软件工程]]
-- [[wiki/topics/systems/https-and-tls|HTTPS、TLS 1.3 与 SSL 证书]]
-- [[wiki/topics/languages/formal-verification|形式化验证]]

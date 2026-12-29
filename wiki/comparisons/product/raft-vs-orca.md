@@ -195,10 +195,3 @@ Orca 的公开代码使用 MIT License，且其远程 Server 可以完全运行�
 2. **Orca 的 self-host 是 runtime self-host，不是完整企业控制面。** 它解决执行位置和代码归属，不自动提供成熟的多租户、统一身份、审计留存或组织权限系统。
 3. **执行隔离不能用产品 UI 代替。** 无论 Raft Computer 还是 Orca worktree，本地 Agent 都可能拥有宿主系统、CLI 和凭据的权限；高风险动作应走最小权限、专用账号/VM、网络出口控制和人工审批。
 4. **产品变化速度快。** Raft External Agents 和 Orca Remote Servers 都有 Experimental/Beta 标记。价格、支持的 runtime、遥测字段和团队能力应在正式采用前重新核验。
-
-## 相关页面
-
-- [[wiki/topics/product/raft|Raft]]
-- [[wiki/topics/product/orca|Orca]]
-- [[wiki/topics/ai/agent|Agent]]
-- [[wiki/topics/tooling/git|Git]]

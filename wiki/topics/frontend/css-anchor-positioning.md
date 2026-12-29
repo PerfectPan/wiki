@@ -152,8 +152,3 @@ Level 2 引入 anchored container queries：
 - 对方向翻转，优先试 `flip-block` / `flip-inline` 这类 try-tactic；只有需要精确区域时再写具体 `position-area` 回退。
 - 对会随回退位置改变的视觉状态，把定位容器和视觉内层拆开，给内层留出 `@container anchored(fallback: ...)` 的样式入口。
 - 生产落地要把基础定位、回退视觉、旧浏览器兜底拆成三层，不要因为主流支持已经到来就删除 JS 兜底。
-
-## 相关页面
-
-- [[wiki/topics/frontend/css|CSS]]
-- [[wiki/topics/frontend/polyfill|Polyfill]]

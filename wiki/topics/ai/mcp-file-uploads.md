@@ -132,11 +132,3 @@ sequenceDiagram
 3. **传输失败主动通知**：当前客户端传输失败后只通过「不发第 2 次调用」体现，服务端要等到 `requestState` 过期才清理暂存区，尚无主动释放配额信号。
 4. **下载格式与长耗时文件生成**：下载目前挂在 `_meta`，后续是否改用 `resource_link`，以及长时间导出文件如何与 Tasks 衔接尚未定论。
 5. **摘要是否强制**：强校验 `digest` 能防同大小字节替换，但会迫使客户端两遍读文件（浏览器难以原生对大文件做流式哈希），目前仍为工具按需在 schema 中声明。
-
-## 相关页面
-
-- [[wiki/topics/ai/mcp|MCP]]
-- [[wiki/topics/ai/mcp-2026-07-28|MCP 2026-07-28 规范变更]]
-- [[wiki/topics/ai/mcp-tasks|MCP Tasks]]
-- [[wiki/topics/ai/skills-over-mcp|Skills over MCP]]
-- [[wiki/topics/ai/mcp-authorization|MCP 授权流程]]

@@ -129,11 +129,3 @@ OAuth 规定怎么拿到 token，不规定 token 格式；它发出的 access_to
 - 仅本地验证的 JWT：明确有效期、权限范围与泄露后的处理方式。
 
 另外，用了 JWT 但每个请求仍去查存储（黑名单、会话记录），效果上和 Session / 内省接口相同，JWT 在这里主要起防伪造作用。这是合理的选择，但要清楚没有拿到"不查存储"的好处。
-
-## 相关页面
-
-- [[wiki/syntheses/architecture/authentication-api-design|登录态的服务端接口设计]]
-
-- [[wiki/topics/architecture/jwt|JWT]]
-- [[oauth]]
-- [[sso]]

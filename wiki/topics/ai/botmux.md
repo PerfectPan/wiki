@@ -132,14 +132,6 @@ Botmux 让聊天消息获得了操作执行机的入口。部署时应把飞书�
 
 团队目录、平台登录和远端执行是三个独立问题：目录回答“有哪些机器人”，登录回答“谁能访问入口”，执行后端回答“任务在哪里运行”。具体部署与 token 校验见 [[wiki/topics/ai/botmux-team-federation|团队联邦与身份鉴权]]，本地恢复和进程所有权见 [[wiki/topics/ai/botmux-session-runtime|会话运行时]]。
 
-## 相关页面
-
-- [[wiki/topics/ai/botmux-session-runtime|Botmux 会话运行时]]
-- [[wiki/topics/ai/botmux-team-federation|Botmux 团队联邦与身份鉴权]]
-- [[wiki/topics/ai/agent-harness|Agent Harness]]
-- [[wiki/topics/systems/terminal|Terminal：终端、TTY 与 Shell]]
-- [[wiki/topics/tooling/cmux|cmux]]
-
 [position]: https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/README.md#L29-L35
 [scenarios]: https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/README.md#L70-L81
 [adapters]: https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/README.md#L97-L125

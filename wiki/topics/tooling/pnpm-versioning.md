@@ -88,9 +88,3 @@ versioning:
 - 按 PR 的 diff 找出改动的包、缺记录就失败的 `pnpm change check`，对应 `rush change --verify`。
 - `pnpm publish -r --snapshot [tag]` 预览发布。
 - RFC 里尚未决定的选择：是否提供官方 Action、`pnpm version -r` 是否自己提交和打 tag、changelog 格式是否可插拔、是否从 conventional commits 生成记录。
-
-## 相关页面
-
-- [[wiki/comparisons/tooling/rush-vs-pnpm-workspace|Rush vs pnpm workspace]]
-- [[wiki/topics/tooling/monorepo|Monorepo]]
-- [[wiki/topics/tooling/npm-trusted-publishers|npm Trusted Publishers]]

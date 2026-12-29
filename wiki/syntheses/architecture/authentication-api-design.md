@@ -311,9 +311,3 @@ stateDiagram-v2
 | 期限、路径、表结构和严格重试策略 | 本页设计示例 | 尚未实现或进行负载测试 |
 
 上线前须确定采用哪种登录态、撤销时效、重新认证体验、MFA、缓存和存储故障策略。三种方案的取舍见 [[wiki/comparisons/architecture/session-vs-jwt-vs-dual-token|Session vs JWT vs 双 Token]]。
-
-## 相关页面
-
-- [[wiki/comparisons/architecture/session-vs-jwt-vs-dual-token|Session vs JWT vs 双 Token]]
-- [[wiki/topics/architecture/jwt|JWT]]
-- [[wiki/topics/architecture/oauth|oauth]]

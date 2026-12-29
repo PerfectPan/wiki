@@ -245,11 +245,3 @@ const accessToken = await new SignJWT({ sub: userId, cnf: { jkt } })
 4. **网关性能与 Header 体积开销**：每次 API 请求都会增加一次非对称验签 CPU 开销与数百字节的 `DPoP` 请求头；`jti` 防重放需要短期共享缓存，或者依赖 `DPoP-Nonce` 带来额外的一次 401/400 协商往返（RFC 9449 §8、§9）。
 5. **反向代理下的 `htu` 对齐问题**：经过多层负载均衡、CDN 或反代后，后端收到的协议（`http`/`https`）、Host 或路径前缀可能与客户端看到的原始 URL 不一致，需要统一规范化 `htu` 比对规则。
 6. **原生 DOM 资源加载无法自定义 Header**：`<video src>`、`<img src>`、直接文件下载等浏览器原生请求无法附带 `Authorization` 和 `DPoP` 头，需要通过 `fetch` + Blob、短时签名 URL 或其他机制单独处理。
-
-## 相关页面
-
-- [[wiki/topics/architecture/oauth|OAuth]]
-- [[wiki/topics/architecture/jwt|JWT]]
-- [[wiki/topics/systems/asymmetric-cryptography|非对称加密与数字签名]]
-- [[wiki/topics/systems/https-and-tls|HTTPS、TLS 1.3 与 SSL 证书]]
-- [[wiki/comparisons/architecture/session-vs-jwt-vs-dual-token|Session vs JWT vs 双 Token]]

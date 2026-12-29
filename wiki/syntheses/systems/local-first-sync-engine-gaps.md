@@ -170,9 +170,3 @@ CRDT 库解决的是「一篇文档内部怎么合并」。目录怎么同步、
 - 收购与托管下线的对照（含 Electric → Databricks、InstantDB → OpenAI）尚未独立核实：表格内容来自讲者整理，本仓库没有核对收购公告和时间。
 - 本地全文搜索怎么和端到端加密结合尚未验证：只有「可能是语义化搜索」的猜测，没有落地细节；这句转录写作「余一化搜索」，未与讲者确认。
 - 商业模式的判断尚未验证：「下一波机会是本地 AI」这类说法是讲者的预测，不是已验证的结论。
-
-## 相关页面
-
-- [[wiki/syntheses/systems/crdt-data-compression|CRDT 数据压缩策略]]
-- [[wiki/syntheses/ai/lody-acp-extension|Lody 在 ACP 之上的协议扩展]]
-- [[wiki/comparisons/product/obsidian-vs-logseq|Obsidian vs Logseq]]

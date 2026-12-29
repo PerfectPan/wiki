@@ -137,9 +137,3 @@ flowchart LR
 - 模型能力清单需要持续实测维护：某一个模型的 137 条标定会随模型更新过期，但谁来重新测、多久测一次没有机制。
 - 视频端是 Windows 优先（PowerShell 脚本、特定 ASR 版本组合），跨平台成本没有公开评估。
 - 「自动检查不覆盖语义」这条在实践里依赖人的耐心：边界帧看片最容易在赶进度时被跳过。
-
-## 相关页面
-
-- [[awesome-agent-skills]] — 两个 Skill 的收录条目与分级
-- [[skill-engineering-artifact-protocol]] — 判据页，两个案例的完整分析在那边
-- [[ai-slop]] — 反 AI 味的语义层归纳

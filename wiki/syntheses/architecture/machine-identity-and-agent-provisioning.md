@@ -102,10 +102,3 @@ sequenceDiagram
 2. **数据隧道（按需临时水管）**：当公网浏览器访问分配给该机器的专属子域名时，控制面沿控制隧道发出开流指令（`open-stream`），机器随即主动拨号第二条数据连接，控制面将浏览器端流量倒灌至该连接，再由机器本地桥接至内部回环服务（如 `127.0.0.1:3000`）。
 
 在该模式下，外部用户的身份认证由云端控制面统一承担（支持复杂的企业级 SSO / 2FA），机器本地完全无需运行复杂的账号密码系统，仅需消费云端反向代理注入的受信身份断言头（如角色、操作者与能力范围），实现系统复杂度的分层收敛。
-
-## 相关页面
-
-- [[wiki/topics/architecture/oauth|OAuth]]：授权码与设备码流程标准规范。
-- [[wiki/topics/ai/botmux-team-federation|Botmux 团队联邦与平台鉴权]]：单机本地密钥、内网联邦预共享密钥与中心平台模式的具体工程实现。
-- [[wiki/syntheses/architecture/authentication-api-design|登录态的服务端接口设计]]：浏览器会话、JWT 与双 Token 的设计对照。
-- [[wiki/syntheses/architecture/workload-identity-and-secretless-auth|工作负载身份联邦与无密钥客户端认证]]：已有可信编排底座的容器与 CI 任务如何免除静态密钥与本地私钥换取外部访问令牌。

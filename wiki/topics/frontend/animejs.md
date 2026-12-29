@@ -157,8 +157,3 @@ flowchart TD
 ## 接入限制
 
 接入时仍需在元素可访问后创建 DOM 动画，并处理组件卸载和用户减少动态效果的偏好。Scope 可以提供媒体查询结果，如何降低或关闭动画由应用决定。MIT 许可允许复用，但包体、浏览器支持和性能要按实际功能验证。[React 集成](https://animejs.com/documentation/getting-started/using-with-react/)、[mediaQueries](https://animejs.com/documentation/scope/scope-parameters/mediaqueries/)、[许可](https://github.com/juliangarnier/anime/blob/01b81be1df6843ccfe0a71c0699a746bf740dd77/LICENSE.md)
-
-## 相关页面
-
-- [[wiki/topics/frontend/awesome-component-libraries|Awesome Component Libraries]]
-- [[wiki/topics/design/web-motion-vocabulary|网页动效词汇与描述方法]]

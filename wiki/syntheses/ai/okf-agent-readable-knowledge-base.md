@@ -107,8 +107,3 @@ Google 给的例子偏数据资产和运维知识，例如 `BigQuery Table`、`B
 - `type` 没有中心注册，长期可能出现语义碎片化。
 - `resource` 更适合描述具体资产；对抽象 synthesis 页面，它只能指向来源资料，而不是唯一底层资产。
 - 纯 OKF 不区分 raw fact layer 与 synthesized knowledge layer，这一点本仓库不应放弃。
-
-## 相关页面
-
-- [[wiki/syntheses/ai/agent-driven-wiki-maintenance|Agent 驱动 Wiki 的维护流程]]
-- [[SCHEMA]]

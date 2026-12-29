@@ -99,10 +99,3 @@ A、E、R 在运行时只是三个恒等函数（`dist/internal/core.js:14` 的 
 Effect-TS 由 Michael Arnaldi 于 2020 年前后开始写，早期仓库自称 "functional effect system for TypeScript"，以 Scala 的 ZIO 和 ZIO-Prelude 为主要灵感和移植参照；2023 年 fp-ts 并入 Effect；npm 上 3.0.0 发布于 2024-04-16，4.0.0 发布于 2026-10-01。
 
 编程语言研究里，函数除了根据输入算出返回值以外做的事（请求、读写文件、抛错、读时间）都叫 effect。把 effect 描述成一个值、交给运行时执行，叫 functional effect，核心类型和库都因此叫 Effect。它和 [[wiki/topics/languages/algebraic-effects|代数效应]]、效应系统的关系见那一页。
-
-## 相关页面
-
-- [[wiki/topics/languages/javascript-generators|JavaScript 生成器与 yield 的类型]]
-- [[wiki/topics/languages/algebraic-effects|Algebraic Effects]]
-- [[wiki/topics/architecture/dependency-injection|Dependency Injection]]
-- [[wiki/topics/architecture/ddd|DDD]]

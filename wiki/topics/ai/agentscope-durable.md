@@ -178,9 +178,3 @@ Agent 循环由模型生成任务和工具任务组成。输入受理后先保�
 4. 任务定义缺失或无法迁移时，原状态保留并报告阻塞，待兼容定义就绪后再调度。
 5. 同一阶段持续崩溃会受到重启次数限制，达到上限后记录失败原因并结束，避免每次启动重复触发同一错误；具体次数以实现为准。
 6. 多实例运行需要共享存储、执行权隔离与兼容环境；原文只强调宿主与平台的职责分工，细节需结合具体部署另行查证。
-
-## 相关页面
-
-- [[wiki/comparisons/ai/agentscope-durable-vs-pi-durable|AgentScope Durable vs Pi Durable]]
-- [[wiki/topics/ai/pi-durable|Pi Durable：可恢复的 Agent 执行库]]
-- [[wiki/topics/ai/agent-harness|Agent Harness]]

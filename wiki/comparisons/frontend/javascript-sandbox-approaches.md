@@ -91,7 +91,3 @@ source_refs:
 - **V8 isolate**：V8 里独立的运行时实例，有自己的堆，彼此拿不到对象引用。
 - **OOPIF**：out-of-process iframe，Site Isolation 下跨站 iframe 跑在单独的渲染进程里。
 - **逃逸**：沙箱代码绕过边界拿到宿主对象，同堆的 Proxy 方案漏拦一个 trap 就可能发生。
-
-## 相关页面
-
-- [[wiki/topics/frontend/near-membrane|near-membrane]]：实现细节、ShadowRealm 和归档

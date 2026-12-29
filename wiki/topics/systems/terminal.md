@@ -187,10 +187,3 @@ printf '\033[31mred\033[0m\n'
 
 **收到 `Ctrl+C` 一定退出吗？**  
 不一定。需 `ISIG` 且匹配 `VINTR` 才会向**前台进程组**发 `SIGINT`；进程可以捕获或忽略。
-
-## 相关页面
-
-- [[wiki/topics/systems/osc-7501-program-status|OSC 7501：Program Status Protocol]]
-- [[wiki/topics/systems/shell|Shell]]
-- [[wiki/topics/systems/syscalls-and-shell|系统调用和 Shell]]
-- [[wiki/topics/tooling/cmux|cmux]]

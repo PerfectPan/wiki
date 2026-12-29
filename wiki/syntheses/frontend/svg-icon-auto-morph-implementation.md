@@ -129,9 +129,3 @@ pure core：parse → normalize → resample → match → align → interpolate
 - 尚未用真实业务图标集建立自动化视觉回归测试集。
 - 尚未验证大量图标同时运行时，逐帧重写 `d` 的 CPU 和主线程开销。
 - 本次完成了核心源码审阅，但本地环境缺少 Bun，没有重新执行仓库测试。
-
-## 相关页面
-
-- [[wiki/topics/frontend/svg|SVG]]
-- [[wiki/syntheses/frontend/flip-layout-animation-mental-model|FLIP 布局动画的心智模型]]
-- [[wiki/syntheses/frontend/interactive-ui-accessibility-baseline|交互式 UI 的可访问性基线]]

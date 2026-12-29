@@ -162,10 +162,6 @@ git verify-commit HEAD
 
 分享检查结果前，应去掉机器路径、账号等私有信息；无需输出私钥或 token。
 
-## 相关页面
-
-- [[wiki/topics/systems/ssh|SSH]]
-
 ## 来源指针
 
 - [[raw/sources/2026-09-16-git-auth-signing|Git 认证与提交签名整理记录]]：本次讨论的问题与官方来源目录。

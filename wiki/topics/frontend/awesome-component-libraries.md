@@ -66,10 +66,3 @@ source_refs:
 ### 偏薄
 
 （暂无挂名条目。）
-
-## 相关页面
-
-- [[wiki/topics/frontend/animejs|Anime.js]] —— 与 Motion 的接口关系及接入依据。
-- [[wiki/topics/frontend/transitions-dev|Transitions.dev]]
-- [[wiki/topics/design/interface-polish-details|界面质感细节]] —— 动效组的「可抄成品」入口
-- [[wiki/comparisons/frontend/overlayscrollbars-vs-simplebar-vs-perfect-scrollbar|自定义滚动条库选型]]

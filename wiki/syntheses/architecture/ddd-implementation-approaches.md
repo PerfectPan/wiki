@@ -220,10 +220,3 @@ Eric Evans 在 DDD 战略设计中将系统的子域划分为三类：
 1. **分布式留余地与单机开发体验的权衡**：强制推行单聚合写入与 CAS 乐观并发控制，避免了分布式事务，但业务开发中需要额外编写 Outbox 扫描中继与幂等重试处理，相较于直接在单机数据库开启本地事务包住多个表，初期样板代码较多。
 2. **纯函数 decider 与面向对象 ORM 的对象关系映射差异**：decider 模式在计算与测试上很纯粹，但主流企业级 ORM 框架通常依赖对象的引用跟踪和可变属性修改。在两者之间搭建物化器或持久化映射器需要额外编写适配代码。
 3. **前后端共用模型时的安全与体积边界**：将领域类型完全共享至前端，虽然提升了类型与接口定义的一致性，但若划分不慎容易导致敏感的业务判定逻辑提前泄漏到客户端，或者无意间将服务端的复杂计算逻辑打包进前端产物中导致体积膨胀。
-
-## 相关页面
-
-- [[wiki/syntheses/architecture/ddd-bounded-context-and-aggregate|限界上下文、聚合与仓储]]：系统解析限界上下文语义边界、聚合一致性边界、facade 暴露机制以及仓储解耦。
-- [[wiki/topics/architecture/uber-dig|uber/dig]]：Go 语言中基于反射的依赖注入容器工作原理，类型匹配、`dig.As` 接口绑定及与 TypeScript / Effect 的机制对比。
-- [[wiki/topics/architecture/ddd|DDD]]：领域驱动设计的核心概念、统一语言与战略战术建模总览。
-- [[wiki/topics/architecture/dependency-injection|Dependency Injection]]：依赖注入的核心概念、实现方式与在应用组装根中的核心落地准则。

@@ -262,8 +262,3 @@ explainer 还直接点名了 Salesforce：
 - **不可替换的属性**（`window`、`location`、`top`）只能保留身份；宿主里已经被改过的 DOM API 会原样投影进去。
 - **live 对象上的 accessor defineProperty 仍会透传**到宿主对象（#488 想修，被 #491 回滚）。
 - **已归档**：不会再有公开修复。直接依赖就钉在 0.19.1，不要用 0.19.0（内部有 P1 回归）。
-
-## 相关页面
-
-- [[wiki/comparisons/frontend/javascript-sandbox-approaches|JavaScript 沙箱方案对比]]
-- [[wiki/topics/systems/sandbox|Sandbox]]

@@ -171,8 +171,3 @@ flowchart LR
 ```
 
 图中的 LocalRuntime 特指 Node 包调用宿主 Python 的实现，不代表所有执行环境。各图依据见前文相应的源码链接。
-
-## 相关页面
-
-- [[wiki/topics/ai/agent|Agent]]
-- [[wiki/topics/ai/mcp|MCP]]

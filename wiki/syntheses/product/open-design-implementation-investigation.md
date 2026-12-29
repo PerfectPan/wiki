@@ -224,7 +224,3 @@ OpenDesign 的扩展策略不是单点 plugin API，而是几类不同生命周�
 - OpenDesign 的“local-first + AMR”定位如何平衡：AMR 降低上手成本，但会让“完全 BYO agent / BYOK”叙事变得不那么纯。
 - Design-system extraction 是否能稳定产出高质量、可复用的 `DESIGN.md`，取决于 source evidence、token contract、preview 和人工 review 的闭环质量。
 - 插件市场规模扩大后，能力授权、签名、版本 pinning、验证和 rollback 会成为比单个 skill 质量更重要的工程问题。
-
-## 相关页面
-
-- [[wiki/comparisons/product/open-design-vs-claude-design|OpenDesign vs Claude Design]]

@@ -68,9 +68,3 @@ source_refs:
 这些方法解决的是方向探索与视觉修改，不能代替功能、可访问性、响应式和性能检查。先明确用户任务和设计约束，再选择适用的技巧。
 
 素材在 Technique 7 标题处截断，本页不补写未取得的内容。保留的 prompt 是原文副本，实际使用时仍需调整任务条件；本页不宣称做过跨模型效果评测。
-
-## 相关页面
-
-- [[wiki/topics/ai/prompt|prompt]]
-- [[wiki/syntheses/product/ai-assisted-design-quality-boundary|AI 辅助设计的质量边界]]
-- [[wiki/topics/design/interface-polish-details|界面质感细节]]

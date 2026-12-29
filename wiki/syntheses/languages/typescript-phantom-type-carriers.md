@@ -311,7 +311,3 @@ Plugin extends { $InferServerPlugin?: infer SP }   // $InferServerPlugin 标了 
 ```
 
 生产端的类型声明说 `schema` 必选，但消费端读的时候加了 `?`。这不是不一致——这是**知道 phantom carrier 在运行时是空对象，所以消费端类型读取全部走 optional，即使生产端说必选。** 两边的不对齐是故意的，是这条技术路线的隐含约定。
-
-## 相关页面
-
-- [[typescript]]

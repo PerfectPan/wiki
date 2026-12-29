@@ -83,10 +83,3 @@ A2UI 稳定版已有动作事件，候选版又在扩展双向函数调用；不
 - 已有产品组件和明确业务操作时，把目录与校验放在应用端。A2UI 偏向可跨传输与渲染器的消息协议，json-render 偏向应用内的描述生成与渲染；两者都要求应用维护组件实现、状态持久化和动作权限，不能仅靠提示词完成这些工作。
 
 模型生成费用取决于具体模型和输出量，迁移成本取决于协议版本、组件实现与宿主集成。这些取舍需要结合应用需求判断。
-
-## 相关页面
-
-- [[wiki/topics/ai/pi-generative-ui|pi-generative-ui：read_me 与 show_widget 工具设计]]
-- [[wiki/topics/ai/mcp|MCP]]
-- [[wiki/syntheses/frontend/same-origin-iframe-sandbox-design|同源 iframe 沙箱设计]]
-- [[wiki/syntheses/frontend/interactive-ui-accessibility-baseline|交互式 UI 的可访问性基线]]

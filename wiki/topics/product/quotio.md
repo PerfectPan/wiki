@@ -95,8 +95,3 @@ macOS 界面约每三秒读取一次后端状态，这不等于每三秒向服�
 ## 使用限制
 
 额度采集依赖服务商的 OAuth 和本机凭据格式、接口字段及窗口含义，这些变化需要由对应适配器持续跟进。源码中的端点不能视为服务商承诺稳定的公开 API，具体实现与来源见 [[raw/sources/quotio|源码证据记录]]。
-
-## 相关页面
-
-- [[wiki/topics/ai/token-usage-and-billing|Token 与计费统计标准]]
-- [[wiki/topics/tooling/ai-cli|ai-cli]]

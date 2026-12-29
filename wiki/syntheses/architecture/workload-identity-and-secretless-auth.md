@@ -149,12 +149,3 @@ sequenceDiagram
 3. **`aud` 格式、时钟偏差与短期缓存边界**：`aud` 校验通常采用精确字符串匹配，多写或少写协议前缀（`https://`）或路径尾斜杠都会直接触发 `invalid_client`。分钟级断言对机器系统时间敏感，宿主机需要保持 NTP 同步以防时钟漂移导致误拒。此外，`client_assertion` 应在每次换票或刷新时现取现用，不要作为长效凭据缓存复用；如果授权服务器启用了 `jti` 防重放，缓存复用同一断言还会被直接拒绝。
 4. **JWT 格式 `access_token` 带来体积增长与解析假设变化**：现代 OAuth 端点按 RFC 9068 返回的三段式 JWT `access_token` 往往携带 `scope` 列表与声明信息，长度远高于几十字节的随机 opaque token（通常数百字节至数 KB，携带较多权限或声明时可达 1KB–4KB）。调用方应从标准响应字段 `access_token` 读取，避免按固定前缀或短长度做校验与截断，并在网关 Header、缓存键与存储字段上预留充足容量（通常建议 ≥4KB）。
 5. **只消除换票阶段的长效密钥，不解决业务 `access_token` 被复制重放**：若最终颁发的第 3 张 `access_token` 仍是普通 Bearer 凭证，它在有效期内一旦泄露到日志或抓包中，仍可被异地原样重放。需要防范凭证脱离调用方设备被滥用时，应叠加短有效期、mTLS 或 [[wiki/topics/architecture/dpop|DPoP]] 发送方绑定机制。
-
-## 相关页面
-
-- [[wiki/topics/architecture/oauth|OAuth]]：客户端认证方式对照、`private_key_jwt`（RFC 7523）请求参数与校验规则。
-- [[wiki/topics/architecture/jwt|JWT]]：三段式 JWS 结构、Base64URL 明文解码与常见签名攻击防御。
-- [[wiki/topics/architecture/dpop|DPoP]]：在取得 `access_token` 之后，进一步将业务请求绑定到客户端私钥的发送方约束机制。
-- [[wiki/topics/systems/asymmetric-cryptography|非对称加密与数字签名]]：为何跨系统验签必须采用私钥签名与公钥验签。
-- [[wiki/topics/tooling/npm-trusted-publishers|npm Trusted Publishers]]：CI OIDC 无长期 token 发布在软件包供应链中的具体应用。
-- [[wiki/syntheses/architecture/machine-identity-and-agent-provisioning|机器身份与 Agent 节点自举授权范式]]：无统一编排底座的无头节点如何通过临时引导码开户建立机器身份。

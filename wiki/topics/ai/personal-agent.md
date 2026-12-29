@@ -90,13 +90,6 @@ DeepSeek Harness 将常驻型 Super-agent / Personal Agent 的目标体验归纳
 3. **凭据一旦进入模型上下文即可能外泄**：无论是内部研发环境还是外部商业操作，模型都可能被诱导在回复中复述上下文里的字符串。因此访问令牌、密码、私钥与一次性验证码必须通过外部代理注入（Credential Proxy）或在模型不可读的宿主代码中处理，确保 Agent“能使用凭据但看不见凭据”。[Anthropic 指南][always-on]、[DeepSeek Super-agent §8.4][dsh-article]、[Poppy Spec §10.2][poppy-spec]
 4. **跨月度运行的长期记忆衰减与噪音控制**：引用图按需召回（Chain of Recall）和文件索引适合近期任务续接；当系统连续运行数月后，过期事实清理与全局记忆分片仍是主要瓶颈。同时，主动触发规则若未经“仅记录不行动（observe）”阶段验证就全量开启，极易产生大量无效通知消耗人类注意力。[Anthropic 指南][always-on]、[DeepSeek Super-agent §8.1][dsh-article]、[dsh-superagent Philosophy][dsh-phil]
 
-## 相关页面
-
-- [[wiki/topics/ai/personal-agent-protocol|Personal Agent Protocol（Poppy）]]
-- [[wiki/topics/ai/agent|Agent]]
-- [[wiki/topics/ai/agent-harness|Agent Harness]]
-- [[wiki/topics/ai/botmux|Botmux：在飞书中使用本地 Coding CLI]]
-
 [always-on]: https://claude.com/resources/articles/building-always-on-agents
 [dsh-article]: https://x.com/DeepSeekHarness/status/2116857257245987236
 [dsh-phil]: https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/docs/000-philosophy.md

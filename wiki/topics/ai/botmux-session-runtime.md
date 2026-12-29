@@ -215,10 +215,3 @@ Backend selector 探测到原 tmux session 依然存在且条件匹配时，创�
 当因临时超时或后端通信故障导致无法确认底层执行资源状态时，探测结果标记为 `unknown`，此时系统保留逻辑 Session，避免因临时抖动误杀或重复新建 CLI 实例。终端延迟唤醒（lazy wake）在探测未知时返回暂不可用，等待状态确认。[恢复探测](https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/src/core/session-manager.ts#L3316-L3330)、[终端唤醒](https://github.com/deepcoldy/botmux/blob/a5bff44b7d8676e316d5969d928eb21ee1b48024/src/core/session-manager.ts#L3433-L3468)
 
 adopt 是例外：它观察用户原有进程，不能在目标缺失时擅自生成新的托管 CLI。另一方面，空的恢复输入只是重接，不应误当成新的一轮用户请求。持久进程、持久数据与可恢复调用约定必须分别判断。
-
-## 相关页面
-
-- [[wiki/topics/ai/botmux|Botmux]]：对象说明与整体职责。
-- [[wiki/topics/ai/botmux-team-federation|Botmux 团队发现与协作]]：跨部署发现、信任和消息协作。
-- [[wiki/topics/systems/terminal|Terminal：终端、TTY 与 Shell]]：终端字节与显示机制。
-- [[wiki/topics/ai/agent-harness|Agent Harness]]：模型、运行循环与外侧运行支持的概念边界。

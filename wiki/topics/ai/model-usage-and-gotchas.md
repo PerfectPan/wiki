@@ -224,9 +224,3 @@ Promptfoo 的 [自定义脚本接口](https://www.promptfoo.dev/docs/providers/c
 - **派发时要交接说明**：预计有后续轮次的任务，要求交付里附上改动、决定和遗留问题，新开的 agent 从这份说明和 diff 接手。
 - **控制复审轮次**：只在阻止合入的问题修复后复审，复审只核对这些修复，每轮新开 reviewer。这次任务里有个 reviewer 被同一会话叫回 7 轮，写缓存占它输入花费的一半以上。
 - **不急着把 TTL 改成 1 小时**：社区实测把所有 subagent 改成 1 小时后总花费上升 8.6%。按这次的数据估算，全部改成 1 小时净省约 7%，只改 reviewer 约 2%，都不如改用法；确实需要隔一段时间再叫回的 agent，可在它的定义里单独设置 `experimental.cacheTtl`。
-
-## 相关页面
-
-- [[agent-harness]]
-- [[code-agent]]
-- [[token-usage-and-billing]]

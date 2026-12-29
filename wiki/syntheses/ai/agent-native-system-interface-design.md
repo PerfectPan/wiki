@@ -133,11 +133,3 @@ Validation 也不等于真实正确。投资策略通过回测不代表未来有
 - 内容生成：选题、素材、草稿、审核、发布应分阶段，每阶段有明确产物和状态，不让模型直接从一句话跳到外部发布。
 
 真正可复用的 Agent Native 系统，不是“聊天框 + 工具调用”，而是“领域协议 + 编译验证 + 修复循环 + 人类审查”。
-
-## 相关页面
-
-- [[agent]]
-- [[workflow-vs-agent]]
-- [[llm-structured-output-reliability]]
-- [[agent-harness-evolution-paradigm]]
-- [[agent-native-generative-cli-artifact-protocol]]

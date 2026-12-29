@@ -80,8 +80,4 @@ Mt. Moon 案例中，错误的 PokéCenter 方位笔记让模型反复走旧路�
 
 本文的实验证据全部来自上述 Anthropic 文章的指定版本，没有独立复现实验，也未核查网页最新版本；Pokémon 等案例多为单次运行，只能用来说明机制，不能当作通用结论。资料范围与逐条证据边界见 [[raw/sources/anthropic-components-of-agent-memory|阅读证据与资料范围]]。
 
-## 相关页面
-
-- [[wiki/comparisons/ai/agent-memory-approaches|Agent 记忆方案对比]]
-
 [anthropic-memory]: https://www.anthropic.com/research/components-of-agent-memory

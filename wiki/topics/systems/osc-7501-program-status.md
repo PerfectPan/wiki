@@ -141,8 +141,3 @@ libghostty-vt：**仅当宿主设置了 program-status 回调**才回答 `?`，�
 - 无实现终端时发报告应无害（被忽略），但不要假设有 UI。
 - 未验证多工器是否透传或聚合 7501。
 - 未把 gist 0.1–0.3 全文纳入核对。
-
-## 相关页面
-
-- [[wiki/topics/systems/terminal|Terminal：终端模拟器、PTY 与程序]]（含 DECRQPSR CSI 例子）
-- [[wiki/topics/systems/shell|Shell]]

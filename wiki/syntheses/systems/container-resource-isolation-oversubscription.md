@@ -100,9 +100,3 @@ source_refs:
 
 - 不同容器运行时（containerd、CRI-O）在 OOM 处理上的具体差异。
 - 异构资源（GPU、高带宽网络）的超卖策略。
-
-## 相关页面
-
-- [[wiki/topics/systems/sandbox|Sandbox]]
-- [[wiki/syntheses/systems/serverless-app-layering-isolation|Serverless 应用分层与隔离]]
-- [[wiki/comparisons/systems/thread-isolation-vs-process-isolation|线程级隔离 vs 进程级隔离]]

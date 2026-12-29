@@ -274,10 +274,3 @@ Eric Evans 在蓝皮书中对仓储的核心定义是：**它在概念上模拟�
 1. **写法 A 的开发效率与规则散落冲突**：写法 A 契合以 CRUD 为主的企业级应用，开发门槛相对较低；但当业务变复杂后，实体沦为贫血模型，关键校验规则被各个应用服务反复重复实现，长期演进容易导致核心业务约束出现漏洞。
 2. **依赖注入容器与模型隔离的错位**：DI 容器的 Scope 和 Export 机制只能管理对象实例在运行时的查找范围，无法阻止代码在源码层面直接 `import` 对端的内部领域对象。缺乏架构测试的单体模块化极易导致模块之间互相引用、没有边界。
 3. **不可变纯函数模型在关系数据库映射上的适配成本**：写法 C 的不可变聚合与版本号乐观并发（CAS）模型虽然理论纯粹、容易测试，但在深度绑定大型传统 ORM（如 Hibernate/GORM 依赖脏检查与双向指针关联）的环境中映射成本偏高，通常需要团队自行编写显式数据映射层。
-
-## 相关页面
-
-- [[wiki/syntheses/architecture/ddd-implementation-approaches|DDD 的实现方式与取舍]]：深入解析 Seedwork、框架、架构测试与 decider 等实现做法，以及仓储约定、CQRS 与 Effect 的边界定位。
-- [[wiki/topics/architecture/uber-dig|uber/dig]]：Go 语言中基于反射的依赖注入容器工作原理，类型匹配、`dig.As` 接口绑定及与 TypeScript / Effect 的机制对比。
-- [[wiki/topics/architecture/ddd|DDD]]：领域驱动设计的核心概念、统一语言与战略战术建模总览。
-- [[wiki/topics/architecture/dependency-injection|Dependency Injection]]：依赖注入的设计模式、实现方式与在应用组装根中的核心落地准则。

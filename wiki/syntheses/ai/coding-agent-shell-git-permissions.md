@@ -160,14 +160,3 @@ flowchart LR
 5. 安全策略要从 glue code 中抽出来，变成可测试、可审阅的纯分类器。
 6. Block message 是产品协议的一部分，要告诉 agent 正确替代动作。
 7. 对每个放宽项都保留 residual risk，而不是把 guardrail 写成 security guarantee。
-
-## 相关页面
-
-- [[openseek-architecture-overview]]
-- [[openseek-session-runtime-model]]
-- [[openseek-tool-protocol-and-evals]]
-- [[code-agent]]
-- [[agent]]
-- [[git-agent-collaboration-friction]]
-- [[sandbox]]
-- [[shell]]

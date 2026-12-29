@@ -202,7 +202,3 @@ flowchart LR
 | 中文检索当前不适合直接采用 | schema、源码、公开 Issue | `unicode61` FTS、英文 memory guard、Issue #9 | 高 |
 | 语义召回弱于 embedding-first 系统 | 查询实现对比 | `query.ts` 与 Letta/OpenMemory 产品资料 | 中高；未做统一数据集 benchmark |
 | 当前应 Trial 而非 Adopt | 工程验证、版本与社区数据综合判断 | v0.2.1、单 contributor、公开 issues | 中；采用等级属于判断，会随项目演进变化 |
-
-## 相关页面
-
-- [[code-agent]]

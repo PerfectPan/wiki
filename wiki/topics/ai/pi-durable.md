@@ -168,12 +168,6 @@ Extension 可以组合工具、提示章节、hooks、wrappers 与任务定义�
 5. **无法强制终止正在执行的函数**：调用 `close()` 时，如果某个工具函数内部没有监听取消信号（例如陷入无限循环或未设超时的网络请求），进程会一直挂起等待。Pi Durable 运行在单个 JavaScript 进程内，无法像操作系统 `kill -9` 那样强杀某一段函数代码；需要硬超时的场景，必须由宿主将工具放入独立的 Worker 线程或子进程中执行。
 6. **未经过大规模多节点容灾验证**：官方源码和测试主要覆盖了单机单进程场景下的状态落盘与重启恢复逻辑；在云端复杂网络分区、存储脑裂或极端并发下的稳定性，仍需结合具体宿主架构进行验证。
 
-## 相关页面
-
-- [[wiki/topics/ai/agentscope-durable|AgentScope Durable]]：微信长文中的 Durable 数据模型与 Document/Task 分工；对照见 [[wiki/comparisons/ai/agentscope-durable-vs-pi-durable|对比页]]。
-- [[wiki/topics/ai/agent-harness|Agent Harness]]。
-- [[wiki/topics/ai/tetral|Tetral]]。
-
 [readme]: https://github.com/earendil-works/pi/blob/9b3c19da5cffc4c5e8b6bd74c45abc1ab6bfcd16/packages/durable/README.md
 [changelog]: https://github.com/earendil-works/pi/blob/9b3c19da5cffc4c5e8b6bd74c45abc1ab6bfcd16/packages/durable/CHANGELOG.md
 [agent-changelog]: https://github.com/earendil-works/pi/blob/9b3c19da5cffc4c5e8b6bd74c45abc1ab6bfcd16/packages/agent/CHANGELOG.md

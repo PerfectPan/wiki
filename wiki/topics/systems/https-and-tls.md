@@ -266,10 +266,3 @@ openssl s_client -connect app.example.com:443 -servername app.example.com -showc
 1. **HTTPS 只保传输链路，不替代应用层鉴权与防窃取**：TLS 保护的是数据包在网络传输过程中不被窃听和篡改，无法防止浏览器内的 XSS 窃取凭证、后端日志泄露 token，或木马把 token 复制到异地重放（后一类问题需要 [[wiki/topics/architecture/dpop|DPoP]] 或 mTLS 解决）。
 2. **证书有效期内仍可能大面积握手失败**：除了服务端漏配中间证书链（缺少 fullchain），老旧客户端缺失新根证书、系统时钟偏差、以及代理环境未注入根证书都会导致客户端拒连。
 3. **首次 TLS 建连耗时不可忽视**：虽然 TLS 1.3 已将握手从 TLS 1.2 的 2-RTT 压缩到 1-RTT（配合会话复用 0-RTT 更短，但 0-RTT 数据存在重放风险，RFC 8446 §8），新实例冷启动或新建长连接时仍要叠加 TCP 三次握手与 TLS 握手耗时，短超时 RPC 需区分建连超时与请求超时（另见 [[wiki/topics/architecture/software-release-and-ops|软件发布与运维]]）。
-
-## 相关页面
-
-- [[wiki/topics/systems/asymmetric-cryptography|非对称加密与数字签名]]
-- [[wiki/topics/systems/computer-network|Computer Network]]
-- [[wiki/topics/architecture/software-release-and-ops|软件发布与运维]]
-- [[wiki/topics/architecture/dpop|DPoP]]

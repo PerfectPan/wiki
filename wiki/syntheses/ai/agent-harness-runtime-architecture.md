@@ -179,17 +179,3 @@ flowchart TB
 2. **区分内部检查点与外部业务幂等**：Harness 的崩溃恢复只能保障本地状态库的一致性；对于产生外部影响的写操作，必须显式结合业务端提供的唯一幂等 Key 或查询机制。
 3. **计算运行时保持无状态，沙箱作为按需调度的工具**：在云端构建服务时，将长程状态与计算逻辑抽离出虚拟机，降低常驻成本并阻断凭据泄露通道。
 4. **辅助机制随模型能力提升及时精简**：避免用静态框架逻辑过度约束新模型的推理能力，框架只提供底层执行与状态通道，把微观规划留给模型。
-
----
-
-## 相关页面
-
-- [[wiki/topics/ai/agent-harness|Agent Harness]]
-- [[wiki/topics/ai/framer-harness-2|Framer Harness 2]]
-- [[wiki/topics/ai/tetral|Tetral]]
-- [[wiki/topics/ai/pi-durable|Pi Durable]]
-- [[wiki/syntheses/ai/agent-harness-evolution-paradigm|Agent Harness 演进范式]]
-- [[wiki/topics/ai/openai-programmatic-tool-calling|OpenAI Programmatic Tool Calling]]
-- [[wiki/topics/ai/mcp|MCP]]
-- [[wiki/syntheses/ai/agent-team-roles-and-collaboration|Agent 团队的角色分工与协作模式]]
-- [[wiki/syntheses/ai/agent-loop-control-boundaries|Agent 循环工作流的控制边界]]

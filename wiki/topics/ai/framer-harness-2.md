@@ -167,9 +167,3 @@ Framer 在文末说明，写作调研时发现新加坡管理大学和北航作�
 - 机制围绕 Framer 自有的文档树和 `tree.*` API 设计，cell 能调用的能力由这套 API 限定，不是通用 JavaScript 运行时。
 - 同步内存镜像意味着执行环境持有完整文档副本，文章没有讨论多用户并发编辑时副本如何与权威文档同步。
 - 外部 agent 统一走 MCP 单程序的能力依赖 Framer 服务端实现，文章未披露协议细节和权限模型。
-
-## 相关页面
-
-- [[wiki/topics/ai/agent-harness|Agent Harness]]
-- [[wiki/topics/ai/openai-programmatic-tool-calling|OpenAI Programmatic Tool Calling]]
-- [[wiki/topics/ai/mcp|MCP]]

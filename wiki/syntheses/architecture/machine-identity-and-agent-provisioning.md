@@ -4,8 +4,8 @@ description: 解释分布式系统与 AI Agent 架构中无头节点为何消灭
 type: synthesis
 category: architecture
 created: 2026-10-12
-updated: 2026-10-12
-timestamp: 2026-10-12
+updated: 2026-12-29
+timestamp: 2026-12-29
 tags:
   - auth
   - architecture
@@ -108,3 +108,4 @@ sequenceDiagram
 - [[wiki/topics/architecture/oauth|OAuth]]：授权码与设备码流程标准规范。
 - [[wiki/topics/ai/botmux-team-federation|Botmux 团队联邦与平台鉴权]]：单机本地密钥、内网联邦预共享密钥与中心平台模式的具体工程实现。
 - [[wiki/syntheses/architecture/authentication-api-design|登录态的服务端接口设计]]：浏览器会话、JWT 与双 Token 的设计对照。
+- [[wiki/syntheses/architecture/workload-identity-and-secretless-auth|工作负载身份联邦与无密钥客户端认证]]：已有可信编排底座的容器与 CI 任务如何免除静态密钥与本地私钥换取外部访问令牌。

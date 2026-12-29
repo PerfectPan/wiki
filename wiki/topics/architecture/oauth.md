@@ -1,11 +1,11 @@
 ---
 title: OAuth
-description: OAuth 2.0 的角色、授权方式（授权码 + PKCE、客户端凭证、设备码、刷新）、回调地址的登记模型；对接陌生服务时的元数据发现（RFC 9728 / 8414）、客户端注册（预注册、DCR、CIMD）、原生应用回调（RFC 8252）、PKCE 原理与边界、受众绑定（RFC 8707）、mix-up 与 RFC 9207 iss、PAR / DPoP / OAuth 2.1；access_token 的几种实现，以及和 JWT、OIDC 的关系
+description: OAuth 2.0 的角色、授权方式（授权码 + PKCE、客户端凭证、设备码、刷新）、回调地址的登记模型；对接陌生服务时的元数据发现（RFC 9728 / 8414）、客户端注册（预注册、DCR、CIMD）、机密客户端认证（client_secret 与 private_key_jwt）、原生应用回调（RFC 8252）、PKCE 原理与边界、受众绑定（RFC 8707）、mix-up 与 RFC 9207 iss、PAR / DPoP / OAuth 2.1；access_token 的几种实现，以及和 JWT、OIDC 的关系
 type: topic
 category: architecture
 created: 2026-04-12
-updated: 2026-10-22
-timestamp: 2026-10-22
+updated: 2026-12-29
+timestamp: 2026-12-29
 tags:
   - oauth
   - auth
@@ -23,6 +23,9 @@ source_refs:
   - https://www.rfc-editor.org/rfc/rfc9700
   - https://www.rfc-editor.org/rfc/rfc9207
   - https://www.rfc-editor.org/rfc/rfc7591
+  - https://www.rfc-editor.org/rfc/rfc7521
+  - https://www.rfc-editor.org/rfc/rfc7523
+  - https://www.rfc-editor.org/rfc/rfc8725
   - https://www.rfc-editor.org/rfc/rfc8252
   - https://www.rfc-editor.org/rfc/rfc8414
   - https://www.rfc-editor.org/rfc/rfc8707
@@ -363,6 +366,70 @@ CIMD 把「这个客户端是谁」锚定在**域名**上：草案建议 AS 在�
 - **SSRF**：AS 不能抓取解析到 RFC 6890 特殊用途 IP 的地址（文档本身和文档里引用的 URL 都算）；只有开发测试环境、AS 自己也跑在回环地址上时才能放宽，生产环境不能放宽。
 - **冒充知名客户端**：AS 不限制 `redirect_uris` 和 `client_id` 的关系（例如要求同源）时，攻击者可以在自己域名下写一份 `client_name` 很像知名应用的文档。
 - **钓鱼**：同意页只显示文档里的名字和 logo 不够，所以建议同时显示 hostname。
+
+## 机密客户端认证：共享密钥与 private_key_jwt（RFC 7523）
+
+在 `authorization_code`、`refresh_token` 和 `client_credentials` 等授权流程中，机密客户端向 `POST /token` 发起请求时，需要证明自己确实是 `client_id` 对应的应用（RFC 6749 §2.3）。OAuth 2.0 与 OIDC Core §9 定义了四类常见认证方式：
+
+| 认证方式 | 凭证传递方式 | 密码学基础 | 主要特点与限制 |
+| --- | --- | --- | --- |
+| `client_secret_basic` | `Authorization: Basic Base64(client_id:client_secret)` | 共享静态密钥 | 最常用；长期密码直接出现在请求头中，RFC 6749 §2.3.1 推荐优先于 `client_secret_post` |
+| `client_secret_post` | 请求体传 `client_id` 与 `client_secret` | 共享静态密钥 | 兼容性广；长期密码同样随请求体明文传输（依赖 TLS 保护） |
+| `client_secret_jwt` | 请求体传 `client_assertion`（用 `client_secret` 做 HMAC 签名） | 对称签名（如 `HS256`） | 避免了密钥直接出现在请求体里，但双方仍持有同一把对称密钥；验证方同样具备签发能力 |
+| `private_key_jwt` | 请求体传 `client_assertion_type` 与 `client_assertion`（私钥签名 JWT） | 非对称签名（如 `ES256`、`RS256`） | 签发与验签权限分离；授权服务器只存公钥或 `jwks_uri`，无需保存共享密码（RFC 7521 / RFC 7523） |
+
+### 请求参数与 JWT 接口定义
+
+使用 `private_key_jwt` 时（RFC 7521 §4.2 / RFC 7523 §2.2），除 `grant_type` 等授权流程参数外，客户端认证本身使用两个必填字段：`client_assertion_type`（固定为 `urn:ietf:params:oauth:client-assertion-type:jwt-bearer`）与 `client_assertion`（签名 JWT）。在标准模式中，`client_id` 是可选参数（因为 `sub` 已经标识了客户端；如果同时传入，必须与 `sub` 一致）。只有在下文所述的外部 IdP 联邦扩展模式中（`sub` 为工作负载标识而非 `client_id`），请求体才需要显式传入 `client_id` 来指明目标应用。
+
+```http
+POST /oauth/token HTTP/1.1
+Host: auth.example.com
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=client_credentials&
+client_assertion_type=urn%3Aietf%3Aparams%3Aoauth%3Aclient-assertion-type%3Ajwt-bearer&
+client_assertion=eyJhbGciOiJFUzI1NiIsImtpZCI6ImtleS0yMDI2LTAxIiwidHlwIjoiSldUIn0.<payload>.<signature>
+```
+
+`client_assertion` 是一个标准三段式 JWS 形式的 [[wiki/topics/architecture/jwt|JWT]]（签名不加密，前两段为明文 Base64URL 编码；签名与验签方向差异见 [[wiki/topics/systems/asymmetric-cryptography|非对称加密与数字签名]]）。
+
+解码后的典型 Header 与 Payload：
+
+```json
+// Header
+{
+  "alg": "ES256",
+  "kid": "key-2026-01",
+  "typ": "JWT"
+}
+
+// Payload（标准模式：客户端自签，iss 与 sub 均为 client_id）
+{
+  "iss": "app_billing_prod",
+  "sub": "app_billing_prod",
+  "aud": "https://auth.example.com/oauth/token",
+  "iat": 1767000000,
+  "exp": 1767000300,
+  "jti": "9f8c2b1a-4e3d-4c7a-8b1e-5d2a7f901234"
+}
+```
+
+### 标准签发规则与联邦扩展模式
+
+这里需要区分标准规范与常见的云原生联邦扩展：
+
+1. **标准 RFC 7523 §3 模式**：`sub` 必须等于 OAuth 客户端的 `client_id`（RFC 7523 §3(2)(B)）。客户端自签时，`iss` 与 `sub` 均为 `client_id`（这也是 OIDC Core §9 对 `private_key_jwt` 的要求），授权服务器从客户端预登记的 `jwks` / `jwks_uri`（或 CIMD 文档）拉取公钥验签；RFC 7521 §3 / RFC 7523 §3(1) 也允许由受信任的第三方 STS 代签（此时 `iss` 为 STS 标识，但标准仍要求 `sub` 为 `client_id`）。
+2. **工作负载身份联邦扩展模式**：Microsoft Entra Workload Identity Federation 等平台复用 RFC 7523 的 `client_assertion` 传输格式，但放宽了 `sub == client_id` 的约束：由平台身份提供商（IdP）签发断言，`iss` 为 IdP 的 issuer URL，`sub` 为工作负载标识（如 SPIFFE ID 或 Kubernetes ServiceAccount 标识），并在请求体中显式携带目标 `client_id`。授权服务器使用该 IdP 公开的 `jwks_uri` 公钥验签后，再依据预先登记的 `(iss, sub) -> client_id` 绑定关系放行。该扩展模式下，业务进程自身无需持有任何静态密钥或私钥。
+
+### 核心校验规则与边界
+
+按 RFC 7523 §3 与 RFC 8725 的要求，授权服务器在接收 `client_assertion` 时需要执行以下校验：
+
+- **算法白名单**：只允许预期的非对称算法（如 `ES256`、`RS256`、`EdDSA`），拒绝 `none` 与 `HS256` 等对称算法，防止算法混淆攻击。
+- **精确受众匹配**：校验 `aud` 是否命中当前授权服务器或其 token 端点的标识，防止客户端为 A 服务签发的断言被拿去向 B 服务换票。不同授权服务器对 `aud` 接受纯域名还是完整端点 URL 的约定可能不同，接入时需严格对齐。
+- **短有效期与现取现用**：`exp` 通常控制在几分钟内（例如 5 分钟以内），每次换票或刷新时重新生成断言，避免将断言长期缓存。
+- **防重放（可选）**：客户端推荐携带唯一 `jti`；授权服务器可在 `exp` 窗口内记录已使用的 `jti`，拒绝同一断言的重复提交。
 
 ## 原生应用的回调（RFC 8252）
 

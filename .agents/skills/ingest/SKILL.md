@@ -147,7 +147,7 @@ source_refs:
 规则：
 - `description`：面向人和 agent 的一句话摘要，必须写
 - `tags`：1-5 个英文小写短词，表达横向主题
-- `source_refs`：1-3 个一级来源入口（`raw/sources/` 素材或主 URL；简短收录可只列来源 URL），细粒度文件/章节定位放正文；普通页面无需再手写 `resource` 镜像
+- `source_refs`：1-3 个一级来源入口（`raw/sources/` 素材或主 URL；简短收录可只列来源 URL）；普通页面无需再手写 `resource` 镜像
 - `created`/`updated`/`timestamp`：用今天的日期
 
 ## 第六步：写正文
@@ -236,7 +236,7 @@ source_refs:
 ### 通用规则
 
 1. 原始事实和综合结论分开表达
-2. 非平凡结论附带来源依据（一级来源写入 frontmatter `source_refs`，细粒度文件或章节定位直接写在正文对应结论旁，不在文末单设 `## 来源指针` 小节）
+2. 非平凡结论附带来源依据（一级来源写入 frontmatter `source_refs`，不在文末单设 `## 来源指针` 小节）
 3. 优先保留原始内容的措辞和结构（轻改原则）
 4. 中文书写，保留清晰的英文术语
 5. 不要改写或删除 raw/ 中的原始资料

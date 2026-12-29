@@ -26,7 +26,7 @@ source_refs:
 
 ## 摘要
 
-Orca 是一个 MIT 开源、local-first 的 Agent Development Environment（ADE）。它不是模型供应商，也不是 Raft 式的频道/任务协作控制面；它把已有的 CLI coding agent 放进 Git worktree、终端、浏览器、编辑器和 diff review 一体化工作台，让开发者在同一仓库中隔离并行地运行多个 Agent。[Orca Docs](https://www.onorca.dev/docs) [MIT License](https://github.com/stablyai/orca/blob/main/LICENSE)
+Orca 是一个 MIT 开源、local-first 的 Agent Development Environment（ADE）。它不是模型供应商，也不是 [[wiki/topics/product/raft|Raft]] 式的频道/任务协作控制面；它把已有的 CLI coding agent 放进 Git worktree、终端、浏览器、编辑器和 diff review 一体化工作台，让开发者在同一仓库中隔离并行地运行多个 Agent。[Orca Docs](https://www.onorca.dev/docs) [MIT License](https://github.com/stablyai/orca/blob/main/LICENSE)
 
 ## 核心模型
 

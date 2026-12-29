@@ -21,7 +21,7 @@ source_refs:
 
 ## 问题
 
-Agent 系统的能力提升，除了换更强模型，还能不能通过改进模型外层的运行时 harness 获得复利？
+[[wiki/topics/ai/agent|Agent]] 系统的能力提升，除了换更强模型，还能不能通过改进模型外层的运行时 harness 获得复利？
 
 ## 简答
 

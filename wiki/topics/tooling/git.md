@@ -70,7 +70,7 @@ Git 管理文件快照和提交历史，GitHub 托管仓库并提供 PR 等协�
 | 连接方式 | 远端地址示例 | 认证凭据 |
 | --- | --- | --- |
 | HTTPS | `https://github.com/OWNER/REPO.git` | token，可由 credential helper 提供 |
-| SSH | `git@github.com:OWNER/REPO.git` | 本地 SSH 私钥；对应认证公钥已登记到 GitHub |
+| [[wiki/topics/systems/ssh\|SSH]] | `git@github.com:OWNER/REPO.git` | 本地 SSH 私钥；对应认证公钥已登记到 GitHub |
 
 credential helper 是 Git 调用的外部凭据助手。使用 HTTPS 且将 `gh` 配成 helper 时，过程是：
 

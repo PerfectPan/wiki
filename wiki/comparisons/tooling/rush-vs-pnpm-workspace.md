@@ -31,7 +31,7 @@ source_refs:
 
 ## 当前结论
 
-几十个包以内、一个小团队维护的 TypeScript monorepo，直接用 pnpm workspace，发版用 [[wiki/topics/tooling/pnpm-versioning|pnpm 原生发版]] 或 changesets。Rush 比 pnpm 多出来的能力集中在构建缓存、cobuild、subspaces、依赖审批和治理，这些是为几百个项目、多个团队设计的。依据有三条：Rush 维护者自己说十几个包以内 pnpm workspace 更合适；几个大项目迁出 Rush 时给出的理由；pnpm 在 2026 年把发版、任务编排和缓存做进了自身。
+几十个包以内、一个小团队维护的 TypeScript [[wiki/topics/tooling/monorepo|monorepo]]，直接用 pnpm workspace，发版用 [[wiki/topics/tooling/pnpm-versioning|pnpm 原生发版]] 或 changesets。Rush 比 pnpm 多出来的能力集中在构建缓存、cobuild、subspaces、依赖审批和治理，这些是为几百个项目、多个团队设计的。依据有三条：Rush 维护者自己说十几个包以内 pnpm workspace 更合适；几个大项目迁出 Rush 时给出的理由；pnpm 在 2026 年把发版、任务编排和缓存做进了自身。
 
 ## 两条路线
 

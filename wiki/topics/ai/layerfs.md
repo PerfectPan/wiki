@@ -97,7 +97,7 @@ LayerFS（[Ephemeral-AI-Lab/layerfs](https://github.com/Ephemeral-AI-Lab/layerfs
 ### 写路径（容器 FUSE）
 
 1. 工具调 `open` / `write`，内核把请求转给 `layerfs-fuse`（`filesystem.rs`）。
-2. 可变的目录树由 `live_owner.rs` 维护在沙箱一侧。被改写的字节写进 `local_spool.rs` 管理的分段文件（`/snapshots/<workspace-id>/`），注释写明这份数据「按约定可丢」，从不调用 `fsync` / `fdatasync`。
+2. 可变的目录树由 `live_owner.rs` 维护在[[wiki/topics/systems/sandbox|沙箱]]一侧。被改写的字节写进 `local_spool.rs` 管理的分段文件（`/snapshots/<workspace-id>/`），注释写明这份数据「按约定可丢」，从不调用 `fsync` / `fdatasync`。
 3. 读没改过的内容时，从共享的不可变对象读，并经 `immutable_read_cache` 缓存。
 
 ### 提交与并发

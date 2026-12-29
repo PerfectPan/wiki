@@ -24,7 +24,7 @@ source_refs:
 
 ## 摘要
 
-Skills over MCP 是 MCP（Model Context Protocol）的官方扩展（扩展标识符 `io.modelcontextprotocol/skills`，对应 SEP-2640 Final，当前在 MCP 扩展体系中处于 Beta 阶段），基于 MCP `2026-07-28` 协议和既有的 Resources 原语，让 MCP 服务器在工具之外按目录结构分发符合 Agent Skills 规范的 `SKILL.md` 及辅助文件。
+Skills over MCP 是 [[wiki/topics/ai/mcp|MCP]]（Model Context Protocol）的官方扩展（扩展标识符 `io.modelcontextprotocol/skills`，对应 SEP-2640 Final，当前在 MCP 扩展体系中处于 Beta 阶段），基于 [[wiki/topics/ai/mcp-2026-07-28|MCP 2026-07-28]] 协议和既有的 Resources 原语，让 MCP 服务器在工具之外按目录结构分发符合 Agent Skills 规范的 `SKILL.md` 及辅助文件。
 
 它解决的问题是「工具定义与工作流知识分离」：工具名称和 schema 只说明单个接口能做什么，不涵盖多步组合流程、排错步骤或按账号/组织定制的操作手册。把 Skill 放在 MCP 服务器上后，说明文档随服务端代码同步演进，用户不必单独安装本地 Skill 包，客户端也可以先看元数据、用到时再拉正文以节省上下文。2026-11-24 起，Anthropic 在 Claude 与 Claude Code 中将该能力推入公开 Beta。
 

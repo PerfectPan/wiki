@@ -20,7 +20,7 @@ source_refs:
 
 ## 问题
 
-Electron App 如何让第三方扩展同时拥有 Node、本地 CLI 和定制 UI，又不把主进程凭据、宿主 DOM 与全部系统权限直接交给扩展？
+[[wiki/topics/systems/electron|Electron]] App 如何让第三方扩展同时拥有 Node、本地 CLI 和定制 UI，又不把主进程凭据、宿主 DOM 与全部系统权限直接交给扩展？
 
 ## 简答
 

@@ -28,7 +28,7 @@ source_refs:
 
 ## 摘要
 
-[salesforce/near-membrane](https://github.com/salesforce/near-membrane)（MIT，npm 作用域 `@locker/`）是一个同步的 JavaScript 沙箱库。它在同一个线程里再造一个 Realm（一套独立的全局对象和内置对象：浏览器里借同源 iframe，Node 里用 `vm`），宿主的东西都用 Proxy 懒投影进去。沙箱代码以为自己跑在顶层，改动却只落在沙箱里；宿主还能用 `distortionCallback` 把任何跨界的值换掉。
+[salesforce/near-membrane](https://github.com/salesforce/near-membrane)（MIT，npm 作用域 `@locker/`）是一个同步的 JavaScript [[wiki/topics/systems/sandbox|沙箱]]库。它在同一个线程里再造一个 Realm（一套独立的全局对象和内置对象：浏览器里借同源 iframe，Node 里用 `vm`），宿主的东西都用 Proxy 懒投影进去。沙箱代码以为自己跑在顶层，改动却只落在沙箱里；宿主还能用 `distortionCallback` 把任何跨界的值换掉。
 
 仓库描述是「JavaScript Near Membrane Library that powers Lightning Locker Service」，安全修复都带 `[LWS]` 标签，可以推断它是 Salesforce Lightning Web Security（LWS）的底层；LWS 官方文档没有点名它。库自己声明「提供完整性，不提供安全保证」。2026-09-18 17:59（北京时间）归档，最后的 npm 版本是 0.19.1。
 

@@ -22,7 +22,7 @@ source_refs:
 
 ## 问题
 
-当 AI Coding Agent（人工智能编程代理）把写代码变成廉价、随时可得的供给之后，决定一个软件项目能不能做成、成果归谁分配、组织为什么长出层级与流程的真正约束是什么？在软件工程内部的技术框架（`intent → spec → implementation`）之外，人类社会的交易成本、资源分配、管理带宽、激励错位、社区治理与免责流程怎样反过来塑造代码架构与个体职业路径？
+当 AI Coding Agent（人工智能编程代理）把写代码变成廉价、随时可得的供给之后，决定一个软件项目能不能做成、成果归谁分配、组织为什么长出层级与流程的真正约束是什么？在[[wiki/topics/architecture/software-engineering|软件工程]]内部的技术框架（`intent → spec → implementation`）之外，人类社会的交易成本、资源分配、管理带宽、激励错位、社区治理与免责流程怎样反过来塑造代码架构与个体职业路径？
 
 本页以南京大学 2026 秋《生成式软件工程》第 17 讲《软件工程中的人类因素》（蒋炎岩，2026-12-15 发布，[B 站视频 BV1zTUNzXEDr](https://www.bilibili.com/video/BV1zTUNzXEDr/)，时长 `1:35:12`；[官方 30 页课件](https://jyywiki.cn/GSE/2026/slides17.html)；[文字讲义](https://jyywiki.cn/GSE/2026/lect17.md)；逐页核对见 [[raw/sources/nju-se-software-engineering-human-factors|核查记录]]）为主线，结合其引用的经济学、开源治理与事故复盘样本，并与同课程第 16 讲（[[wiki/syntheses/architecture/software-engineering-future|软件工程的未来]]）做脉络对照。文中区分**可核验的外部事实与案例**与**讲者课堂判断（一家之言）**。
 

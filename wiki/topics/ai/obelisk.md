@@ -29,7 +29,7 @@ source_refs:
 
 ## 摘要
 
-Obelisk 是一个面向 coding agent 历史的 local-first 证据与显式记忆层。它读取 Claude Code、Codex 和 Kimi Code 已保存在本机的会话文件，将消息、工具调用、子 Agent、workflow、文件引用和 token usage 统一投影到 SQLite；Agent 通过受限 JavaScript 查询历史，人则通过 Electron App 浏览和审计同一份索引。它不是通用聊天记忆，也不是自动把所有历史总结成画像的系统。
+Obelisk 是一个面向 [[wiki/topics/ai/code-agent|coding agent]] 历史的 local-first 证据与显式记忆层。它读取 Claude Code、Codex 和 Kimi Code 已保存在本机的会话文件，将消息、工具调用、子 Agent、workflow、文件引用和 token usage 统一投影到 SQLite；Agent 通过受限 JavaScript 查询历史，人则通过 Electron App 浏览和审计同一份索引。它不是通用聊天记忆，也不是自动把所有历史总结成画像的系统。
 
 截至 2026-08-02，项目处于 v0.2.1、单维护者的早期阶段。架构与测试质量值得进入技术雷达，但中文检索、检索效率和敏感历史集中存储仍限制正式采用。当前定位应为 **Trial，而不是 Adopt**。
 

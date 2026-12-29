@@ -41,7 +41,7 @@ source_refs:
 
 ## 问题
 
-Zed 团队为什么要在 Zed 编辑器之外另做一个产品？Delta 不自己提供模型或 agent，而是把第三方 agent（含 Claude Code 这类 CLI harness）的对话与它改动的代码收进同一个可共享对象。相对「在终端里让 agent 改代码、再走 PR 交付」的现成工作流，它重新定义了什么？它的对象模型、数据流、扩展面和信任边界分别是什么，代价又是什么？
+Zed 团队为什么要在 Zed 编辑器之外另做一个产品？Delta 不自己提供模型或 agent，而是把第三方 agent（含 Claude Code 这类 CLI [[wiki/topics/ai/agent-harness|harness]]）的对话与它改动的代码收进同一个可共享对象。相对「在终端里让 agent 改代码、再走 PR 交付」的现成工作流，它重新定义了什么？它的对象模型、数据流、扩展面和信任边界分别是什么，代价又是什么？
 
 本页基于 2026-09-17 抓取的 delta.dev 站点与 26 个文档页、Zed 博客上的 Delta / DeltaDB 系列文章，以及一次对 `zed-industries` 公开仓库的核查。产品处于公开 beta、版本迭代极快（首版到 0.16.0 只用了三周多），任何具体行为都可能随后变化。
 

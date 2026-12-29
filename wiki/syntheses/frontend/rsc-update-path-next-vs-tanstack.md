@@ -20,11 +20,11 @@ source_refs:
 
 ## 问题
 
-页面首次渲染之后，用户点一次「+1」，服务端返回什么？客户端拿到新的 RSC payload 后怎么更新页面，客户端组件的 state 为什么不会丢？
+页面首次渲染之后，用户点一次「+1」，服务端返回什么？客户端拿到新的 [[wiki/topics/frontend/rsc|RSC]] payload 后怎么更新页面，客户端组件的 state 为什么不会丢？
 
 ## 简答
 
-React 只提供「把 payload 解码成一个 React 元素值，再 `setState` 换掉旧值并正常 reconcile」这一种机制，没有局部合并 payload 的 API。Next 和 TanStack Start 的差别在框架层：Next 的 Server Action 返回整条路由的 RSC，替换路由段；TanStack Start 只重跑受影响的 loader，替换一个 match 的 `loaderData` 里的值。
+React 只提供「把 payload 解码成一个 React 元素值，再 `setState` 换掉旧值并正常 reconcile」这一种机制，没有局部合并 payload 的 API。Next 和 [[wiki/topics/frontend/tanstack-start|TanStack Start]] 的差别在框架层：Next 的 Server Action 返回整条路由的 RSC，替换路由段；TanStack Start 只重跑受影响的 loader，替换一个 match 的 `loaderData` 里的值。
 
 ## 来源事实
 

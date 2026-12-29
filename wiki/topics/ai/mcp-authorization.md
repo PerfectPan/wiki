@@ -33,7 +33,7 @@ source_refs:
 
 ## 摘要
 
-MCP 的 HTTP 传输用的就是 OAuth 授权码 + PKCE：MCP 服务器是资源服务器，只校验 token；发 token 的是授权服务器（下称 AS）。和平时接 GitHub、Google 登录的区别在于，**MCP 客户端事先不认识要连的服务器**：用户随手填一个地址，客户端既不知道该去哪个 AS 登录，也没在那个 AS 注册过。所以 MCP 在普通流程前面加了「发现」和「自动注册」，并把几个在普通 OAuth 里可选的检查改成必须。
+[[wiki/topics/ai/mcp|MCP]] 的 HTTP 传输用的就是 OAuth 授权码 + PKCE：MCP 服务器是资源服务器，只校验 token；发 token 的是授权服务器（下称 AS）。和平时接 GitHub、Google 登录的区别在于，**MCP 客户端事先不认识要连的服务器**：用户随手填一个地址，客户端既不知道该去哪个 AS 登录，也没在那个 AS 注册过。所以 MCP 在普通流程前面加了「发现」和「自动注册」，并把几个在普通 OAuth 里可选的检查改成必须。
 
 本页只讲 MCP 和普通 OAuth 不一样的地方，外加一遍带完整 HTTP 示例的流程。各个 RFC 本身的原理（元数据怎么拼地址、DCR 和 CIMD 的区别、PKCE 防什么、mix-up 攻击过程等）见 [[wiki/topics/architecture/oauth|OAuth]]；协议其他变化见 [[wiki/topics/ai/mcp-2026-07-28|MCP 2026-07-28 规范变更]]。
 

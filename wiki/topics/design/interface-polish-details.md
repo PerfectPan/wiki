@@ -22,7 +22,7 @@ source_refs:
 
 ## 摘要
 
-Jakub Krehel（design engineer）的界面打磨清单，核心论点：**好界面很少来自单一决策，而是小细节的复利（compound）**。11 个细节可归为四组——文本、形状与边界、动效、对齐。每个细节都给了可直接执行的 CSS/Motion 值，把主观审美拆成可逐条检查的规则；作者后来也把它做成了 agent skill，见下文。
+Jakub Krehel（design engineer）的界面打磨清单，核心论点：**好界面很少来自单一决策，而是小细节的复利（compound）**。11 个细节可归为四组——文本、形状与边界、[[wiki/topics/design/web-motion-vocabulary|动效]]、对齐。每个细节都给了可直接执行的 CSS/Motion 值，把主观审美拆成可逐条检查的规则；作者后来也把它做成了 agent skill，见下文。
 
 ## 文本
 

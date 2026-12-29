@@ -30,7 +30,7 @@ source_refs:
 
 ## 摘要
 
-`turn` 在 Agent 系统中有多种粒度：一方的发言阶段、用户的一轮完整交互，或循环里的一次模型响应及工具执行。讨论上下文保留、执行上限和生命周期事件时，应先说明边界，再使用术语。OpenAI 的会话记忆示例按用户消息划分 turn，而其 Runner 的 `max_turns` 按模型调用计数；同一生态内也不能直接互换。[会话记忆示例][openai-memory]、[Runner 接口][openai-runner]
+`turn` 在 [[wiki/topics/ai/agent|Agent]] 系统中有多种粒度：一方的发言阶段、用户的一轮完整交互，或循环里的一次模型响应及工具执行。讨论上下文保留、执行上限和生命周期事件时，应先说明边界，再使用术语。OpenAI 的[[wiki/topics/ai/agent-memory|会话记忆]]示例按用户消息划分 turn，而其 Runner 的 `max_turns` 按模型调用计数；同一生态内也不能直接互换。[会话记忆示例][openai-memory]、[Runner 接口][openai-runner]
 
 本页采用 **conversation turn（交互轮次）**、**run（一次运行）**、**step（执行步骤）** 区分这三层。这是本文的说明约定；描述具体框架时保留它自己的名称，并按下表解释。
 
@@ -75,7 +75,7 @@ Session：修改配置文件
 | **OpenAI 会话记忆示例** | turn 是一条用户消息及其后续内容，直到下一条用户消息之前；示例的 `max_turns` 用于保留历史。 | 按用户消息划分的交互轮次；不是 Runner 的执行次数上限。[会话记忆示例][openai-memory] |
 | **Claude Agent SDK** | turn 是循环的一次迭代，先生成输出，再执行其中的工具；最终无工具回答也计一个 turn。 | turn 接近 step。不要用输出的 AssistantMessage 对象数量代替 turn 数。[Turns and messages][claude-loop] |
 | **Vercel AI SDK** | step 收集本次生成的文本、工具调用和结果；拿结果发起下一次生成时进入下一步。 | step 与本文相同。[Tool Calling][ai-sdk] |
-| **ACP v1（Agent Client Protocol，agent 与客户端的交互协议）** | `session/prompt` 在整轮处理期间保持 pending，最终响应携带 `stopReason`。 | 协议层的完整 prompt 生命周期。[Prompt Turn][acp-turn] |
+| **ACP v1（[[wiki/topics/ai/agent-client-protocol\|Agent Client Protocol]]，agent 与客户端的交互协议）** | `session/prompt` 在整轮处理期间保持 pending，最终响应携带 `stopReason`。 | 协议层的完整 prompt 生命周期。[Prompt Turn][acp-turn] |
 | **Weave Router** | round 包含用户和 agent 的交互；user turn / agent turn 区分双方，agent turn 内可有多个 step / action。 | 单方发言阶段也叫 turn，单次上游请求称 step / action。[术语与旧命名说明][weave] |
 
 这些关系只比较执行粒度，不表示不同框架的队列、取消、重试和恢复行为相同。

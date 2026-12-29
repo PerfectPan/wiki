@@ -21,7 +21,7 @@ source_refs:
 
 ## 摘要
 
-Agent harness 是包裹在 AI 模型外层的运行环境软件。常用公式是 **Agent = Model + Harness**。和模型不同，harness 可以被用户拥有、修改和定制，因此是用户保留自主权和模型选择权的关键。
+Agent harness 是包裹在 AI 模型外层的运行环境软件。常用公式是 **[[wiki/topics/ai/agent|Agent]] = Model + Harness**。和模型不同，harness 可以被用户拥有、修改和定制，因此是用户保留自主权和模型选择权的关键。
 
 ## 关键点
 

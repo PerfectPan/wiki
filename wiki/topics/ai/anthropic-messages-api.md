@@ -19,7 +19,7 @@ source_refs:
 
 ## 摘要
 
-Anthropic Messages 是 Claude 官方对话与工具协议。思想仍是「messages + 客户端跑工具」，但 JSON 形状、鉴权头、工具结果角色和 thinking 表达与 OpenAI Chat Completions 不通用。
+Anthropic Messages 是 Claude 官方对话与工具协议。思想仍是「messages + 客户端跑工具」，但 JSON 形状、鉴权头、工具结果角色和 thinking 表达与 OpenAI [[wiki/topics/ai/chat-completions|Chat Completions]] 不通用。
 
 ## 关键点
 

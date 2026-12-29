@@ -98,7 +98,7 @@ Perplexity 这篇文章补上了另一层：不是只看一个高级 Skill 的�
 
 ## bento-slides 案例：强产物协议、无完整流水线仍值得学
 
-`nyblnet/bento` 的 `bento-slides` 落在 hatch-pet 与 ai-cli 之间，偏 **文档/产物协议型 Skill**：
+`nyblnet/bento` 的 `bento-slides` 落在 hatch-pet 与 [[wiki/topics/tooling/ai-cli|ai-cli]] 之间，偏 **文档/产物协议型 Skill**：
 
 - **产物协议硬。** 只编辑 `.bento.html` 里 `#bento-doc` 的 JSON；runtime 壳不动；`<` 必须 `\u003c`；从零 curl 拉最新 shell，且下载块为空——这些都是模型不读 skill 就会搞砸的边界。
 - **description 是场景路由。** 用户要 slide / presentation / 从无做 deck 时加载，而不是介绍 Bento 有多酷。

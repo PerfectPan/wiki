@@ -19,7 +19,7 @@ source_refs:
 
 ## 决策问题
 
-接模型或写 agent 时，该用 OpenAI Chat Completions、Anthropic Messages，还是 OpenAI Responses？
+接模型或写 agent 时，该用 OpenAI [[wiki/topics/ai/chat-completions|Chat Completions]]、[[wiki/topics/ai/anthropic-messages-api|Anthropic Messages]]，还是 [[wiki/topics/ai/responses-api|OpenAI Responses]]？
 
 ## 简短结论
 

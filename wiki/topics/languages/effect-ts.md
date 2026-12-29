@@ -85,7 +85,7 @@ A、E、R 在运行时只是三个恒等函数（`dist/internal/core.js:14` 的 
 
 ## 和 DDD 的配合
 
-两者解决的问题不同：DDD 管领域怎么建模、边界怎么划，Effect 管副作用怎么表达，可以一起用。agent-kit 的做法：
+两者解决的问题不同：[[wiki/topics/architecture/ddd|DDD]] 管领域怎么建模、边界怎么划，Effect 管副作用怎么表达，可以一起用。agent-kit 的做法：
 
 - 领域层（值对象、聚合、领域规则）保持纯 TS，不 import `effect`，失败用 `Result` 返回；
 - 端口写成类形式的 `Context.Service`，实现写成 infra 里的 Layer，同一端口的多个实现跑同一套测试；

@@ -31,7 +31,7 @@ source_refs:
 | | AgentScope Durable | Pi Durable |
 | --- | --- | --- |
 | 定位 | AgentScope 的 Durable 执行内核 + Session 提交协议；结合 AgentCore 托管方向 | `@earendil-works/pi-durable` 进程内执行库（1.0.0，Experimental） |
-| 状态机实现 | HarnessAgent + 任务调度器 + Storage | Harness / Session + TaskScheduler + Storage |
+| 状态机实现 | HarnessAgent + 任务调度器 + Storage | [[wiki/topics/ai/agent-harness\|Harness]] / Session + TaskScheduler + Storage |
 | 宿主 / 平台 | 强调 AgentCore：共享 Session Store、唤醒、Brain–Hands、Environment | 宿主负责进程生命周期、鉴权、存储独占；库不提供分布式所有权 |
 | 证据形态 | 公众号概念文；未审计 AgentScope 源码 | README / spec / 源码与测试（固定 `9b3c19da…`） |
 

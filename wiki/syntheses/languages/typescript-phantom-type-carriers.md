@@ -22,7 +22,7 @@ timestamp: 2026-07-26
 
 ## 第一性原理
 
-TypeScript 本质上是**两层计算**：
+[[wiki/topics/languages/typescript|TypeScript]] 本质上是**两层计算**：
 
 ```
 运行时层（JavaScript）              编译时层（TypeScript 类型系统）

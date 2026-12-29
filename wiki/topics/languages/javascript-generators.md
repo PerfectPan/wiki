@@ -93,7 +93,7 @@ const x = r.value;         // done: true 时的 value
 
 `next()` 的返回类型是 `IteratorResult<Y, R>`，即 `{ done?: false; value: Y } | { done: true; value: R }`。
 
-编译器的推导规则（TypeScript 5.9 实测）：
+编译器的推导规则（[[wiki/topics/languages/typescript|TypeScript]] 5.9 实测）：
 
 - 不写注解、不使用 `yield` 的结果：`function* count() { yield 1; yield 2; return "完" }` 推导为 `Generator<1 | 2, string, unknown>`。
 - 不写注解、使用了 `yield` 的结果：报 TS7057（`'yield' expression implicitly results in an 'any' type…`），因为送进来的值由驱动者决定，函数体里看不出来。

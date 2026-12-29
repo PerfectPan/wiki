@@ -36,7 +36,7 @@ OSC 7501（Program Status Protocol，程序状态协议）让**跑在终端里�
 | --- | --- | --- |
 | OSC 7501 | 多记录状态 + `kind`/`msg`/`progress`/`app` | 需终端实现；展示形态不统一 |
 | OSC 9;4 | 忙 / 百分比 / 错误 | 无身份、无「等人」、与 iTerm2 OSC 9 通知抢号 |
-| OSC 133 | shell 提示符与命令边界 | 来自 shell，不知程序内部卡点 |
+| OSC 133 | [[wiki/topics/systems/shell\|shell]] 提示符与命令边界 | 来自 shell，不知程序内部卡点 |
 | OSC 9 / 99 / 777 | 一次性通知 | 不留下「现在仍为真」的记录 |
 | 窗口标题 OSC 0/2 | 一个自由字符串 | 常被塞进 spinner，语义模糊 |
 | CSI DECRQPSR / DCS DECRSPS | 保存并还原光标、制表等**呈现状态** | 问的是终端状态，不是程序业务状态；见 [[wiki/topics/systems/terminal#控制序列分层：CSI、OSC、DCS（含 DECRQPSR）|terminal 分层节]] |

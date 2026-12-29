@@ -21,7 +21,7 @@ source_refs:
 
 ## 摘要
 
-MCP 文件传输扩展（扩展标识符 `io.modelcontextprotocol/files`，仓库 `experimental-ext-file-uploads`）是 MCP File Uploads Working Group 维护的**实验性草案扩展**，尚未提交为 SEP，协议字段和流程仍可能发生破坏性变更。它建立在 MCP `2026-07-28` 协议之上，用来在客户端和工具之间收发 PDF、电子表格、图片等二进制文件，同时让文件内容和传输地址不进入模型上下文、也不占用 JSON-RPC 消息体。
+[[wiki/topics/ai/mcp|MCP]] 文件传输扩展（扩展标识符 `io.modelcontextprotocol/files`，仓库 `experimental-ext-file-uploads`）是 MCP File Uploads Working Group 维护的**实验性草案扩展**，尚未提交为 SEP，协议字段和流程仍可能发生破坏性变更。它建立在 [[wiki/topics/ai/mcp-2026-07-28|MCP 2026-07-28]] 协议之上，用来在客户端和工具之间收发 PDF、电子表格、图片等二进制文件，同时让文件内容和传输地址不进入模型上下文、也不占用 JSON-RPC 消息体。
 
 其核心机制是：上传支持小文件内联和大文件两步带外直传（复用 MRTR 重试模式，通过 `resultType: "upload_required"` 和 `requestState` 让客户端直接把字节 `PUT`/`POST` 到对象存储，再携带原参数重试工具调用）；下载由工具在结果的 `_meta` 中列出下载目标，客户端直接 HTTP `GET` 拉取。2026-11-24 Anthropic 宣布该能力正在 Claude 与 Claude Code 中逐步向符合条件的计划推出（连接器开发者文档将其标注为 Beta）。
 

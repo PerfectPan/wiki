@@ -47,7 +47,7 @@ source_refs:
 
 ## 边界：`Intent → Spec` 依然没有银弹
 
-即使 AI 大幅压低了 `Impl ↔ Spec` 的证明成本，形式化验证依然无法解决软件工程最上游的困难——**Autoformalization（把模糊人类意图翻译成精确规约）**：
+即使 AI 大幅压低了 `Impl ↔ Spec` 的证明成本，形式化验证依然无法解决[[wiki/topics/architecture/software-engineering|软件工程]]最上游的困难——**Autoformalization（把模糊人类意图翻译成精确规约）**：
 
 - 依赖主观体验的需求（如动画是否自然舒适、系统是否符合预期）难以写成无歧义的数学公式。
 - 模型在形式化目标时可能出现“偷偷弱化定理条件再将其证出”的偏差，因此仍需要可执行的软件测试来反向校验形式化定义是否符合原意。

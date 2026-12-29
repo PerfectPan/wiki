@@ -31,9 +31,9 @@ source_refs:
 
 ## 摘要
 
-coding agent 的编辑工具不是“写文件”这层薄封装。模型只会输出文本，文件系统只接受确定的读、写、删，两者之间必须有一层中间表示。这一层要同时回答三个问题：用**什么语言**描述修改，匹配失败时**退让到什么程度**，以及在真正落盘之前**验证到什么程度**。
+[[wiki/topics/ai/code-agent|coding agent]] 的编辑工具不是“写文件”这层薄封装。模型只会输出文本，文件系统只接受确定的读、写、删，两者之间必须有一层中间表示。这一层要同时回答三个问题：用**什么语言**描述修改，匹配失败时**退让到什么程度**，以及在真正落盘之前**验证到什么程度**。
 
-主流实现可以归成四类：整文件重写、精确字符串替换、patch 语言、省略片段加专用 apply 模型。同一个 harness 往往同时提供两类以上——比如 Claude Code 用 `Write` 兜底、`Edit` 做日常修改，Cline 现在是 `editor` 加 `apply_patch`。
+主流实现可以归成四类：整文件重写、精确字符串替换、patch 语言、省略片段加专用 apply 模型。同一个 [[wiki/topics/ai/agent-harness|harness]] 往往同时提供两类以上——比如 Claude Code 用 `Write` 兜底、`Edit` 做日常修改，Cline 现在是 `editor` 加 `apply_patch`。
 
 本页的取证来自各家源码与官方文档，逐条指针见 `raw/sources/2026-09-15-coding-agent-edit-tools.md`。
 

@@ -21,7 +21,7 @@ source_refs:
 
 ## 问题
 
-一个 coding agent 如果要支持恢复、TUI、长任务、watcher 更新、中途用户 steering 和 context compaction，应该把状态放在哪里？OpenSeek 的答案是把对话事实做成 append-only session，把临时运行态放进 runtime，把 UI 控制通过 JSONL serve 协议接入。
+一个 [[wiki/topics/ai/code-agent|coding agent]] 如果要支持恢复、TUI、长任务、watcher 更新、中途用户 steering 和 context compaction，应该把状态放在哪里？OpenSeek 的答案是把对话事实做成 append-only session，把临时运行态放进 runtime，把 UI 控制通过 JSONL serve 协议接入。
 
 ## 简答
 
@@ -92,7 +92,7 @@ Runtime event 和 steering 不放在同一个队列里，这是 OpenSeek 的一�
 
 - runtime event 是有损队列，容量默认 32，适合 watcher 进度和状态更新；
 - steering 是无损队列，用户中途输入不能被 watcher 噪音挤掉；
-- agent loop 在 step boundary 先处理 steering，再处理 runtime update。
+- [[wiki/topics/ai/agent|agent]] loop 在 step boundary 先处理 steering，再处理 runtime update。
 
 ## Serve / TUI 生命周期
 

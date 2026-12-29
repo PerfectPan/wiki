@@ -34,7 +34,7 @@ SPACE（Sandboxed Platform for Agentic Code Execution，[perplexityai/SPACE](htt
 | 概念 | 含义 |
 | --- | --- |
 | Template | 起始文件系统和运行配置，许多沙箱共用同一个模板 |
-| Sandbox | 一台有自己可写文件系统和生命周期的 microVM |
+| [[wiki/topics/systems/sandbox\|Sandbox]] | 一台有自己可写文件系统和生命周期的 microVM |
 | Process | 沙箱里运行的程序，同一沙箱的进程共享环境和文件 |
 | Command session | 一条命令的连接信息和授权；创建时分配进程 ID，连接上才启动进程 |
 | Operation | 异步生命周期请求（创建、暂停、挂起、唤醒、删除）的记录，调用方轮询它 |

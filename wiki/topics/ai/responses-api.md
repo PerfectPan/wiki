@@ -33,7 +33,7 @@ Responses API 是 OpenAI 面向 agent 产品线的主协议之一：一次调用
 - **`previous_response_id`**：服务端会话指针，可少传全量历史（客户端仍可选择自带上下文）。
 - 输入侧常用 `input`（字符串或 input item 数组）+ 顶层 `instructions`，形状不同于纯 `messages[]`。
 - 流式更偏 **item 事件**（块开始/增量/结束），而不是只往一个 `delta.content` 里挤所有类型。
-- **工具默认仍在客户端执行**（读盘、改仓库、跑命令）。托管工具只覆盖平台提供的那一类；coding agent 的本地副作用不因此上云。
-- 「多步」指协议能清晰描述一轮任务中的多种步骤块，以及跨 turn 续跑；**不是**「以前只能一步、现在才能 agent」。Completions 时代客户端 while + 多 `tool_calls` 已经能多步。
+- **工具默认仍在客户端执行**（读盘、改仓库、跑命令）。托管工具只覆盖平台提供的那一类；[[wiki/topics/ai/code-agent|coding agent]] 的本地副作用不因此上云。
+- 「多步」指协议能清晰描述一轮任务中的多种步骤块，以及跨 turn 续跑；**不是**「以前只能一步、现在才能 agent」。[[wiki/topics/ai/chat-completions|Completions]] 时代客户端 while + 多 `tool_calls` 已经能多步。
 - 产品动机：统一 agent 能力、对齐 Codex/ChatGPT 新链路、减少私有字段补丁；对终端用户写代码体感往往接近零。
 - 其它厂支持情况：OpenAI 原生；DeepSeek V4-Flash 等强调兼容以便接 Codex；多数模型厂仍以 Completions 为主。

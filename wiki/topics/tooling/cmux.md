@@ -19,7 +19,7 @@ source_refs:
 
 ## 摘要
 
-cmux 是一个 macOS 上的 AI agent 终端编排器（内嵌 ghostty 终端）。它通过在 `PATH` 最前面插入同名 shim 来**拦截 agent 命令**（claude/codex/grok 等），由 wrapper 接管后，**用命令行动态注入各 agent 自带的 hooks 机制**（claude 用 `--settings`，codex 用 `--enable hooks` + `-c hooks.X=...`），让 SessionStart/Stop/PreToolUse 等事件回调 cmux。整个过程不修改用户的配置文件，与用户已有的 hooks 并存。原生 shell（zsh）不被改写。
+cmux 是一个 macOS 上的 AI [[wiki/topics/ai/agent|agent]] 终端编排器（内嵌 ghostty 终端）。它通过在 `PATH` 最前面插入同名 shim 来**拦截 agent 命令**（claude/codex/grok 等），由 wrapper 接管后，**用命令行动态注入各 agent 自带的 hooks 机制**（claude 用 `--settings`，codex 用 `--enable hooks` + `-c hooks.X=...`），让 SessionStart/Stop/PreToolUse 等事件回调 cmux。整个过程不修改用户的配置文件，与用户已有的 hooks 并存。原生 shell（zsh）不被改写。
 
 ## 关键点
 

@@ -45,7 +45,7 @@ MCP 的演进可以分成四个阶段：
 ## MCP 不是什么
 
 - **不是 Agent 框架**：它不负责规划、记忆、反思、上下文压缩或多 Agent 编排。
-- **不是 function calling 的替代品**：function calling 描述模型如何表达一次工具调用；MCP 描述应用如何发现并连接外部能力。MCP Client 可以使用模型原生 function calling，也可以解析模型生成的其他结构化输出。
+- **不是 function calling 的替代品**：function calling 描述模型如何表达一次工具调用；MCP 描述应用如何发现并连接外部能力。[[wiki/topics/ai/mcp-client|MCP Client]] 可以使用模型原生 function calling，也可以解析模型生成的其他结构化输出。
 - **不是工具市场本身**：Registry 和各产品的 Connector 目录负责分发与发现；MCP 负责连接时的协议。
 - **不自动保证安全**：协议提供身份、授权和能力边界，但 Server 是否可信、工具权限是否过大、调用是否需要确认，仍由部署方和 Client 治理。
 

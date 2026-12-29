@@ -30,7 +30,7 @@ Botmux 运行在开发机或服务器上，把飞书消息接入已有的 AI 编
 | 想解决的问题 | 页面 |
 | --- | --- |
 | 值不值得装、怎么接入、相比直接开 CLI 方便在哪里 | 本页 |
-| 为什么有 worker，为什么用 tmux，session 怎样恢复，adapter 与 harness 做了什么 | [[wiki/topics/ai/botmux-session-runtime\|Botmux 会话运行时]] |
+| 为什么有 worker，为什么用 tmux，session 怎样恢复，adapter 与 [[wiki/topics/ai/agent-harness\|harness]] 做了什么 | [[wiki/topics/ai/botmux-session-runtime\|Botmux 会话运行时]] |
 | 两台电脑怎样组队，谁提供 HTTP 服务，邀请码与 token 谁签发，Platform 怎样解耦 | [[wiki/topics/ai/botmux-team-federation\|Botmux 团队联邦与身份鉴权]] |
 
 ## 产品边界与一次使用过程
@@ -45,7 +45,7 @@ Botmux 运行在开发机或服务器上，把飞书消息接入已有的 AI 编
 2. 新会话确定工作目录和 CLI；已有会话继续使用自己的运行身份。
 3. 会话 worker 准备输入，通过适配器与执行后端操作 CLI。
 4. 进度卡、终端画面和最终回答分别通过对应通道呈现。
-5. 用户在同一话题追问，必要时进入 Web Terminal 操作 CLI 的原生界面。
+5. 用户在同一话题追问，必要时进入 Web [[wiki/topics/systems/terminal|Terminal]] 操作 CLI 的原生界面。
 
 在第 4 步中，Botmux 支持两种独立的回复路径：一是 CLI 中的 agent 主动调用辅助命令 `botmux send` 发出消息；二是 Worker 从受支持 CLI 的原生会话记录（transcript）中提取最终回答统一发卡。这让终端画面的流式更新与最终结论的消息投递保持解耦。具体触发条件与去重机制见 [[wiki/topics/ai/botmux-session-runtime|输入、输出与最终回复链路]]。
 

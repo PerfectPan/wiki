@@ -27,8 +27,3 @@ source_refs:
   - 减少长期 token 泄漏风险；
   - 让发布动作更容易追溯到具体平台和流程。
 - 限制也很明显：它需要 npm 和对应平台都支持这套受信任关系，因此不是任何环境都能直接启用。
-
-## 相关页面
-
-- [[npm-package-publishing-practices]]
-- [[frontend-dependency-management-strategy]]

@@ -173,6 +173,4 @@ Pi 扩展负责工具调用和窗口管理，WebView 负责显示内容和执行
 
 ## 相关页面
 
-- [[wiki/syntheses/ai/generative-ui-evolution|生成式 UI 的社区演进与工程边界]]
 - [[wiki/topics/ai/agent-harness|Agent Harness]]
-- [[wiki/syntheses/frontend/same-origin-iframe-sandbox-design|同源 iframe 沙箱设计]]

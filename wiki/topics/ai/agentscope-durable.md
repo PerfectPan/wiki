@@ -184,5 +184,3 @@ Agent 循环由模型生成任务和工具任务组成。输入受理后先保�
 - [[wiki/comparisons/ai/agentscope-durable-vs-pi-durable|AgentScope Durable vs Pi Durable]]
 - [[wiki/topics/ai/pi-durable|Pi Durable：可恢复的 Agent 执行库]]
 - [[wiki/topics/ai/agent-harness|Agent Harness]]
-- [[wiki/syntheses/ai/agent-harness-runtime-architecture|Agent Harness 运行时架构与演进]]
-- [[wiki/syntheses/ai/agent-loop-control-boundaries|Agent 循环工作流的控制边界]]

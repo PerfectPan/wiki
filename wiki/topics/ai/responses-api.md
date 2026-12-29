@@ -44,4 +44,3 @@ Responses API 是 OpenAI 面向 agent 产品线的主协议之一：一次调用
 - [[anthropic-messages-api]]
 - [[chat-completions-vs-messages-vs-responses]]
 - [[code-agent]]
-- [[llm-101]]

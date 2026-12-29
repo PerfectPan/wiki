@@ -122,3 +122,112 @@ test("skips fenced code blocks, list-indented fences, indented code, inline code
     cleanup();
   }
 });
+
+test("rejects links from wiki/topics/ to wiki/syntheses/ across wikilinks, embeds, table aliases, markdown links, reference links, and source_refs", () => {
+  const { dir, cleanup } = makeFixture({
+    "index.md": [
+      "# Nav",
+      "- [[wiki/topics/ai/agent|Agent]]",
+      "- [[wiki/syntheses/ai/agent-guide|Agent Guide]]",
+    ].join("\n"),
+    "wiki/topics/ai/agent.md": [
+      "---",
+      "title: Agent",
+      "source_refs:",
+      "  - wiki/syntheses/ai/agent-guide.md",
+      "---",
+      "Full path [[wiki/syntheses/ai/agent-guide|Guide]] and bare [[agent-guide#Sec]].",
+      "Relative [md](../../syntheses/ai/agent-guide.md#top) and [ref][g].",
+      "| [[wiki/syntheses/ai/agent-guide\\|Escaped]] | ![[wiki/syntheses/ai/agent-guide.md]] |",
+      "Inline `[[wiki/syntheses/ai/agent-guide]]` and <!-- [[agent-guide]] --> are ignored.",
+      "```md",
+      "[[wiki/syntheses/ai/agent-guide]]",
+      "```",
+      "",
+      "[g]: ../../syntheses/ai/agent-guide.md",
+    ].join("\n"),
+    "wiki/syntheses/ai/agent-guide.md": "---\ntitle: Agent Guide\n---\nSee [[wiki/topics/ai/agent|Agent]].\n",
+  });
+  try {
+    const res = checkLinks(dir);
+    assert.equal(res.errorCount, 7);
+    assert.deepEqual(
+      res.issues.map((i) => ({ file: i.file, line: i.line })),
+      [
+        { file: "wiki/topics/ai/agent.md", line: 4 },
+        { file: "wiki/topics/ai/agent.md", line: 6 },
+        { file: "wiki/topics/ai/agent.md", line: 6 },
+        { file: "wiki/topics/ai/agent.md", line: 7 },
+        { file: "wiki/topics/ai/agent.md", line: 8 },
+        { file: "wiki/topics/ai/agent.md", line: 8 },
+        { file: "wiki/topics/ai/agent.md", line: 14 },
+      ],
+    );
+    assert.ok(res.issues.every((i) => i.level === "error" && i.message.includes("Topic 页面不得链向 Synthesis")));
+
+    // Single-file check must still resolve bare stems via full-repo stemIndex.
+    const single = checkLinks(dir, "wiki/topics/ai/agent.md");
+    assert.equal(single.errorCount, 7);
+  } finally {
+    cleanup();
+  }
+});
+
+test("handles inline source_refs arrays and resolves bare stem collisions without false negatives or false positives", () => {
+  const { dir, cleanup } = makeFixture({
+    "index.md": [
+      "# Nav",
+      "- [[wiki/topics/ai/agent|Agent]]",
+      "- [[wiki/topics/ai/shared-name|Shared Topic]]",
+      "- [[wiki/syntheses/ai/shared-name|Shared Synthesis]]",
+      "- [[wiki/syntheses/ai/raw-shadowed|Raw Shadowed Synthesis]]",
+    ].join("\n"),
+    "raw/sources/raw-shadowed.md": "# Raw copy\n",
+    "wiki/topics/ai/shared-name.md": "---\ntitle: Shared Topic\n---\nTopic\n",
+    "wiki/syntheses/ai/shared-name.md": "---\ntitle: Shared Synthesis\n---\nSynthesis\n",
+    "wiki/syntheses/ai/raw-shadowed.md": "---\ntitle: Raw Shadowed Synthesis\n---\nSynthesis\n",
+    "wiki/topics/ai/agent.md": [
+      "---",
+      "title: Agent",
+      "source_refs: [raw/sources/raw-shadowed.md, wiki/syntheses/ai/raw-shadowed.md]",
+      "---",
+      "Allowed topic collision: [[shared-name]].",
+      "Disallowed synthesis shadowed by raw: [[raw-shadowed]].",
+    ].join("\n"),
+  });
+  try {
+    const res = checkLinks(dir);
+    assert.equal(res.errorCount, 2);
+    assert.deepEqual(
+      res.issues.map((i) => ({ file: i.file, line: i.line })),
+      [
+        { file: "wiki/topics/ai/agent.md", line: 3 },
+        { file: "wiki/topics/ai/agent.md", line: 6 },
+      ],
+    );
+    assert.ok(res.issues.every((i) => i.message.includes("Topic 页面不得链向 Synthesis")));
+  } finally {
+    cleanup();
+  }
+});
+
+test("allows synthesis-to-topic, topic-to-comparison, and comparison-to-synthesis links", () => {
+  const { dir, cleanup } = makeFixture({
+    "index.md": [
+      "# Nav",
+      "- [[wiki/topics/ai/agent|Agent]]",
+      "- [[wiki/syntheses/ai/agent-guide|Agent Guide]]",
+      "- [[wiki/comparisons/ai/a-vs-b|A vs B]]",
+    ].join("\n"),
+    "wiki/topics/ai/agent.md": "---\ntitle: Agent\n---\nCompare [[wiki/comparisons/ai/a-vs-b|A vs B]].\n",
+    "wiki/syntheses/ai/agent-guide.md": "---\ntitle: Agent Guide\n---\nSee [[wiki/topics/ai/agent|Agent]] and [[agent]].\n",
+    "wiki/comparisons/ai/a-vs-b.md": "---\ntitle: A vs B\n---\nSee [[wiki/syntheses/ai/agent-guide|Guide]] and [[wiki/topics/ai/agent|Agent]].\n",
+  });
+  try {
+    const res = checkLinks(dir);
+    assert.equal(res.errorCount, 0);
+    assert.equal(res.warningCount, 0);
+  } finally {
+    cleanup();
+  }
+});

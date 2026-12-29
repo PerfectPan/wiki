@@ -240,6 +240,7 @@ source_refs:
 3. 优先保留原始内容的措辞和结构（轻改原则）
 4. 中文书写，保留清晰的英文术语
 5. 不要改写或删除 raw/ 中的原始资料
+6. **Topic 不得链向 Synthesis**：`wiki/topics/` 页面（正文、文末 `## 相关页面` 与 frontmatter `source_refs`）不得链接到 `wiki/syntheses/`；综合性的理解放在 Synthesis 中，由 Synthesis 链向相关 Topic。
 
 各类页面的正文组织和语言要求见 [页面类型与写作参考](references/page-writing.md)。raw 只按独立证据价值保留，不重复撰写 topic 的完整说明。
 
@@ -250,9 +251,10 @@ source_refs:
 ## 第九步：校验
 
 1. 运行 `bin/wiki check <页面路径>` 确认 frontmatter 无误（0 错误，新增页面尽量消除警告）。
-2. 运行 `bin/wiki check-jargon --base origin/main` 检查新增或改写行的用词是否符合 `SCHEMA.md` 规范。
-3. 运行 `git diff --check` 检查空白字符，并确认 Markdown 代码块与 Mermaid fence 成对闭合且不含解析错误字符（见 `references/page-writing.md#配图选择与核对`）。
-4. 创建或更新 PR 前，可用 `PR_TITLE="..." PR_BODY="..." node tests/pr-metadata.mjs` 本地预检英文标题（Conventional Commits）与英文 PR 正文格式。
+2. 运行 `bin/wiki check-links --errors-only` 确认无断链且没有 `wiki/topics/` 指向 `wiki/syntheses/` 的链接。
+3. 运行 `bin/wiki check-jargon --base origin/main` 检查新增或改写行的用词是否符合 `SCHEMA.md` 规范。
+4. 运行 `git diff --check` 检查空白字符，并确认 Markdown 代码块与 Mermaid fence 成对闭合且不含解析错误字符（见 `references/page-writing.md#配图选择与核对`）。
+5. 创建或更新 PR 前，可用 `PR_TITLE="..." PR_BODY="..." node tests/pr-metadata.mjs` 本地预检英文标题（Conventional Commits）与英文 PR 正文格式。
 
 ## 输出
 

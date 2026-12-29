@@ -63,30 +63,25 @@ DeepSeek Harness 将常驻型 Super-agent / Personal Agent 的目标体验归纳
 
 1. **触发与定时唤醒**：IM 消息、邮件、GitHub Webhook 与独立轮询的定时器（`follow-up` 截止时间 / `schedule` 周期任务）统一写入持久化收件箱。
 2. **两级降噪过滤**：先由确定性代码（Fast Path / Gate）核对发送者白名单与接收范围筛除噪音，再将候选事件交由模型语义策略（Slow Path / Assessment）研判。
-3. **两层路由与记忆召回**：长生命周期的 **Router 主会话**负责全渠道人机交互、Prefill 自动批处理与全局协调，通过引用图（Chain of Recall）按需多跳召回历史；具体任务派发给上下文隔离的 **Worker 会话**并发执行，已订阅同一话题（`Thread`）的后续事件直接由代码直通 Worker（详见 [[wiki/syntheses/ai/always-on-and-super-agent-architecture|常驻型 Agent 的系统架构]]）。
+3. **两层路由与记忆召回**：长生命周期的 **Router 主会话**负责全渠道人机交互、Prefill 自动批处理与全局协调，通过引用图（Chain of Recall）按需多跳召回历史；具体任务派发给上下文隔离的 **Worker 会话**并发执行，已订阅同一话题（`Thread`）的后续事件直接由代码直通 Worker。
 4. **权限隔离、执行环境与外部协议**：凭据由外部代理注入或经延后工具调用（Deferred Tool Calls）挂起等待人工批准；代码执行下发至按需云端沙箱或用户个人设备上的轻量守护进程（BYOM Daemon）；跨出个人环境访问外部商业公司时，通过 [[wiki/topics/ai/personal-agent-protocol|Personal Agent Protocol（Poppy）]] 或 [[wiki/topics/ai/mcp|MCP]] 交互。
 5. **发件箱控频投递与外部巡检**：结果经持久发件箱（Outbox + Dispatcher）按渠道规范（IM 简短结论、GitHub/邮件结构化长文）送达用户；主系统之外由独立的 **Watchdog 会话**定时巡检死循环、目标偏离与基础设施故障。
 
 ## 主题版图与页面导航
 
-围绕 Personal Agent 与 Super-agent，本知识库按**内部系统架构**、**外部交互协议**和**底层持久与工作区组件**三层组织相关页面：
+围绕 Personal Agent 与 Super-agent，本知识库的相关主题页主要分布在**外部交互协议**和**底层持久运行时、工作区与记忆组件**两层：
 
-### 1. 内部系统架构（如何唤醒、路由、记忆与自愈）
-
-- [[wiki/syntheses/ai/always-on-and-super-agent-architecture|常驻型 Agent（Always-on / Super-agent）的系统架构]]：对比整合 Anthropic《Building always-on agents》的五个基础组件（Event Inbox、Timers、Memory、Permissions、Outbox）与 DeepSeek《Exploring Super-agent Design》及 `dsh-superagent-prototype` 的五大模块（Router-Worker 两层架构、二级过滤与 Thread 订阅直通、Inline & Spill + Chain of Recall、全双工异步调用、计算/状态/BYOM 环境解耦与独立 Watchdog）。
-- [[wiki/syntheses/ai/agent-loop-control-boundaries|Agent 循环工作流的控制边界]]：从 Turn-based、Goal-based、Time-based 到 Proactive loop 的控制权移交，以及“最大化 Agent 产出、最小化人的注意力投入”的双重优化目标。
-
-### 2. 外部服务与商业交互协议（如何代表用户对外办事）
+### 1. 外部服务与商业交互协议（如何代表用户对外办事）
 
 - [[wiki/topics/ai/personal-agent-protocol|Personal Agent Protocol（Poppy）]]：个人 Agent 代表用户与外部企业（Company）交互的开放协议（v1.0），定义 `/.well-known/poppy.json` 发现、按企业隔离的伪匿名 `Poppy-Session` JWT、标准 OAuth Direct/Device Sign-In、跨 OpenAPI / MCP / 网页 Browser Join / 企业客服 Agent 对话的统一会话，以及 `operations` 精确条款审批与幂等扩展。
 - [[wiki/topics/ai/mcp|MCP]] 与 [[wiki/topics/ai/mcp-authorization|MCP 授权流程]]：连接宿主与外部工具/数据源的标准协议及其基于 RFC 9728 / RFC 8414 的运行时 OAuth 授权流程。
 - [[wiki/topics/ai/agent-client-protocol|Agent Client Protocol]]：编辑器/客户端与 Coding Agent 之间的会话、流式更新与权限确认协议（特别是 v2 Draft 面向后台长任务与多观察者拆解 `session/prompt` 生命周期的设计）。
 
-### 3. 底层持久运行时、工作区与记忆组件
+### 2. 底层持久运行时、工作区与记忆组件
 
-- **可恢复执行与 Harness 演进**：[[wiki/syntheses/ai/agent-harness-runtime-architecture|Agent Harness 运行时架构与演进]]、[[wiki/topics/ai/pi-durable|Pi Durable]]、[[wiki/topics/ai/agentscope-durable|AgentScope Durable]]、[[wiki/topics/ai/tetral|Tetral]]。
-- **持久工作区与多端接入**：[[wiki/topics/ai/rivet-agentos|Rivet agentOS：执行环境与持久会话]]、[[wiki/topics/ai/cloudflare-computer|Cloudflare Computer]]、[[wiki/topics/ai/botmux|Botmux：在飞书中使用本地 Coding CLI]]、[[wiki/syntheses/architecture/machine-identity-and-agent-provisioning|机器身份与 Agent 节点自举授权范式]]。
-- **跨会话记忆与本地证据索引**：[[wiki/topics/ai/agent-memory|Agent Memory]]、[[wiki/syntheses/ai/agent-memory-implementation|如何实现 Agent Memory]]、[[wiki/topics/ai/obelisk|Obelisk]]、[[wiki/comparisons/ai/agent-memory-approaches|Agent 记忆方案对比：gbrain、memU、agentmemory 与 Letta]]。
+- **可恢复执行与 Harness**：[[wiki/topics/ai/pi-durable|Pi Durable]]、[[wiki/topics/ai/agentscope-durable|AgentScope Durable]]、[[wiki/topics/ai/tetral|Tetral]]。
+- **持久工作区与多端接入**：[[wiki/topics/ai/rivet-agentos|Rivet agentOS：执行环境与持久会话]]、[[wiki/topics/ai/cloudflare-computer|Cloudflare Computer]]、[[wiki/topics/ai/botmux|Botmux：在飞书中使用本地 Coding CLI]]。
+- **跨会话记忆与本地证据索引**：[[wiki/topics/ai/agent-memory|Agent Memory]]、[[wiki/topics/ai/obelisk|Obelisk]]、[[wiki/comparisons/ai/agent-memory-approaches|Agent 记忆方案对比：gbrain、memU、agentmemory 与 Letta]]。
 
 ## 工程限制与风险边界
 
@@ -97,12 +92,9 @@ DeepSeek Harness 将常驻型 Super-agent / Personal Agent 的目标体验归纳
 
 ## 相关页面
 
-- [[wiki/syntheses/ai/always-on-and-super-agent-architecture|常驻型 Agent（Always-on / Super-agent）的系统架构]]
 - [[wiki/topics/ai/personal-agent-protocol|Personal Agent Protocol（Poppy）]]
 - [[wiki/topics/ai/agent|Agent]]
 - [[wiki/topics/ai/agent-harness|Agent Harness]]
-- [[wiki/syntheses/ai/agent-loop-control-boundaries|Agent 循环工作流的控制边界]]
-- [[wiki/syntheses/ai/agent-harness-runtime-architecture|Agent Harness 运行时架构与演进]]
 - [[wiki/topics/ai/botmux|Botmux：在飞书中使用本地 Coding CLI]]
 
 [always-on]: https://claude.com/resources/articles/building-always-on-agents

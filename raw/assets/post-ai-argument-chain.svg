@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" width="1080" height="560" role="img">
+  <defs>
+    <pattern id="dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.05" fill="#e6dfd3"/>
+    </pattern>
+  </defs>
+  <rect x="4" y="4" width="1072" height="552" rx="18" fill="#fdfbf7" stroke="#ded7ca" stroke-width="1.6"/>
+  <rect x="12" y="12" width="1056" height="536" rx="14" fill="url(#dot-grid)"/>
+  <path d="M 36.0 52.6 Q 246.0 49.0 456.0 52.0" fill="none" stroke="#fde68a" stroke-width="11.0" stroke-linecap="round" opacity="0.65"/>
+  <text x="36.0" y="52.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="22" font-weight="700" fill="#222933" text-anchor="start">“文明分红”代表推演链条与三道现实断层</text>
+  <text x="36.0" y="76.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="13" font-weight="400" fill="#5c6673" text-anchor="start">以冯骥《后 AI 时代最重要的问题》（2026-11-27）为代表样本；实线为原文推演，虚线为政治经济学断层</text>
+  <rect x="39.5" y="112.0" width="304.0" height="152.0" rx="12.0" fill="#000000" opacity="0.045"/>
+  <rect x="38.2" y="110.2" width="303.1" height="151.1" rx="12.0" fill="#e9f2fd" opacity="1.00"/>
+  <path d="M 48.6 107.6 Q 188.5 107.3 328.3 107.6 Q 339.4 107.7 340.5 120.2 Q 339.2 184.5 339.3 248.8 Q 340.3 260.3 328.6 259.8 Q 188.3 261.3 48.1 260.4 Q 36.4 260.3 36.4 248.6 Q 37.4 184.7 36.8 120.7 Q 36.3 107.9 48.6 107.6" fill="none" stroke="#2d6cb5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1.00"/>
+  <path d="M 48.7 108.8 Q 188.1 107.8 327.5 107.4 Q 340.6 107.4 339.2 119.0 Q 341.0 184.1 340.6 249.2 Q 340.4 260.1 328.7 260.2 Q 188.9 260.3 49.0 259.8 Q 36.2 259.5 35.7 246.8 Q 35.7 183.6 35.2 120.4 Q 36.6 108.0 48.7 108.8" fill="none" stroke="#2d6cb5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="54.0" y="136.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="14.5" font-weight="700" fill="#1c4a80" text-anchor="start">第 2 节：寄生与竞赛锁死</text>
+  <text x="54.0" y="162.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12" font-weight="400" fill="#222933" text-anchor="start">• 先给效率甜头，再借怕掉队竞赛加注</text>
+  <text x="54.0" y="183.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12" font-weight="400" fill="#222933" text-anchor="start">• 国家与企业形成“断电不能”依赖</text>
+  <text x="54.0" y="204.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12" font-weight="400" fill="#222933" text-anchor="start">隐含假设：监管无法约束竞赛，</text>
+  <text x="54.0" y="225.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12" font-weight="400" fill="#222933" text-anchor="start">工具依赖等同被硅基控制</text>
+  <rect x="391.5" y="112.0" width="304.0" height="152.0" rx="12.0" fill="#000000" opacity="0.045"/>
+  <rect x="390.2" y="110.2" width="303.1" height="151.1" rx="12.0" fill="#fef4dc" opacity="1.00"/>
+  <path d="M 399.3 107.9 Q 539.3 107.4 679.3 108.3 Q 692.4 107.7 691.7 120.8 Q 692.6 184.5 692.7 248.1 Q 691.5 260.0 679.4 260.0 Q 539.9 258.9 400.5 259.4 Q 388.1 259.6 387.6 247.8 Q 386.9 183.6 388.5 119.5 Q 388.5 108.3 399.3 107.9" fill="none" stroke="#c47d17" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1.00"/>
+  <path d="M 400.0 106.9 Q 540.0 108.4 680.0 106.8 Q 691.6 107.9 692.8 120.0 Q 693.0 183.9 691.1 247.9 Q 691.6 260.1 680.8 261.0 Q 540.4 260.4 400.0 260.3 Q 387.6 259.9 387.7 248.6 Q 387.1 184.8 387.9 121.0 Q 387.5 108.0 400.0 106.9" fill="none" stroke="#c47d17" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="406.0" y="136.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="14.5" font-weight="700" fill="#8a5308" text-anchor="start">第 3 节：智力脱离肉身</text>
+  <text x="406.0" y="162.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12" font-weight="400" fill="#222933" text-anchor="start">• 智力从劳动要素转为可按电费并联</text>
+  <text x="406.0" y="183.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12" font-weight="400" fill="#222933" text-anchor="start">  采购的资本要素，动摇苦学约定</text>
+  <text x="406.0" y="204.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12" font-weight="400" fill="#222933" text-anchor="start">隐含假设：人类价值近似于符号劳动，</text>
+  <text x="406.0" y="225.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12" font-weight="400" fill="#222933" text-anchor="start">算力不受数据与能源瓶颈阻断</text>
+  <rect x="743.5" y="112.0" width="304.0" height="152.0" rx="12.0" fill="#000000" opacity="0.045"/>
+  <rect x="742.2" y="110.2" width="303.1" height="151.1" rx="12.0" fill="#fde8e8" opacity="1.00"/>
+  <path d="M 751.2 107.4 Q 891.6 107.4 1032.0 108.0 Q 1043.5 107.9 1043.7 119.6 Q 1045.4 184.2 1043.8 248.7 Q 1044.5 259.4 1032.8 259.3 Q 892.6 259.3 752.3 260.7 Q 739.5 260.0 740.6 248.4 Q 739.1 184.1 740.5 119.7 Q 739.7 108.6 751.2 107.4" fill="none" stroke="#c53b45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1.00"/>
+  <path d="M 751.4 107.6 Q 892.2 107.0 1032.9 108.5 Q 1044.4 108.0 1043.1 120.2 Q 1044.6 184.1 1045.0 248.0 Q 1043.8 259.7 1031.4 260.2 Q 892.1 260.5 752.9 259.0 Q 739.5 260.4 738.8 248.6 Q 739.3 184.3 740.1 120.0 Q 739.8 108.6 751.4 107.6" fill="none" stroke="#c53b45" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="758.0" y="136.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="14.5" font-weight="700" fill="#92242c" text-anchor="start">第 4 节：屏幕脑力两极夹击</text>
+  <text x="758.0" y="162.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12" font-weight="400" fill="#222933" text-anchor="start">• 顶端超级 IP 公共仪式（GTA6）</text>
+  <text x="758.0" y="183.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12" font-weight="400" fill="#222933" text-anchor="start">• 底端平台 AI 私人定制（Fable 5.2）</text>
+  <text x="758.0" y="204.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12" font-weight="400" fill="#222933" text-anchor="start">• 中间 99.99% 利润被抽干沦为语料</text>
+  <text x="758.0" y="225.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12" font-weight="400" fill="#222933" text-anchor="start">隐含假设：真人信任撑不起中小生态</text>
+  <path d="M 342.4 184.5 Q 363.0 183.9 384.0 184.0" fill="none" stroke="#222933" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M 342.5 183.5 Q 362.6 185.1 384.0 184.0" fill="none" stroke="#222933" stroke-width="1.4" stroke-linecap="round" opacity="0.48"/>
+  <path d="M 376.7 189.3 L 384.0 184.0 L 376.7 178.7" fill="none" stroke="#222933" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 694.6 184.6 Q 715.3 184.5 736.0 184.0" fill="none" stroke="#222933" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M 694.7 183.7 Q 715.5 183.4 736.0 184.0" fill="none" stroke="#222933" stroke-width="1.4" stroke-linecap="round" opacity="0.48"/>
+  <path d="M 728.7 189.3 L 736.0 184.0 L 728.7 178.7" fill="none" stroke="#222933" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 892.2 264.0 Q 891.4 290.4 892.0 316.0" fill="none" stroke="#222933" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M 892.6 263.3 Q 891.6 290.3 892.0 316.0" fill="none" stroke="#222933" stroke-width="1.4" stroke-linecap="round" opacity="0.48"/>
+  <path d="M 886.7 308.7 L 892.0 316.0 L 897.3 308.7" fill="none" stroke="#222933" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="653.5" y="324.0" width="394.0" height="206.0" rx="12.0" fill="#000000" opacity="0.045"/>
+  <rect x="652.2" y="322.2" width="393.1" height="205.1" rx="12.0" fill="#f2ecfc" opacity="1.00"/>
+  <path d="M 661.6 320.6 Q 846.8 319.2 1032.0 320.4 Q 1043.8 319.9 1044.2 332.0 Q 1043.4 422.9 1043.7 513.8 Q 1044.4 526.3 1032.7 526.5 Q 847.0 526.1 661.3 526.2 Q 649.4 526.6 649.3 513.9 Q 649.0 423.0 650.2 332.1 Q 649.8 320.2 661.6 320.6" fill="none" stroke="#6d48b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1.00"/>
+  <path d="M 662.4 319.3 Q 846.8 320.9 1031.1 319.7 Q 1043.7 319.8 1045.1 330.9 Q 1043.9 422.7 1043.9 514.5 Q 1043.9 526.2 1031.9 525.5 Q 847.1 525.0 662.3 526.1 Q 650.4 526.6 650.6 514.4 Q 648.9 423.5 650.4 332.6 Q 649.9 320.1 662.4 319.3" fill="none" stroke="#6d48b8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="668.0" y="348.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="14.5" font-weight="700" fill="#4c2f87" text-anchor="start">第 5 节：K 型滑向 i 型与“文明原始股”</text>
+  <text x="668.0" y="378.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.2" font-weight="400" fill="#222933" text-anchor="start">• 放任市场将从 K 型分化滑向绝大多数人坠底的 i 型。</text>
+  <text x="668.0" y="401.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.2" font-weight="400" fill="#222933" text-anchor="start">• 类比“修第一座水电站不能永久垄断整条大江”。</text>
+  <text x="668.0" y="424.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.2" font-weight="400" fill="#222933" text-anchor="start">• 主张 AI 底座来自五千年文明与全体网民产出，</text>
+  <text x="668.0" y="447.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.2" font-weight="400" fill="#222933" text-anchor="start">  普通人天然持有“文明原始股”。</text>
+  <text x="668.0" y="470.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.2" font-weight="400" fill="#222933" text-anchor="start">• 评注：产权溯源易双标，干预正当性应在负外部性。</text>
+  <rect x="468.0" y="324.0" width="162.0" height="132.0" rx="10.0" fill="#ffffff" opacity="1.00"/>
+  <rect x="468.0" y="324.0" width="162.0" height="132.0" rx="10.0" fill="none" stroke="#c53b45" stroke-width="1.8" stroke-dasharray="7 5" stroke-linecap="round"/>
+  <text x="549.0" y="348.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="13" font-weight="700" fill="#92242c" text-anchor="middle">三道现实断层</text>
+  <text x="549.0" y="372.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="11.5" font-weight="400" fill="#92242c" text-anchor="middle">① 谁来强制征税？</text>
+  <text x="549.0" y="390.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="11.5" font-weight="400" fill="#92242c" text-anchor="middle">② 跨国竞赛如何防</text>
+  <text x="549.0" y="408.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="11.5" font-weight="400" fill="#92242c" text-anchor="middle">   税基外逃？</text>
+  <text x="549.0" y="426.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="11.5" font-weight="400" fill="#92242c" text-anchor="middle">③ 失去生产筹码</text>
+  <text x="549.0" y="444.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="11.5" font-weight="400" fill="#92242c" text-anchor="middle">   凭什么不是施舍？</text>
+  <path d="M 644.0 488.5 Q 547.4 488.2 452.0 488.0" fill="none" stroke="#c53b45" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="7 5"/>
+  <path d="M 459.3 482.7 L 452.0 488.0 L 459.3 493.3" fill="none" stroke="#c53b45" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="549.0" y="478.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="11.5" font-weight="700" fill="#92242c" text-anchor="middle">缺少执行闭环</text>
+  <rect x="39.5" y="324.0" width="408.0" height="206.0" rx="12.0" fill="#000000" opacity="0.045"/>
+  <rect x="38.2" y="322.2" width="407.1" height="205.1" rx="12.0" fill="#e6f5ea" opacity="1.00"/>
+  <path d="M 47.7 319.9 Q 239.9 320.9 432.2 320.4 Q 444.5 320.5 444.3 331.8 Q 443.0 422.5 443.7 513.2 Q 443.5 525.7 432.1 525.5 Q 240.0 525.4 48.0 526.8 Q 36.4 526.1 35.7 513.2 Q 37.1 422.8 36.3 332.4 Q 36.4 320.5 47.7 319.9" fill="none" stroke="#2f855a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1.00"/>
+  <path d="M 48.4 320.0 Q 239.8 320.7 431.2 320.2 Q 443.6 319.9 444.4 332.4 Q 444.5 422.9 444.5 513.4 Q 444.1 525.6 432.2 527.0 Q 239.5 525.5 46.8 525.9 Q 36.0 526.5 35.6 512.8 Q 34.8 422.4 36.9 331.9 Q 35.7 320.4 48.4 320.0" fill="none" stroke="#2f855a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="54.0" y="348.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="14.5" font-weight="700" fill="#1f5f3f" text-anchor="start">第 6 节：提取 AI 超额财富，按人头平均分红</text>
+  <text x="54.0" y="378.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.2" font-weight="400" fill="#222933" text-anchor="start">• 主张在“坚持按劳分配为主体”前提下，将 AI 超额</text>
+  <text x="54.0" y="401.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.2" font-weight="400" fill="#222933" text-anchor="start">  财富作为公共红利按人头平均分红。</text>
+  <text x="54.0" y="424.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.2" font-weight="400" fill="#222933" text-anchor="start">• 反对硅谷“黑暗启蒙”维稳用的“狗粮 + 唆麻”。</text>
+  <text x="54.0" y="447.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.2" font-weight="400" fill="#222933" text-anchor="start">• 援引《共产党宣言》（1848）主张不必证明有用的自由。</text>
+  <text x="54.0" y="470.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.2" font-weight="400" fill="#222933" text-anchor="start">• 评注：诊断锐利（8.0/10），药方偏空（5.5/10）。</text>
+</svg>

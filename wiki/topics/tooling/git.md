@@ -165,7 +165,6 @@ git verify-commit HEAD
 ## 相关页面
 
 - [[wiki/topics/systems/ssh|SSH]]
-- [[wiki/syntheses/ai/git-agent-collaboration-friction|Git 与 Agent 协作的摩擦点和演进方向]]
 
 ## 来源指针
 

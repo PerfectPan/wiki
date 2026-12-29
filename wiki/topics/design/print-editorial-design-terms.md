@@ -97,5 +97,4 @@ source_refs:
 
 - [[color]] / [[color-and-perception]] —— 数字侧的色彩：色彩空间、色域、感知均匀性
 - [[ui-design-styles]] —— 界面侧的风格模型与术语分层方法（本页分层法的出处）
-- [[ai-assisted-design-quality-boundary]] —— AI 生成设计的质量判断
 - [[awesome-agent-skills]] —— 术语来源 skill（mono-color）的收录条目

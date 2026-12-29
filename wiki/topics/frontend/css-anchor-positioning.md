@@ -157,4 +157,3 @@ Level 2 引入 anchored container queries：
 
 - [[wiki/topics/frontend/css|CSS]]
 - [[wiki/topics/frontend/polyfill|Polyfill]]
-- [[wiki/syntheses/frontend/interactive-ui-accessibility-baseline|交互式 UI 的可访问性基线]]

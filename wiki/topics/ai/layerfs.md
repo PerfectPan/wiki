@@ -256,5 +256,4 @@ SDK 本身是通用的，这只是一个参考集成。README 没写为什么选
 - [[wiki/comparisons/ai/cloudflare-computer-vs-layerfs-vs-space|Cloudflare Computer vs LayerFS vs Perplexity SPACE]]
 - [[wiki/topics/ai/cloudflare-computer|Cloudflare Computer]]
 - [[wiki/topics/ai/perplexity-space|Perplexity SPACE]]
-- [[wiki/syntheses/ai/sandboxed-agent-workflows|动态工作流：用沙箱脚本编排多 Agent]]
 - [[wiki/topics/systems/sandbox|Sandbox]]

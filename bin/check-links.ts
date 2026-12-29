@@ -27,6 +27,8 @@ interface FileScanResult {
 
 const toPosix = (p: string): string => p.replace(/\\/g, "/");
 const isMarkdownFile = (relPath: string): boolean => relPath.endsWith(".md");
+const isTopicFile = (relPath: string): boolean => relPath.startsWith("wiki/topics/");
+const isSynthesisTarget = (relPath: string): boolean => relPath.startsWith("wiki/syntheses/");
 
 const walkMarkdown = (root: string, dir: string): readonly string[] =>
   readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -63,9 +65,19 @@ const parseSourceRefs = (content: string): readonly { line: number; value: strin
           : state;
       }
       const kvMatch = line.match(/^([a-zA-Z_][a-zA-Z0-9_]*):\s*(.*)$/);
-      return kvMatch
-        ? { ...state, inRefs: kvMatch[1] === "source_refs" && kvMatch[2].trim() === "" }
-        : state;
+      if (!kvMatch) return state;
+      const [, key, rawVal] = kvMatch;
+      if (key !== "source_refs") return { ...state, inRefs: false };
+      const trimmed = rawVal.trim();
+      if (trimmed === "") return { ...state, inRefs: true };
+      const inlineMatch = trimmed.match(/^\[(.*)\]$/);
+      if (!inlineMatch) return { ...state, inRefs: false };
+      const inlineRefs = inlineMatch[1]
+        .split(",")
+        .map((item) => item.trim().replace(/^['"]|['"]$/g, ""))
+        .filter(Boolean)
+        .map((value) => ({ line: idx + 2, value }));
+      return { inRefs: false, refs: [...state.refs, ...inlineRefs] };
     },
     { inRefs: false, refs: [] },
   ).refs;
@@ -132,6 +144,18 @@ const extractVisibleLines = (content: string): readonly VisibleLine[] => {
   }, initialState).visible;
 };
 
+const pickStemCandidate = (candidates: readonly string[]): string | null => {
+  if (candidates.length === 0) return null;
+  const rank = (rel: string): number => {
+    if (rel.startsWith("wiki/topics/")) return 0;
+    if (rel.startsWith("wiki/comparisons/")) return 1;
+    if (rel.startsWith("wiki/syntheses/")) return 2;
+    if (rel.startsWith("wiki/")) return 3;
+    return 4;
+  };
+  return [...candidates].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b))[0] ?? null;
+};
+
 const resolveWikilink = (
   root: string,
   target: string,
@@ -152,29 +176,57 @@ const resolveWikilink = (
     const abs = resolve(root, candidate);
     return existsSync(abs) && lstatSync(abs).isFile();
   });
-  if (exact) return toPosix(exact);
+  if (exact) return toPosix(relative(root, resolve(root, exact)));
 
-  return stemIndex.get(target)?.[0] ?? null;
+  return pickStemCandidate(stemIndex.get(target) ?? []);
 };
 
-const isValidMarkdownDest = (root: string, fileDir: string, dest: string): boolean => {
+type MarkdownDestResult =
+  | { readonly kind: "external" }
+  | { readonly kind: "resolved"; readonly target: string }
+  | { readonly kind: "missing" };
+
+const resolveMarkdownDest = (
+  root: string,
+  fileDir: string,
+  dest: string,
+): MarkdownDestResult => {
   const cleaned = dest.trim().split(/\s+/)[0].replace(/^<|>$/g, "");
-  if (!cleaned || /^(https?:\/\/|mailto:|file:\/\/|#)/i.test(cleaned)) return true;
+  if (!cleaned || /^(https?:\/\/|mailto:|file:\/\/|#)/i.test(cleaned)) {
+    return { kind: "external" };
+  }
   const withoutAnchor = cleaned.split("#")[0];
-  if (!withoutAnchor) return true;
-  return (
-    existsSync(normalize(resolve(fileDir, withoutAnchor))) ||
-    existsSync(normalize(resolve(root, withoutAnchor)))
-  );
+  if (!withoutAnchor) return { kind: "external" };
+  const found = [
+    normalize(resolve(fileDir, withoutAnchor)),
+    normalize(resolve(root, withoutAnchor)),
+  ].find((candidate) => existsSync(candidate));
+  return found
+    ? { kind: "resolved", target: toPosix(relative(root, found)) }
+    : { kind: "missing" };
 };
 
 const checkSourceRefs = (root: string, relPath: string, content: string): readonly LinkIssue[] =>
   relPath.startsWith("wiki/")
     ? parseSourceRefs(content).flatMap((ref) => {
         if (/^https?:\/\//i.test(ref.value)) return [];
-        const exists =
-          existsSync(resolve(root, ref.value)) || existsSync(resolve(root, `${ref.value}.md`));
-        if (exists) return [];
+        const found = [resolve(root, ref.value), resolve(root, `${ref.value}.md`)].find(
+          (candidate) => existsSync(candidate),
+        );
+        if (found) {
+          const resolved = toPosix(relative(root, found));
+          if (isTopicFile(relPath) && isSynthesisTarget(resolved)) {
+            return [
+              {
+                file: relPath,
+                line: ref.line,
+                level: "error",
+                message: `Topic 页面不得链向 Synthesis（source_refs）: ${ref.value}`,
+              },
+            ];
+          }
+          return [];
+        }
         const isRepoPath = ref.value.startsWith("raw/") || ref.value.startsWith("wiki/");
         return [
           {
@@ -203,6 +255,18 @@ const scanVisibleLine = (
 
     const resolved = resolveWikilink(root, target, stemIndex, isEmbed, fileDir);
     if (resolved) {
+      if (isTopicFile(relPath) && isSynthesisTarget(resolved)) {
+        const prefix = isEmbed ? "!" : "";
+        return {
+          issue: {
+            file: relPath,
+            line,
+            level: "error" as const,
+            message: `Topic 页面不得链向 Synthesis: ${prefix}[[${rawInside}]] -> ${resolved}`,
+          },
+          indexTarget: null,
+        };
+      }
       return {
         issue: null,
         indexTarget: relPath === "index.md" && !isEmbed ? resolved : null,
@@ -222,18 +286,53 @@ const scanVisibleLine = (
 
   const withoutWiki = text.replace(/!?\[\[[^\]\n]+\]\]/g, "");
   const mdIssues: readonly LinkIssue[] = [...withoutWiki.matchAll(/!?\[[^\]\n]*\]\(([^)\n]+)\)/g)]
-    .filter((m) => !isValidMarkdownDest(root, fileDir, m[1]))
-    .map((m) => ({
-      file: relPath,
-      line,
-      level: "error",
-      message: `断链 Markdown 链接: (${m[1]})`,
-    }));
+    .flatMap((m) => {
+      const dest = resolveMarkdownDest(root, fileDir, m[1]);
+      if (dest.kind === "missing") {
+        return [
+          {
+            file: relPath,
+            line,
+            level: "error" as const,
+            message: `断链 Markdown 链接: (${m[1]})`,
+          },
+        ];
+      }
+      if (dest.kind === "resolved" && isTopicFile(relPath) && isSynthesisTarget(dest.target)) {
+        return [
+          {
+            file: relPath,
+            line,
+            level: "error" as const,
+            message: `Topic 页面不得链向 Synthesis: (${m[1]}) -> ${dest.target}`,
+          },
+        ];
+      }
+      return [];
+    });
+
+  const refDefMatch = withoutWiki.match(/^\s*\[[^\]\n]+\]:\s*(\S+)/);
+  const refDefIssues: readonly LinkIssue[] = (() => {
+    if (!refDefMatch || !isTopicFile(relPath)) return [];
+    const dest = resolveMarkdownDest(root, fileDir, refDefMatch[1]);
+    if (dest.kind === "resolved" && isSynthesisTarget(dest.target)) {
+      return [
+        {
+          file: relPath,
+          line,
+          level: "error" as const,
+          message: `Topic 页面不得链向 Synthesis: ${refDefMatch[1]} -> ${dest.target}`,
+        },
+      ];
+    }
+    return [];
+  })();
 
   return {
     issues: [
       ...wikiResults.flatMap((r) => (r.issue ? [r.issue] : [])),
       ...mdIssues,
+      ...refDefIssues,
     ],
     indexTargets: wikiResults.flatMap((r) => (r.indexTarget ? [r.indexTarget] : [])),
   };

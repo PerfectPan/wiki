@@ -132,7 +132,7 @@ function* chat() {
 - 类型上的 A 来自注解 `Generator<Ask<A>, A, any>` 的第二个参数，不是编译器从运行时推出来的。删掉注解，`name` 变成 `any` 并报 TS7057；第三个参数改成 `unknown`，编译器报 `Type 'unknown' is not assignable to type 'A'`。
 - 外层生成器的 Y 是 `Ask<string> | Ask<number>`，从类型就能读出这段程序会提出哪些请求。
 
-把 `Ask<A>` 换成 `Effect<A, E, R>`、把驱动者换成 fiber，就是 [[wiki/topics/languages/effect-ts|Effect]] 的 `Effect.gen`，类型推导见 [[wiki/syntheses/languages/effect-gen-type-inference|Effect.gen 的类型推导]]。
+把 `Ask<A>` 换成 `Effect<A, E, R>`、把驱动者换成 fiber，就是 [[wiki/topics/languages/effect-ts|Effect]] 的 `Effect.gen`。
 
 ## 和 async/await 的关系
 
@@ -154,7 +154,6 @@ function* chat() {
 ## 相关页面
 
 - [[wiki/topics/languages/effect-ts|Effect]]
-- [[wiki/syntheses/languages/effect-gen-type-inference|Effect.gen 的类型推导]]
 - [[wiki/topics/languages/algebraic-effects|Algebraic Effects]]
 - [[wiki/topics/languages/javascript|JavaScript]]
 - [[wiki/topics/languages/typescript|TypeScript]]

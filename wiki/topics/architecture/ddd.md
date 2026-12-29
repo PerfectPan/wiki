@@ -106,13 +106,3 @@ export const Transcript = {
   }
 } as const;
 ```
-
----
-
-## 延伸阅读与综合理解
-
-- [[ddd-mental-models-and-anti-patterns|DDD 实践中的五大认知误区与全景分型范式]]：基于真实工业级系统演进，深度复盘只读强立聚合根、防腐层与仓储混淆、函数式充血等常见认知陷阱与战略五型判据。
-- [[ddd-bounded-context-and-aggregate|限界上下文、聚合与仓储]]：系统梳理限界上下文语义边界、聚合一致性边界、facade 暴露机制、分层依赖方向以及聚合根与仓储的解耦协作关系。
-- [[ddd-implementation-approaches|DDD 的实现方式与取舍]]：评估 Seedwork、框架、架构测试与 decider 等落地路径，厘清分布式仓储设计、前后端模型共用、Effect 定位以及基础库中的 DDD 取舍。
-
----

@@ -145,4 +145,3 @@ sequenceDiagram
 - [[wiki/topics/ai/mcp-2026-07-28|MCP 2026-07-28 规范变更]]
 - [[wiki/topics/ai/skills-over-mcp|Skills over MCP]]
 - [[wiki/topics/ai/mcp-file-uploads|MCP 文件传输（File Uploads）]]
-- [[wiki/syntheses/ai/agent-harness-runtime-architecture|Agent Harness 运行时架构与演进]]

@@ -123,6 +123,4 @@ Rich Sutton（2019）在《The Bitter Lesson》中指出，可随算力扩展的
 - [[wiki/topics/architecture/software-engineering|软件工程]]
 - [[wiki/topics/architecture/software-release-and-ops|软件发布与运维]]
 - [[wiki/topics/ai/ai-slop|AI Slop]]
-- [[wiki/syntheses/tooling/mini-shai-hulud-npm-supply-chain|Mini Shai-Hulud npm 供应链攻击]]
-- [[wiki/syntheses/career/structured-interview-and-behavioral-probing|结构化面试与行为追问]]
 - [[wiki/topics/tooling/dependency-resolution|Dependency Resolution]]

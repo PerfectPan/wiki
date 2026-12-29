@@ -43,7 +43,3 @@ source_refs:
 `ai-cli` 的启发不在于商业护城河，而在于产品形态：把 AI 生成能力拆成稳定、可组合、可脚本化的 CLI 原子能力。对于 agent 工作流，生成能力最好不是一次性的 prompt wrapper，而是有明确输入、输出、产物路径和失败语义的工具。
 
 这类工具本身不一定赚钱，但可以成为内容自动化、情报服务、素材生产和批处理工作流的底层零件。
-
-## 相关页面
-
-- [[wiki/syntheses/ai/skill-engineering-artifact-protocol|Skill 工程化的产物协议范式]]

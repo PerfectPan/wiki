@@ -13,7 +13,6 @@ tags:
   - security
 source_refs:
   - raw/sources/sandbox.md
-  - wiki/syntheses/systems/container-resource-isolation-oversubscription.md
   - https://docs.microsandbox.dev/
 ---
 
@@ -39,8 +38,6 @@ source_refs:
 
 ## 相关页面
 
-- [[wiki/syntheses/systems/container-resource-isolation-oversubscription|容器资源隔离与超卖机制]]
 - [[wiki/comparisons/systems/thread-isolation-vs-process-isolation|线程级隔离 vs 进程级隔离]]
-- [[wiki/syntheses/systems/serverless-app-layering-isolation|Serverless 应用分层与隔离]]
 - [[wiki/comparisons/ai/cloudflare-computer-vs-layerfs-vs-space|Agent 工作区方案对比：Cloudflare Computer vs LayerFS vs Perplexity SPACE]]
 - [[wiki/comparisons/frontend/javascript-sandbox-approaches|JavaScript 沙箱方案对比]]

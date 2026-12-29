@@ -171,6 +171,5 @@ Framer 在文末说明，写作调研时发现新加坡管理大学和北航作�
 ## 相关页面
 
 - [[wiki/topics/ai/agent-harness|Agent Harness]]
-- [[wiki/syntheses/ai/agent-harness-runtime-architecture|Agent Harness 运行时架构与演进]]
 - [[wiki/topics/ai/openai-programmatic-tool-calling|OpenAI Programmatic Tool Calling]]
 - [[wiki/topics/ai/mcp|MCP]]

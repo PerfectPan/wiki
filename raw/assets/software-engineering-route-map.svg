@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 640" width="1080" height="640" role="img">
+  <defs>
+    <pattern id="dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.05" fill="#e6dfd3"/>
+    </pattern>
+  </defs>
+  <rect x="4" y="4" width="1072" height="632" rx="18" fill="#fdfbf7" stroke="#ded7ca" stroke-width="1.6"/>
+  <rect x="12" y="12" width="1056" height="616" rx="14" fill="url(#dot-grid)"/>
+  <path d="M 36.0 52.6 Q 246.0 49.4 456.0 52.0" fill="none" stroke="#bfdbfe" stroke-width="11.0" stroke-linecap="round" opacity="0.65"/>
+  <text x="36.0" y="52.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="22" font-weight="700" fill="#222933" text-anchor="start">2025–2026 软件工程研究与实践路线对照</text>
+  <text x="36.0" y="76.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="13" font-weight="400" fill="#5c6673" text-anchor="start">横轴看代码是否长期演进，纵轴看独立验收投入深度（综合定性示意，非定量打分）</text>
+  <rect x="128" y="118" width="450.0" height="220.0" fill="#e6f5ea" opacity="0.52"/>
+  <rect x="578.0" y="118" width="450.0" height="220.0" fill="#f2ecfc" opacity="0.48"/>
+  <rect x="128" y="338.0" width="450.0" height="220.0" fill="#f4f0e8" opacity="0.55"/>
+  <rect x="578.0" y="338.0" width="450.0" height="220.0" fill="#fde8e8" opacity="0.50"/>
+  <path d="M 135.2 117.6 Q 577.3 117.2 1020.5 118.1 Q 1027.8 117.2 1028.5 125.4 Q 1027.3 337.8 1027.4 549.8 Q 1028.0 558.9 1019.8 558.2 Q 577.4 557.6 135.7 558.8 Q 127.4 557.5 127.8 550.0 Q 128.1 337.4 128.3 125.7 Q 128.2 117.9 135.6 117.4" fill="none" stroke="#222933" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="1.00"/>
+  <path d="M 135.3 118.4 Q 577.6 118.2 1019.5 118.6 Q 1028.5 117.2 1028.5 125.9 Q 1028.8 338.4 1027.5 550.7 Q 1028.7 558.5 1019.5 557.2 Q 578.3 558.1 135.5 558.0 Q 128.7 558.1 128.6 550.2 Q 127.4 337.7 128.4 126.7 Q 128.8 117.2 136.5 117.9" fill="none" stroke="#222933" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <path d="M 578.2 117.2 Q 578.5 338.0 578.6 557.3" fill="none" stroke="#5c6673" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <path d="M 128.1 337.7 Q 577.4 338.6 1027.5 338.2" fill="none" stroke="#5c6673" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <text x="144.0" y="146.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="14" font-weight="700" fill="#1f5f3f" text-anchor="start">强状态演进 + 工程把关区</text>
+  <text x="1012.0" y="146.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="14" font-weight="700" fill="#4c2f87" text-anchor="end">规约合成 + 强验收闭环区</text>
+  <text x="144.0" y="542.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="14" font-weight="700" fill="#4a443c" text-anchor="start">缺边界遗留改动区（风险积聚）</text>
+  <text x="1012.0" y="542.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="14" font-weight="700" fill="#92242c" text-anchor="end">按需轻生成区（缺验收易偏离）</text>
+  <text x="128.0" y="588.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="13" font-weight="700" fill="#222933" text-anchor="start">◀ 代码长期演进与重构</text>
+  <text x="1028.0" y="588.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="13" font-weight="700" fill="#222933" text-anchor="end">规约为源、实现可重做 ▶</text>
+  <text x="64.0" y="164.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="700" fill="#222933" text-anchor="middle">独立验收</text>
+  <text x="64.0" y="182.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="700" fill="#222933" text-anchor="middle">与程序化</text>
+  <text x="64.0" y="200.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="700" fill="#222933" text-anchor="middle">自动检查</text>
+  <text x="64.0" y="218.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="700" fill="#222933" text-anchor="middle">▲</text>
+  <text x="64.0" y="476.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="700" fill="#222933" text-anchor="middle">▼</text>
+  <text x="64.0" y="494.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="700" fill="#222933" text-anchor="middle">轻量自查</text>
+  <text x="64.0" y="512.0" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="700" fill="#222933" text-anchor="middle">放手生成</text>
+  <circle cx="253.0" cy="193.0" r="8.5" fill="#e6f5ea"/>
+  <ellipse cx="251.9" cy="192.4" rx="7.7" ry="8.1" transform="rotate(8.1 252.0 192.0)" fill="none" stroke="#2f855a" stroke-width="2.2" opacity="1.00"/>
+  <ellipse cx="252.3" cy="192.4" rx="8.7" ry="8.8" transform="rotate(-9.6 252.0 192.0)" fill="none" stroke="#2f855a" stroke-width="1.5" opacity="0.50"/>
+  <circle cx="252.0" cy="192.0" r="3.2" fill="#2f855a"/>
+  <rect x="266.0" y="178.0" width="232.0" height="28.0" rx="8.0" fill="#ffffff" opacity="0.95"/>
+  <path d="M 273.4 177.7 Q 382.2 178.6 489.5 177.7 Q 498.5 177.8 497.8 185.7 Q 497.6 192.7 497.9 198.5 Q 498.5 206.2 489.7 206.4 Q 382.2 206.3 273.6 206.7 Q 265.7 205.9 266.5 197.5 Q 265.3 192.1 265.9 186.3 Q 265.7 177.3 274.0 177.3" fill="none" stroke="#2f855a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="1.00"/>
+  <path d="M 274.5 178.1 Q 381.5 177.5 490.3 177.8 Q 498.4 177.8 497.6 185.9 Q 497.6 192.2 498.5 198.2 Q 497.8 206.3 490.6 206.2 Q 381.6 205.8 273.6 205.4 Q 265.7 205.9 265.7 198.1 Q 265.7 192.2 266.7 185.9 Q 266.0 178.2 274.5 178.7" fill="none" stroke="#2f855a" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="382.0" y="196.5" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="600" fill="#1f5f3f" text-anchor="middle">Böckeler 框架工程与 konsistent</text>
+  <circle cx="221.0" cy="269.0" r="8.5" fill="#e5f5f3"/>
+  <ellipse cx="220.1" cy="267.8" rx="7.8" ry="8.4" transform="rotate(8.7 220.0 268.0)" fill="none" stroke="#1f7a74" stroke-width="2.2" opacity="1.00"/>
+  <ellipse cx="220.1" cy="268.4" rx="8.1" ry="8.5" transform="rotate(-2.5 220.0 268.0)" fill="none" stroke="#1f7a74" stroke-width="1.5" opacity="0.50"/>
+  <circle cx="220.0" cy="268.0" r="3.2" fill="#1f7a74"/>
+  <rect x="234.0" y="254.0" width="248.0" height="28.0" rx="8.0" fill="#ffffff" opacity="0.95"/>
+  <path d="M 242.2 254.6 Q 358.5 253.7 474.4 253.5 Q 481.7 254.6 481.5 261.6 Q 481.6 268.3 482.1 274.3 Q 482.0 281.7 473.7 281.5 Q 357.7 282.0 242.5 281.7 Q 234.4 282.4 234.5 274.1 Q 234.4 268.4 233.8 262.5 Q 234.2 253.8 241.7 253.5" fill="none" stroke="#1f7a74" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="1.00"/>
+  <path d="M 242.0 253.6 Q 358.2 253.8 473.3 253.8 Q 482.3 254.3 481.4 261.3 Q 482.6 268.7 481.5 273.5 Q 481.9 282.6 473.7 282.7 Q 358.2 281.7 241.6 282.5 Q 233.3 282.3 233.4 273.7 Q 233.3 268.1 234.1 261.3 Q 233.9 254.5 242.5 254.0" fill="none" stroke="#1f7a74" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="358.0" y="272.5" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="600" fill="#155450" text-anchor="middle">Vaccari 测试即数据与 Laycock 把关</text>
+  <circle cx="951.0" cy="179.0" r="8.5" fill="#f2ecfc"/>
+  <ellipse cx="950.3" cy="177.6" rx="8.1" ry="8.1" transform="rotate(-3.7 950.0 178.0)" fill="none" stroke="#6d48b8" stroke-width="2.2" opacity="1.00"/>
+  <ellipse cx="950.5" cy="178.5" rx="8.7" ry="8.1" transform="rotate(6.7 950.0 178.0)" fill="none" stroke="#6d48b8" stroke-width="1.5" opacity="0.50"/>
+  <circle cx="950.0" cy="178.0" r="3.2" fill="#6d48b8"/>
+  <rect x="714.0" y="164.0" width="222.0" height="28.0" rx="8.0" fill="#ffffff" opacity="0.95"/>
+  <path d="M 722.5 164.2 Q 825.6 163.3 928.5 164.0 Q 935.6 164.0 935.8 172.2 Q 936.4 177.6 935.3 184.7 Q 936.4 192.5 927.9 191.3 Q 824.6 191.8 722.7 191.3 Q 714.6 192.3 714.7 183.3 Q 713.8 178.5 713.8 172.2 Q 713.7 164.5 722.4 163.9" fill="none" stroke="#6d48b8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="1.00"/>
+  <path d="M 722.4 163.6 Q 825.0 164.0 927.3 163.9 Q 936.6 164.6 936.0 171.9 Q 936.2 177.5 935.9 184.3 Q 936.1 191.8 928.7 192.1 Q 824.5 191.5 721.8 191.8 Q 713.6 191.6 713.5 183.5 Q 714.3 177.5 713.8 171.3 Q 714.7 163.8 721.8 164.4" fill="none" stroke="#6d48b8" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="825.0" y="182.5" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="600" fill="#4c2f87" text-anchor="middle">Jitskit 键值合成（18/18 胜出）</text>
+  <circle cx="701.0" cy="225.0" r="8.5" fill="#e9f2fd"/>
+  <ellipse cx="699.9" cy="224.6" rx="8.6" ry="8.1" transform="rotate(-9.2 700.0 224.0)" fill="none" stroke="#2d6cb5" stroke-width="2.2" opacity="1.00"/>
+  <ellipse cx="700.0" cy="223.8" rx="8.2" ry="8.4" transform="rotate(5.9 700.0 224.0)" fill="none" stroke="#2d6cb5" stroke-width="1.5" opacity="0.50"/>
+  <circle cx="700.0" cy="224.0" r="3.2" fill="#2d6cb5"/>
+  <rect x="714.0" y="210.0" width="272.0" height="28.0" rx="8.0" fill="#ffffff" opacity="0.95"/>
+  <path d="M 722.3 210.0 Q 849.9 210.7 977.3 210.3 Q 986.7 209.9 986.6 217.5 Q 986.6 223.9 985.9 229.3 Q 986.4 238.5 977.7 238.5 Q 849.8 238.1 722.7 237.8 Q 713.4 237.9 714.3 230.0 Q 713.5 224.3 713.7 218.2 Q 713.7 210.1 721.9 209.5" fill="none" stroke="#2d6cb5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="1.00"/>
+  <path d="M 721.4 210.7 Q 850.5 209.8 977.3 209.3 Q 985.6 209.4 985.8 217.4 Q 985.6 223.4 985.3 230.5 Q 986.1 237.3 977.3 238.5 Q 849.8 238.4 721.7 238.5 Q 714.0 238.0 713.5 230.7 Q 713.6 223.7 713.4 217.5 Q 713.9 209.5 721.5 209.3" fill="none" stroke="#2d6cb5" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="850.0" y="228.5" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="600" fill="#1c4a80" text-anchor="middle">Naresh Jain：Luna 全程检查（10/10）</text>
+  <circle cx="681.0" cy="271.0" r="8.5" fill="#fef4dc"/>
+  <ellipse cx="680.6" cy="270.6" rx="7.7" ry="7.8" transform="rotate(-1.9 680.0 270.0)" fill="none" stroke="#c47d17" stroke-width="2.2" opacity="1.00"/>
+  <ellipse cx="680.4" cy="270.4" rx="7.7" ry="8.0" transform="rotate(-1.2 680.0 270.0)" fill="none" stroke="#c47d17" stroke-width="1.5" opacity="0.50"/>
+  <circle cx="680.0" cy="270.0" r="3.2" fill="#c47d17"/>
+  <rect x="694.0" y="256.0" width="258.0" height="28.0" rx="8.0" fill="#ffffff" opacity="0.95"/>
+  <path d="M 702.4 255.8 Q 823.6 255.6 944.2 255.6 Q 952.4 255.9 952.4 263.7 Q 951.3 270.4 952.6 276.0 Q 952.3 283.3 944.0 284.6 Q 822.4 284.0 701.5 284.3 Q 693.9 284.5 693.7 276.6 Q 693.6 269.9 694.0 263.3 Q 693.8 255.3 701.7 255.6" fill="none" stroke="#c47d17" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="1.00"/>
+  <path d="M 702.6 256.2 Q 823.6 256.1 943.3 256.0 Q 952.4 255.8 951.7 263.7 Q 952.6 270.2 951.6 276.3 Q 952.7 284.7 943.5 284.4 Q 823.3 284.6 701.7 284.3 Q 694.7 284.0 693.9 276.2 Q 694.1 270.6 694.4 263.3 Q 693.8 256.2 702.0 256.6" fill="none" stroke="#c47d17" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="823.0" y="274.5" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="600" fill="#8a5308" text-anchor="middle">Naresh Jain：Sol 独立终检（10/10）</text>
+  <circle cx="921.0" cy="315.0" r="8.5" fill="#f2ecfc"/>
+  <ellipse cx="920.1" cy="314.2" rx="8.1" ry="8.3" transform="rotate(-0.6 920.0 314.0)" fill="none" stroke="#6d48b8" stroke-width="2.2" opacity="1.00"/>
+  <ellipse cx="919.7" cy="313.8" rx="8.7" ry="8.3" transform="rotate(4.6 920.0 314.0)" fill="none" stroke="#6d48b8" stroke-width="1.5" opacity="0.50"/>
+  <circle cx="920.0" cy="314.0" r="3.2" fill="#6d48b8"/>
+  <rect x="628.0" y="300.0" width="278.0" height="28.0" rx="8.0" fill="#ffffff" opacity="0.95"/>
+  <path d="M 635.9 300.0 Q 767.0 300.3 897.8 300.3 Q 905.7 299.3 906.3 307.6 Q 906.2 313.3 905.3 319.8 Q 906.4 328.5 898.3 328.2 Q 767.7 327.4 635.6 328.4 Q 627.3 327.6 628.6 320.3 Q 627.8 314.3 627.4 307.8 Q 627.4 299.8 635.4 300.4" fill="none" stroke="#6d48b8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="1.00"/>
+  <path d="M 635.7 299.3 Q 767.0 300.7 898.0 299.5 Q 906.2 300.5 906.4 307.7 Q 906.1 313.3 905.7 320.0 Q 906.7 327.8 898.3 328.2 Q 767.4 328.5 636.3 328.2 Q 627.4 327.7 627.6 320.5 Q 627.4 313.6 627.7 308.5 Q 628.6 299.5 636.0 300.6" fill="none" stroke="#6d48b8" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="767.0" y="318.5" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="600" fill="#4c2f87" text-anchor="middle">NJU 第 16 讲（实现即缓存，一家之言）</text>
+  <circle cx="265.0" cy="413.0" r="8.5" fill="#fde8e8"/>
+  <ellipse cx="264.5" cy="412.1" rx="7.9" ry="7.7" transform="rotate(-0.6 264.0 412.0)" fill="none" stroke="#c53b45" stroke-width="2.2" opacity="1.00"/>
+  <ellipse cx="264.1" cy="412.4" rx="7.8" ry="7.7" transform="rotate(-0.1 264.0 412.0)" fill="none" stroke="#c53b45" stroke-width="1.5" opacity="0.50"/>
+  <circle cx="264.0" cy="412.0" r="3.2" fill="#c53b45"/>
+  <rect x="278.0" y="398.0" width="236.0" height="28.0" rx="8.0" fill="#ffffff" opacity="0.95"/>
+  <path d="M 286.6 397.7 Q 396.6 398.7 505.9 398.5 Q 514.2 398.7 513.3 405.8 Q 514.4 412.5 513.9 417.7 Q 513.9 425.3 505.4 425.6 Q 396.6 425.7 286.2 425.4 Q 278.6 425.9 278.1 417.7 Q 278.2 412.4 278.4 406.5 Q 277.9 397.4 286.1 398.4" fill="none" stroke="#c53b45" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="1.00"/>
+  <path d="M 285.3 397.7 Q 395.8 398.4 506.7 397.7 Q 514.3 398.4 513.3 405.5 Q 514.0 411.5 514.1 417.4 Q 514.4 426.0 505.5 425.9 Q 395.8 425.3 285.9 426.2 Q 278.0 425.9 278.4 417.3 Q 277.9 412.4 278.1 405.6 Q 278.2 397.3 285.9 398.7" fill="none" stroke="#c53b45" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="396.0" y="416.5" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="600" fill="#92242c" text-anchor="middle">DORA 警示：缺边界改遗留代码</text>
+  <circle cx="233.0" cy="477.0" r="8.5" fill="#f4f0e8"/>
+  <ellipse cx="231.6" cy="476.5" rx="8.3" ry="8.3" transform="rotate(-7.0 232.0 476.0)" fill="none" stroke="#7c7468" stroke-width="2.2" opacity="1.00"/>
+  <ellipse cx="231.6" cy="475.4" rx="7.8" ry="8.7" transform="rotate(-0.0 232.0 476.0)" fill="none" stroke="#7c7468" stroke-width="1.5" opacity="0.50"/>
+  <circle cx="232.0" cy="476.0" r="3.2" fill="#7c7468"/>
+  <rect x="246.0" y="462.0" width="236.0" height="28.0" rx="8.0" fill="#ffffff" opacity="0.95"/>
+  <path d="M 254.3 461.5 Q 364.4 461.4 473.3 462.2 Q 481.6 461.4 481.5 470.4 Q 481.8 475.9 482.5 482.1 Q 481.4 489.9 474.3 490.1 Q 363.5 489.6 254.3 489.7 Q 245.7 489.5 246.7 481.3 Q 246.0 476.3 245.7 469.7 Q 246.0 462.2 253.6 461.6" fill="none" stroke="#7c7468" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="1.00"/>
+  <path d="M 254.0 462.0 Q 364.0 462.2 474.2 462.1 Q 482.7 461.9 481.7 469.5 Q 482.0 476.7 481.7 482.6 Q 481.5 490.5 473.6 489.5 Q 363.6 489.6 254.5 489.7 Q 246.7 489.5 246.0 482.2 Q 246.1 476.0 245.4 469.4 Q 245.3 461.8 253.8 462.3" fill="none" stroke="#7c7468" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="364.0" y="480.5" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="600" fill="#4a443c" text-anchor="middle">METR 2025：成熟仓库耗时 +19%</text>
+  <circle cx="725.0" cy="405.0" r="8.5" fill="#fef4dc"/>
+  <ellipse cx="723.9" cy="403.7" rx="8.7" ry="7.7" transform="rotate(5.9 724.0 404.0)" fill="none" stroke="#c47d17" stroke-width="2.2" opacity="1.00"/>
+  <ellipse cx="723.8" cy="404.1" rx="7.9" ry="8.1" transform="rotate(-4.6 724.0 404.0)" fill="none" stroke="#c47d17" stroke-width="1.5" opacity="0.50"/>
+  <circle cx="724.0" cy="404.0" r="3.2" fill="#c47d17"/>
+  <rect x="738.0" y="390.0" width="206.0" height="28.0" rx="8.0" fill="#ffffff" opacity="0.95"/>
+  <path d="M 745.5 390.2 Q 840.4 390.5 935.4 389.8 Q 943.9 389.4 943.9 398.4 Q 943.5 403.8 944.1 409.7 Q 943.8 418.5 936.5 418.7 Q 840.5 417.7 745.9 418.7 Q 737.5 418.6 738.0 409.7 Q 738.4 403.6 737.6 398.4 Q 738.3 390.0 746.5 390.0" fill="none" stroke="#c47d17" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="1.00"/>
+  <path d="M 745.3 390.0 Q 840.5 390.4 936.4 390.7 Q 943.8 389.8 944.5 397.8 Q 944.7 404.4 944.1 410.5 Q 943.6 418.7 935.9 417.5 Q 840.5 417.6 746.0 417.3 Q 738.1 418.3 738.2 410.7 Q 737.9 403.5 737.8 398.2 Q 738.0 389.6 746.2 389.9" fill="none" stroke="#c47d17" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="841.0" y="408.5" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="600" fill="#8a5308" text-anchor="middle">Ink &amp; Switch 可塑个人工具</text>
+  <circle cx="929.0" cy="477.0" r="8.5" fill="#fde8e8"/>
+  <ellipse cx="928.1" cy="476.4" rx="8.4" ry="8.1" transform="rotate(1.1 928.0 476.0)" fill="none" stroke="#c53b45" stroke-width="2.2" opacity="1.00"/>
+  <ellipse cx="927.8" cy="475.5" rx="8.5" ry="8.5" transform="rotate(-5.9 928.0 476.0)" fill="none" stroke="#c53b45" stroke-width="1.5" opacity="0.50"/>
+  <circle cx="928.0" cy="476.0" r="3.2" fill="#c53b45"/>
+  <rect x="650.0" y="462.0" width="264.0" height="28.0" rx="8.0" fill="#ffffff" opacity="0.95"/>
+  <path d="M 658.4 462.0 Q 782.1 461.4 906.0 461.6 Q 913.3 462.6 914.5 469.6 Q 913.9 475.7 914.0 481.9 Q 914.3 490.2 905.5 490.6 Q 781.3 490.3 657.8 489.5 Q 650.4 490.3 650.1 482.6 Q 649.5 476.0 650.3 469.8 Q 650.1 461.9 657.8 461.3" fill="none" stroke="#c53b45" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="1.00"/>
+  <path d="M 658.6 462.4 Q 782.0 461.7 906.0 461.6 Q 914.6 461.6 913.8 469.5 Q 914.0 475.4 914.4 482.6 Q 913.4 489.4 905.7 489.5 Q 782.5 489.5 657.8 490.3 Q 649.4 489.4 650.6 481.9 Q 650.5 476.3 650.5 470.0 Q 649.5 461.3 658.4 462.7" fill="none" stroke="#c53b45" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="782.0" y="480.5" font-family='"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif' font-size="12.5" font-weight="600" fill="#92242c" text-anchor="middle">缺独立评测直跑（刷指标 / 落后 5.4×）</text>
+</svg>

@@ -134,7 +134,7 @@ Poppy 没有要求个人 Agent 事先去每家企业后台手动注册 OAuth 客
 
 ### 4. `operations` 扩展（v3）：绑定精确条款的审批与至多一次执行
 
-在常驻型 Agent 中，像退换货补差价、改签机票、取消订阅这类具有外部业务副作用的写操作，既需要确保**用户批准的就是最终实际执行的精确条款**，又需要解决 [[wiki/syntheses/ai/agent-harness-runtime-architecture#限制二：长任务崩溃与外部副作用不确定性|长任务崩溃恢复时的外部写操作防重]]。Poppy 的 `operations` 扩展（v3）在协议层标准化了三步确认闭环：[Operations Extension §1–§7][ops]
+在常驻型 Agent 中，像退换货补差价、改签机票、取消订阅这类具有外部业务副作用的写操作，既需要确保**用户批准的就是最终实际执行的精确条款**，又需要解决长任务崩溃恢复时的外部写操作防重。Poppy 的 `operations` 扩展（v3）在协议层标准化了三步确认闭环：[Operations Extension §1–§7][ops]
 
 1. **拦截并返回条款对象（Operation）**：个人 Agent 正常发起请求（声明 `Poppy-Extensions: "operations";v="3"`），企业**不执行动作**，而是拒绝请求并返回结构化 `operation`（API 返回 HTTP 403 `approval_required`，MCP 工具返回 `isError: true` + `structuredContent.operation`，对话放入 `extensions.operations.operation`）：
    ```json
@@ -183,7 +183,6 @@ Poppy 没有要求个人 Agent 事先去每家企业后台手动注册 OAuth 客
 ## 相关页面
 
 - [[wiki/topics/ai/personal-agent|Personal Agent 与 Super-agent]]
-- [[wiki/syntheses/ai/always-on-and-super-agent-architecture|常驻型 Agent（Always-on / Super-agent）的系统架构]]
 - [[wiki/topics/ai/mcp|MCP]]
 - [[wiki/topics/ai/mcp-authorization|MCP 授权流程]]
 - [[wiki/topics/ai/agent-client-protocol|Agent Client Protocol]]

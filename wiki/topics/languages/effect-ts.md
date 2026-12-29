@@ -72,7 +72,7 @@ A、E、R 在运行时只是三个恒等函数（`dist/internal/core.js:14` 的 
 - **运行开销**：每一步约 30–60 ns，和 async/await 每次 await 的开销同一量级（实测 27.5 ns）。网络请求是毫秒级，这点开销可以忽略；热路径上的纯计算不要包进 Effect。
 - **传染**：调用链上每一层都要写 `Effect.gen` / `yield*`；和普通 Promise 代码交界处要用 `runPromise`、`tryPromise` 转换。
 - **调试**：原生调用栈里是 fiber 循环，需要靠 Effect 的 span 和 `Cause.pretty` 定位。
-- **类型错误发现得晚**：在 `Effect.gen` 里少写 `*` 时 tsc 不报错，只有 Effect 的 language service 规则能发现；详见 [[wiki/syntheses/languages/effect-gen-type-inference|Effect.gen 的类型推导]]。
+- **类型错误发现得晚**：在 `Effect.gen` 里少写 `*` 时 tsc 不报错，只有 Effect 的 language service 规则能发现。
 - **版本差异**：v3 到 v4 改了不少名字，例如 `Context.Tag` → `Context.Service`、`Effect.catchAll` → `Effect.catch`、`Effect.catchAllCause` → `Effect.catchCause`。2026-10 时官网 v4 文档只覆盖入门，Service、Layer、Scope 仍要看 v3 文档对照着读。
 - **unstable 模块**：React 绑定依赖的 `effect/reactivity`（Atom）在 4.0 标为 `@stability unstable`，`@effect/atom-react` 4.0.5 要求 React 19 和 effect ≥ 4.0.5。
 - **`runPromise` 的失败**：reject 的是 E 对象本身（`causeSquash`），需要保留完整 Cause 时用 `runPromiseExit`。
@@ -102,7 +102,6 @@ Effect-TS 由 Michael Arnaldi 于 2020 年前后开始写，早期仓库自称 "
 
 ## 相关页面
 
-- [[wiki/syntheses/languages/effect-gen-type-inference|Effect.gen 的类型推导]]
 - [[wiki/topics/languages/javascript-generators|JavaScript 生成器与 yield 的类型]]
 - [[wiki/topics/languages/algebraic-effects|Algebraic Effects]]
 - [[wiki/topics/architecture/dependency-injection|Dependency Injection]]

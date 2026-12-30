@@ -81,7 +81,7 @@ DeepSeek Harness 将常驻型 Super-agent / Personal Agent 的目标体验归纳
 
 在这个视角下，理想的 Personal Agent 往往呈现 **Super Input，Minimal Output（大输入、小输出）** 形态：每天持续消化海量外部与个人信号，但只在关键时刻给出一次准确提示或帮用户做出关键决定，而不是以对话轮数或生成长度刷存在感。
 
-本页后文讲的唤醒、路由、记忆和权限是这类产品的工程基础。
+本页后文讲的唤醒、路由、记忆和权限是这类产品的工程基础。另有一类侧重跨机器终端多路复用与结构化 Block 协作的开发者工作台（不属于 Personal Agent 范畴），见 [Rex](../tooling/rex.md)。
 
 ## 核心数据流与系统全貌
 

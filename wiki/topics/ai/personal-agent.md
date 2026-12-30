@@ -1,11 +1,11 @@
 ---
 title: Personal Agent 与 Super-agent
-description: 脱离单次手动会话、在后台跨渠道响应事件并代表用户或团队并发执行任务的常驻型自主 Agent：核心特征、端到端数据流、内部运行时与外部协议版图，以及工程限制。
+description: 脱离单次手动会话、在后台跨渠道响应事件并代表用户或团队并发执行任务的常驻型自主 Agent：核心特征、端到端数据流、内部运行时与外部协议版图，以及工程限制。另附产品视角下以人为中心的定义、与任务型 Agent 的分界、输入侧能力维度和成立条件。
 type: topic
 category: ai
 created: 2026-11-16
-updated: 2026-11-16
-timestamp: 2026-11-16
+updated: 2026-12-30
+timestamp: 2026-12-30
 tags:
   - agent
   - personal-agent
@@ -20,6 +20,10 @@ source_refs:
   - https://github.com/deepseek-ai/dsh-superagent-prototype
   - raw/sources/personal-agent-protocol.md
   - https://personalagentprotocol.org
+  - raw/sources/qi-junyuan-today-ai-interview.md
+  - https://www.bilibili.com/video/BV1UjCEzxETh/
+  - raw/sources/yusen-super-input.md
+  - https://x.com/yusen/status/2134858025735500233
 ---
 
 # Personal Agent 与 Super-agent
@@ -52,6 +56,32 @@ DeepSeek Harness 将常驻型 Super-agent / Personal Agent 的目标体验归纳
 - **Productive（高并发产出）**：前一条指令或长耗时命令尚未跑完时即可接收新指令，后台隔离多个上下文并行推进复杂任务。
 - **Proactive（事件驱动主动响应）**：监听环境事件流与定时触发器，识别值得处理的事项并在后台主动推进（如静默复现问题或预拟日程回复），其余时间保持安静。
 - **Persistent（持续在线与异常自愈）**：计算与状态、执行环境解耦，不随单台终端设备休眠而中断，并在长程运行中通过持久队列与外部巡检恢复故障。
+
+## 产品视角：以人为中心的 Personal Agent
+
+上面按系统形态定义 Personal Agent，重点是脱离单次会话、跨渠道长期运行。从产品视角看，定义往往更窄：系统足够了解一个人，并主动替他处理生活与工作中的事务。Today AI 创始人齐俊元将其称为“个性化的 AI”——通过调用手机、电脑、手表等操作系统的能力持续了解个体，再主动识别并处理这个人最急需帮助和最麻烦的事情，服务方式因人而异。
+
+这类产品和任务型 Agent 的分界在于以谁为中心：
+
+| | 以人为中心的 Personal Agent | 以任务为中心的 Agent（如 Manus、编程类 Agent） |
+| --- | --- | --- |
+| 优化目标 | 适应每一个人，跨场景、长期使用 | 把一件任务完成好 |
+| 使用形态 | 高度委托，减少过程打扰 | 人参与过程，对交付结果负责 |
+| 上下文 | 关于同一个人的连续信息 | 多任务，各任务的上下文互相隔离 |
+| 对时间的敏感度 | 高，事情有先后和截止时间 | 低 |
+
+两类产品分别面向不同目标：一类帮更广泛的人群把 AI 用在日常各处，一类帮专业用户把单件任务做深；任务型 Agent 天然按任务隔离上下文，对时间节奏的敏感度也更低。
+
+这类产品到这一代模型才具备初步可行性，需要两个条件同时成立：模型能深度了解一个人，并且能在执行任务时用上这份了解。了解不只来自用户主动输入，还来自 Agent 替用户在系统里做连接和执行的过程。按齐俊元对这类产品现状的判断，目前仅在部分用户身上达到勉强可用的状态；就 Today AI 自身而言，他口述部分用户留存很高，但出错概率依然不低。
+
+从输入能力的构成看，戴雨森（`@yusen`）在[《Super Input：下一代 AI 超级应用的机会》][yusen-super-input]中进一步把“了解用户”拆成两层，用来区分常规的事件触发助理和更完整的 Personal Agent：
+
+- **第三人称外在观察（持续实时智能注意力，Persistent Real-Time Intelligent Attention）**：不只接入邮件、日程、代码库等离散上下文，还借助全双工实时视频理解等多模态能力持续在场观察外部变化，补齐过去大模型“高智能但低持续注意力”的短板。
+- **第一人称内在理解（心智理论，Theory of Mind）**：不只记录外部发生了什么客观事件，还基于持续上下文推断用户的目标、预期、担忧、验证中的判断以及想做却未做的事。缺少这一层时，纯事件驱动的 Personal Agent 容易停留在“带智能的 IFTTT”，漏掉长程多因素变化和“本该发生却没发生”的信号。
+
+在这个视角下，理想的 Personal Agent 往往呈现 **Super Input，Minimal Output（大输入、小输出）** 形态：每天持续消化海量外部与个人信号，但只在关键时刻给出一次准确提示或帮用户做出关键决定，而不是以对话轮数或生成长度刷存在感。
+
+本页后文讲的唤醒、路由、记忆和权限是这类产品的工程基础。
 
 ## 核心数据流与系统全貌
 
@@ -96,3 +126,4 @@ DeepSeek Harness 将常驻型 Super-agent / Personal Agent 的目标体验归纳
 [dsh-auth]: https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/docs/002-authorization.md
 [poppy-intro]: https://personalagentprotocol.org/docs/introduction.md
 [poppy-spec]: https://personalagentprotocol.org/docs/1.0/spec.md
+[yusen-super-input]: https://x.com/yusen/status/2134858025735500233

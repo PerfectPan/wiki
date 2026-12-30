@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 756" width="1080" height="756" role="img">
+  <defs>
+    <pattern id="dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.05" fill="#e6dfd3"/>
+    </pattern>
+  </defs>
+  <rect x="4" y="4" width="1072" height="748" rx="18" fill="#fdfbf7" stroke="#ded7ca" stroke-width="1.6"/>
+  <rect x="12" y="12" width="1056" height="732" rx="14" fill="url(#dot-grid)"/>
+  <path d="M 36.0 51.6 Q 179.0 49.3 322.0 50.8" fill="none" stroke="#bfdbfe" stroke-width="11.0" stroke-linecap="round" opacity="0.65"/>
+  <text x="36.0" y="52.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#222933" text-anchor="start">一次按键的 8 步完整链路</text>
+  <text x="36.0" y="76.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#5c6673" text-anchor="start">服务端不做绘制或回显决策；屏幕上看到的回显来自远端内核 TTY 行规范（或远端程序自身）</text>
+  <rect x="27.2" y="175.2" width="1026.5" height="248.5" rx="12.0" fill="#eef5fc" opacity="0.65"/>
+  <path d="M 37.4 174.4 Q 540.9 173.9 1042.7 173.1 Q 1054.0 173.6 1054.0 186.2 Q 1054.7 299.0 1054.7 411.7 Q 1053.6 424.0 1042.4 424.4 Q 539.1 423.5 37.5 423.9 Q 26.4 423.7 25.1 412.8 Q 26.7 299.5 25.1 185.5 Q 25.6 174.5 37.4 174.4" fill="none" stroke="#8cb3dc" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 5"/>
+  <text x="44.0" y="196.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#1c4a80" text-anchor="start">上行阶段：按键进入远端 PTY（服务端不做绘制或回显决策）</text>
+  <rect x="27.2" y="437.2" width="1026.5" height="264.5" rx="12.0" fill="#edf9f1" opacity="0.65"/>
+  <path d="M 37.2 435.3 Q 539.4 436.6 1041.4 437.0 Q 1053.8 436.2 1053.4 447.6 Q 1054.7 570.0 1053.5 689.7 Q 1053.5 701.6 1041.8 702.0 Q 540.1 701.7 37.3 702.1 Q 25.8 701.8 26.9 690.2 Q 25.0 569.9 26.9 447.8 Q 26.6 435.5 37.2 435.3" fill="none" stroke="#74b992" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 5"/>
+  <text x="44.0" y="458.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#1f5f3f" text-anchor="start">下行阶段：原始字节流直达本地虚拟终端解析与渲染</text>
+  <line x1="114" y1="158" x2="114" y2="696" stroke="#7c7468" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.45"/>
+  <line x1="326" y1="158" x2="326" y2="696" stroke="#2d6cb5" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.45"/>
+  <line x1="540" y1="158" x2="540" y2="696" stroke="#1f7a74" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.45"/>
+  <line x1="754" y1="158" x2="754" y2="696" stroke="#c47d17" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.45"/>
+  <line x1="966" y1="158" x2="966" y2="696" stroke="#6d48b8" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.45"/>
+  <rect x="35.5" y="106.0" width="164.0" height="56.0" rx="10.0" fill="#000000" opacity="0.045"/>
+  <rect x="33.2" y="103.2" width="162.5" height="54.5" rx="10.0" fill="#f4f0e8" opacity="1.00"/>
+  <path d="M 42.8 101.3 Q 114.7 102.4 186.9 101.6 Q 196.2 102.5 195.3 111.4 Q 196.1 129.3 195.1 147.0 Q 195.8 158.2 185.9 158.2 Q 113.1 157.2 42.1 157.3 Q 31.4 157.5 32.3 148.9 Q 32.0 129.0 31.4 112.4 Q 32.4 101.6 42.8 101.3" fill="none" stroke="#7c7468" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 41.9 100.7 Q 114.1 102.7 186.0 102.8 Q 195.6 102.3 195.9 112.3 Q 194.8 129.9 196.3 147.3 Q 196.1 157.2 185.8 159.2 Q 114.4 158.0 43.0 158.5 Q 32.0 157.8 33.0 148.2 Q 32.0 129.7 31.1 111.2 Q 32.2 102.1 41.9 100.7" fill="none" stroke="#7c7468" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+  <text x="114.0" y="126.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#3f3a34" text-anchor="middle">用户键盘</text>
+  <text x="114.0" y="145.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#5c6673" text-anchor="middle">本地聚焦窗格</text>
+  <rect x="247.5" y="106.0" width="164.0" height="56.0" rx="10.0" fill="#000000" opacity="0.045"/>
+  <rect x="245.2" y="103.2" width="162.5" height="54.5" rx="10.0" fill="#e9f2fd" opacity="1.00"/>
+  <path d="M 254.5 101.9 Q 325.8 102.1 397.5 102.9 Q 408.2 101.8 408.0 112.7 Q 408.9 130.4 408.8 148.6 Q 407.8 157.9 397.9 157.1 Q 326.2 158.1 254.6 157.7 Q 244.6 158.3 244.2 147.5 Q 244.9 130.4 244.3 111.4 Q 243.6 101.6 254.5 101.9" fill="none" stroke="#2d6cb5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 255.1 101.8 Q 326.5 102.5 398.8 101.4 Q 407.5 102.8 407.0 113.3 Q 407.7 128.7 407.5 148.7 Q 407.8 157.4 396.9 156.8 Q 326.2 157.6 254.5 157.0 Q 243.7 158.1 243.5 148.5 Q 243.4 130.7 244.4 111.8 Q 244.3 101.8 255.1 101.8" fill="none" stroke="#2d6cb5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+  <text x="326.0" y="126.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1c4a80" text-anchor="middle">Rex Client</text>
+  <text x="326.0" y="145.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#5c6673" text-anchor="middle">libghostty 虚拟终端</text>
+  <rect x="461.5" y="106.0" width="164.0" height="56.0" rx="10.0" fill="#000000" opacity="0.045"/>
+  <rect x="459.2" y="103.2" width="162.5" height="54.5" rx="10.0" fill="#e5f5f3" opacity="1.00"/>
+  <path d="M 468.8 102.5 Q 539.6 102.7 612.3 102.7 Q 622.3 102.5 622.1 111.7 Q 622.5 130.9 622.0 148.4 Q 622.1 157.8 611.4 158.2 Q 539.3 157.9 468.6 157.8 Q 457.9 158.6 458.2 148.1 Q 457.4 130.5 457.7 112.4 Q 458.5 102.4 468.8 102.5" fill="none" stroke="#1f7a74" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 467.2 103.2 Q 540.4 101.1 610.8 101.3 Q 622.1 102.0 620.7 113.2 Q 620.8 130.9 622.0 148.8 Q 622.5 158.3 611.7 158.1 Q 539.2 157.4 466.7 157.6 Q 458.7 158.4 456.8 147.6 Q 457.8 130.1 458.0 112.9 Q 457.5 102.2 467.2 103.2" fill="none" stroke="#1f7a74" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+  <text x="540.0" y="126.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#155450" text-anchor="middle">Rex 服务端</text>
+  <text x="540.0" y="145.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#5c6673" text-anchor="middle">路由 + 内置终端 Block</text>
+  <rect x="675.5" y="106.0" width="164.0" height="56.0" rx="10.0" fill="#000000" opacity="0.045"/>
+  <rect x="673.2" y="103.2" width="162.5" height="54.5" rx="10.0" fill="#fef4dc" opacity="1.00"/>
+  <path d="M 682.3 101.0 Q 753.3 101.2 826.2 102.7 Q 836.5 102.4 836.1 112.2 Q 836.3 129.6 836.0 147.3 Q 835.8 157.8 826.9 157.4 Q 754.0 157.1 681.1 158.0 Q 672.1 158.0 673.0 148.0 Q 672.3 130.8 671.3 112.5 Q 671.6 102.5 682.3 101.0" fill="none" stroke="#c47d17" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 682.7 102.8 Q 755.0 100.8 824.9 101.8 Q 835.3 102.7 835.1 111.3 Q 836.6 128.9 837.0 147.6 Q 836.1 158.5 824.8 157.3 Q 753.7 158.6 681.4 157.8 Q 671.5 158.1 671.8 148.4 Q 670.7 130.2 673.2 111.3 Q 671.6 102.4 682.7 102.8" fill="none" stroke="#c47d17" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+  <text x="754.0" y="126.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#8a5308" text-anchor="middle">远端内核</text>
+  <text x="754.0" y="145.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#5c6673" text-anchor="middle">TTY 行规范 / PTY</text>
+  <rect x="887.5" y="106.0" width="164.0" height="56.0" rx="10.0" fill="#000000" opacity="0.045"/>
+  <rect x="885.2" y="103.2" width="162.5" height="54.5" rx="10.0" fill="#f2ecfc" opacity="1.00"/>
+  <path d="M 893.3 102.0 Q 965.8 101.3 1037.7 102.6 Q 1048.2 101.7 1048.2 113.0 Q 1047.3 130.5 1047.3 147.5 Q 1047.5 158.1 1038.3 158.4 Q 966.2 158.2 893.4 157.5 Q 883.6 158.6 883.2 148.7 Q 883.8 130.7 883.9 112.9 Q 884.3 102.3 893.3 102.0" fill="none" stroke="#6d48b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 892.8 102.5 Q 964.7 102.3 1037.7 101.0 Q 1048.0 101.7 1047.9 112.3 Q 1047.0 129.9 1047.8 149.1 Q 1048.7 157.6 1037.6 157.9 Q 965.5 159.2 895.0 157.1 Q 884.5 158.5 885.0 147.8 Q 882.7 130.5 883.1 112.6 Q 883.4 102.1 892.8 102.5" fill="none" stroke="#6d48b8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+  <text x="966.0" y="126.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#4c2f87" text-anchor="middle">远端程序</text>
+  <text x="966.0" y="145.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#5c6673" text-anchor="middle">bash / vim / htop</text>
+  <path d="M 117.7 227.5 Q 218.2 228.2 320.0 228.0" fill="none" stroke="#222933" stroke-width="2.0" stroke-linecap="round"/>
+  <path d="M 118.2 227.8 Q 220.0 228.7 320.0 228.0" fill="none" stroke="#222933" stroke-width="1.4" stroke-linecap="round" opacity="0.45"/>
+  <path d="M 312.6 232.2 L 320.0 228.0 L 312.6 223.8" fill="none" stroke="#222933" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="134.0" cy="213.0" r="10.5" fill="#222933" stroke="#222933" stroke-width="1.6"/>
+  <text x="134.0" y="217.2" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="152.0" y="217.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="12.3" font-weight="600" fill="#222933" text-anchor="start">敲下按键（如输入 a）</text>
+  <path d="M 329.7 270.2 Q 431.8 270.1 534.0 270.0" fill="none" stroke="#2d6cb5" stroke-width="2.0" stroke-linecap="round"/>
+  <path d="M 329.7 270.0 Q 430.9 269.1 534.0 270.0" fill="none" stroke="#2d6cb5" stroke-width="1.4" stroke-linecap="round" opacity="0.45"/>
+  <path d="M 526.6 274.2 L 534.0 270.0 L 526.6 265.8" fill="none" stroke="#2d6cb5" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="344.0" cy="255.0" r="10.5" fill="#2d6cb5" stroke="#2d6cb5" stroke-width="1.6"/>
+  <text x="344.0" y="259.2" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+  <text x="362.0" y="259.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="12.3" font-weight="600" fill="#1c4a80" text-anchor="start">编码字节 + pane id 上行</text>
+  <path d="M 544.1 311.9 Q 646.2 312.4 748.0 312.0" fill="none" stroke="#1f7a74" stroke-width="2.0" stroke-linecap="round"/>
+  <path d="M 544.0 311.5 Q 647.0 312.1 748.0 312.0" fill="none" stroke="#1f7a74" stroke-width="1.4" stroke-linecap="round" opacity="0.45"/>
+  <path d="M 740.6 316.2 L 748.0 312.0 L 740.6 307.8" fill="none" stroke="#1f7a74" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="558.0" cy="297.0" r="10.5" fill="#1f7a74" stroke="#1f7a74" stroke-width="1.6"/>
+  <text x="558.0" y="301.2" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+  <text x="576.0" y="301.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="12.0" font-weight="600" fill="#155450" text-anchor="start">终端 Block 写 PTY master</text>
+  <rect x="603.2" y="333.2" width="302.5" height="40.5" rx="10.0" fill="#fef4dc" opacity="1.00"/>
+  <path d="M 612.5 331.1 Q 754.6 332.3 897.0 332.7 Q 906.0 332.2 905.8 341.6 Q 906.9 352.8 906.4 363.0 Q 905.5 374.4 896.3 374.5 Q 754.2 373.3 612.0 374.0 Q 602.1 374.6 601.9 364.4 Q 602.3 352.2 602.9 341.8 Q 602.6 332.4 612.5 331.1" fill="none" stroke="#c47d17" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 611.5 332.3 Q 754.4 332.6 895.4 331.2 Q 905.5 331.8 907.2 341.8 Q 906.4 354.3 905.1 363.7 Q 906.7 373.8 896.7 374.8 Q 755.3 372.9 611.6 375.0 Q 601.7 373.5 602.7 363.2 Q 602.4 353.8 602.7 342.6 Q 601.7 332.1 611.5 332.3" fill="none" stroke="#c47d17" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+  <circle cx="622.0" cy="353.0" r="10.5" fill="#c47d17" stroke="#c47d17" stroke-width="1.6"/>
+  <text x="622.0" y="357.2" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+  <text x="642.0" y="349.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="12.0" font-weight="700" fill="#8a5308" text-anchor="start">内核 TTY 行规范回显（开启 ECHO 时）</text>
+  <text x="642.0" y="366.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="11.0" font-weight="400" fill="#7c5b22" text-anchor="start">回显字节写入 master 读缓冲，非服务端决定</text>
+  <path d="M 758.3 406.5 Q 859.2 405.5 960.0 406.0" fill="none" stroke="#6d48b8" stroke-width="2.0" stroke-linecap="round"/>
+  <path d="M 758.3 406.7 Q 860.2 406.0 960.0 406.0" fill="none" stroke="#6d48b8" stroke-width="1.4" stroke-linecap="round" opacity="0.45"/>
+  <path d="M 952.6 410.2 L 960.0 406.0 L 952.6 401.8" fill="none" stroke="#6d48b8" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="772.0" cy="391.0" r="10.5" fill="#6d48b8" stroke="#6d48b8" stroke-width="1.6"/>
+  <text x="772.0" y="395.2" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+  <text x="790.0" y="395.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="12.2" font-weight="600" fill="#4c2f87" text-anchor="start">程序从 PTY slave 读输入</text>
+  <path d="M 961.8 489.5 Q 861.1 489.8 760.0 490.0" fill="none" stroke="#6d48b8" stroke-width="2.0" stroke-linecap="round"/>
+  <path d="M 962.1 490.5 Q 862.0 491.4 760.0 490.0" fill="none" stroke="#6d48b8" stroke-width="1.4" stroke-linecap="round" opacity="0.45"/>
+  <path d="M 767.4 485.8 L 760.0 490.0 L 767.4 494.2" fill="none" stroke="#6d48b8" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="776.0" cy="475.0" r="10.5" fill="#6d48b8" stroke="#6d48b8" stroke-width="1.6"/>
+  <text x="776.0" y="479.2" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+  <text x="794.0" y="479.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="12.3" font-weight="600" fill="#4c2f87" text-anchor="start">写出文字与控制序列</text>
+  <text x="862.0" y="506.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="11.2" font-weight="400" fill="#6e5a96" text-anchor="middle">写入 PTY slave</text>
+  <path d="M 749.9 544.0 Q 648.8 543.1 546.0 544.0" fill="none" stroke="#1f7a74" stroke-width="2.0" stroke-linecap="round"/>
+  <path d="M 749.9 543.7 Q 648.3 543.0 546.0 544.0" fill="none" stroke="#1f7a74" stroke-width="1.4" stroke-linecap="round" opacity="0.45"/>
+  <path d="M 553.4 539.8 L 546.0 544.0 L 553.4 548.2" fill="none" stroke="#1f7a74" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="560.0" cy="529.0" r="11.5" fill="#1f7a74" stroke="#1f7a74" stroke-width="1.6"/>
+  <text x="560.0" y="533.2" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">7a</text>
+  <text x="578.0" y="533.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="12.0" font-weight="600" fill="#155450" text-anchor="start">终端 Block 读 PTY master</text>
+  <text x="648.0" y="560.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="11.2" font-weight="400" fill="#4a6e6a" text-anchor="middle">原始流（含内核回显 + 程序输出）</text>
+  <path d="M 536.3 598.5 Q 433.1 598.5 332.0 598.0" fill="none" stroke="#2f855a" stroke-width="2.0" stroke-linecap="round"/>
+  <path d="M 536.3 597.5 Q 434.5 598.8 332.0 598.0" fill="none" stroke="#2f855a" stroke-width="1.4" stroke-linecap="round" opacity="0.45"/>
+  <path d="M 339.4 593.8 L 332.0 598.0 L 339.4 602.2" fill="none" stroke="#2f855a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="346.0" cy="583.0" r="11.5" fill="#2f855a" stroke="#2f855a" stroke-width="1.6"/>
+  <text x="346.0" y="587.2" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">7b</text>
+  <text x="364.0" y="587.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="12.0" font-weight="600" fill="#1f5f3f" text-anchor="start">带 pane id 原样下行转发</text>
+  <rect x="151.5" y="628.0" width="356.0" height="54.0" rx="10.0" fill="#000000" opacity="0.045"/>
+  <rect x="149.2" y="625.2" width="354.5" height="52.5" rx="10.0" fill="#e6f5ea" opacity="1.00"/>
+  <path d="M 157.6 623.4 Q 326.0 624.6 494.1 623.1 Q 503.5 624.2 504.2 634.2 Q 503.5 650.4 504.4 667.5 Q 503.9 678.3 493.2 678.5 Q 325.5 678.7 158.6 678.5 Q 148.5 678.5 148.6 667.4 Q 148.6 650.2 147.4 634.7 Q 147.9 624.3 157.6 623.4" fill="none" stroke="#2f855a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 157.3 623.0 Q 324.8 625.0 495.0 625.2 Q 504.0 624.4 503.7 633.1 Q 503.3 651.1 504.1 666.8 Q 504.0 677.8 492.7 676.8 Q 325.6 679.3 158.7 677.5 Q 148.2 678.7 148.0 666.8 Q 148.9 651.5 148.9 634.9 Q 148.8 624.4 157.3 623.0" fill="none" stroke="#2f855a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+  <circle cx="170.0" cy="651.0" r="10.5" fill="#2f855a" stroke="#2f855a" stroke-width="1.6"/>
+  <text x="170.0" y="655.2" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">8</text>
+  <text x="190.0" y="646.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="13.0" font-weight="700" fill="#1f5f3f" text-anchor="start">对应 libghostty 实例本地解析并渲染</text>
+  <text x="190.0" y="666.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#222933" text-anchor="start">解析控制序列 · 更新字符网格与本地 scrollback</text>
+  <text x="540.0" y="730.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif" font-size="12" font-weight="400" fill="#5c6673" text-anchor="middle">注：sudo 输密码不显示字符，因为远端程序关闭了内核 ECHO；vim / Readline 关闭内核回显后，由程序在第 6 步主动输出。</text>
+</svg>

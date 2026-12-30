@@ -87,37 +87,7 @@ flowchart LR
 - **传统方案（SSH + `tmux` / `zellij`）——服务端合成 1 张屏**：远端 `tmux` Server 自己内置了虚拟终端解析器。它同时接管 N 个窗格对应的 PTY，把 N 路原始字节流全部在远端解析、拼成 **1 张当前视口大小的复合画面**（含分屏线与状态栏），再把这张合成画面的变化量（screen diff，重新编码后的控制序列）通过一条 SSH 通道发给本地终端。本地终端模拟器并不知道远端有几个分屏或标签页，手里只有**这一张当前视口的图**，滚动历史（scrollback）也全部留在远端。想向上翻看历史，本地滚动缓冲区里没有这些内容，必须触发远端 `copy-mode`（即使开启 `tmux` 鼠标模式，滚轮也是发控制序列让远端翻页），等远端翻出旧行再重画发回来。（这里对比的是常规 SSH + `tmux` 路径，不含 iTerm2 `tmux -CC` 等控制模式桥接。）
 - **Rex 方案——服务端不做拼屏绘制，客户端各自渲染**：远端不把多个窗格合成一张画面，服务端职责拆成两层——Rex Server 核心只维护会话结构（Session / Window / Block 排布与不可变 ID）并按 `pane id`（Rex 中对应 Block ID）路由数据流，本身不包含 terminal / PTY / VT 概念；托管在服务端侧的内置**终端 Block**负责持有并读写各自的 PTY master，同时留存输出历史供断连重连、跨设备接入与 `rex capture` 使用（见[Rex 概览文档][rex-docs-what]）。两层都不做视口拼屏与绘制决策，而是把 N 路原始字节流原样发给客户端。客户端侧为每个终端窗格各自运行一个独立的 `libghostty` 虚拟终端实例，分别解析属于该 `pane id` 的原始流，在本地维护各自的字符网格与历史缓冲区并直接渲染。因为历史就在本机内存里，平时向上滚动直接读本地 scrollback，**零网络往返**。
 
-```mermaid
-flowchart LR
-  subgraph Tmux["传统方案（SSH + tmux）：服务端合成 1 张屏"]
-    TP1["Pane 1（PTY）"]
-    TP2["Pane 2（PTY）"]
-    TP3["Pane 3（PTY）"]
-    TS["tmux Server\n解析 N 路流并合成 1 张视口屏\n滚动历史留在远端"]
-    TC["本地终端模拟器\n只有 1 张合成画面"]
-    TP1 --> TS
-    TP2 --> TS
-    TP3 --> TS
-    TS -->|"SSH：1 路屏幕 diff"| TC
-    TC -.->|"翻历史：发 copy-mode 指令"| TS
-  end
-
-  subgraph RexArch["Rex 方案：客户端各自解析渲染"]
-    RP1["Pane 1（PTY）"]
-    RP2["Pane 2（PTY）"]
-    RP3["Pane 3（PTY）"]
-    RS["Rex 服务端\nServer 按 pane id 路由 + 会话结构\n内置终端 Block 读写 PTY，不做拼屏绘制"]
-    RC1["libghostty #1\n独立网格 + 本地 scrollback"]
-    RC2["libghostty #2\n独立网格 + 本地 scrollback"]
-    RC3["libghostty #3\n独立网格 + 本地 scrollback"]
-    RP1 --> RS
-    RP2 --> RS
-    RP3 --> RS
-    RS -->|"原始流 + pane id 1"| RC1
-    RS -->|"原始流 + pane id 2"| RC2
-    RS -->|"原始流 + pane id 3"| RC3
-  end
-```
+![手绘示意图：对比传统 SSH + tmux 方案与 Rex 方案的渲染职责分工。上半栏为传统方案，远端 tmux Server 解析 N 路 PTY 原始流并合成 1 张当前视口画面，经 SSH 发送 1 路屏幕 diff，本地终端只有 1 张合成画面且翻历史需发 copy-mode 指令；下半栏为 Rex 方案，远端 Rex Server 核心按 pane id 路由与编排、内置终端 Block 读写 PTY 并留存历史，两层均不做拼屏绘制，客户端 N 个 libghostty 实例各自解析渲染并维护本地 scrollback，滚动零往返](../../../raw/assets/rex-tmux-vs-rex-rendering.svg)
 
 ### 一次按键的 8 步链路（含鼠标模式例外）
 
@@ -132,46 +102,11 @@ flowchart LR
 7. **原始流下行**：服务端内置终端 Block 从 PTY master 读出原始字节流（涵盖步骤 4 的内核回显与步骤 6 的程序输出），经 Rex Server 附带 `pane id` 原样下行转发。
 8. **本地渲染**：客户端按 `pane id` 把字节流交给对应的 `libghostty` 虚拟终端实例，解析控制序列、更新本地字符网格与 scrollback，再画到屏幕上。
 
-```mermaid
-sequenceDiagram
-  participant User as 用户键盘
-  participant Client as Rex Client（libghostty）
-  participant Server as Rex 服务端（路由 + 终端 Block）
-  participant Kernel as 远端内核 TTY / PTY
-  participant App as 远端程序（bash / vim）
-
-  rect rgba(58, 124, 165, 0.12)
-  Note over User,App: 上行：按键进入远端 PTY（服务端不做绘制决策）
-  User->>Client: 1. 在聚焦窗格敲下按键（如输入 a）
-  Client->>Server: 2. 编码按键字节，附带 pane id 上行
-  Server->>Kernel: 3. 按 pane id 路由至终端 Block，原样写入 PTY master
-  Kernel->>Kernel: 4. 开启 ECHO 时，远端内核 TTY 行规范将回显写入 master 读缓冲
-  Kernel->>App: 5. 远端程序从 PTY slave 读到输入字节
-  end
-
-  rect rgba(46, 139, 87, 0.12)
-  Note over Client,App: 下行：原始流直达本地虚拟终端解析渲染
-  App->>Kernel: 6. 程序写出结果文字与控制序列到 PTY slave
-  Kernel->>Server: 7a. 终端 Block 从 PTY master 读出原始流（含内核回显与程序输出）
-  Server->>Client: 7b. 经 Rex Server 附带 pane id 原样下行转发
-  Client->>Client: 8. 对应 libghostty 实例解析控制序列、更新网格与本地 scrollback 并渲染
-  end
-```
+![手绘示意图：一次按键的 8 步完整链路。上行阶段为 1 用户在聚焦窗格敲键、2 客户端编码字节带 pane id 上行、3 服务端终端 Block 写入 PTY master、4 开启 ECHO 时远端内核 TTY 行规范将回显写入 master 读缓冲（非服务端决定）、5 远端程序从 PTY slave 读输入；下行阶段为 6 程序将结果与控制序列写入 slave、7a 终端 Block 从 master 读出原始流、7b 经 Rex Server 带 pane id 原样下行、8 客户端对应 libghostty 实例解析控制序列并更新本地网格与 scrollback](../../../raw/assets/rex-input-pipeline-8-steps.svg)
 
 **鼠标模式（`\e[?1000h`）例外**：本地零往返滚动与本地选区适用于普通终端输出；一旦远端程序（如 `vim`、`htop`、`less` 等全屏 TUI（文本用户界面））在输出流里发出开启鼠标上报的控制序列（例如 `\e[?1000h`，以及 `\e[?1002h`、`\e[?1006h` 等扩展模式），对应的本地 `libghostty` 实例就会切换行为——滚轮和点击不再用于本地翻阅 scrollback 或选区，而是编码成鼠标转义序列，沿着同一条上行链路带 `pane id` 发给远端程序，由远端程序自己决定翻页或选中后再下发新的绘制指令。
 
-```mermaid
-flowchart LR
-  Scroll["用户滚动滚轮或点击鼠标"]
-  Check{"该窗格是否处于鼠标模式\n（远端发出 ESC[?1000h 等）"}
-  Local["本地 libghostty 直接处理\n翻阅本地 scrollback 或选区（零往返）"]
-  Remote["客户端编码为鼠标转义序列\n带 pane id 上行给远端程序"]
-  Redraw["远端程序自行翻页或响应\n再下发新的原始绘制流"]
-
-  Scroll --> Check
-  Check -->|"否（普通终端输出）"| Local
-  Check -->|"是（vim / htop 等全屏 TUI）"| Remote --> Redraw
-```
+![手绘示意图：本地滚轮与点击的两种路由路径。判定该窗格当前是否开启了远端请求的鼠标上报（如 CSI ?1000h）：普通终端输出走本地分支，由 libghostty 直接翻阅本地 scrollback 或原生选区（零网络往返）；vim、htop 等全屏 TUI 开启鼠标模式后走远端分支，客户端编码为鼠标转义序列带 pane id 上行，由远端程序自行响应并下发新的原始绘制流](../../../raw/assets/rex-mouse-mode-routing.svg)
 
 ### 两种方案的关键差异
 

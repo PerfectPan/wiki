@@ -4,8 +4,8 @@ description: OAuth 2.0 的角色、授权方式（授权码 + PKCE、客户端�
 type: topic
 category: architecture
 created: 2026-04-12
-updated: 2026-12-29
-timestamp: 2026-12-29
+updated: 2026-12-30
+timestamp: 2026-12-30
 tags:
   - oauth
   - auth
@@ -420,7 +420,7 @@ client_assertion=eyJhbGciOiJFUzI1NiIsImtpZCI6ImtleS0yMDI2LTAxIiwidHlwIjoiSldUIn0
 这里需要区分标准规范与常见的云原生联邦扩展：
 
 1. **标准 RFC 7523 §3 模式**：`sub` 必须等于 OAuth 客户端的 `client_id`（RFC 7523 §3(2)(B)）。客户端自签时，`iss` 与 `sub` 均为 `client_id`（这也是 OIDC Core §9 对 `private_key_jwt` 的要求），授权服务器从客户端预登记的 `jwks` / `jwks_uri`（或 CIMD 文档）拉取公钥验签；RFC 7521 §3 / RFC 7523 §3(1) 也允许由受信任的第三方 STS 代签（此时 `iss` 为 STS 标识，但标准仍要求 `sub` 为 `client_id`）。
-2. **工作负载身份联邦扩展模式**：Microsoft Entra Workload Identity Federation 等平台复用 RFC 7523 的 `client_assertion` 传输格式，但放宽了 `sub == client_id` 的约束：由平台身份提供商（IdP）签发断言，`iss` 为 IdP 的 issuer URL，`sub` 为工作负载标识（如 SPIFFE ID 或 Kubernetes ServiceAccount 标识），并在请求体中显式携带目标 `client_id`。授权服务器使用该 IdP 公开的 `jwks_uri` 公钥验签后，再依据预先登记的 `(iss, sub) -> client_id` 绑定关系放行。该扩展模式下，业务进程自身无需持有任何静态密钥或私钥。
+2. **工作负载身份联邦扩展模式**：Microsoft Entra Workload Identity Federation 等平台复用 RFC 7523 的 `client_assertion` 传输格式，但放宽了 `sub == client_id` 的约束：由平台身份提供商（IdP）签发断言，`iss` 为 IdP 的 issuer URL，`sub` 为工作负载标识（如 SPIFFE ID 或 Kubernetes ServiceAccount 标识），并在请求体中显式携带目标 `client_id`。授权服务器使用该 IdP 公开的 `jwks_uri` 公钥验签后，再依据预先登记的 `(iss, sub) -> client_id` 绑定关系放行。该扩展模式下，业务进程自身无需持有任何静态密钥或私钥。若需面向无人值守 AI Agent 与外部 API / MCP 服务器、直接基于 RFC 7523 JWT Authorization Grant 换票且无需逐个预注册 `client_id`，见 [Workload Authorization Grant（WAG）](workload-authorization-grant.md)。
 
 ### 核心校验规则与边界
 

@@ -4,8 +4,8 @@ description: MCP 授权和普通 OAuth 授权码 + PKCE 的差异对照（运行
 type: topic
 category: ai
 created: 2026-10-20
-updated: 2026-10-22
-timestamp: 2026-10-22
+updated: 2026-12-30
+timestamp: 2026-12-30
 tags:
   - mcp
   - oauth
@@ -350,7 +350,7 @@ MCP 安全章节要求丢弃不含 `state` 或 `state` 不一致的结果。2026
 | DCR 必须带 `application_type`（SEP-837） | 用 `localhost` 回调的桌面、移动和 CLI 客户端应声明 `native`，远程 Web 应用声明 `web` | OIDC 下省略时默认为 `web`，会被按 `web` 客户端检查回调；官方博客认为 CLI 遇到的 redirect_uri 报错很可能与此有关 |
 | 弃用 DCR（PR #2858） | 注册顺序为预注册 > CIMD > DCR，DCR 只为兼容不支持 CIMD 的 AS 保留；官方博客说明它会在以后的版本中移除 | 规范和博客没有单独写弃用理由；CIMD 让客户端在与 AS 没有事先关系时也不必现场注册 |
 
-此外，Enterprise-Managed Authorization 和 OAuth Client Credentials 以官方扩展的形式提供，不属于核心规范。
+此外，Enterprise-Managed Authorization 和 OAuth Client Credentials 以官方扩展的形式提供，不属于核心规范；面向无人值守工作负载与 AI Agent 的实验性联邦授权扩展见 [Workload Authorization Grant（WAG）](../architecture/workload-authorization-grant.md)。
 
 ## 使用限制
 

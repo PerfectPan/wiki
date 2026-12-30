@@ -4,8 +4,8 @@ description: 拆解 WAG（IETF draft-carleton-workload-authz-grant）如何解�
 type: topic
 category: architecture
 created: 2026-12-13
-updated: 2026-12-29
-timestamp: 2026-12-29
+updated: 2026-12-30
+timestamp: 2026-12-30
 tags:
   - wag
   - oauth
@@ -27,11 +27,11 @@ source_refs:
 
 ## 摘要
 
-WAG（Workload Authorization Grant，工作负载授权许可，IETF 草案 `draft-carleton-workload-authz-grant`）是一套建在 [[wiki/topics/architecture/oauth|OAuth 2.0]] 和 **RFC 7523（JWT Authorization Grant）** 之上的开放标准，由 Anthropic、OpenAI、Okta、Defakto Security 与 Ping Identity 的工程师联合起草。
+WAG（Workload Authorization Grant，工作负载授权许可，IETF 草案 `draft-carleton-workload-authz-grant`）是一套建在 [OAuth 2.0](oauth.md) 和 **RFC 7523（JWT Authorization Grant）** 之上的开放标准，由 Anthropic、OpenAI、Okta、Defakto Security 与 Ping Identity 的工程师联合起草。
 
 它解决一个非常具体的工程问题：**当后台自主运行的 AI Agent（或其他无人值守工作负载）要调用外部 API 或 MCP（Model Context Protocol）服务器时，怎么在既没有真人在场点「同意授权」、也不给成百上千个 Agent 逐个手工开账号或发静态密钥的前提下，让每个 Agent 拿到自己独立、短期、权限受限的 `access_token`。**
 
-核心做法只有一句话：管理员不再逐个登记 Agent，而是**在目标系统的授权服务器（AS）上只登记一次 Agent 所在的承载平台（备案它的 `issuer`、公钥 URL，多租户平台一并配置租户匹配规则）**；之后每创建一个新 Agent，都由平台用私钥给它现签一张短期 [[wiki/topics/architecture/jwt|JWT]]，拿着这张 JWT 去 AS 换取短期 `access_token` 再调业务 API。
+核心做法只有一句话：管理员不再逐个登记 Agent，而是**在目标系统的授权服务器（AS）上只登记一次 Agent 所在的承载平台（备案它的 `issuer`、公钥 URL，多租户平台一并配置租户匹配规则）**；之后每创建一个新 Agent，都由平台用私钥给它现签一张短期 [JWT](jwt.md)，拿着这张 JWT 去 AS 换取短期 `access_token` 再调业务 API。
 
 ## 为什么共享 API Key 不行：三大痛点
 
@@ -132,14 +132,14 @@ grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer
 
 1. **不需要 `client_id` / `client_secret`**：AS 禁止要求为每个 Agent 单独注册 OAuth 客户端；信任来自平台私钥签名与平台备案记录。
 2. **首次见面不拒绝（Just-in-Time 接纳）**：哪怕 AS 数据库里从来没见过这个 `sub`，只要签名来自已备案的平台、通过租户检查且符合本地策略，AS 就直接颁发 `access_token`。
-3. **`resource` 参数把 token 锁死到目标 RS（RFC 8707）**：建议（MCP 扩展中为强制）在换票时带上 `resource`，AS 据此限制颁发的 `access_token` 受众（`aud`），防止一个接口的 token 被拿去调用另一个接口（详见 [[wiki/topics/architecture/oauth#Resource Indicators：把 token 绑到一个 API（RFC 8707）|OAuth：RFC 8707]]）。
+3. **`resource` 参数把 token 锁死到目标 RS（RFC 8707）**：建议（MCP 扩展中为强制）在换票时带上 `resource`，AS 据此限制颁发的 `access_token` 受众（`aud`），防止一个接口的 token 被拿去调用另一个接口（详见 [OAuth：RFC 8707](oauth.md#Resource%20Indicators：把%20token%20绑到一个%20API（RFC%208707）)）。
 4. **必须不发 `refresh_token`（`MUST NOT`），且 `access_token` 保持短期**：AS 严禁为 WAG 签发 `refresh_token`，且颁发的 `access_token` 有效期不应显著超过断言本身。票过期后由 Agent 重新向平台申请一张新 JWT 再换票即可——这样一旦平台停掉某个 Agent，或 AS 在策略里封禁单个 `sub`，旧票很快自然过期且无法悄悄续期。
 
 此外，支持 WAG 的 AS 应在 RFC 8414 发现元数据中同时声明 `grant_types_supported` 包含 `urn:ietf:params:oauth:grant-type:jwt-bearer` 与 `authorization_grant_profiles_supported` 包含 `urn:ietf:params:oauth:grant-profile:wag`，以便客户端区分 WAG 与其他 RFC 7523 断言用法。
 
 ### WAG JWT 结构与核心字段详解
 
-把上面请求里的 `assertion` 解码，是一张标准非对称签名的 [[wiki/topics/architecture/jwt|JWT]]：
+把上面请求里的 `assertion` 解码，是一张标准[非对称签名](../systems/asymmetric-cryptography.md)的 [JWT](jwt.md)：
 
 ```json
 // Header
@@ -218,7 +218,7 @@ Anthropic 已在 **Claude Tag（公测）** 和 **Claude Managed Agents（私测
 
 - **Google Cloud（GCP）**：创建 **Workload Identity Pool & OIDC Provider**（绑定 Issuer 和 Attribute Mapping / Condition，如校验 `assertion.repository`），让 GitHub Actions JWT 经 Google STS 换取短期令牌并模拟受限 Service Account。
 - **Microsoft Azure**：在 Microsoft Entra ID 的 App Registration 或 User-Assigned Managed Identity 上配置 **Federated Identity Credential**（Issuer 为 `https://token.actions.githubusercontent.com`，`aud` 为 `api://AzureADTokenExchange`，绑定指定仓库/分支/环境），免去长期 Client Secret。
-- **包发布场景**：[[wiki/topics/tooling/npm-trusted-publishers|npm Trusted Publishers]] 同样基于 GitHub Actions 等 CI 平台的 OIDC 短期 JWT 换取临时发包权限，不再在 CI 里存放长期 npm Token。
+- **包发布场景**：[npm Trusted Publishers](../tooling/npm-trusted-publishers.md) 同样基于 GitHub Actions 等 CI 平台的 OIDC 短期 JWT 换取临时发包权限，不再在 CI 里存放长期 npm Token。
 
 ### 真实系统 × WAG 角色对照表
 
@@ -243,7 +243,7 @@ Anthropic 已在 **Claude Tag（公测）** 和 **Claude Managed Agents（私测
 ![手绘三代演进对比图：从左到右展示三张卡片。第一代真人委派 OAuth（代表飞书 user_access_token，真人在场登录同意拿个人 Token，适合个人助手但无法无人值守且受员工离职影响）；第二代服务账号 / 静态密钥（代表 API Key 与飞书 tenant_access_token，靠长期 app_id + secret 换应用 Token，能后台运行但多 Agent 共用一把钥匙难归因难单撤）；第三代 WAG / 工作负载联邦（代表 Claude Tag WAG 与 GitHub OIDC → AWS，用平台短期 JWT 现换短期 access_token，兼顾无人值守、零长期静态密钥与单 Agent 独立审计撤销）](../../../raw/assets/wag-three-generations-auth.jpg)
 
 1. **第一代：真人委派 OAuth（以人的身份授权）**
-   - **怎么做**：用户真人在场通过浏览器登录并点击「同意授权」（OAuth 授权码 + PKCE 或设备码 RFC 8628），拿到代表该自然人的 token。飞书开放平台的 **`user_access_token`**、以及目前面向个人助手的 [[wiki/topics/ai/mcp-authorization|MCP 授权流程]] 都属于这一代。
+   - **怎么做**：用户真人在场通过浏览器登录并点击「同意授权」（OAuth 授权码 + PKCE 或设备码 RFC 8628），拿到代表该自然人的 token。飞书开放平台的 **`user_access_token`**、以及目前面向个人助手的 [MCP 授权流程](../ai/mcp-authorization.md) 都属于这一代。
    - **为什么还不够**：个人场景完全合理（Agent 帮张三读张三自己的云文档，理应用张三权限）。但一旦变成**团队共享频道里的 Agent**、**凌晨三点的无人值守巡检**或 **CI/CD 流水线**，没有具体自然人在场点授权；如果硬借某个员工的个人 token 顶替，还会出现「员工离职整个服务集体中断」「Agent 顺带继承了该员工全部私人数据权限」的经典反模式。
 2. **第二代：服务账号 / 应用静态密钥（应用级共享身份）**
    - **怎么做**：在开放平台或云控制台预先建一个应用 / Service Account，发一对长期静态凭据（API Key、OAuth Client Credentials 的 `client_id` + `client_secret`，或飞书开放平台用 `app_id` + `app_secret` 换取的 **`tenant_access_token`** / **`app_access_token`**），后台程序无需用户登录即可直接调接口。
@@ -273,16 +273,7 @@ Anthropic 已在 **Claude Tag（公测）** 和 **Claude Managed Agents（私测
 
 1. **只覆盖「工作负载代表自己行事」，不解决「代表人类用户委派（On-Behalf-Of）」**：草案明确限定 WAG 只处理 Agent 以自身身份访问资源；如果业务需要同时表达「张三授权 Agent A 仅以张三名义执行某动作」，需与 OAuth Token Exchange（RFC 8693）等委派机制组合使用。
 2. **多租户共享 `iss` 时漏校验租户字段或混用存储作用域是致命漏洞**：若多家客户共用同一个 `issuer`（例如 Claude Tag 的 `https://identity.anthropic.com/agents` 或 GitHub Actions 的 `https://token.actions.githubusercontent.com`），AS 只验签名和 `iss` 而不校验 `tenant` 或 `sub` 前缀，会导致**任何其他组织的 Agent 都能合法换到本组织的 `access_token`**；即使换票时验过租户，后续存储审计、封禁和 `jti` 去重记录时也必须绑定到**匹配的平台注册记录**，不能只按 `(iss, sub)` 或 `(iss, jti)` 落库。
-3. **当前草案的 WAG JWT 仍是 Bearer 断言，且 `jti` 防重放尚未强制**：如果 WAG JWT 在网络日志或代理中被截获，在短有效期内仍可能被第三方拿去换票。当前草案将发送方绑定（如结合 [[wiki/topics/architecture/dpop|DPoP]] 或 mTLS）以及是否强制要求 AS 按 `jti` 拒绝重放仍列为未定事项。
+3. **当前草案的 WAG JWT 仍是 Bearer 断言，且 `jti` 防重放尚未强制**：如果 WAG JWT 在网络日志或代理中被截获，在短有效期内仍可能被第三方拿去换票。当前草案将发送方绑定（如结合 [DPoP](dpop.md) 或 mTLS）以及是否强制要求 AS 按 `jti` 拒绝重放仍列为未定事项。
 4. **首次见面即接纳可能引发 AS 状态膨胀**：因为新 Agent 无需在 AS 预注册，失控的 Platform 若批量创建成千上万个 `sub`，会在 AS 侧产生大量记录；AS 应按平台备案维度设置新 Agent 数量上限与速率限制。
 5. **严禁拿 `nickname` 做鉴权或身份主键**：`nickname` 是平台可自由填写的展示名，不唯一、可随时修改，甚至可用相似字符仿冒他人，只能用于日志或界面展示。
 6. **标准与生态仍在早期演进期**：当前 WAG 仍属于 IETF 个人探索性草案（`draft-carleton-workload-authz-grant`），尚未成为工作组正式 RFC；MCP `ext-auth` 中的 `workload-identity-federation` 也处于 `experimental` 阶段。部分产品实现与最新草案之间可能存在过渡差异（例如是否携带 `typ: "oauth-wag+jwt"`、`aud` 是单字符串还是单元素数组），对接时须以目标平台当前版本的 token 参考文档为准。
-
-## 相关页面
-
-- [[wiki/topics/architecture/oauth|OAuth]]：OAuth 2.0 角色、授权码流程、RFC 8707 Resource Indicators 与发现元数据基础
-- [[wiki/topics/architecture/jwt|JWT]]：JWT 结构、非对称签名校验规则与 RFC 8725 常见攻击防御
-- [[wiki/topics/architecture/dpop|DPoP]]：与 WAG 互补的应用层发送方绑定机制（RFC 9449），解决 Bearer 令牌被复制盗用的问题
-- [[wiki/topics/systems/asymmetric-cryptography|非对称加密与数字签名]]：平台私钥签名与 AS 用 JWKS 公钥验签的密码学原理
-- [[wiki/topics/ai/mcp-authorization|MCP 授权流程]]：面向人类用户的 MCP OAuth 授权码 + PKCE 流程，与 WAG 的无人值守模式互补
-- [[wiki/topics/tooling/npm-trusted-publishers|npm Trusted Publishers]]：基于 CI OIDC 短期 JWT 替代长期静态 npm Token 的同类工作负载联邦实践

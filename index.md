@@ -269,6 +269,7 @@
   - [RAG 问答管线](wiki/syntheses/ai/rag-qa-pipeline.md)
   - [Skill 工程化的产物协议范式](wiki/syntheses/ai/skill-engineering-artifact-protocol.md)
   - [手绘风格与讲解视频的工程约束](wiki/syntheses/ai/hand-drawn-style-explainer-video-constraints.md)
+  - [从分镜到成片的 AI 视频制作流程](wiki/syntheses/ai/video-production-workflow.md)
   - [Git 与 Agent 协作的摩擦点和演进方向](wiki/syntheses/ai/git-agent-collaboration-friction.md)
   - [Agent-native 生成型 CLI 的产物协议](wiki/syntheses/ai/agent-native-generative-cli-artifact-protocol.md)
   - [Code Agent 结构约定的可验证边界](wiki/syntheses/ai/code-agent-structural-conventions.md)

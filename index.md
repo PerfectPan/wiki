@@ -143,6 +143,7 @@
   - [opensumi](wiki/topics/tooling/opensumi.md)
   - [pnpm 原生发版](wiki/topics/tooling/pnpm-versioning.md)
   - [Raycast](wiki/topics/tooling/raycast.md)
+  - [Rex](wiki/topics/tooling/rex.md)
   - [Rolldown](wiki/topics/tooling/rolldown.md)
   - [SourceMap](wiki/topics/tooling/sourcemap.md)
   - [STL](wiki/topics/tooling/stl.md)

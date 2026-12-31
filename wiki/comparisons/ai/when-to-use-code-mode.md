@@ -38,7 +38,7 @@ source_refs:
 - **批量筛超支用脚本**：检查 20 个部门的报销明细，找出超支名单；让模型写一段代码，在运行环境里循环查询并过滤，只把命中的名单回传模型。
 - **付款单独审批**：给供应商付款这类写操作，默认走直接调用，由应用逐步校验参数并单独审批。
 
-**Code Mode**（也常与 PTC，即 Programmatic Tool Calling、程序化工具调用，一起出现）指的是让模型生成一段短代码，在受控运行环境里编排工具调用、处理中间数据，再把精简结果送回模型上下文。它常和 MCP（Model Context Protocol，模型上下文协议）工具一起出现，也和各家的 API（应用程序接口）及客户端产品结合。它适合上面的第二类任务，不是所有任务的默认方式。Anthropic 官方文档就用“检查 20 名员工预算、只返回超限员工”解释这套机制。[anthropic-ptc]
+**Code Mode**（也常与 PTC，即 Programmatic Tool Calling、程序化工具调用，一起出现）指的是让模型生成一段短代码，在受控运行环境里编排工具调用、处理中间数据，再把精简结果送回模型上下文。它常和 [MCP](../../topics/ai/mcp.md)（Model Context Protocol，模型上下文协议）工具一起出现，也和各家的 API（应用程序接口）及客户端产品结合。它适合上面的第二类任务，不是所有任务的默认方式。Anthropic 官方文档就用“检查 20 名员工预算、只返回超限员工”解释这套机制。[anthropic-ptc]
 
 ## 当前结论
 
@@ -66,8 +66,8 @@ source_refs:
 
 | 生态（日期） | 执行方 | 数据回传 | 权限 | 恢复 | 成本 |
 | --- | --- | --- | --- | --- | --- |
-| **Anthropic Messages API**（[2026-02-17][anthropic-notes]）[文档][anthropic-ptc] | Anthropic 托管容器运行 Python（也可执行 Bash），工具以异步 Python 函数暴露给脚本；调用自定义工具时暂停，由应用执行后用 `tool_result` 续跑。[anthropic-code] | 脚本在容器内过滤、聚合，只把代码输出送回模型上下文，中间工具结果留在容器。[anthropic-ptc] | `allowed_callers` 只控制工具怎样展示给模型，并会与 `tool_choice` 校验；官方明确它不是 API 级强制拦截，也不能当安全边界，客户端仍须处理直接 `tool_use`。[anthropic-ptc] | 传回 `container` ID 可复用容器与 REPL（交互式解释器）状态；容器 30 天后过期，约 5 分钟无活动会检查点；等待程序化工具结果约 4 分钟超时。[anthropic-ptc] | 代码执行按执行时长计费：最低 5 分钟，组织每月 1,550 小时免费，超出 $0.05/小时/容器；与 web search 或 web fetch 同用时免费。[anthropic-code][anthropic-notes] |
-| **OpenAI Responses API**（[2026-07-09][openai-changelog]）[指南][openai-ptc] | OpenAI 托管隔离 V8 运行 JavaScript；每个 program 新开实例，无 Node.js、直接网络、通用文件系统、子进程、console，跨执行不保留 JavaScript 状态；`function` 等 client-owned 工具仍由应用执行。[openai-ptc] | 中间结果留在托管运行时，只把 `program_output` 作为程序结果带回；应用以 `function_call_output` 带回原 `caller` 恢复暂停的 program。[openai-ptc] | 应用用 `allowed_callers` 决定工具走直接调用、程序调用或两者；即使来自托管程序，应用仍要逐次校验参数与权限；写入和审批敏感动作默认直接调用，MCP 工具的 `require_approval` 可暂停 program 等批准。[openai-ptc] | 每次 program 都是新 V8，不保留 JavaScript 状态；`store: false` 时必须按顺序回放完整 output（含 `program`、reasoning、function call/output 与 `program_output` 等）；无状态 reasoning 还需回放 `reasoning.encrypted_content`。[openai-ptc] | 官方强调可减少中间工具输出进上下文，但效果取决于任务与工具响应，要求以直接工具调用为 baseline 评估，未承诺总成本必降。[openai-ptc] |
+| **[Anthropic Messages API](../../topics/ai/anthropic-messages-api.md)**（[2026-02-17][anthropic-notes]）[文档][anthropic-ptc] | Anthropic 托管容器运行 Python（也可执行 Bash），工具以异步 Python 函数暴露给脚本；调用自定义工具时暂停，由应用执行后用 `tool_result` 续跑。[anthropic-code] | 脚本在容器内过滤、聚合，只把代码输出送回模型上下文，中间工具结果留在容器。[anthropic-ptc] | `allowed_callers` 只控制工具怎样展示给模型，并会与 `tool_choice` 校验；官方明确它不是 API 级强制拦截，也不能当安全边界，客户端仍须处理直接 `tool_use`。[anthropic-ptc] | 传回 `container` ID 可复用容器与 REPL（交互式解释器）状态；容器 30 天后过期，约 5 分钟无活动会检查点；等待程序化工具结果约 4 分钟超时。[anthropic-ptc] | 代码执行按执行时长计费：最低 5 分钟，组织每月 1,550 小时免费，超出 $0.05/小时/容器；与 web search 或 web fetch 同用时免费。[anthropic-code][anthropic-notes] |
+| **[OpenAI Responses API](../../topics/ai/responses-api.md)**（[2026-07-09][openai-changelog]）[指南][openai-ptc] | OpenAI 托管隔离 V8 运行 JavaScript；每个 program 新开实例，无 Node.js、直接网络、通用文件系统、子进程、console，跨执行不保留 JavaScript 状态；`function` 等 client-owned 工具仍由应用执行。[openai-ptc] | 中间结果留在托管运行时，只把 `program_output` 作为程序结果带回；应用以 `function_call_output` 带回原 `caller` 恢复暂停的 program。[openai-ptc] | 应用用 `allowed_callers` 决定工具走直接调用、程序调用或两者；即使来自托管程序，应用仍要逐次校验参数与权限；写入和审批敏感动作默认直接调用，MCP 工具的 `require_approval` 可暂停 program 等批准。[openai-ptc] | 每次 program 都是新 V8，不保留 JavaScript 状态；`store: false` 时必须按顺序回放完整 output（含 `program`、reasoning、function call/output 与 `program_output` 等）；无状态 reasoning 还需回放 `reasoning.encrypted_content`。配置、响应项与回放细节见 [OpenAI PTC 页](../../topics/ai/openai-programmatic-tool-calling.md)。[openai-ptc] | 官方强调可减少中间工具输出进上下文，但效果取决于任务与工具响应，要求以直接工具调用为 baseline 评估，未承诺总成本必降。[openai-ptc] |
 | **Gemini API**（[2026-03-18][gemini-changelog]）[文档][gemini-combo] | Google 侧 Python 代码执行工具；同一次 API 调用可混用内置工具（如代码执行）与自定义函数；自定义函数由客户端执行。[gemini-combo][gemini-code] | 内置工具与自定义函数的上下文会在同一次交互内保留并暴露：代码执行产出 `code_execution` / `code_execution_result` 步骤，自定义函数使用 `function_call` / `function_response` 步骤；官方说明内置工具调用部分计入 `prompt_token_count`，中间步骤属于会话历史。[gemini-combo] | 自定义函数仍在客户端执行。官方文档没有说明脚本可直接调用 MCP，也没有给出代码执行层的逐次权限模型；**脚本直调 MCP 未证实**。[gemini-combo][gemini-code] | Interactions API 可用 `previous_interaction_id` 续接多轮；官方文档未说明脚本级中断或断点恢复约定。[gemini-code] | 代码执行不额外收费，按所用模型的输入/输出 token 计费；内置工具调用步骤计入 `prompt_token_count`。[gemini-code][gemini-combo] |
 | **Cloudflare MCP Server**（[2026-02-20][cloudflare-code-mode]） | MCP 服务端实现 Code Mode，只暴露 `search()` 与 `execute()`；生成代码在 Dynamic Worker isolate（轻量 V8 沙箱，无文件系统、无环境变量、默认禁用外部请求）中运行，`execute()` 拿到 `cloudflare.request()` 客户端调 API。[cloudflare-code-mode] | OpenAPI 规范不进入模型上下文；模型写代码查接口、取 schema、再执行并只返回需要的代码结果。[cloudflare-code-mode] | MCP 走 OAuth 2.1，用 Workers OAuth Provider 在用户连接时把 token 缩小到批准的范围，agent 只拿到用户明确授予的能力；外部请求默认关闭，需要时用 outbound fetch handler 显式放行。[cloudflare-code-mode] | 官方文章未说明脚本级中断或断点恢复约定。[cloudflare-code-mode] | 两个工具约占 1,000 token，且不随 API 端点数增长；文章按 tiktoken 测量称替代原生 MCP 的约 117 万 token 工具定义，输入 token 减少 99.9%，这是作者的工具定义测量，不是端到端任务成本。[cloudflare-code-mode] |
 | **OpenAI Codex**（[2026-10-15][codex-release]） | 默认由 Codex app-server 启动本地 Code Mode host，可用 `--code-mode-host` 连远程 gRPC host；`features.code_mode.enabled` 目前仍在开发中且默认关闭。[codex-manual] | 模型从 JavaScript 发起的嵌套工具调用同样经过 hook（钩子）：`PreToolUse` 可拦截或改写输入，`PostToolUse` 的阻止决定可让结果不进入正在运行的脚本；官方手册未展开脚本最终输出如何回传模型。[codex-manual] | 嵌套调用受 `PreToolUse` / `PostToolUse` 约束，可由 hook 拦截、改写输入或阻止结果进入脚本；官方手册未另列 Code Mode 专属权限模型。[codex-manual] | 2026-10-15 的 0.163.0 发布说明称，打断当前回合也会停止正在运行的 Code Mode cell 及其嵌套工具调用。[codex-release] | 官方发布说明与手册未给出 Code Mode 的成本对比数字或单独计费项。[codex-release][codex-manual] |
@@ -89,16 +89,6 @@ source_refs:
 | 每条结果都要模型重新做语义判断，或下一步依赖模型推理 | 直接工具调用 | 脚本只能预先写死控制流，难以替代模型逐条判断 | 工具调用轮次多，延迟和 token 用量可能更高 |
 | 写入、付款、修改线上状态或需要审批的动作 | 直接工具调用 + 应用级审批 | 保留清晰的授权边界；官方指南建议写入和审批敏感动作默认走直接调用，且应用仍要逐次检查参数与权限。[openai-ptc][anthropic-ptc] | 需要为副作用设计幂等与重试规则，不能只依赖模型路由或 `allowed_callers` |
 | 受 ZDR 或 HIPAA 等数据保留要求约束 | 先核对平台限制，再决定是否用 Code Mode | 各平台的保留与合规边界不同，部分 Code Mode 与代码执行形态直接不适用 | 可能需要放弃 Code Mode、改用直接调用，或换部署形态 |
-
-## 与 OpenAI Programmatic Tool Calling 页的分工
-
-配置、响应项、回放规则与信任模型留在 [OpenAI Programmatic Tool Calling](../../topics/ai/openai-programmatic-tool-calling.md)，本页不再重复。具体包括：
-
-- Responses API 如何声明 `programmatic_tool_calling` 与 `allowed_callers`；
-- `program`、`function_call`、`program_output` 的响应项结构，以及 `store: false` 时如何回放；
-- OpenAI 侧的 Trust model（信任模型）与评估指标。
-
-本页只回答两个问题：任务该直接调用还是用脚本；不同生态由谁执行脚本、回传什么、权限和恢复边界在哪里。Anthropic 官方明确 `allowed_callers` 不是安全边界；OpenAI 也要求应用逐次校验参数与权限，不论调用来自直接调用还是程序。[anthropic-ptc][openai-ptc]
 
 ## 尚未证实与使用限制
 

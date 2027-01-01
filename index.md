@@ -101,6 +101,7 @@
   - [Chat Completions](wiki/topics/ai/chat-completions.md)
   - [gpu-time](wiki/topics/ai/gpu-time.md)
   - [OpenAI Programmatic Tool Calling](wiki/topics/ai/openai-programmatic-tool-calling.md)
+  - [Code Mode（让模型写代码调工具）](wiki/topics/ai/code-mode.md)
   - [omp（oh-my-pi）](wiki/topics/ai/oh-my-pi.md)
   - [Obelisk](wiki/topics/ai/obelisk.md)
   - [Code Agent](wiki/topics/ai/code-agent.md)
@@ -361,6 +362,7 @@
   - [Agent 输出检查：TTSR、权限规则与 PreToolUse hooks](wiki/comparisons/ai/agent-output-checks.md)
   - [Agent 工作区方案对比：Cloudflare Computer vs LayerFS vs Perplexity SPACE](wiki/comparisons/ai/cloudflare-computer-vs-layerfs-vs-space.md)
   - [AgentScope Durable vs Pi Durable](wiki/comparisons/ai/agentscope-durable-vs-pi-durable.md)
+  - [何时用 Code Mode](wiki/comparisons/ai/when-to-use-code-mode.md)
 - `architecture`
   - [Session vs JWT vs 双 Token](wiki/comparisons/architecture/session-vs-jwt-vs-dual-token.md)
 - `career`

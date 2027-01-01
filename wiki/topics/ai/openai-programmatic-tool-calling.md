@@ -17,6 +17,8 @@ source_refs:
 
 # OpenAI Programmatic Tool Calling
 
+Code Mode 范式见 [Code Mode（让模型写代码调工具）](code-mode.md)；本页介绍它在 OpenAI Responses API 中的实现。
+
 ## 摘要
 
 Programmatic Tool Calling（PTC）是 Responses API 的 hosted tool：模型可以生成并运行 JavaScript，在一个受限的托管运行时中并发、循环、分支和归约多个工具调用，然后只把更小的结构化结果带回模型上下文。它适合**控制流可预测、工具输出可程序化处理**的阶段；语义判断、审批、高影响写入、最终引用或原生工件校验，默认仍应走直接工具调用。

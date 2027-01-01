@@ -32,6 +32,8 @@ source_refs:
 
 # 何时用 Code Mode
 
+Code Mode 的 agent 视角概念与各家实现一览见 [Code Mode（让模型写代码调工具）](../../topics/ai/code-mode.md)。
+
 先看三个都围绕报销的任务：
 
 - **单笔报销直接查**：查一笔报销单的状态，直接调用工具，读一条记录就能回答。

@@ -1,11 +1,11 @@
 ---
 title: 软件工程
-description: 软件工程中的调试理论、可测性架构设计与软件测试方法。
+description: 软件工程中的调试理论、可测性架构设计、软件测试、遗留系统演进与 AI 验证闭环。
 type: topic
 category: architecture
 created: 2026-11-18
-updated: 2026-11-18
-timestamp: 2026-11-18
+updated: 2027-01-02
+timestamp: 2027-01-02
 tags:
   - software-engineering
   - software-testing
@@ -13,11 +13,15 @@ tags:
 source_refs:
   - raw/sources/nju-se-software-quality-1.md
   - raw/sources/nju-se-software-quality-2.md
+  - raw/sources/nju-se-course-summary.md
+  - https://michaelfeathers.silvrback.com/characterization-testing
+  - https://claude.dev/blog/chaos-loop-claude-docs-launch/
+  - https://arxiv.org/abs/2612.18018
 ---
 
 # 软件工程
 
-软件工程的核心问题是解决 **`Intent`（人类意图）→ `Spec`（需求规约）→ `Implementation`（代码实现）** 之间的落差。
+软件工程的核心问题是解决 **`Intent`（人类意图）→ `Spec`（需求规约）→ `Implementation`（代码实现）** 之间的落差。上游如何从用户反馈与访谈中搜集并验证需求，见 [产品方法论](../product/product-methodology.md)。
 
 软件系统通常从极简原型（独木舟）通过大量小步提交演化成复杂系统（航母）。当 AI Agent 参与开发、一次任务就能生成数百个 commit 与上万行代码时，人类不再读懂每一行实现；同时模型往往倾向于跳过单元测试、只做一次端到端运行交差。代码生产变快之后，**把“什么叫对”定义清楚，并建立能自动暴露错误的架构与验证闭环**，比手写代码本身更重要。
 
@@ -65,4 +69,18 @@ flowchart LR
 - **Differential Testing（差分测试）**：把同一份输入或状态同时送入被测程序和参考实现（Golden Version，如自研 CPU 对比 QEMU），直接比对内部状态或输出差异，专门抓那些不会 crash 的静默错误。
 - **Fuzzing（模糊测试）**：把命令行参数、文件或网络包编码成字节流，以代码覆盖率为反馈不断做变异与交叉（如 Linux 内核的 Syzkaller、开源项目常用的 OSS-Fuzz），自动搜出人工想不到的异常输入。
 
-当需要比测试更强的保证（例如证明并发协议不死锁、或代码满足特定数学性质）时，可以进一步引入 [形式化验证](../languages/formal-verification.md)。软件通过测试与验证后，跨环境分发、零停机升级与线上稳定性保障见 [软件发布与运维](software-release-and-ops.md)。
+当需要比测试更强的保证（例如证明并发协议不死锁、或代码满足特定数学性质）时，可以进一步引入 [形式化验证](../languages/formal-verification.md)。
+
+## 遗留系统与文档边界
+
+- **特征测试（Characterization Testing，Michael Feathers，2016-08-08，[原文](https://michaelfeathers.silvrback.com/characterization-testing)）**：改遗留系统前，先用测试锁住当前实际输出（含已被下游依赖的“缺陷”，如被 Excel 宏依赖的多余逗号），把旧系统当基准；改动触发失败后再与使用方确认是否允许变更。
+- **文档只留代码推不出的信息**：调用链与数据依赖可按需由 Agent 从代码推导，不再另养易过期的静态文档；文档只维护仓库外隐蔽依赖和历史设计取舍理由。
+
+## AI 验证闭环与软件演化
+
+- **评审否决附失败用例**：多 Agent 评审易脱离目标环境发散，要求每张否决票附带目标环境可复现的失败用例。
+- **复用规则须对照验证**：Skill 与长期记忆上线前，须在未见新任务上做带/不带规则的对照测试；优先沉淀可复现负载、可定位瓶颈、改错可回滚的实验环境，而非单次复盘条目。
+- **自动化故障演练（Chaos Loop）**：给定验收条件与可回滚预发布环境，由 Agent 循环“制造故障 → 读监控 → 改代码 → 重部署”。Anthropic Claude Docs 上线前采用该方式，2026-09-16 发布首周创建超 460 万文档、20 亿请求仅 60 次服务端错误且无需回滚（Vivek Nair，2026-11-17，[工程博客](https://claude.dev/blog/chaos-loop-claude-docs-launch/)）。
+- **基座稳定、上层按需生成**：除操作系统内核、验证器等需长期稳定接口的基座软件外，大量上层工具和编译适配趋向按需生成与快速替换，如 [InferGen](https://arxiv.org/abs/2612.18018)（Ting Sun 等，2026-12-11）可从 PyTorch 训练前向代码自动生成增量推理实现。
+
+软件通过测试与演练后，跨环境分发、零停机升级与线上稳定性保障见 [软件发布与运维](software-release-and-ops.md)。

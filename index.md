@@ -118,6 +118,7 @@
   - [Responses API](wiki/topics/ai/responses-api.md)
   - [Token 与计费统计标准](wiki/topics/ai/token-usage-and-billing.md)
 - `product`
+  - [产品方法论](wiki/topics/product/product-methodology.md)
   - [AI Cover](wiki/topics/product/ai-cover.md)
   - [Bento](wiki/topics/product/bento.md)
   - [komo](wiki/topics/product/komo.md)

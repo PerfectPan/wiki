@@ -4,8 +4,8 @@ description: 围绕南京大学《生成式软件工程》第 17 讲并与第 16
 type: synthesis
 category: architecture
 created: 2026-12-19
-updated: 2026-12-19
-timestamp: 2026-12-19
+updated: 2027-01-02
+timestamp: 2027-01-02
 tags:
   - software-engineering
   - human-factors
@@ -14,6 +14,7 @@ tags:
   - ai-coding
 source_refs:
   - raw/sources/nju-se-software-engineering-human-factors.md
+  - raw/sources/nju-se-course-summary.md
   - https://www.bilibili.com/video/BV1zTUNzXEDr/
   - https://jyywiki.cn/GSE/2026/slides17.html
 ---
@@ -187,6 +188,8 @@ source_refs:
 但在 AI 时代，这条路线的底层前提已经瓦解：
 
 > 「高级的智力从极度稀缺变得随手可得」（`91:11`）
+
+**AI 放大的是「资源 + 行业门道」的差距，不是均匀提效**：有资源、又懂行业门道（知道去哪找[那份 Excel 宏](../../topics/architecture/software-engineering.md#遗留系统与文档边界)）的人，一个人可能干掉过去一个团队的活儿；资源有限、最擅长把别人定义好的题目做出来的「做题家」会很吃亏（[第 18 讲](https://www.bilibili.com/video/BV11cUrzYE6S/)，2026-12-22）。
 
 当 Agent 也能应聘“给清需求与验收标准就交代码”的岗位并一次给出十套方案时，讲者对学生与工程师提出了四点具体建议（课堂一家之言）：
 
